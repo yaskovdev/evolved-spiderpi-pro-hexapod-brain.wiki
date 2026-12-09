@@ -68,5 +68,26 @@ wander2 covers 2.1 m² on average, wander1 2.4. Robot session 1 tries both
 .venv/bin/python -m spider.world2d score gaits/wander2.npz
 ```
 
+## At the real speeds: wander3
+
+Robot session 0 measured omni3 faster than the model (0.235 m/s forward, 0.19 back, 0.088 sideways, 31.5 °/s), and
+the disc got these speeds (commit 95c6eed). There wander2's robust score falls from 1.70 to 0.47. Evolved again from
+wander2 with `--robust` at the new speeds, 2000 generations (best test at 770), it is **wander3**:
+
+| Brain (real speeds) | Nominal | Robust: score, episodes with contact |
+|---|---|---|
+| wander1 | 2.23 | −1.84, 75 % |
+| wander2 | 1.87 | 0.47, 62 % |
+| **wander3** | 1.63 | 1.87, 25 % |
+
+In MuJoCo with omni3 (the real servo, arenas 1000001–1000004) all three touch nothing or almost nothing; wander3 walks
+57.8 m and covers 7.4 m² in all, wander2 56.5 m and 7.1 m², wander1 55.0 m and 9.7 m². Robot session 1 runs wander1,
+wander2 and wander3, one each.
+
+```
+.venv/bin/python -m spider.world2d evolve --run runs/world2d-real-speeds-robust-from-wander2 --init gaits/wander2.npz --sigma 0.15 --population 64 --episodes 16 --robust --generations 2000
+.venv/bin/python -m spider.world2d score gaits/wander3.npz
+```
+
 Next ([#5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/5)): fit the sonar to the real
 sensor ([Measuring the sonar](Measuring-the-sonar)) and run both brains on the Pi.

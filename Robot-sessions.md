@@ -115,7 +115,7 @@ the floor, reading one servo as fast as it answers). Replay in MuJoCo:
 | `forward-to-wall`, `back-from-wall` | omni3 forward and back, 10 s each, the sonar on a wall | the real speeds (the model: 0.195 and 0.168 m/s); omni3 never walked on the robot before |
 | `turn-left`, `turn-right` | turning in place, 8 s each | the real turn rates from the gyro (the model: 29 °/s) |
 | `sideways-left` | 8 s left, measured with a tape | the real speed sideways (the model: 0.088 m/s) |
-| `wander-1..3` | both brains, 60 s each, filmed; wander-3 with wander2 ([robust](Flat-world#a-robot-unlike-the-model-wander2)) | the walking skeleton end to end ([#5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/5)) |
+| `wander-1..3` | both brains, 60 s each, filmed: wander1, wander2 ([robust](Flat-world#a-robot-unlike-the-model-wander2)), wander3 ([robust at the real speeds](Flat-world#at-the-real-speeds-wander3)) | the walking skeleton end to end ([#5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/5)) |
 
 The flat world's disc then gets the measured speeds and sonar, and the higher brain is evolved again.
 
