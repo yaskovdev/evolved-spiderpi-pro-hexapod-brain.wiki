@@ -106,11 +106,15 @@ RMS of the second difference of the commands in servo pulses:
 | omni2 (`gaits/omni2.npz`) | omni1: 0.45, 1.05, 20 | 0.67 | 0.46 | 12 |
 | omni3 (`gaits/omni3.npz`), 1000 generations more | omni2: 0.67, 0.46, 12 | 0.72 | 0.47 | 12 |
 | `runs/sense-omni1`, 4000 generations (best at 3930) | omni3: 0.72, 0.47, 12 | 0.73 | 0.44 | 11.6 |
-| training (`runs/sense-omni2`, sigma 0.03, 2000 generations) | sense-omni1 | | | |
+| omni4 (`gaits/omni4.npz`): `runs/sense-omni2`, sigma 0.03, 2000 generations (best at 1940) | sense-omni1: 0.73, 0.44, 11.6 | 0.77 | 0.44 | 11.7 |
 | training (`runs/rough-sense-omni1`) | a champion between omni2 and omni3, on 3 cm bumps, 1500 generations | | | |
 
 sense-omni1 is a little better than omni3 everywhere (on 2/3/5 cm bumps 0.713/0.598/0.258 against 0.684/0.586/0.233),
-but by 1–4 %: not enough to replace omni3. sense-omni2 fine-tunes it with a fresh, smaller step.
+but by 1–4 %: not enough to replace omni3. sense-omni2 fine-tuned it with a fresh, smaller step and became omni4: against omni3 0.766/0.744/0.615/0.275 on
+flat/2/3/5 cm bumps (7, 9, 5 and 18 % better). With the real servo (see Robot-sessions, session 0b) it is not clearly
+better: forward and back the same (0.92/0.93 m in 4 s against 0.90/0.87), sideways faster (0.53/0.55 m against
+0.42/0.46) but turning on the way (17° and -9°), turning slower (242° in 8 s against 265°). omni3 stays the one to use
+until omni4 is tried on the robot.
 
 Their commands' jerk is now at or below what the real robot showed walking smoothly with `level` (15–19).
 
