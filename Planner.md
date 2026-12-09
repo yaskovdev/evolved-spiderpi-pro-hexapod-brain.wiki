@@ -38,7 +38,9 @@ Is the planner better only because it remembers more? The same hand-set drive we
 | 1 ahead (greedy) | 88 % / 56 % | 9.2 / 7.8 | 112 / 126 | −98 / −114 |
 | No memory (forgets the world every second), 8 ahead | 44 % / 69 % | 7.9 / 10.1 | 167 / 216 | −156 / −203 |
 | No memory, 1 ahead | 31 % / 38 % | 4.6 / 4.1 | 283 / 334 | −273 / −324 |
-| For comparison: the best evolved reflex forager (8-unit recurrent net) | 6 % / 0 % | 2.4 / 1.2 | 0.4 / 1.3 | 8.0 / 4.6 |
+| Full, drive weights evolved (300 generations) | 100 % / 88 % | 23.9 / 21.6 | 4.8 / 27 | 10.2 / −12.5 |
+| **Reflex with the planner's memory, no imagination** (evolved, 1500 generations) | **100 % / 100 %** | **48.3 / 43.6** | **2.4 / 14** | **12.6 / 1.3** |
+| For comparison: the best evolved reflex forager (8-unit recurrent net, no memory) | 6 % / 0 % | 2.4 / 1.2 | 0.4 / 1.3 | 8.0 / 4.6 |
 
 (`python -m spider.planner2d score start --model runs/planner2d-self-model/model.npz [--horizon N] [--forget]`;
 reflex: `python -m spider.forage2d score runs/forage2d-heat-life300-4foods-regrow30-from-heat-4foods/champion.npz --heat --foods 4 --regrow 30 --life 300`.)
@@ -61,6 +63,27 @@ Caveats:
 - By the fitness the reflex forager is still ahead: it hardly ever touches anything (1 point per second), while the
   planner touches 16–20 s. Evolving the planner's drive weights is under way to see whether safety can be bought
   without starving (run `planner2d-drives-life300-4foods-regrow30`).
-- The other half of "is it the memory?": a reflex brain given the same memory as inputs (the vector to the nearest
-  remembered food, the map's danger around it). If it matched the planner, planning would be worth less than it looks
-  here. Not run yet.
+- The other half of "is it the memory?" is answered below: a reflex given the same memory beats the planner.
+
+### The fair test: a reflex with the planner's memory (2026-12-09)
+
+`--agent reflex` (commit 1594d5d): the same 8-unit recurrent net as the reflex forager, but reading what the planner
+remembers: the map's danger in 4 directions around the robot and the vector to the nearest remembered food, plus its
+senses. No body model, no imagined futures. Evolved 1500 generations (`runs/planner2d-ablation-reflex-with-memory`,
+hints `--meal 0.5 --near 1` while training, none in the test); the planner's drive weights were evolved 300
+generations (`runs/planner2d-drives-life300-4foods-regrow30`). Rows in the table above.
+
+**The planner's advantage was the memory.** The reflex with memory survives every episode, eats twice as often as the
+planner and touches less, nominal and robust, at a small fraction of the compute (one net step against 128 imagined
+futures of 8 decisions each). Imagination added nothing on top of a good memory in this world. What the ablations above
+showed as "planning matters" was planning with hand-set weights against planning with fewer steps, not planning against
+a learned reflex.
+
+Caveats: one seed so far (seed 2, `runs/planner2d-ablation-reflex-with-memory-seed2`, is running: test about 13 at
+generation 700, so far the same picture); the planner's weights got only 300 generations of a few parameters, and its
+body model is learned, so its imagination may be the weak part. Planning may still pay where the right move must be
+foreseen several steps ahead (dead ends, food behind walls, moving dangers); this world has few such places. Next:
+make the world need foresight, or give the reflex's memory to the robot first, as the cheaper brain for the walking
+skeleton.
+
+(`python -m spider.planner2d score runs/planner2d-ablation-reflex-with-memory/champion.npz --model runs/planner2d-self-model/model.npz`)
