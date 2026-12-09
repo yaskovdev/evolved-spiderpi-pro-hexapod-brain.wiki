@@ -61,9 +61,8 @@ recorder: `robot/overhead_rec.swift`. Battery 11.74 V at the start, 12.10 V at t
   forage2 falls from 2.62 to 1.42 (nominal) and from 2.27 to 0.95 (robust), wander2's robust score from 1.70 to 0.47:
   the brains are being evolved again.
 
-  Why faster is open: MuJoCo gets the same commands, the same mean stance, its feet barely slip (3 mm/s median in
-  stance), and its hips (coxa) swing about 25 % *more* than the real ones by the servos' reads, yet it walks less far
-  forward. Sideways, which the femur and tibia do more than the hips, matches.
+  Why faster: the model's servos are too slow, see session 0b below. Its hips do not swing more: an earlier reading
+  of the log had the reads and the commands swapped.
 - **The sonar works**: a hand at 0.25 m read 265 mm (sd 24, one read 499), the value changes 13.5 times a second, a
   read takes 0.54 ms. Facing the open room it read 65535 (no echo) every time, lying and walking.
 - **Servo temperatures**: at the start 36–39 °C except servos 6 and 12 at 27 °C (the robot was warm already); after
@@ -73,6 +72,27 @@ recorder: `robot/overhead_rec.swift`. Battery 11.74 V at the start, 12.10 V at t
   it flipped between runs; the gyro gave the turns. A marker on the robot's back is needed.
 - The video of `back` stopped after 5 s (the camera dropped the recording); `forward` began with a person in the frame,
   so the tracker only looks near where the robot was.
+
+## Session 0b: side camera and servo steps (2026-12-09)
+
+The camera on the floor about 1.5 m from the robot, a white sheet behind it. Data, the test and the analysis scripts:
+`robot/captures/side-20261209/` (commit 15c47d4). Steps: omni3 treading in place, forward and sideways filmed from the
+side, `servo_step.py` (each joint of a lifted leg stepped by 20° in the air, then all femurs and all coxas by 10° on
+the floor, reading one servo as fast as it answers). Replay in MuJoCo:
+`robot/captures/side-20261209/analysis/combo.sh KP TAU S60 TAG DELAY MU TQ`.
+
+- **The real servo**: about 35 ms dead time, then about 180 °/s, then τ ≈ 0.03 s; a 20° step reaches 90 % in about
+  140 ms, the model's (τ 0.14) in about 325 ms. τ 0.14 was fitted on the SDK gait, whose long move times hid the speed.
+- **With the real servo MuJoCo walks as far as the robot** forward (0.90 m) and turning (262° against 254°); back
+  0.89 against 0.75.
+- **Under load the servos are about 2.5 times weaker than their datasheet**: the femurs lift the body to 63 % in about
+  290 ms; the model does it in 117 ms at 1.96 N·m and in about 326 ms at 0.8 N·m. At 0.8 sideways falls from 0.52 to
+  0.44 m; at 0.6 it would match, but a lifted leg then sags, which the robot does not do.
+- **Sideways stays about 25 % too fast** (0.42–0.46 against 0.33–0.36 m). In sideways the real coxa reads about half
+  its command and the femur about 0.4, while the model's coxa and tibia overshoot theirs. Not the cause: stiffer
+  servos, friction 0.3–0.5, a speed–torque curve, joint damping. Next: a loaded coxa/tibia step on the bench.
+- Issue [#11](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/11) has the tables and the
+  proposed model change (it needs the gaits retrained).
 
 ## Session 1: the sonar, omni3, wandering
 
