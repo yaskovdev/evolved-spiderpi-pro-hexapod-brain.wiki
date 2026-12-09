@@ -79,7 +79,11 @@ Slower food with the margin, `forage2d-margin-slow-food-from-forage2` (`--regrow
 regrow 180 its champion scores 1.95 in 2D (forage2 1.97) and nobody lives the whole 240 s; in MuJoCo 1.82 vs 1.59
 (8 arenas, within the noise). The food that regrows in 3 minutes is too far apart for two tags and 120 s of battery.
 
+A step in between, `forage2d-margin-regrow120-from-forage2` (`--regrow 120`), learnt its own world in 2D (2.34 vs
+forage2's 1.88 at regrow 120) but not in MuJoCo (1.37 vs 1.59), and lost at regrow 60 (MuJoCo 1.56 vs 2.24): kept
+forage2.
+
 ## Next
 
-A step in between (running: forage2d-margin-regrow120-from-forage2, `--regrow 120`), then the Pi with the
+Full robustness with the margin (running: forage2d-margin-full-robust-from-forage2, `--robust 1.0`), then the Pi with the
 robot's camera ([#8](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/8)).
