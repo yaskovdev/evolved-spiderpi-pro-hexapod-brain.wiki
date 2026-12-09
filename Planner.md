@@ -93,3 +93,24 @@ In MuJoCo, driving omni5 (`python -m spider.forage gaits/memory1.npz gaits/omni5
 (the disc: the same, once 38 s touching). It learnt a round of the four tags:
 
 ![memory1 driving omni5 in MuJoCo](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1.gif)
+
+### Taking food away
+
+What does memory1 do when two of its four tags vanish for good at 300 s (`--remove 300 1 2`, added in
+[5b241cc](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/5b241cc))? Predicted before the
+test: it survives on the two left, eats less, and keeps checking the empty spots, since its memory never forgets a
+tag; an empty spot is only marked eaten for its guessed regrowth (~42 s).
+
+In MuJoCo (`python -m spider.forage gaits/memory1.npz gaits/omni5.npz 1000003 memory1-remove2.gif --seconds 900
+--speed 15 --size 560 380 --remove 300 1 2`; the removed tags dark): lived 900 s, 25 meals (44 without removing),
+no touching.
+
+![memory1, two tags removed at 300 s](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1-remove2.gif)
+
+On the disc, ten arenas of 900 s: meals in the last 600 s fell from 30 to 10 on average (to a third, worse than
+predicted), the lowest battery from 0.83 to 0.45, and one robot starved at 847 s. The prediction held in kind: it
+keeps walking to the empty spots, and eats less even at the tags left (about 6 meals each in 600 s instead of 10),
+since the trips to nothing take the time. Worse than predicted: on three arenas only one of the two remaining tags
+had ever been found (memory knows only what it has seen, and memory1 doesn't explore once it has a round), so it
+lived on a single tag, 4–6 meals in 600 s. Its memory can't learn that food is gone: forgetting (or regrowth learnt
+per tag) is the missing piece.
