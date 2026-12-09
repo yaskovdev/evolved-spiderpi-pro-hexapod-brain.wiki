@@ -103,6 +103,27 @@ episodes; but in MuJoCo 1.36 against forage2's 2.24. MuJoCo still has the slow s
 than the robot, so the check is unfair to a brain made for the real speeds. Not saved until MuJoCo gets the real servo.
 Running on: these to 2500 generations, a 16-neuron variant, and a wanderer from wander2 (`world2d evolve --init`).
 
+## Fatigue: the servos' heat (2026-12-09)
+
+`--heat` adds a second need: the servos warm up and, when too hot, stop the robot until they cool; the brain feels the
+temperature as a seventh input. The first model (`--heat`, kept for the old brains) was guessed: one time constant of
+950 s, 60 °C "hot", walking heating more than standing. With a battery of 300 s the robot starved long before heat
+mattered (hence `--life`).
+
+Heat session 2 on the robot ([Robot sessions](Robot-sessions)) measured it, and `--heat measured` (commit 56eb847) is
+fitted to the hottest servo (rms 0.9 °C over 10 minutes walking, 5 lying, 3 standing):
+
+- two parts, a fast one (39 s, 32 % of the rise) and a slow one (1120 s), both towards room + 79 °C;
+- standing heats as much as walking; only lying (servos released) cools, so the robot lies when the brain asks for less
+  than 0.1 of any move, and while overheated;
+- it stops at the servos' own limit, 85 °C, and stands up again at 70 °C (a guess).
+
+In the sim it gives +22 °C in the first minute of walking and +44 °C after 10 (the robot: +21 and +39). The old
+forager in this world: 7.6 / 5.2, never overheats in 900 s (hottest 73–76 °C), never rests. Evolving it in the measured
+world: `runs/forage2d-measured-heat-life300-4foods-regrow30` (from the heat forager, robust 0.5, margin 0.06). Lying
+down to cool is the first behaviour the walking skeleton needs beyond walking and eating; the robot's scripts don't do
+it yet (`walk_brain` would lie down below REST and stand up again).
+
 ## Next
 
 Three tags with slow food (running: forage2d-margin-3foods-regrow180-from-forage2, `--foods 3 --regrow 180`,
