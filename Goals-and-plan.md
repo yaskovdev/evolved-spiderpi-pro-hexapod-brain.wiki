@@ -88,6 +88,7 @@ bottlenecks are. Then improve one layer at a time.
    2. An ensemble of about five small networks learns to predict the IMU and the shift after a command.
    3. The higher brain samples a few commands in the ensemble and picks the best, on the Pi itself.
    4. Evolution tunes how it picks: the weights of the goals and of curiosity, how far ahead it looks.
+   In the flat world first: [Planner](Planner).
 
 Throughout: if the CPU side of evolution becomes the bottleneck, move CMA-ES to the GPU next to MJX with
 [evosax](https://github.com/RobertTLange/evosax).

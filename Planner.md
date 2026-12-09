@@ -1,0 +1,66 @@
+Step 2 of the walking skeleton (issue [#5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/5),
+[Goals and plan](Goals-and-plan), step 6): a higher brain that imagines before it acts, in the flat world with hunger
+and fatigue ([Foraging](Foraging)). Code: [`spider/planner2d.py`](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/blob/master/spider/planner2d.py)
+(commit cc6280f and on).
+
+## How it works
+
+- **A world model of its own body**, learned with gradient descent (torch) from its logged random walks (512 episodes,
+  348 000 decisions): an ensemble of 5 small networks (2 x 32 tanh units) predicts what a command held for 1 s does:
+  the move (forward, left, turn), the battery spent and the servos' warming. Held-out error per second: 1.5 cm
+  forward, 1 cm sideways, 2 degrees turning; the rest is each episode's own speed errors.
+- **Adapting to its body:** it compares every move with the model's and learns gains on the model's forward, sideways
+  and turning moves as it goes.
+- **Memory of the world:** a map of 10 cm cells from the sonar (free up to an echo, occupied at it; a reading without
+  an echo marks nothing), plus *surprise*: a move much shorter than the model expects marks something in the way; the
+  cells visited; the tags seen (pose as the AprilTag detector gives it), and which were eaten or missing, gone for a
+  guessed regrowing time.
+- **A planner** (random shooting with a warm start, as in PETS, [arXiv:1805.12114](https://arxiv.org/abs/1805.12114)):
+  every second, 128 sequences of 8 commands (the last plan shifted, it with noise, standing still), imagined with the
+  ensemble in the map, scored by the drives; the first command of the best is done.
+- **Drives**, terms of the cost: safety (what the map knows on a ring 3 cm beyond the body), hunger (distance and
+  heading error to the nearest remembered food), heat, effort, novelty (unvisited cells) and curiosity (the ensemble's
+  disagreement), plus starving in imagination. Their weights are softplus of a linear function of the battery, the
+  heat and whether any food is known: 24 numbers, plus the regrow guess, are all that evolution tunes, with the
+  fitness only how long the robot lives minus 1 per second touching something. No hints.
+- The robot's pose is perfect odometry for now; the real robot will need the tags or the overhead camera.
+
+## Planning or memory? (2026-12-09)
+
+Is the planner better only because it remembers more? The same hand-set drive weights, the 16 test episodes of 900 s
+(battery life 300 s, 4 tags, regrow 30 s, heat), nominal / robust (every episode its own sonar and walk):
+
+| Variant | Lived the whole 900 s | Meals | Touching (s) | Fitness |
+|---|---|---|---|---|
+| Full: 8 decisions ahead, memory | **100 % / 100 %** | 20.4 / 17.1 | **16 / 20** | **−1.0 / −5.1** |
+| 4 ahead | 100 % / 100 % | 19.8 / 18.8 | 35 / 32 | −19.7 / −17.3 |
+| 2 ahead | 100 % / 100 % | 15.7 / 14.5 | 57 / 54 | −42.1 / −39.0 |
+| 1 ahead (greedy) | 88 % / 56 % | 9.2 / 7.8 | 112 / 126 | −98 / −114 |
+| No memory (forgets the world every second), 8 ahead | 44 % / 69 % | 7.9 / 10.1 | 167 / 216 | −156 / −203 |
+| No memory, 1 ahead | 31 % / 38 % | 4.6 / 4.1 | 283 / 334 | −273 / −324 |
+| For comparison: the best evolved reflex forager (8-unit recurrent net) | 6 % / 0 % | 2.4 / 1.2 | 0.4 / 1.3 | 8.0 / 4.6 |
+
+(`python -m spider.planner2d score start --model runs/planner2d-self-model/model.npz [--horizon N] [--forget]`;
+reflex: `python -m spider.forage2d score runs/forage2d-heat-life300-4foods-regrow30-from-heat-4foods/champion.npz --heat --foods 4 --regrow 30 --life 300`.)
+
+Both matter, and they add up:
+
+- **Planning:** with the same memory, looking 1 decision ahead instead of 8 touches 7 times as much, eats half as
+  often and survives the whole episode in 88 % / 56 % instead of all. The longer horizon mostly keeps it off the walls
+  (a step's danger shows only when it is too late to turn) and gets it to food on a good heading.
+- **Memory:** with the same planning, forgetting the world every second survives in 44 % / 69 % and touches 10 times
+  as much: the sonar sees only ahead, so without the map the robot backs and sidesteps into walls it saw a moment ago,
+  and without the food memory it finds food only by chance.
+- With neither, it is still ahead of the reflex forager in survival (31–38 % against 0–6 %), though it touches
+  everything: the learned body model with the camera's food alone steers better than the reflex.
+
+Caveats:
+
+- The weights were set by hand for the full planner, so the ablated variants may be handicapped by weights not tuned for
+  them. A fairer test evolves each variant's weights.
+- By the fitness the reflex forager is still ahead: it hardly ever touches anything (1 point per second), while the
+  planner touches 16–20 s. Evolving the planner's drive weights is under way to see whether safety can be bought
+  without starving (run `planner2d-drives-life300-4foods-regrow30`).
+- The other half of "is it the memory?": a reflex brain given the same memory as inputs (the vector to the nearest
+  remembered food, the map's danger around it). If it matched the planner, planning would be worth less than it looks
+  here. Not run yet.
