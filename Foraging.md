@@ -83,7 +83,12 @@ A step in between, `forage2d-margin-regrow120-from-forage2` (`--regrow 120`), le
 forage2's 1.88 at regrow 120) but not in MuJoCo (1.37 vs 1.59), and lost at regrow 60 (MuJoCo 1.56 vs 2.24): kept
 forage2.
 
+Full robustness with the margin, `forage2d-margin-full-robust-from-forage2` (`--robust 1.0`): nominal 1.85, robust 2.11,
+MuJoCo 2.33 (forage2: 2.62, 2.27, 2.24). A different sonar and walk in every episode cost more at home than it gained
+abroad; half robust stays.
+
 ## Next
 
-Full robustness with the margin (running: forage2d-margin-full-robust-from-forage2, `--robust 1.0`), then the Pi with the
+Three tags with slow food (running: forage2d-margin-3foods-regrow180-from-forage2, `--foods 3 --regrow 180`,
+[#9](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/9)), then the Pi with the
 robot's camera ([#8](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/8)).
