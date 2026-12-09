@@ -30,7 +30,7 @@ prints the results as tables for the wiki.
 
 ## Session 1: the sonar, omni3, wandering
 
-31 steps, about 21 minutes. Not yet run.
+31 steps, about 21 minutes. Not yet run: issue [#7](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/7).
 
 | Steps | What | Why |
 |---|---|---|
