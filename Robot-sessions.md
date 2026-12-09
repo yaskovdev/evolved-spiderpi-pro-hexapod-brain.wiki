@@ -45,15 +45,25 @@ recorder: `robot/overhead_rec.swift`. Battery 11.74 V at the start, 12.10 V at t
 | sideways left, 4 s | 0.39 m (0.098 m/s), yaw 0° | 0.088 m/s |
 | tread in place, 10 s | 8 cm drift, yaw 4° | 0 |
 
-- **omni3 walks on the robot**, its first time: straight, turning and sideways as commanded. The camera's distances
-  are about 20 % over MuJoCo's, but the tracked body is 10–15 cm above the floor the camera was scaled on: at a camera
-  height of about 1.3 m (a webcam's angle covering 2.0 m) that overstates them by 8–12 %. The gyro, which needs no
-  correction, has the turns 5–9 % faster than MuJoCo. MuJoCo, replaying the same 4 s forward walk (`robot/sim_robot.py`),
-  sends the same commands with the same mean stance, its legs swing a bit more than the real ones (the servos' reads)
-  and its feet barely slip (3 mm/s median in stance): no obvious fault in the model. So the real robot is about 10 %
-  faster forward, back and turning, the same sideways; the flat world walks at these speeds since commit 4376c39 (see
-  `spider/world2d.py`), under which forage2's robust score falls from 2.27 to 1.30. The camera's height is to be
-  measured (issue #10) to settle it.
+- **omni3 walks on the robot**, its first time: straight, turning and sideways as commanded. Against MuJoCo replaying
+  the same walks with the same script (`robot/sim_robot.py robot/walk_brain.py gaits/omni3.npz 4 ahead=0 aside=-1`
+  and so on; mind that ahead is 1 unless given), start to end, the camera's distances divided by 1.08 (the lens is
+  1522 mm above the floor, the body walks about 10 cm above it in the model):
+
+  | Walk | Real | MuJoCo | Real / MuJoCo |
+  |---|---|---|---|
+  | forward 4 s | 0.90 m | 0.74 m | 1.22 |
+  | back 4 s | 0.75 m | 0.66 m | 1.14 |
+  | sideways right / left 4 s | 0.33 / 0.36 m | 0.33 / 0.35 m | 1.0 |
+  | turn left / right 8 s (gyro) | 254 / 243° | 228 / 225° | 1.10 |
+
+  The flat world walks at the real speeds since commit 95c6eed (0.235, 0.19, 0.088 m/s, 31.5° a second), under which
+  forage2 falls from 2.62 to 1.42 (nominal) and from 2.27 to 0.95 (robust), wander2's robust score from 1.70 to 0.47:
+  the brains are being evolved again.
+
+  Why faster is open: MuJoCo gets the same commands, the same mean stance, its feet barely slip (3 mm/s median in
+  stance), and its hips (coxa) swing about 25 % *more* than the real ones by the servos' reads, yet it walks less far
+  forward. Sideways, which the femur and tibia do more than the hips, matches.
 - **The sonar works**: a hand at 0.25 m read 265 mm (sd 24, one read 499), the value changes 13.5 times a second, a
   read takes 0.54 ms. Facing the open room it read 65535 (no echo) every time, lying and walking.
 - **Servo temperatures**: at the start 36–39 °C except servos 6 and 12 at 27 °C (the robot was warm already); after
