@@ -75,7 +75,11 @@ Lesson: the margin closed the gap; the disc score alone overrates brains that sk
 .venv/bin/python -m spider.forage gaits/forage2.npz gaits/omni3.npz 1000000 forage2.gif --speed 8 --size 560 380
 ```
 
+Slower food with the margin, `forage2d-margin-slow-food-from-forage2` (`--regrow 180`, 3000 gens), gained nothing: at
+regrow 180 its champion scores 1.95 in 2D (forage2 1.97) and nobody lives the whole 240 s; in MuJoCo 1.82 vs 1.59
+(8 arenas, within the noise). The food that regrows in 3 minutes is too far apart for two tags and 120 s of battery.
+
 ## Next
 
-Slower food with margin (running: forage2d-margin-slow-food-from-forage2, `--regrow 180`), then the Pi with the
+A step in between (running: forage2d-margin-regrow120-from-forage2, `--regrow 120`), then the Pi with the
 robot's camera ([#8](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/8)).
