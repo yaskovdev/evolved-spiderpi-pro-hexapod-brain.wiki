@@ -79,8 +79,13 @@ futures of 8 decisions each). Imagination added nothing on top of a good memory 
 showed as "planning matters" was planning with hand-set weights against planning with fewer steps, not planning against
 a learned reflex.
 
-Caveats: one seed so far (seed 2, `runs/planner2d-ablation-reflex-with-memory-seed2`, is running: test about 13 at
-generation 700, so far the same picture); the planner's weights got only 300 generations of a few parameters, and its
+A second seed (`--seed 2`, `runs/planner2d-ablation-reflex-with-memory-seed2`, 1500 generations) confirms it on
+fitness: 13.1 nominal (94 % survive, 15.2 meals, 1.1 s touching) and 14.2 robust (100 %, 15.8 meals, 0.8 s), against the
+planner's 10.2 / −12.5. But it found another way to live: it eats a third as often as seed 1 (whose 48 meals beat it)
+and touches far less with the robust sonar (seed 1: 13.8 s, fitness 1.25). The test scores no meals, only living and
+not touching, so both are good answers; seed 1 is the better forager, seed 2 the safer one.
+
+Caveats: the planner's weights got only 300 generations of a few parameters, and its
 body model is learned, so its imagination may be the weak part. Planning may still pay where the right move must be
 foreseen several steps ahead (dead ends, food behind walls, moving dangers); this world has few such places. Next:
 make the world need foresight, or give the reflex's memory to the robot first, as the cheaper brain for the walking
