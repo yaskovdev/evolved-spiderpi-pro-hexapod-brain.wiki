@@ -65,7 +65,7 @@ recorder: `robot/overhead_rec.swift`. Battery 11.74 V at the start, 12.10 V at t
   of the log had the reads and the commands swapped.
 - **The sonar works**: a hand at 0.25 m read 265 mm (sd 24, one read 499), the value changes 13.5 times a second, a
   read takes 0.54 ms. Facing the open room it read 65535 (no echo) every time, lying and walking.
-- **Servo temperatures**: at the start 36–39 °C except servos 6 and 12 at 27 °C (the robot was warm already); after
+- **Servo temperatures**: at the start 36–39 °C except servos 6 and 12 at 27 °C (probably not "warm already": after boot the SDK holds the legs in its stance and pushes the arm into a pose it cannot reach, see the heat session of 2026-12-09); after
   the walks (about 50 s of walking in 7 min) 32–37 °C, after 3 min lying 31–35 °C. Servos 6 and 12 warmed from 27 to
   32 °C while the rest cooled: walking this little does not heat them; a fatigue drive needs longer walks.
 - **The heading can't be read from the silhouette**: the six legs make it look the same turned by 60°, and tracking
@@ -144,7 +144,46 @@ ate once and lived 120 s.
 turning in place left and right in turn, reading all 18 temperatures and the battery after each minute, then lies
 5 minutes reading them as they cool. Note the room's temperature (n); with the window open the same test gives a
 second room. It fits the fatigue drive of [Foraging](Foraging) (`forage2d --heat`), whose heating is guessed so far:
-the only data is the cooling below, which gives a time constant of about 950 s in a room of 26.6 °C.
+the only data is the cooling below, which gives a time constant of about 950 s in a room of 26.6 °C. The session of
+2026-12-09 below measured it: that one time constant is wrong.
+
+## Heat session 2: heat, the arm, both cameras (2026-12-09)
+
+Room 24.4 °C, omni5, battery 12.19 V at the start, 11.10 V at rest at the end (under load down to 10.70 V). The data is in
+`robot/captures/heat-20261209/`; the videos stay local (`~/Movies/spiderpi/heat-20261209`: overhead `.mov`, the claw
+camera's `.avi`, and `showcase3-both.mp4` side by side).
+
+- **The arm stalls after boot.** The arm is bus servos 21–25 (base, shoulder, elbow, wrist, claw), which our scripts
+  never commanded. At boot the SDK sends it the rest pose 500/760/100/250/500, which it cannot reach. Servos 22, 24 and
+  25 stall at 708/327/613 and heat to 58–72 °C. Commanding them to where they are cooled them to 38–40 °C in about
+  60 s. `walk_brain.stand_up` now does that (`hold_arm`), so every script that stands up releases the stall. This and
+  the legs held in the SDK's stance probably explain the earlier "the robot was warm already".
+- **Walking heats in two phases.** `heat_test.py`, 10 minutes of turning in place, then 5 minutes lying:
+
+  | | start | 1 min | 2 | 5 | 10 | rest 1 | rest 5 |
+  |---|---|---|---|---|---|---|---|
+  | mean of the 18 leg servos, °C | 30.3 | 50.7 | 55.8 | 61.7 | 66.2 | 48.6 | 39.1 |
+  | servo 5 | 35 | 56 | 61 | 69 | 74 | 56 | 44 |
+
+  That is a fast phase of +20 °C in the first minute, then a slow 1–2 °C a minute; cooling is fast in the first
+  minute and then slow. The sim's one time constant (`forage2d`: HEAT_TAU 950 s, HOT 60, COOLED 55) needs two
+  (about 1 min and 10+ min). And 60 °C is not "hot": the servos ran at 74–78 °C without cutting out, below their
+  limit of 85 (read from the servos).
+- **Standing heats faster than walking.** `stand_heat.py` held the stand for 3 minutes on warm servos: servo 5 went
+  52 → 67 → 73 → 76 → 78 → 80 → 82 °C (30 s steps), 3 °C from its limit. Servo 14 went 44 → 72. The load is uneven:
+  the femurs heat (1, 2, 3, 7, 8, 10, 11, 13–18 reach 58–65 °C), while servos 4, 6, 9 and 12 cool by 3–4 °C, so those
+  legs carry little in the stand. Servo 5 (the middle left femur) is the hottest in every test: watch it for wear. A
+  brain should rather lie down than stand still; the fatigue drive must count standing too.
+- **First walks of omni5** (4 s each, overhead camera): forward about 0.75 m (MuJoCo 0.80), back to the start (MuJoCo
+  0.84), turns +109° and −107° by the gyro. Sideways (3 s each way) is filmed but not yet measured.
+- **Arm step test** (`arm_test.py`, filmed): in the SDK's order (shoulder up first). The shoulder stops at about 350
+  when asked for 290; the elbow and claw keep an error of 10–20 pulses. About 570 reads per step, for a model of the arm.
+- **The robot's own camera** is on the claw (`/dev/video0`, 640×480): a floor-level view with the jaws at the bottom.
+  `robot_cam.py SECONDS out=X.avi` records it with each frame's time. While walking it gives 9–12.6 frames a second
+  (the file says 30; retime it).
+- **Servo excitation for the servo model** (`servo_excite.py`, [#12](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/12)):
+  seed 3 cold at 11.55 V, seed 4 warm (mean 53 °C) at 11.16–11.19 V under load, seed 5 at 11.44 V with servo 5 at 78 °C.
+- Two `Board()` objects in one process garble each other's reads ("multiple access on port"): the scripts now pass one.
 
 ## Servo temperatures (both sessions)
 
