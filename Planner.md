@@ -140,7 +140,7 @@ On the disc, the same ten arenas of 900 s, from 450 s on:
 | | Meals | Touching (s) | Times it crossed the line between the tags' halves | Starved |
 |---|---|---|---|---|
 | Two tags removed | 7.2 | 5 | 6.7 | 1 of 10 |
-| And the barrier | 3.9 | 61 | 0.5 (once on two arenas, four times on one with a short barrier) | 4 of 10 |
+| And the barrier | 3.9 | 61 | 0.5 (once on one arena, four times on one with a short barrier) | 4 of 10 |
 
 The prediction held: it doesn't adapt. It lives off one tag, hits the barrier twelve times as much, and starves
 where that one tag isn't enough. It can't plan a way round, and can't learn one: a barrier is "danger" next to the
