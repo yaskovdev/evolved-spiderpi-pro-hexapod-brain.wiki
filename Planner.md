@@ -114,3 +114,36 @@ since the trips to nothing take the time. Worse than predicted: on three arenas 
 had ever been found (memory knows only what it has seen, and memory1 doesn't explore once it has a round), so it
 lived on a single tag, 4–6 meals in 600 s. Its memory can't learn that food is gone: forgetting (or regrowth learnt
 per tag) is the missing piece.
+
+### A barrier in the way
+
+Then, after the two tags are gone, a barrier: does memory1 find the long way round to the other tag? At 450 s a
+row of touching posts (radius 0.12 m) goes up across the arena, through the middle of the way between the two tags
+left and across it, with a 1 m gap at its far end, so the only way between them is round through the gap
+(`--block 450 0 3`, `forage2d.barrier`, added in
+[1214d8b](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/1214d8b)).
+
+Predicted before the test: it fails. Its map does learn the barrier (the sonar, being stopped), but it reads the map
+only next to its body and steers straight at the food it remembers; evolution only ever showed it small round posts,
+and nothing in it learns within a life. So it would be stuck in front of the barrier or wander, live on the tag on
+its own side, eat much less, and starve on some arenas.
+
+In MuJoCo (`python -m spider.forage gaits/memory1.npz gaits/omni5.npz 1000003 memory1-barrier.gif --seconds 900
+--speed 15 --size 560 380 --remove 300 1 2 --block 450 0 3`): lived 900 s, but after 450 s ate only at the tag on
+its side, 7 times, and never went through the gap, though the gap is right beside where it spends its time. The
+same on arena 1000010.
+
+![memory1, two tags removed at 300 s and a barrier at 450 s](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1-barrier.gif)
+
+On the disc, the same ten arenas of 900 s, from 450 s on:
+
+| | Meals | Touching (s) | Times it crossed the line between the tags' halves | Starved |
+|---|---|---|---|---|
+| Two tags removed | 7.2 | 5 | 6.7 | 1 of 10 |
+| And the barrier | 3.9 | 61 | 0.5 (once on two arenas, four times on one with a short barrier) | 4 of 10 |
+
+The prediction held: it doesn't adapt. It lives off one tag, hits the barrier twelve times as much, and starves
+where that one tag isn't enough. It can't plan a way round, and can't learn one: a barrier is "danger" next to the
+body, not a wall on a map it reasons about. The planner (which imagines its moves on the map) could in principle,
+but only over its short horizon; a way round of several metres needs a path search on the map (or a lifetime
+learning brain).
