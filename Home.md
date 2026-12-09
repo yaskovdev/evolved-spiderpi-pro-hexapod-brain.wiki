@@ -10,6 +10,7 @@ built and matched to the real robot, every experiment with its numbers, and the 
 - [Robot sessions](Robot-sessions): prepared batches of tests on the real robot, checked in the model first.
 - [Measuring the sonar](Measuring-the-sonar): the real ultrasonic sensor, and how to fit the flat world's sonar to it.
 - [GPU](GPU): evolving on an NVIDIA GPU with MuJoCo MJX.
+- [Reproducing results](Reproducing-results): how every brain in `gaits/` was grown: the run, the commit, the command.
 - [Goals and plan](Goals-and-plan): what the robot should learn to want, and the steps there.
 - [Power supply](Power-supply): powering the robot from a bench supply for long experiments.
 
