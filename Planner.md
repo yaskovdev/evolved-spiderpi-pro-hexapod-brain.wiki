@@ -86,4 +86,10 @@ foreseen several steps ahead (dead ends, food behind walls, moving dangers); thi
 make the world need foresight, or give the reflex's memory to the robot first, as the cheaper brain for the walking
 skeleton.
 
-(`python -m spider.planner2d score runs/planner2d-ablation-reflex-with-memory/champion.npz --model runs/planner2d-self-model/model.npz`)
+(`python -m spider.planner2d score gaits/memory1.npz`: the champion saved as `memory1`, with its world and body model.)
+
+In MuJoCo, driving omni5 (`python -m spider.forage gaits/memory1.npz gaits/omni5.npz 1000003 memory1.gif --seconds 900
+--speed 15 --size 560 380`): 44 meals in 900 s, no touching; on six other arenas of 300 s, 12–16 meals and no touching
+(the disc: the same, once 38 s touching). It learnt a round of the four tags:
+
+![memory1 driving omni5 in MuJoCo](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1.gif)
