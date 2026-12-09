@@ -45,5 +45,28 @@ nothing. Without randomised physics so far.
 .venv/bin/python -m spider.wander runs/world2d-wander1/champion.npz gaits/omni3.npz 1000001 wander.gif
 ```
 
+## A robot unlike the model: wander2
+
+The real sonar and the real omni3 will differ from the flat world's assumptions in ways we do not know yet. So
+`evolve --robust` gives every episode its own sensor and walk, drawn at random: beam half-width 3–20°, noise
+0.5–5 cm, 0–15 % of readings lost, a blind zone of 2–15 cm (reads the maximum), reach 2–4 m, speeds off by ±30 % and
+a lag of 0.3–1 s. `score BRAIN` gives both test scores (16 arenas, 60 s):
+
+| Brain | Nominal | Robust: score, episodes with contact |
+|---|---|---|
+| wander1 | 2.41 | 0.10, 62 % |
+| world2d-robust-wander-h4 (hidden 4) | 1.24 | 1.42, 6 % |
+| **wander2** = world2d-robust-wander-h8 (hidden 8) | 1.65 | 1.70, 31 % (0.4 s each on average) |
+
+wander1 is tuned to the nominal world and falls apart outside it; wander2 covers less in the nominal world but keeps
+working in all of them. In MuJoCo with omni3 (arenas 1000001–1000006) wander2 touched nothing, wander1 0.1 s twice;
+wander2 covers 2.1 m² on average, wander1 2.4. Robot session 1 tries both
+([#7](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/7)).
+
+```
+.venv/bin/python -m spider.world2d evolve --run runs/world2d-robust-wander-h8 --robust --hidden 8 --generations 1500
+.venv/bin/python -m spider.world2d score gaits/wander2.npz
+```
+
 Next ([#5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/5)): fit the sonar to the real
 sensor ([Measuring the sonar](Measuring-the-sonar)) and run both brains on the Pi.
