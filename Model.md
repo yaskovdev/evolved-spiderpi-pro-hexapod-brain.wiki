@@ -15,8 +15,8 @@ time ×0.7–1.3, the speed ×0.7–1.2, τ ×0.7–1.3, the strength ×0.8–1.
 With it MuJoCo walks omni3 as far as the robot (forward 0.91 m in 4 s against 0.90, turning 268° in 8 s against 254°),
 but sideways still 0.44–0.48 m against 0.33–0.36 ([#11](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/11)).
 The gaits evolved before score much lower in it (omni3 0.72 → −0.08, omni4 0.77 → 0.13 on the omni test): with fast
-servos their feet slide twice as far and fewer than three stand more often. They are being retrained
-(`runs/real-servo-*`).
+servos their feet slide twice as far and fewer than three stand more often. Retrained, omni4 became omni5
+(0.78; [Walking on command](Walking-on-command)).
 
 The CAD check made the tibia 11 mm longer (126.5 mm came from the inverse kinematics of the SDK) and raised the hips
 25 mm, to the middle of the body. The gaits of [Evolving gaits](Evolving-gaits) were evolved on the old model; on the refined one they lose little

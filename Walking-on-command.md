@@ -66,6 +66,12 @@ Two more fine-tunings with the robot's senses (`runs/sense-omni1` to 4000 genera
 sigma 0.03) made omni4 (`gaits/omni4.npz`): 0.77 on flat ground, 0.74, 0.62 and 0.28 on 2, 3 and 5 cm bumps, jerk 11.7;
 see The-real-robot for how it does with the real servo.
 
+With the servo as measured in the model ([Model](Model), commit a357298) the gaits before slide and score far lower
+(omni4 0.13). Retrained from omni4 on 3 cm bumps for 1330 generations (`runs/real-servo-rough-omni-from-omni4`, Mac) it
+became omni5 (`gaits/omni5.npz`): 0.78 on flat ground, 0.78, 0.75 and 0.58 on 2, 3 and 5 cm bumps (omni4 there:
+0.13, 0.18, 0.17, 0.15), its feet sliding half as much (0.48 against 1.0). Retrained on flat ground instead (PC, at
+generation 900) it does as well on flat ground (0.79) but worse on bumps (0.31 on 5 cm). Not yet tried on the robot.
+
 Of the IMU, only the gyro's yaw rate matters, and only to the brains asked to turn: with it held at zero omni2 scores
 0.38 instead of 0.67 (0.30 instead of 0.52 on 3 cm bumps) and turn3 1.18 instead of 1.38, so they steer by how fast they
 turn; with gravity or the other gyro axes held at standing, or for mod5 with the whole IMU held, the scores on flat
