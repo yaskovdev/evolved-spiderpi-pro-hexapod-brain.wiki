@@ -11,7 +11,7 @@ The first drive beyond wandering: homeostasis ([Goals and plan](Goals-and-plan),
 - **Camera:** ±30° field of view, sees a tag up to 2 m away, facing it within 60°, not behind an obstacle, and misses
   it in 10 % of frames.
 - **Brain:** a recurrent network, 8 hidden units, once a second: the sonar, the charge, whether it sees a tag, its
-  bearing and distance in; omni3's three commands out (142 parameters).
+  bearing and distance in; omni3's three commands out (139 parameters).
 - **Fitness:** minutes alive minus 1 for every second touching something (at most 4.0). Only this is the test score.
 
 ## How it learnt
