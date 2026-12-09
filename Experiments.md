@@ -247,3 +247,18 @@ Candidate changes, from smallest:
    learnt from what it sees, instead of one evolved guess.
 4. **A way, not a bearing.** Give the reflex the direction of the next step on a shortest path over the map (a
    search on the occupancy grid), instead of the straight bearing to the food.
+
+**The order (agreed 2026-12-10):**
+
+- **5:** 1 and 2 (5a without the frontier, 5b with it).
+- **6:** forgetting.
+- **7:** a way, not a bearing.
+- **8:** a hand-written baseline: a state machine on the same memory, with no evolution in the brain. For example:
+  battery low → A* to the nearest food not known to be gone; hot → lie down; otherwise → the nearest frontier. Its few
+  thresholds are tuned by search with the same evaluation budget, to be fair.
+- **9:** a held-out test: changes never seen in evolution (two barriers, food that moves, …), run on every brain and
+  the baseline, in one table.
+
+If the classical baseline matches the evolved brains, the task is too easy to show what evolution adds. Then we make
+the world harder until evolution does better than hand-written rules, or we find that it never does. Either way is
+worth knowing.
