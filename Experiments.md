@@ -197,6 +197,37 @@ frontier happens to lead there, because it still has no path. Experiments 2 and 
 still blocks the straight line to the remembered food. Test a little above 5a, +0.5–1. Risk: wandering after the
 frontier costs battery and touches, and in the still world it may lose a little to memory1.
 
+## What the literature says
+
+Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
+evolved in.
+
+- **Vary the worlds in evolution.** Jakobi's *envelope of noise* (Adaptive Behavior 1997), domain randomization
+  ([Tobin et al. 2017](https://arxiv.org/abs/1703.06907)), and many distinct training levels
+  ([Cobbe et al. 2020](https://arxiv.org/abs/1912.01588)). Modularly varying goals breed brains that re-adapt
+  (Kashtan & Alon, PNAS 2005). This is 5a.
+- **Explore toward the frontier.** Frontier-based exploration (Yamauchi 1997) and its learned relatives, curiosity
+  ([Pathak et al. 2017](https://arxiv.org/abs/1705.05363), [RND](https://arxiv.org/abs/1810.12894)). This is 5b.
+- **Forget, and leave an empty patch.** The marginal value theorem (Charnov 1976): leave when the intake falls below
+  the average. Forgetting is adaptive (Richards & Frankland, Neuron 2017). Hummingbirds remember which flowers they
+  emptied, and when, and come back after the refill (Henderson et al., Curr. Biol. 2006). Our regrow guess is this,
+  but with one time for all tags and no giving up.
+- **Detours need a path.** A robot drawn straight to its goal gets stuck at a barrier: the local minimum of potential
+  fields (Koren & Borenstein, ICRA 1991). Animals solve detours with a map: Tolman's cognitive maps (1948). *Portia*
+  jumping spiders choose detours that first lead away from the prey (Tarsitano & Jackson 1997). The fix is a path over
+  the map, e.g. a wavefront, as an input.
+- **Learning within a life.** Evolved Hebbian and neuromodulated plasticity re-adapts when the reward moves, in the
+  T-maze (Soltoggio et al. 2008; Floreano & Urzelai 2000). Evolving only the Hebbian rules with an evolution strategy:
+  [Najarro & Risi 2020](https://arxiv.org/abs/2007.02686). Recurrent nets that learn to learn:
+  [RL²](https://arxiv.org/abs/1611.02779).
+- **Curriculum and repertoires.** Worlds generated alongside the agents ([POET](https://arxiv.org/abs/1901.01753),
+  [PAIRED](https://arxiv.org/abs/2012.02096)). A repertoire of behaviours chosen from online
+  ([Cully et al., Nature 2015](https://arxiv.org/abs/1407.3501)).
+- **Testing.** Test on changes held out of evolution (Cobbe et al.), or we only measure the fit to the new training
+  worlds.
+- **Nothing like our experiments 1–4 found.** No study tested an evolved foraging robot on food taken away and
+  barriers put up after evolving in a still world.
+
 ## What next
 
 Two weaknesses so far:
