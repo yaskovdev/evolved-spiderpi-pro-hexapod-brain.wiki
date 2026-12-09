@@ -150,6 +150,35 @@ The control: the only tag left, and no barrier.
 - This explains experiment 1's tags it never found, and experiment 3's never coming near the gap.
 - Food it can't see from where it is, it will never find.
 
+## 5. Evolving in a changing world (2026-12-10, running)
+
+**Question.** If evolution sees the changes of experiments 1–4, does memory1 learn to cope with them?
+
+**Setup.** `forage2d.changes`: each episode's world, from its seed, is one of four kinds, a quarter each:
+
+- no change;
+- two tags taken away at 100–500 s;
+- that, and 30–200 s later a barrier between the two left;
+- two tags gone and the barrier up from the start, half of these also without the tag on the robot's side.
+
+`planner2d evolve --agent reflex --changing --init gaits/memory1.npz --run
+runs/planner2d-reflex-with-memory-changing-world-from-memory1 --model gaits/self-model1.npz --population 64 --episodes 8
+--generations 1500 --sigma 0.1 --meal 0.5 --near 1 --robust 0.5 --device cpu --threads 6`
+([e07ef0a](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/e07ef0a)). It starts from memory1, so
+it is the same brain, only now paid for coping. memory1 in this world (`planner2d score gaits/memory1.npz
+--changing`):
+
+| | Test | Survived the whole time | Meals | Touching (s) |
+|---|---|---|---|---|
+| Nominal | 8.9 | 88 % | 29.9 | 5.5 |
+| Robust | −0.4 | 75 % | 28.2 | 14.3 |
+
+**Prediction.** Some gain, not a cure. The brain has the same senses: no way to forget, no sense of the unexplored, no
+path. Evolution can tune how it uses what it has: leave a tag sooner when it doesn't come back, push less at
+barriers, and wander more when it knows of no food (experiment 4 asks for this, and the same weights must still do
+well in the still world). Expected test from about 8.6 to 10–11. Experiment 4 solved on a few arenas at most.
+Experiments 1–4 repeated on the champion will tell.
+
 ## What next
 
 Two weaknesses so far:
