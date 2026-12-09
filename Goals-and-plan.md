@@ -1,5 +1,36 @@
-The robot is to become a continuous evolutionary experiment: living on a power supply, watched by an agent that runs
-brains on it, refits the model to what it did and evolves on, in simulation or on the robot itself (see [`AGENTS.md`](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/blob/master/AGENTS.md)).
+## The goal
+
+An **artificial animal that lives in a room on its own**. If a magic wand were at hand, it would be an android you
+cannot tell from a person. Without one, an insect is a fair, small version of the hardest part of that: living on
+its own in the world, looking after itself and adapting. The hexapod cannot jump or eat, and has only a claw, but it
+can do the rest.
+
+It should:
+
+1. **Look after itself.** It keeps its charge up and its servos cool. Food can be real: a tag can be a charging
+   station that it docks with on its own.
+2. **Make the room its territory.** It explores, remembers where things are, and forms habits and routes.
+3. **Adapt.** Furniture moves, a feeder is taken away, a barrier goes up: it copes. The tests are on the
+   [Experiments](Experiments) page.
+4. **React to the living.** It is curious about a person or a cat, and wary.
+
+How we know we are there:
+
+- **Days on its own:** how long it lives with no one stepping in.
+- **The tests of change:** [Experiments](Experiments) 1–4 and the held-out ones.
+- **Does it look alive:** whether an observer reads its behaviour as an animal's. A Turing test for animals.
+
+The forerunner: Grey Walter's tortoises, Elmer and Elsie (1949). They explored a room and went back to their hutch on
+their own to recharge. This is their descendant, with legs, memory and evolved brains. The sonar makes it partly a
+bat, too.
+
+## How
+
+The robot is a continuous experiment: it lives on a power supply, watched by an agent. The agent runs brains on it,
+refits the model to what it did, and evolves on, in simulation or on the robot itself (see
+[`AGENTS.md`](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/blob/master/AGENTS.md)). Any method
+that works best is fair: evolution, classical algorithms or learning. Where in doubt, compare them, as with the
+hand-written baseline in [Experiments](Experiments).
 
 To live on its own, the robot needs motivation. Candidates from the research on intrinsic motivation:
 
