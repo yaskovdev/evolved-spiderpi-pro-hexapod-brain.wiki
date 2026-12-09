@@ -66,3 +66,10 @@ synthetic check on the Mac: bearing within 0.1°, distance within 3 % at 0.5–2
 battery and the food by the flat world's rules and logs each decision. In the model:
 `python robot/session.py --forage --sim` (the fake camera sees the tags by the rules of `spider/forage.py`): forage-1
 ate once and lived 120 s.
+
+## Servo temperatures (both sessions)
+
+`servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
+(`temps-start`), right after the last walk (`temps-after-walks`) and, in the main session, after 3 minutes of rest
+(`temps-rest`). How fast walking heats them and rest cools them is what a "fatigue" drive (servo heat as a second need,
+[Goals and plan](Goals-and-plan)) needs before it can go into the flat world, instead of guessed constants.
