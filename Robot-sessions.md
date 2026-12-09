@@ -28,6 +28,36 @@ Copy `~/brain/sessions/<date-time>/` into `robot/captures/` and
 
 prints the results as tables for the wiki.
 
+## Session 0: the overhead camera and omni3 (2026-12-09)
+
+What could be done with no walls, poles or tags, the robot driven from the Mac over ssh and filmed by the
+[overhead camera](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/blob/master/AGENTS.md) (about
+1.04 mm a pixel, 2.0 × 1.1 m of floor). Data, the step script and the tracker: `robot/captures/stand-20261209/`; the
+recorder: `robot/overhead_rec.swift`. Battery 11.74 V at the start, 12.10 V at the end.
+
+| Step | Real | Model |
+|---|---|---|
+| forward, 4 s | 0.97 m (0.24 m/s, with the start), yaw 5° (gyro) | 0.195 m/s |
+| back, 4 s | 0.81 m (0.20 m/s; between the frames before and after) | 0.168 m/s |
+| turn left, 8 s | 254° (31.7 °/s, gyro; the video agrees), 2 cm drift | 29 °/s |
+| turn right, 8 s | 243° (30.4 °/s), 3 cm drift | 29 °/s |
+| sideways right, 4 s | 0.35 m (0.088 m/s), yaw −4° | 0.088 m/s |
+| sideways left, 4 s | 0.39 m (0.098 m/s), yaw 0° | 0.088 m/s |
+| tread in place, 10 s | 8 cm drift, yaw 4° | 0 |
+
+- **omni3 walks on the robot**, its first time: straight, turning and sideways as commanded. Forward and back are about
+  20 % faster than in the model (a robot's body, 5–15 cm above the floor, looks about 5 % farther in the frame than it
+  went; still faster). The flat world's `--robust` speeds vary by 10 %: worth widening, or refitting the disc.
+- **The sonar works**: a hand at 0.25 m read 265 mm (sd 24, one read 499), the value changes 13.5 times a second, a
+  read takes 0.54 ms. Facing the open room it read 65535 (no echo) every time, lying and walking.
+- **Servo temperatures**: at the start 36–39 °C except servos 6 and 12 at 27 °C (the robot was warm already); after
+  the walks (about 50 s of walking in 7 min) 32–37 °C, after 3 min lying 31–35 °C. Servos 6 and 12 warmed from 27 to
+  32 °C while the rest cooled: walking this little does not heat them; a fatigue drive needs longer walks.
+- **The heading can't be read from the silhouette**: the six legs make it look the same turned by 60°, and tracking
+  it flipped between runs; the gyro gave the turns. A marker on the robot's back is needed.
+- The video of `back` stopped after 5 s (the camera dropped the recording); `forward` began with a person in the frame,
+  so the tracker only looks near where the robot was.
+
 ## Session 1: the sonar, omni3, wandering
 
 31 steps, about 21 minutes. Not yet run: issue [#7](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/7).
