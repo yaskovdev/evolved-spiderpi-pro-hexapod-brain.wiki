@@ -94,6 +94,11 @@ the floor, reading one servo as fast as it answers). Replay in MuJoCo:
 - Issue [#11](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/11) has the tables and the
   proposed model change (it needs the gaits retrained).
 
+- **Data for learning the servos** (issue [#12](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/12)):
+  `robot/servo_excite.py seed=1` and `seed=2` (commit ced3ed1), about 200 s each, random targets in the air and on the
+  floor, every command and about 355 reads a second: `robot/captures/servo-20261209/`. The read follows the command to
+  2.4° in the median, 13° at the 95th percentile.
+
 ## Session 1: the sonar, omni3, wandering
 
 31 steps, about 21 minutes. Not yet run: issue [#7](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/7).
