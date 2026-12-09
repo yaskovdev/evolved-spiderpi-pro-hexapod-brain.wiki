@@ -25,5 +25,25 @@ in 60 s, nearly the most it can (11.7 m), visits 2.4 m² of cells and never touc
 .venv/bin/python -m spider.world2d show runs/world2d-wander1/champion.npz world.svg
 ```
 
+## In MuJoCo
+
+`spider/wander.py` runs both brains together in MuJoCo: the higher brain reads the sonar (the same three rays, cast
+with `mj_ray` at the walls and obstacles) and gives omni3 its commands once a second, in the same arena as the flat
+world's seed. No disc: the robot walks on its six legs. On the first four test arenas, in 60 s:
+
+| Arena | MuJoCo: walked, visited, touching | Disc: walked, visited, touching |
+|---|---|---|
+| 1000000 | 11.4 m, 1.88 m², 0 s | 11.9 m, 1.69 m², 0 s |
+| 1000001 | 11.9 m, 3.12 m², 0 s | 11.2 m, 3.06 m², 0 s |
+| 1000002 | 11.6 m, 2.69 m², 0 s | 10.9 m, 2.81 m², 0 s |
+| 1000003 | 11.1 m, 2.00 m², 0.1 s | 10.0 m, 1.94 m², 0 s |
+
+The higher brain carries over from the disc to the legged model: it walks as far, covers as much and touches next to
+nothing. Without randomised physics so far.
+
+```
+.venv/bin/python -m spider.wander runs/world2d-wander1/champion.npz gaits/omni3.npz 1000001 wander.gif
+```
+
 Next ([#5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/5)): fit the sonar to the real
 sensor, check the disc against omni3 in MuJoCo with the higher brain in the loop, and run both brains on the Pi.
