@@ -179,6 +179,24 @@ barriers, and wander more when it knows of no food (experiment 4 asks for this, 
 well in the still world). Expected test from about 8.6 to 10–11. Experiment 4 solved on a few arenas at most.
 Experiments 1–4 repeated on the champion will tell.
 
+### 5b. The same, with a sense of the unexplored
+
+**Question.** Does it cope better if it also senses where it has not looked yet?
+
+**Setup.** Run alongside 5a, which has no new sense, so the two can be compared. The reflex gets four inputs: whether
+any frontier is left, how far the nearest is, and its bearing (sin, cos). The camera marks the cells it looks at (its
+field, out to its reach). It looks straight through walls, because looking at a wall is what checks it for tags. The
+frontier is the blocks of 4 × 4 cells (0.4 m) it has looked at less than half of. `planner2d evolve ... --frontier
+--run runs/planner2d-reflex-with-memory-and-frontier-changing-world-from-memory1`, otherwise as 5a
+([5937c19](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/5937c19)). It starts from memory1
+with zero weights on the new inputs, so at first it moves exactly as memory1 (checked: identical tracks).
+
+**Prediction.** Better than 5a in experiments 1 and 4, where the trouble was not searching. In experiment 4 it finds
+the tag behind the barrier in roughly a third to a half of the arenas. It will go round through the gap only when the
+frontier happens to lead there, because it still has no path. Experiments 2 and 3 about the same as 5a: the barrier
+still blocks the straight line to the remembered food. Test a little above 5a, +0.5–1. Risk: wandering after the
+frontier costs battery and touches, and in the still world it may lose a little to memory1.
+
 ## What next
 
 Two weaknesses so far:
