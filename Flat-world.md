@@ -1,0 +1,29 @@
+The higher brain does not need the legs, so it is evolved in a flat world (`spider/world2d.py`, numpy, no MuJoCo): the
+robot is a disc 28 cm in radius that moves as the walking brain omni3 does the commands, in a square arena 2.5–4 m
+across with up to eight round obstacles, and senses only the ultrasonic range ahead (three rays 8° apart from the
+sonar's place, up to 4 m, with noise and dropouts). Tracked in issue
+[#6](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/6).
+
+- **Body:** for commands of 1 the disc moves at omni3's speeds in MuJoCo ([Walking on command](Walking-on-command)):
+  19.5 cm/s forward, 16.8 back, 8.8 sideways, 29 °/s turning. Every episode scales them by its own errors (10%) and adds
+  a drift; a new command is reached with a lag of 0.5 s. Touching a wall or an obstacle stops the disc there.
+- **Brain:** a tiny recurrent network: the range and 4 hidden tanh units (fed back) to the turn, forward and sideways
+  commands, 39 parameters. It decides once a second, as the walking brain was evolved with commands held for seconds.
+- **Drive:** wander without bumping into things. The fitness of a 60 s episode is the floor area visited (cells of
+  25 cm) minus 1 m² for every second in contact with something; the distance walked would be cheated by circling.
+- **Search:** separable CMA-ES as for the gaits, population 64 × 16 episodes: 0.2–0.4 s a generation on a MacBook's
+  CPU, so the GPU is not needed yet.
+
+world2d-wander1 (1000 generations, about 5 minutes; champion at generation 740): on the 16 test arenas it walks 11.1 m
+in 60 s, nearly the most it can (11.7 m), visits 2.4 m² of cells and never touches anything. Random brains score about
+-14 on average.
+
+![world2d-wander1 on four test arenas: the path in blue, red where it touched something](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/docs/world2d-wander1.svg)
+
+```
+.venv/bin/python -m spider.world2d evolve --run runs/world2d-wander1 --generations 1000
+.venv/bin/python -m spider.world2d show runs/world2d-wander1/champion.npz world.svg
+```
+
+Next ([#5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/5)): fit the sonar to the real
+sensor, check the disc against omni3 in MuJoCo with the higher brain in the loop, and run both brains on the Pi.

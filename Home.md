@@ -1,1 +1,13 @@
-Welcome to the evolved-spiderpi-pro-hexapod-brain wiki!
+The details behind the [README](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain): how the model was
+built and matched to the real robot, every experiment with its numbers, and the plans.
+
+- [Model](Model): the MuJoCo model and how it was checked against the CAD assembly.
+- [The real robot](The-real-robot): connecting to it, matching the model's servos and senses to it, the gaits on it.
+- [Evolving gaits](Evolving-gaits): the task, gaits from scratch, rough ground.
+- [Walking on command](Walking-on-command): turning, then any way on command (omni1–omni3).
+- [Flat world](Flat-world): the higher brain, evolved in a 2D world where the robot is a disc.
+- [GPU](GPU): evolving on an NVIDIA GPU with MuJoCo MJX.
+- [Goals and plan](Goals-and-plan): what the robot should learn to want, and the steps there.
+- [Power supply](Power-supply): powering the robot from a bench supply for long experiments.
+
+Open questions and experiments for later are [issues](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues).
