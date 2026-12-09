@@ -46,4 +46,4 @@ nothing. Without randomised physics so far.
 ```
 
 Next ([#5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/5)): fit the sonar to the real
-sensor, check the disc against omni3 in MuJoCo with the higher brain in the loop, and run both brains on the Pi.
+sensor ([Measuring the sonar](Measuring-the-sonar)) and run both brains on the Pi.
