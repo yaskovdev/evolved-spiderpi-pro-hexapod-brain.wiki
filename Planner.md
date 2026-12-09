@@ -147,3 +147,35 @@ where that one tag isn't enough. It can't plan a way round, and can't learn one:
 body, not a wall on a map it reasons about. The planner (which imagines its moves on the map) could in principle,
 but only over its short horizon; a way round of several metres needs a path search on the map (or a lifetime
 learning brain).
+
+### Born behind a barrier
+
+The same barrier and the same two tags, but from the first second (`--remove 0 1 2 --block 0 0 3`; a barrier up at
+the start is moved 0.6 m from the robot, towards the first tag named, so the robot starts on the second's side;
+[8cd63f6](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/8cd63f6)).
+
+Predicted before the test: unlike in the barrier experiment above, it starts knowing nothing, so it has no
+memories of empty spots or of the tag behind the barrier to pull it into the posts. It would find the tag on its side
+and live off it, a meal every 60–70 s, touching little; it would reach the far tag only if it wandered through the
+gap by chance, and push at the barrier if it saw the far tag through the gap.
+
+In MuJoCo (`python -m spider.forage gaits/memory1.npz gaits/omni5.npz 1000003 memory1-barrier-start.gif --seconds 900
+--speed 15 --size 560 380 --remove 0 1 2 --block 0 0 3`): lived 900 s, 16 meals, all at its own tag, no touching.
+Starting on the other side (`--block 0 3 0`): 15 meals, all at the tag on that side. Arena 1000006: 13 meals at its
+tag, 35 s touching.
+
+![memory1 starting behind a barrier with two tags](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1-barrier-start.gif)
+
+On the disc, ten arenas × both sides to start on, 900 s. On 8 of the 20 the barrier doesn't really part the tags
+(after the move, the far tag's approach is at the line or on the start's side), so they don't count; the other 12:
+
+| | Meals | At the far tag | Went through the gap | Touching (s) | Starved |
+|---|---|---|---|---|---|
+| Two tags, no barrier (the same 7 arenas) | 24 | | | 3 | 0 |
+| Behind the barrier (12 runs) | 17.4 | 0 | never | 0 in 9 runs, 2–4 s in 2, 157 s in one | 0 |
+
+The prediction held, and it went better than predicted: it lived everywhere, a meal every 52 s. It settles at the
+tag it finds and doesn't explore any more, so it never even comes near the gap, nor sees the far tag through it
+(the touching on arena 1000006 is not yet looked into). Not knowing is better than knowing wrong: behind the same
+barrier with one tag, after experiment 2's memories it ate 7.8 meals per 900 s and starved on 4 arenas of 10; born
+there, it eats 17.4 and starves on none. Its memory without forgetting helps in a world that keeps still and hurts in one that changes.
