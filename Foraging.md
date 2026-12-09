@@ -87,6 +87,22 @@ Full robustness with the margin, `forage2d-margin-full-robust-from-forage2` (`--
 MuJoCo 2.33 (forage2: 2.62, 2.27, 2.24). A different sonar and walk in every episode cost more at home than it gained
 abroad; half robust stays.
 
+### At the old speeds: more tags, a bigger brain
+
+Before the disc got the real robot's speeds (commit 95c6eed), all from forage2 (test score on their own world):
+three tags regrowing in 180 s 2.37, four tags 2.77 (`--foods 3/4 --regrow 180`); 16 hidden neurons (`--hidden 16`)
+2.06 with half robustness, 2.56 with three tags. None was carried further: the world changed under them.
+
+### At the real speeds
+
+The disc now walks as fast as the real omni3 (forward 0.235, back 0.19, sideways 0.088 m/s, 31.5 °/s); forage2 falls
+from 2.62 to 1.42 nominal and from 2.27 to 0.95 robust. Retrained from forage2 (`runs/forage2d-real-speeds-*`, started
+at 95c6eed): with half robustness and the margin, 1000 generations, nominal 2.76, robust 1.40, lives 240 s in half the
+episodes; but in MuJoCo 1.36 against forage2's 2.24. MuJoCo still has the slow servo (issue
+[#11](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/11)): the 3D gait walks about 20 % slower
+than the robot, so the check is unfair to a brain made for the real speeds. Not saved until MuJoCo gets the real servo.
+Running on: these to 2500 generations, a 16-neuron variant, and a wanderer from wander2 (`world2d evolve --init`).
+
 ## Next
 
 Three tags with slow food (running: forage2d-margin-3foods-regrow180-from-forage2, `--foods 3 --regrow 180`,
