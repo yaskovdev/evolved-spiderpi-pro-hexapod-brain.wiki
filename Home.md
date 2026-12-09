@@ -6,6 +6,7 @@ built and matched to the real robot, every experiment with its numbers, and the 
 - [Evolving gaits](Evolving-gaits): the task, gaits from scratch, rough ground.
 - [Walking on command](Walking-on-command): turning, then any way on command (omni1–omni3).
 - [Flat world](Flat-world): the higher brain, evolved in a 2D world where the robot is a disc.
+- [Foraging](Foraging): a virtual battery and AprilTag food, the first drive beyond wandering.
 - [Robot sessions](Robot-sessions): prepared batches of tests on the real robot, checked in the model first.
 - [Measuring the sonar](Measuring-the-sonar): the real ultrasonic sensor, and how to fit the flat world's sonar to it.
 - [GPU](GPU): evolving on an NVIDIA GPU with MuJoCo MJX.
