@@ -23,7 +23,8 @@ to 5000; `robot/sonar_probe.py` keeps it raw and records failed reads.
 
 ## The protocol
 
-Copy `robot/sonar_probe.py` to the robot and run it there over ssh. It does not touch the servos, so the robot can lie
+`robot/session.py` runs these steps one by one ([Robot sessions](Robot-sessions)); by hand: copy
+`robot/sonar_probe.py` to the robot and run it there over ssh. It does not touch the servos, so the robot can lie
 on its belly, released, to save the battery (repeat a few of the measurements standing: the sensor is higher then and
 the floor may echo differently). Distances are from the front of the sensor. Each `still` reads for 10 s, 20 times a
 second, and appends everything to `sonar_probe.json`; copy that back into `robot/captures/`.
