@@ -50,7 +50,32 @@ would make it go on to the other tag.
 .venv/bin/python -m spider.forage2d show gaits/forage1.npz forage.svg
 ```
 
+## In 3D: forager + omni3 in MuJoCo
+
+The forager drives the evolved gait [omni3](The-real-robot) in MuJoCo (`spider/forage.py`): camera at the sonar,
+tags hidden behind obstacles via `mj_ray`. Combined commands (walk + turn) add up nearly linearly, so the 2D model of
+motion holds. But the 3D body comes up to 0.22 m from a wall, where the disc (radius 0.28 m) never goes, and stays in
+contact long. Hence `--margin 0.06`: closer than radius + margin counts as touching in 2D.
+
+Mean fitness over 8 arenas (seeds 1000000–1000007):
+
+| Brain | MuJoCo | Disc |
+|---|---|---|
+| forage1 | 0.53 | 2.18 |
+| forage2d-half-robust-from-forage1 (`--robust 0.5`) | 1.12 | 2.95 |
+| forage2d-slow-food-from-forage1 (`--regrow 180`) | 1.49 | 1.54 |
+| **forage2** = forage2d-margin-half-robust-from-forage1 (`--margin 0.06 --robust 0.5`) | **2.24** | 2.08 |
+
+Lesson: the margin closed the gap; the disc score alone overrates brains that skim walls. forage2: nominal test 2.62
+(lives 240 s in 56 %), robust 2.27, in MuJoCo 2 meals on 6 arenas of 8.
+
+![forage2 in MuJoCo](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/forage2.gif)
+
+```
+.venv/bin/python -m spider.forage gaits/forage2.npz gaits/omni3.npz 1000000 forage2.gif --speed 8 --size 560 380
+```
+
 ## Next
 
-Robust foraging (running: from forage1 with `--robust`), slower food, then forager + omni3 in MuJoCo, then the Pi with
-the robot's camera ([#8](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/8)).
+Slower food with margin (running: forage2d-margin-slow-food-from-forage2, `--regrow 180`), then the Pi with the
+robot's camera ([#8](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/8)).
