@@ -138,6 +138,14 @@ battery and the food by the flat world's rules and logs each decision. In the mo
 `python robot/session.py --forage --sim` (the fake camera sees the tags by the rules of `spider/forage.py`): forage-1
 ate once and lived 120 s.
 
+## Heat session: how fast the servos heat and cool
+
+`python3 session.py --heat` (about 16 minutes): `heat_test.py` walks omni3 for 10 minutes in one-minute parts,
+turning in place left and right in turn, reading all 18 temperatures and the battery after each minute, then lies
+5 minutes reading them as they cool. Note the room's temperature (n); with the window open the same test gives a
+second room. It fits the fatigue drive of [Foraging](Foraging) (`forage2d --heat`), whose heating is guessed so far:
+the only data is the cooling below, which gives a time constant of about 950 s in a room of 26.6 °C.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
