@@ -1,0 +1,171 @@
+A log of experiments on the evolved brains, newest last. Each one has its question, a prediction written down before
+it runs, the setup, the result and what it teaches. Changes an experiment leads to (a new model, a new world) are made
+as usual and linked from here.
+
+The brain so far is memory1 ([Planner](Planner)): the reflex with the planner's memory (a map, the food it has seen),
+driving omni5. The world: life 300 s, regrow 30 s, four tags on different walls. In MuJoCo, arena 1000003 unless
+said otherwise; on the disc, the arenas 1000001–1000010, 900 s each (`python -m spider.experiments N`, [bb3e94b](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/bb3e94b), prints
+experiment N's tables). Tag 0 and tag 3 are the two kept; `--remove TIME TAGS` takes tags away for good (dark in the
+GIFs), `--block TIME TAG TAG` raises a barrier of touching posts across the way between two tags, with a 1 m gap at
+its far end (`forage2d.barrier`).
+
+## 1. Taking food away (2026-12-09)
+
+**Question.** Tags 1 and 2 vanish for good at 300 s. What does it do?
+
+**Prediction.** It survives on the two left and eats less (about a third less). Its memory never forgets a tag; an
+empty spot is only marked eaten for its guessed regrowth (~42 s), so it keeps checking the empty spots, again and
+again. Some risk of hovering at an empty spot.
+
+**Setup.** `--remove 300 1 2`
+([5b241cc](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/5b241cc)). MuJoCo:
+`python -m spider.forage gaits/memory1.npz gaits/omni5.npz 1000003 memory1-remove2.gif --seconds 900 --speed 15
+--size 560 380 --remove 300 1 2`.
+
+**Result.** MuJoCo: lived 900 s, 25 meals (44 without removing), no touching.
+
+![memory1, two tags removed at 300 s](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1-remove2.gif)
+
+On the disc, in the last 600 s:
+
+| | Meals | Lowest battery | Starved |
+|---|---|---|---|
+| Four tags | 30 | 0.83 | 0 of 10 |
+| Two removed at 300 s | 10 | 0.45 | 1 of 10 |
+
+**Lessons.**
+
+- The prediction held in kind. It keeps walking to the empty spots, and eats less even at the tags left (about 6
+  meals each in 600 s instead of 10), since the trips to nothing take the time.
+- It went worse than predicted: meals fell to a third, not by a third. On three arenas only one of the two remaining
+  tags had ever been found: memory knows only what it has seen, and memory1 doesn't explore once it has a round.
+- Its memory can't learn that food is gone.
+
+## 2. A barrier in the way (2026-12-09)
+
+**Question.** After experiment 1, at 450 s a barrier goes up between tags 0 and 3. Does it find the long way round?
+
+**Prediction.** No. Its map does learn the barrier (the sonar, being stopped), but it reads the map only next to its
+body and steers straight at the food it remembers. Evolution only ever showed it small round posts, and nothing in it
+learns within a life. So it would be stuck in front of the barrier or wander, live on the tag on its own side, eat
+much less, and starve on some arenas.
+
+**Setup.** `--remove 300 1 2 --block 450 0 3`
+([1214d8b](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/1214d8b)).
+
+**Result.** MuJoCo: lived 900 s, but after 450 s it ate only at the tag on its side, 7 times. It never went through
+the gap, though the gap is right beside where it spends its time. Arena 1000010 was the same.
+
+![memory1, two tags removed at 300 s and a barrier at 450 s](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1-barrier.gif)
+
+On the disc, from 450 s on:
+
+| | Meals | Touching (s) | Crossings of the line between the tags' halves | Starved |
+|---|---|---|---|---|
+| Two tags removed | 7.2 | 5 | 6.7 | 1 of 10 |
+| And the barrier | 3.9 | 61 | 0.5 (once on one arena; four times on one with a short barrier) | 4 of 10 |
+
+**Lessons.**
+
+- It doesn't adapt. It lives off one tag, hits the barrier twelve times as much, and starves where that one tag isn't
+  enough.
+- A barrier is "danger" next to the body, not a wall on a map it reasons about. A way round of several metres needs a
+  path search on the map, or a brain that learns within its life.
+
+## 3. Born behind a barrier (2026-12-10)
+
+**Question.** The same barrier and the same two tags, but from the first second. Can it feed?
+
+**Prediction.** It starts knowing nothing, so no false memories pull it into the posts. It finds the tag on its side
+and lives off it, a meal every 60–70 s, touching little. It reaches the far tag only if it wanders through the gap by
+chance, and pushes at the barrier if it sees the far tag through the gap.
+
+**Setup.** `--remove 0 1 2 --block 0 0 3`; with `--block 0 3 0` it starts on the other side. A barrier up at the start
+is moved 0.6 m from the robot, towards the first tag named
+([8cd63f6](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/8cd63f6)).
+
+**Result.** MuJoCo:
+
+| Arena | Started by | Lived (s) | Meals | Touching (s) |
+|---|---|---|---|---|
+| 1000003 | tag 3 | 900 | 16, all at its own tag | 0 |
+| 1000003 | tag 0 | 900 | 15, all at its own tag | 0 |
+| 1000006 | tag 0 | 900 | 13, all at its own tag | 35 |
+
+![memory1 starting behind a barrier with two tags](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1-barrier-start.gif)
+
+On the disc: ten arenas, each started from either side. Some runs are left out: after the move, their far tag's
+approach was not at least 0.4 m behind the barrier's line, so the barrier didn't really part the tags. The other 11:
+
+| | Meals | At the far tag | Through the gap | Touching (s) | Starved |
+|---|---|---|---|---|---|
+| Two tags, no barrier (the same 6 arenas) | 23 | | | 0 | 0 |
+| Behind the barrier (11 runs) | 17.5 | 0 | never | 0 in 8 runs, 2–4 in 2, 157 in one | 0 |
+
+**Lessons.**
+
+- It went better than predicted: it lived everywhere, a meal every 52 s. It settles at the tag it finds and never
+  even comes near the gap. The touching on arena 1000006 is not yet looked into.
+- Not knowing is better than knowing wrong. Behind the same barrier with one tag but with experiment 2's memories,
+  it ate 7.8 meals per 900 s and starved on 4 arenas of 10. Born there, it eats 17.5 and starves on none.
+- Its memory without forgetting helps in a world that keeps still and hurts in one that changes.
+
+## 4. Alone, the food behind the barrier (2026-12-10)
+
+**Question.** As experiment 3, but the only tag is behind the barrier and it starts on the empty side. Can it find
+the tag and stay there?
+
+**Prediction.** With no food known it wanders, as when it found its tag in experiment 3. Whether it gets through the
+gap is chance: its wandering isn't a search, and it has 180–300 s of battery. Once it sees the tag it goes straight
+there and, as in experiment 3, stays. Expected: it finds it on a minority of arenas, perhaps a third, and starves on
+the rest.
+
+**Setup.** `--remove 0 1 2 3 --block 0 0 3`, as in experiment 3 but without the tag on its side. MuJoCo, 240 s:
+`python -m spider.forage gaits/memory1.npz gaits/omni5.npz 1000003 memory1-alone.gif --seconds 240 --speed 6
+--size 560 380 --remove 0 1 2 3 --block 0 0 3`.
+
+**Result.** It starved on every arena; it never got through the gap, and never even saw the tag:
+
+| | Found the tag | Starved | Lived (s) |
+|---|---|---|---|
+| Disc, the 11 runs where the barrier parts the tags | 0 | 11 | 192 on average |
+| MuJoCo, arenas 1000003 and 1000001 | 0 | 2 | 200, 221 |
+
+In MuJoCo it hardly moves: it turns and shuffles near the start until the battery runs out (in the GIF the trail turns from
+blue to red as the battery empties).
+
+![memory1 alone, its only food behind a barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1-alone.gif)
+
+The control: the only tag left, and no barrier.
+
+| | Found and lived on it | First saw it | Farthest it went from the start in its first 120 s |
+|---|---|---|---|
+| Only one tag, no barrier (20 runs) | 19 | within 22 s | 0.7–1.9 m |
+
+**Lessons.**
+
+- The prediction was wrong, and wrong in an informative way: it doesn't wander.
+- Its whole search is turning near the start and looking. In the arenas it evolved in, a tag is nearly always in
+  sight from there, so evolution never paid for going anywhere to look.
+- This explains experiment 1's tags it never found, and experiment 3's never coming near the gap.
+- Food it can't see from where it is, it will never find.
+
+## What next
+
+Two weaknesses so far:
+
+- It can't unlearn: false memories (experiments 1–2).
+- It doesn't search: experiments 1, 3 and 4.
+
+It also can't plan a way round (experiment 2).
+
+Candidate changes, from smallest:
+
+1. **Evolve in a changing world.** Episodes where tags vanish, barriers go up, and the food starts out of sight.
+   Evolution only pays for what the world asks; experiments 1–4 become the test set.
+2. **A sense of the unexplored.** The direction to the nearest map cells it has never seen (the frontier), as an input
+   next to the remembered food. The map and the visit counts are already there.
+3. **Forgetting.** A food spot found empty is trusted less each time, or is dropped. Or each tag's regrowth is
+   learnt from what it sees, instead of one evolved guess.
+4. **A way, not a bearing.** Give the reflex the direction of the next step on a shortest path over the map (a
+   search on the occupancy grid), instead of the straight bearing to the food.
