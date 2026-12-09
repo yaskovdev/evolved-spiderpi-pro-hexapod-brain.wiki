@@ -47,3 +47,22 @@ prints the results as tables for the wiki.
 | `wander-1..3` | both brains, 60 s each, filmed; wander-3 with wander2 ([robust](Flat-world#a-robot-unlike-the-model-wander2)) | the walking skeleton end to end ([#5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/5)) |
 
 The flat world's disc then gets the measured speeds and sonar, and the higher brain is evolved again.
+
+## Foraging session: the camera and the forager
+
+`python3 session.py --forage` (about 8 minutes, [#8](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/8)).
+Needs two printed AprilTags (family tag36h11, the black square 16 cm across), taped to walls of the arena with their
+centres 10–15 cm above the floor.
+
+| Step | What | Why |
+|---|---|---|
+| tag-camera | `tag_camera.py`: tags held at 0.5, 1 and 2 m ahead and 22° to the left | The camera's field of view and the distance from the tag's size (`fov=`, `size=`) |
+| forage-think | `forage_robot.py ... think`, lying: show it a tag far, then close for 3 s, then again | The rules: it eats, the battery refills, the tag eaten is ignored |
+| forage-1, forage-2 | [forage2](Foraging#in-3d-forager--omni3-in-mujoco) + omni3 for 120 s, battery 0.8 | Does it find a tag and eat on the robot? |
+
+`robot/tag_camera.py` reads frames in a background thread (the gait's loop never waits) and detects tags with the first
+detector that imports: `pupil_apriltags`/`dt_apriltags`, `apriltag` (Hiwonder's images) or OpenCV's `aruco`. A
+synthetic check on the Mac: bearing within 0.1°, distance within 3 % at 0.5–2 m. `robot/forage_robot.py` keeps the
+battery and the food by the flat world's rules and logs each decision. In the model:
+`python robot/session.py --forage --sim` (the fake camera sees the tags by the rules of `spider/forage.py`): forage-1
+ate once and lived 120 s.
