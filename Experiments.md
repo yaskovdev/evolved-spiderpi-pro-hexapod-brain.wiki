@@ -979,8 +979,7 @@ The hint made the means eat more and touch more; the champions only caught up wi
 
 ![14b's champion in experiment 4](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp14b-champion-harder-world-no-find-behind-barrier.gif)
 
-*14b's champion (seed 2), experiment 4, arena 1000003: it wanders on its side of the barrier and dies at 372 s.
-(After it dies the film still moves it: a film bug, issue to come; the score stops at death.)*
+*14b's champion (seed 2), experiment 4, arena 1000003: it wanders on its side of the barrier and dies at 372 s, where it lies.*
 
 **Why nobody gets round: the gap.** The same brains scored with a wider gap in the barrier (`planner2d score BRAIN
 --alone --life 600 --gap G`, added for this):
