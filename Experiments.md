@@ -734,7 +734,7 @@ Against the prediction:
 7: whatever the brain can sense, a search that does not succeed earns nothing, so it never starts. That is what 11
 tests.
 
-## 11. Curiosity: paying for a search that fails (2026-12-10, running)
+## 11. Curiosity: paying for a search that fails (2026-12-10)
 
 **Question.** No brain searches (4, 7: 0 of 11), not even in the training's own episodes with the only food behind
 the barrier: a search that fails scores the same as waiting, so evolution has no slope to climb. Animals have a drive
@@ -781,6 +781,22 @@ uncurious brain; the evolution's own mean (CMA's) was checked instead. Squares w
 So far wrong: it walks a little more (predicted 25–40 and 40–60), and searches no better. The film of 11b's mean in
 experiment 4: it wanders more than before, but round the start, and the battery is down from 82 % to 5 % at 177 s.
 11 was stopped at generation 680 to free the PC for 12; 11b runs to the end.
+
+**Result (11b, generation 1500).** The final means walk into 15.5 and 16.3 squares, as at generation 950; the
+champions (chosen by the test) 14.2 and 13.9. Experiment 4 for both means: found 0, saw the tag 0, reached its side
+0, of 11. Their best test scores, 13.58 and 12.35, are no better than 10c's (13.50 seed 2).
+
+![11b's mean, alone behind the barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp11b-mean-alone-behind-barrier.gif)
+
+*11b's mean (generation 950) in experiment 4: it wanders more than 7b, but round the start, and the store is spent
+by 177 s.*
+
+**Lessons.**
+
+- The prediction was wrong on both counts: three times the drive (0.1 → 0.3) added almost nothing (15 → 16 squares),
+  and no search appeared. The drive does not saturate the walking; something stops it.
+- The likely limit is the store: walking costs energy, so with 300 s every extra square is paid for in life, and
+  0.3 a square does not cover it far from the start. This is what 12 and 12b test.
 
 ## 12. Time to search: a three times larger energy store (2026-12-10, running)
 
