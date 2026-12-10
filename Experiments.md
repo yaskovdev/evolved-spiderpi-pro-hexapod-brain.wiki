@@ -948,6 +948,34 @@ tuned rules, with about a tenth of their touching (7.8 s against 61).
 at about 16 % sets off, goes round the barrier's end, sees the tag at 295 s and eats twelve times; it lives to the
 end. Waiting first and searching when hungry is what an animal with a store does.*
 
+## 15. Can blind wandering find the food? (2026-12-10, running)
+
+**Question.** The flat world's wanderer ([Flat-world](Flat-world): `wander1`, 39 numbers, sonar only, no map) was
+evolved with the floor area it covers as its whole score, walking costing nothing, in 60 s episodes; it walks 11.1 m a
+minute of the 11.7 it could, touching nothing. It explores where no forager does. Is such wandering, with no map and
+no plan, already a search that finds the food behind the barrier? If so, the search the foragers lack is one module
+away: "when hungry and knowing no food, wander".
+
+**Setup.** `python -m spider.experiments 4 --brain gaits/memory3.npz --wander gaits/wander1.npz`: experiment 4 in
+`memory3`'s world (300 s store), the wanderer deciding, and once it sees a tag turning to it and walking up to eat
+(`experiments.Wanderer`); no evolution. Also with `--wander gaits/wander2.npz` (robust).
+
+**Prediction.** It sees the tag in 4–8 of 11 and eats in 3–6 (all evolved foragers: 0; the tuned rules: 0, seeing it
+in 3): a room is small, and walking flat out for its about 130 s it covers 25 m. Risk: it circles along the same
+walls (its 60 s episodes never asked for more), or the barrier, a row of posts, traps it.
+
+## 16. The wanderer as a module (planned)
+
+**Question.** Given an input "what the wanderer would do", does evolution learn when to follow it (hungry, no food
+known), so that search is one weight away rather than across a plateau? **Prediction:** if 15 finds food, 16's
+experiment 4 at least half of 15's, with the foragers' other skills kept.
+
+## 17. Wanderer first, forager on top (planned)
+
+**Question.** Animals moved and explored before they foraged. Does a forager evolved from a wanderer (rather than
+from `memory3`, a lineage of waiters) keep searching? **Prediction:** it walks more than `memory3`'s descendants in
+every world and finds the food behind the barrier in some of experiment 4, under the scoring of 14.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
