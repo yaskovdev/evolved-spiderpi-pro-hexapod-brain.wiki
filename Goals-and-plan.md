@@ -37,7 +37,12 @@ How we know we are there:
     5. *Response to others:* what it does depends on what a person does.
   - **Judged blind:**
     - *Turing test on tracks:* observers see hour-long tracks drawn as a dot, of the robot and of real animals from
-      open tracking data (flies, ants, mice), and guess which is which. Chance means it passes.
+      open tracking data (flies, ants, mice), and guess which is which. Chance means it passes. As in Herbert-Read et al.,
+      [A Turing test for collective motion](https://pmc.ncbi.nlm.nih.gov/articles/PMC4707694/) (2015): there people told
+      real fish from a model's, but many consistently picked the model as the real one, so passing means accuracy at chance,
+      not merely below 100 %. The whole bar is close to the *embodied Turing test* of Zador et al.,
+      [Catalyzing next-generation AI through NeuroAI](https://www.nature.com/articles/s41467-023-37180-x) (2023): AI
+      animals that match their living counterparts, simple animals first.
     - *Guess the state:* from video, observers say what it wants now (food, rest, exploring). The guesses are checked
       against its real internal state. Better than chance means it has an inner life that can be read.
 
