@@ -905,8 +905,9 @@ searches and 12c does not, the training needs more such episodes (a curriculum);
 **Lessons (12, 12b, 13, 13b, 12c).**
 
 - The comparison in 13's interim was wrong: the right one for "does searching pay" is not 7b but a robot that stands
-  still. Walking flat out drains the store 1.5 times as fast as standing (`EFFORT` 0.5), so with a 600 s store
-  standing lives 600 s, more than the searching tuned rules (514 s). With any store, if the food is found rarely,
+  still. Walking flat out drains the store 1.5 times as fast as standing (`EFFORT` 0.5); with a 600 s store (and
+  the starting charge of about 81 %) standing lives 486 s and scores 8.1, against 3.1 for 7b and −81 for the
+  searching tuned rules (514 s alive, but 89 s touching). `planner2d score` now prints this baseline as `still`. With any store, if the food is found rarely,
   standing is the optimum of a score that is time alive, and evolution finds it: 13 and 13b walk *less*.
 - So it is not the store, not the drive, not the share of such episodes: it is what is scored. Time alive rewards
   waiting. An animal is selected by what it gathers (its offspring need energy), not by how long it waits; a rat
