@@ -1154,6 +1154,33 @@ pointless: the Mac runs 19 instead of step 2.
 After an early wobble (more touching, seed 1 a little more searching) both seeds are back where they started:
 cheap touching alone does not teach the gap. The prediction (40–60 %, 2–5 of 11) is failing so far.
 
+## 20. Touching free: what the hand rules pay to get through (2026-12-10, planned)
+
+**Question.** With touching free (`--collision 0`: the posts still block, they just cost nothing), does evolution
+learn to go through the 1 m gap?
+
+**Why.** The hand-written rules (`planner2d score hand`, untuned) do get through, by scraping. In the world of one
+tag by a barrier, life 600:
+
+| | Hand rules, gap 1 m | Hand rules, gap 2 m | 19's means at gen 460, gap 1 m |
+|---|---|---|---|
+| Lived the whole time (% of episodes) | 62 | 100 | 25 |
+| lived (s of 900) | 711 | 900 | 539 |
+| touching (s) | 101 | 62 | 9–18 |
+
+In experiment 4 they found the tag 2 of 11 times, at life 600 and at 900; no evolved brain has found it yet. So the
+body fits through the gap, and going through is worth about 170 s of life, 3 points of the test. But it costs
+about 100 s of touching: 100 points at collision 1, 10 at 0.1. Even 19's cheap touching makes it a loss. A rat
+touches walls all the time; only a hard knock hurts, and we do not model knocks.
+
+**Setup.** As 19 with `--collision 0`, on the PC once 18's control ends: from 14's seed 2 mean, gap 1, life 600, no
+hints, 1200 generations, two seeds, run `runs/planner2d-reflex-free-touching-gap-1-alone-world-600-s-store-seedS`.
+Judged by lived and whole-time share, experiment 4, and against the hand rules.
+
+**Prediction.** Touching goes up (40–100 s), lives the whole time in 40–60 % (start 25 %), experiment 4: 1–4 of 11.
+If it still does not, the reflex brain cannot steer through a gap, whatever the score (a brain limit, not a score
+limit), and next is giving it what the hand rules use.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
