@@ -695,6 +695,45 @@ world: 8.72 / 9.84.
 - Experiment 2: some crossings for the first time (1–3 arenas).
 - Held-out gap on the near side: above 10's brains.
 
+**Result.** Best training test 13.92 (seed 1) and 13.52 (seed 2). Nominal / robust:
+
+| World | Start (7b) | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Harder | 8.72 / 9.84 | 9.22 / 12.35 | 13.50 / 11.10 |
+| Changing | 14.43 / 13.56 | 9.67 / 13.40 | 13.91 / 12.00 |
+| Still | 14.49 / 11.43 | 10.48 / 13.49 | 14.35 / 12.54 |
+
+| | 10, seeds 1 / 2 | 10c, seed 1 | 10c, seed 2 |
+|---|---|---|---|
+| 1: meals after the tags are taken (300–900 s) | 154 / 171 | 151 | 144 (starved on 1000001) |
+| 2: crossings / touching, all arenas (s) | 0 / 59, 0 / 62 | 0 / 64 | 2 on one arena (see below) / 88 |
+| 3: born behind the barrier: meals, lived, touching | 17.9 / 20.0, 900 s | 18.3, 900 s, 4.7 s | 18.3, 900 s, 7.3 s |
+| 4: the only tag behind the barrier, found / saw it | 0 / 0 of 11 | 0 / 0 of 11 | 0 / 0 of 11 |
+
+Held-out (9): none 14.3 / 14.0; gap on the near side 0.6 / 2.4 (10: −1.7 / 5.5; 7b: 6.4); food back 14.2 / 15.0;
+food moves 12.0 / 13.3; slow food 14.3 / 13.6; arena 1.3 times larger 13.8 / 13.8.
+
+![10c, seed 2, experiment 2, arena 1000001](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp10c-barrier-crossing-seed2.gif)
+
+Seed 2, experiment 2, arena 1000001: the only crossings ever seen in experiment 2, and they are not a way round. When
+tags 1 and 2 are taken away at 300 s it stays where they were and waits (it has no forgetting), the barrier rises
+next to it at 450 s, it shuffles round the barrier's end without eating and starves at 523 s. The film also showed a
+flat robot still drifting with the gait; experiment 2 had counted that drift as crossings too (3, now 2), so crossings
+are now counted only while alive ([b858aab](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/b858aab);
+no earlier result changes, all were 0).
+
+Against the prediction:
+
+- **Harder world +2–3, to 11–12.5:** seed 2 more (+4.8 nominal), seed 1 less (+0.5 nominal, +2.5 robust). Near 10,
+  not above it: right.
+- **Experiment 4, 1–3 of 11: wrong.** 0, and it never sees the tag, exactly like every brain before.
+- **Experiment 2, 1–3 crossings: wrong.** None that leads to food.
+- **Held-out near gap above 10:** no: about the same.
+
+**Lessons.** With the way and a world that asks for more, evolution still does not search. 10 and 10c now agree with
+7: whatever the brain can sense, a search that does not succeed earns nothing, so it never starts. That is what 11
+tests.
+
 ## 11. Curiosity: paying for a search that fails (2026-12-10, running)
 
 **Question.** No brain searches (4, 7: 0 of 11), not even in the training's own episodes with the only food behind
