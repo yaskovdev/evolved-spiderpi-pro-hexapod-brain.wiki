@@ -1059,7 +1059,7 @@ experiment 4 at least half of 15's, with the foragers' other skills kept.
 from `memory3`, a lineage of waiters) keep searching? **Prediction:** it walks more than `memory3`'s descendants in
 every world and finds the food behind the barrier in some of experiment 4, under the scoring of 14.
 
-## 18. A ladder: a wide gap first, then narrower (planned)
+## 18. A ladder: a wide gap first, then narrower (2026-12-10, running)
 
 **Question.** If evolution starts where it can succeed (a 2 m gap) and the gap narrows as it learns, does it get
 through the 1 m gap of experiment 4?
