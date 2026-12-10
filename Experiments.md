@@ -234,6 +234,20 @@ Experiments 1–4 on both (`python -m spider.experiments N --brain <champion>`, 
 | 4, only tag behind the barrier: found | 0 of 11 | 0 of 11 |
 | 4, only one tag, no barrier: found | 15 of 20 | **19 of 20** |
 
+**Second seed.** Both runs again with `--seed 2` (PC, same command otherwise):
+
+| | Changing world, nominal / robust | Still world, nominal / robust | Exp. 2 went round | Exp. 4 found, of 11 |
+|---|---|---|---|---|
+| 5a, seed 1 (memory2) | 11.16 / 13.23 | 12.91 / 11.21 | 0 | 0 |
+| 5a, seed 2 | 12.97 / 12.99 | 13.26 / 6.93 | 0 | 0 |
+| 5b, seed 1 | 10.83 / −1.21 | 14.68 / 2.76 | 0 | 0 |
+| 5b, seed 2 | **14.09 / 13.02** | 14.47 / 11.52 | 0 | 0 |
+
+The seed matters more than the frontier: 5b's robust score is −1.2 with one seed and 13.0 with the other. So the
+comparison of 5a with 5b above, one seed each, says nothing about the frontier, and no single-seed difference of a
+couple of points in this series can be trusted. What both seeds agree on is the failures: no brain goes round the
+barrier, and none finds food behind it.
+
 **Lessons.**
 
 - The prediction for 5a held: 8.9 → 11.2, and robust −0.4 → 13.2, so evolution learned to cope with what it has, by
@@ -393,6 +407,38 @@ in experiment 4 (the frontier and the way take it round the barrier, so it finds
 experiment 2, and loses to them in touching and meals. If it reaches 5a's test, that answers the question the hard
 way: the changing world as it is doesn't need evolution, and the next world has to be harder (several rooms, moving
 food, things that move by themselves).
+
+## 10. A harder world: food that moves, a gap on either side (2026-12-10, running)
+
+**Question.** Every brain so far fails at the same thing: when the food it knows is gone, it doesn't search (6's film:
+it starves two metres from food it never saw; experiment 4: 0 of 11). It also fails on the held-out changes (9):
+the barrier's gap on the near side, and food that moves. Is that because the changing world never asked for search?
+If food in training also moves (every tag, to a new place on its wall, midway) and the barrier's gap is on either side,
+does evolution find search?
+
+**Setup.** `--harder` ([1d69504](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/1d69504)):
+the changing world with a fifth kind of episode, each kind a fifth: at a random time between 100 and 500 s every tag
+moves along its wall, a metre or more where it can, to a place with the way to it clear; and the barrier's gap on
+the near or the far side at random. From the best brain so far, 5b seed 2 (frontier, 14.09 / 13.02), with forgetting
+added (6 found it), two seeds, on the PC and the Mac:
+`python -m spider.planner2d evolve --agent reflex --harder --frontier --forgetting --init
+runs/planner2d-reflex-with-memory-and-frontier-changing-world-from-memory1-seed2/champion.npz --model
+gaits/self-model1.npz --meal 0.5 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500 --seed S
+--run runs/planner2d-reflex-frontier-forgetting-harder-world-from-5b-seed2-seedS`.
+
+The control is the start in the harder world: 11.64 / 11.66 (memory2: 8.26 / 8.43, alive to the end in 81 % of
+episodes). Then experiments 1–4 and the held-out test. Two of its changes (gap on the near side, food moves) are now
+trained for, so for this brain they are no longer held out; the other four still are.
+
+**Prediction.**
+
+- Harder world: +1.5–2.5 over the start (to about 13.5), mostly from the moving-food fifth.
+- Experiment 1 (two tags taken away): it stops starving on 1000001, because when the known food fails it goes to the
+  frontier.
+- Experiment 4: still 0–2 of 11. Search is now rewarded, but the frontier is a direction, and a direction to the
+  far side of a barrier leads into the barrier. That needs the way (7) together with the frontier, which 7b tests.
+- Held-out: gap on the near side above 0 (trained now); the four untrained changes unchanged.
+- The seeds will differ by a couple of points, as in 5; only what both seeds agree on counts.
 
 ## 9. The held-out test (2026-12-10, running)
 
