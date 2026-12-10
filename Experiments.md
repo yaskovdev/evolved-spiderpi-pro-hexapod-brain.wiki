@@ -197,6 +197,27 @@ frontier happens to lead there, because it still has no path. Experiments 2 and 
 still blocks the straight line to the remembered food. Test a little above 5a, +0.5–1. Risk: wandering after the
 frontier costs battery and touches, and in the still world it may lose a little to memory1.
 
+## 6. Forgetting: giving up on empty food (code ready, waiting for cores)
+
+**Question.** Experiment 1's brain never forgets: a tag taken away stays "gone for 42 s" and it keeps coming back.
+If it can give up on a tag found empty, more so each time in a row, does it stop wasting trips?
+
+**Setup.** Two more evolved parameters (`--forgetting`,
+[effbd36](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/effbd36)): the guess of how long
+eaten food is gone (60 · softplus, 42 s at zero, memory1's fixed value) and the growth of giving up. A tag found empty
+where it should be, counted once a visit, is gone for regrow · exp(growth · misses in a row). Seeing it or eating
+there resets the count. This is the marginal value theorem's give-up and the hummingbirds' refill timing (see the
+literature below) in two numbers. With zeros the brain is exactly the one before (checked on four test arenas).
+By hand, memory1 with growth 1 on arena 1000001 of experiment 1 went back to the empty tags 2 times instead of 5–6, and
+ate 8 meals after 300 s instead of 4. Evolved in the changing world of 5 from the better of 5a/5b (with its senses),
+otherwise as 5; the control is that run itself. Then experiments 1–4 on the champion.
+
+**Prediction.** Experiment 1 fixed: after a couple of empty visits it stops going to the taken tags, and meals after
+300 s roughly double, as in the hand check. Growth evolves positive but not huge, because in the still world eaten food
+does come back and giving up on it too soon costs meals. Regrow stays near 30–45 s (the world's is 30). Experiments
+2–4 unchanged, since forgetting gives neither a path nor search. Test +0.5–1 over its start, mostly from the
+taken-away quarter of episodes.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
