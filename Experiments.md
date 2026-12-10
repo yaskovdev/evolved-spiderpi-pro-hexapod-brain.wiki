@@ -840,6 +840,37 @@ time and a slope? The same as 12 with `--explore 0.3`, two seeds on the Mac, run
 12b does, the drive is the missing piece; if both find none, the cause is elsewhere (the brain cannot represent a
 search, or the training has too few episodes where waiting fails).
 
+**Result (stopped at generations 957 / 913, 10:45).** The means walk into 15.1 and 15.6 squares (11b's: 16, 12's at
+generation 726: 14.6 and 14.5); experiment 4: found 0, saw 0, reached the side 0, of 11, for both, and for 12's
+means too. Neither the store nor the drive nor both move the walking off about 15 squares. 12b was stopped to free
+the Mac for 13: its answer was in.
+
+## 13. Can this brain learn to search at all? (2026-12-10, running)
+
+**Question.** Neither more time (12) nor a drive (11, 12b) brings a search. Two causes are left: the training has
+too few episodes where waiting fails (in the harder world one in ten: half of the fifth with the barrier), or the
+brain (the reflex with memory, frontier and way) cannot express a search. Train it only in such episodes: if it
+still does not search, the brain is the limit.
+
+**Setup.** `--alone` ([4da6b18](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/4da6b18)):
+every episode the barrier kind with one tag left, by the barrier (its gap on either side); the robot may start on
+either side of it, so some episodes are easy. Scored in this world, before training (meals, test):
+
+| | Life 300 s | Life 900 s |
+|---|---|---|
+| 7b (`memory3`) | 1.8, 0.63 | 1.5, 2.17 |
+| Tuned rules | 2.2, −55 (touching 61 s) | 3.1, −98 (touching 108 s) |
+
+From `memory3`, `--alone --frontier --path --life 900` (the best chance: time to search), two seeds on the Mac:
+`python -m spider.planner2d evolve --agent reflex --alone --frontier --path --life 900 --init gaits/memory3.npz
+--model gaits/self-model1.npz --meal 0.5 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500
+--seed S --threads 5 --run runs/planner2d-reflex-frontier-and-path-alone-world-900-s-store-from-memory3-seedS`.
+
+**Prediction.** It learns to search: meals in this world 2.5–3.5 (from 1.5) with little touching; experiment 4
+(life 900): 3–7 of 11 found, 5–9 reaching the tag's side. It forgets other skills (the harder world's score
+falls), which does not matter for this question. If experiment 4 stays at 0, the brain's inputs or form are the
+limit, and the next step is to change the brain, not the training.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
