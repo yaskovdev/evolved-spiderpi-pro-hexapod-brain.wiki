@@ -1060,7 +1060,7 @@ experiment 4 at least half of 15's, with the foragers' other skills kept.
 from `memory3`, a lineage of waiters) keep searching? **Prediction:** it walks more than `memory3`'s descendants in
 every world and finds the food behind the barrier in some of experiment 4, under the scoring of 14.
 
-## 18. A ladder: a wide gap first, then narrower (2026-12-10, running)
+## 18. A ladder: a wide gap first, then narrower (2026-12-10; stopped after step 1, control running)
 
 **Question.** If evolution starts where it can succeed (a 2 m gap) and the gap narrows as it learns, does it get
 through the 1 m gap of experiment 4?
@@ -1095,7 +1095,29 @@ Evolution is going the wrong way: it searches less, to touch less, and the test 
 touching costs as much as a minute of life (`COLLISION` = 1), and touching includes coming within 6 cm of a post
 (the margin), with 12 cm to spare in a 1 m gap. Going round is not worth the risk. Experiment 19.
 
-## 19. Touching cheaper: is the gap a risk not worth taking? (planned)
+**Step 1 result (generation 400, 18:05).** Scored in the world of one tag by a barrier, life 600:
+
+| | Start | Seed 1 mean | Seed 2 mean | Seed 1 champion | Seed 2 champion |
+|---|---|---|---|---|---|
+| Gap 2 m: lived the whole time (%) | 81 | 50 | 56 | 62 | 62 |
+| meals / touching (s) | 17.8 / 4.4 | 8.3 / 3.1 | 5.2 / 1.3 | 9.4 / 2.3 | 6.3 / 2.0 |
+| test (standing 8.1) | 9.0 | 8.0 | 10.0 | 9.4 | 9.8 |
+| Gap 1 m: lived the whole time (%) | 25 | 12 | 0 | 12 | 12 |
+| Experiment 4: found (of 11) | 0 | 0 | 0 | 0 | 0 |
+
+All four are worse at searching than where they started, and the test, with touching at a minute of life a second,
+rates them a little higher. The ladder is stopped here (the rule written at the interim); the Mac runs 19.
+
+![18's step 1 mean in the 2 m gap world](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp18-step1-mean-gap-2-avoids-barrier.gif)
+
+*18's step 1 mean (seed 2) in its own world (one tag, 2 m gap), arena 1000003: the tag is on its own side, about
+2 m away, and it never goes to it: it shuffles where it started and dies at 384 s. Standing still, nearly.*
+
+**Lessons.** A curriculum does not help while the score punishes the risk the curriculum is meant to teach. Make
+the risk worth taking first (19), then a ladder if still needed. The control on the PC keeps running: it answers
+whether 1200 generations at 1 m alone do any better.
+
+## 19. Touching cheaper: is the gap a risk not worth taking? (2026-12-10, running)
 
 **Question.** If a second of touching costs 6 s of life rather than 60 (`--collision 0.1`), does evolution learn to
 go through the 1 m gap?
@@ -1116,6 +1138,8 @@ too hard for the body as it moves, and the next step is the movement (a slower, 
 
 **When.** If step 1 of 18 ends (about 18:00) still worse than its start, the ladder under the usual score is
 pointless: the Mac runs 19 instead of step 2.
+
+**Started** 18:07 on the Mac, commit 406b48a, about 22 s a generation (done about 01:30).
 
 ## What the literature says
 
