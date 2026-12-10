@@ -64,6 +64,23 @@ a central program. Our results agree. A reflex with memory beat a planner that i
 limit shows too: reacting alone cannot find a way round a barrier or food out of sight ([Experiments](Experiments) 2,
 4). So the aim is a reactive core plus as little of a picture of the world as works: a map, a path.
 
+Why simulation (or data) at all: evolving on the robot is far too slow. Our first gaits took about 1,200 hours of
+simulated walking (gait4) or about 48 hours just to start walking from zero (mod1); on the robot, with resets and servo
+rest, that is weeks to months. The foragers took about 10 million simulated hours. Floreano and Mondada evolved plain
+obstacle avoidance on a real Khepera in about 65 hours (1994). A rat learns a room in days only because its genome
+carries hundreds of millions of years of evolution in the real world. Our working hypothesis: an animal that lives in a
+room on its own, in real time rather than millennia, needs one or more of
+- a simulation, refined by the real robot (what we do: MuJoCo plus measured or learned parts such as the servo model,
+  [#12](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/12));
+- ready data, as self-driving cars learn from recorded drives;
+- learning that uses every step rather than one number per life: gradient descent and a learned world model. DayDreamer
+  ([arXiv:2206.14176](https://arxiv.org/abs/2206.14176)) taught a real A1 quadruped to roll over, stand up and walk
+  from scratch in an hour, without resets, by training its policy inside a world model learned from the robot's own
+  experience.
+
+The likely mix: evolve the innate part in simulation, then refine it in the real room with a method that learns from
+every step.
+
 ## What it wants
 
 To live on its own, the robot needs motivation. The fitness is how long it lives; the drives only help it, as in
@@ -189,6 +206,12 @@ Any method that works best is fair: evolution, classical algorithms or learning.
   ([arXiv:1805.12114](https://arxiv.org/abs/1805.12114)), with curiosity from the ensemble's disagreement
   ([arXiv:1906.04161](https://arxiv.org/abs/1906.04161)). Tried in [Planner](Planner): worth it later, for things
   memory cannot do.
+  - What [Planner](Planner) rejected is imagining *when acting* (128 imagined futures every second to pick a move). A
+    world model can instead be used for *training*: Dreamer and DayDreamer
+    ([arXiv:2206.14176](https://arxiv.org/abs/2206.14176)) train a reflex (a policy net) in imagined rollouts, and the
+    robot then acts with that reflex alone. This agrees with "a reflex with memory beat a planner" and is a way to learn
+    on the real robot in hours: the world model takes MuJoCo's place, learned from the robot's own experience and
+    trusted only a short way ahead (about 15 steps) and near what the robot has done.
 - **Learning within a life:** evolved Hebbian plasticity, Najarro & Risi
   ([arXiv:2007.02686](https://arxiv.org/abs/2007.02686)). See [Experiments](Experiments), "What the literature says".
 - **Speed:** if the CPU side of evolution becomes the bottleneck, move CMA-ES to the GPU next to MJX with
