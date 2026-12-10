@@ -645,6 +645,32 @@ world: 8.72 / 9.84.
 - Experiment 2: some crossings for the first time (1–3 arenas).
 - Held-out gap on the near side: above 10's brains.
 
+## 11. Curiosity: paying for a search that fails (2026-12-10, running)
+
+**Question.** No brain searches (4, 7: 0 of 11), not even in the training's own episodes with the only food behind
+the barrier: a search that fails scores the same as waiting, so evolution has no slope to climb. Animals have a drive
+to explore that pays before the food is found. If evolution is paid a little for every new part of the arena walked
+into, does it learn to search, and does it then find the food behind the barrier?
+
+**Setup.** `--explore` ([3bdd2d8](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/3bdd2d8)):
+a hint, so in the fitness only, never in the test: 0.1 for every 0.5 m square of the arena the robot has walked into.
+7b walks into 12 squares an episode on average (6–22), the tuned rules 10; a robot that crossed the arena behind the
+barrier would earn about 3 more, as much as a minute and a half more of life in experiment 4. As 10c otherwise (from 7b,
+`--harder --frontier --path`), two seeds on the PC, so 10c is the control:
+`python -m spider.planner2d evolve --agent reflex --harder --frontier --path --explore 0.1 --init
+runs/planner2d-reflex-with-memory-frontier-and-path-changing-world-from-5b/champion.npz --model gaits/self-model1.npz
+--meal 0.5 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500 --seed S
+--run runs/planner2d-reflex-curious-frontier-and-path-harder-world-from-7b-seedS`.
+
+**Prediction.**
+
+- It walks much more: 25–40 squares an episode.
+- Experiment 4: 2–4 of 11 found (10c: fewer). The battery's 200 s is the limit, so not most.
+- Test in the harder world: within a point of 10c, maybe slightly lower: walking costs battery and the search pays
+  only in a few episodes.
+- Risk: it learns to wander, not to search: walking in circles over new ground near the start, which the hint pays
+  for as well. The film of experiment 4 will tell.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
