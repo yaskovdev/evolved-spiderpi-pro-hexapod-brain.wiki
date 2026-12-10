@@ -249,7 +249,7 @@ Experiments 1–4 on both (`python -m spider.experiments N --brain <champion>`, 
   when the straight line is blocked: that is the question of experiment 7.
 - One seed each so far; the seed-2 runs on the PC will tell how much of 5a vs 5b is luck.
 
-## 6. Forgetting: giving up on empty food (2026-12-10, running)
+## 6. Forgetting: giving up on empty food (2026-12-10)
 
 **Question.** Experiment 1's brain never forgets: a tag taken away stays "gone for 42 s" and it keeps coming back.
 If it can give up on a tag found empty, more so each time in a row, does it stop wasting trips?
@@ -276,6 +276,46 @@ runs/planner2d-reflex-with-memory-changing-world-from-memory1/champion.npz --mod
 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500 --threads 6 --device cpu --run
 runs/planner2d-reflex-with-memory-and-forgetting-changing-world-from-5a`
 ([4c031fb](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/4c031fb)).
+
+**Result.** The two numbers evolved to just what the world is: eaten food is guessed gone for 30.3 s (the world's is
+30) and the give-up grows by 0.64 with each empty visit in a row (gone 57 s after one, 108 s after two, 385 s after
+four).
+
+| | Changing world, nominal / robust | Still world, nominal / robust |
+|---|---|---|
+| 5a (the start, the control) | 11.16 / 13.23 | 12.91 / 11.21 |
+| 6, forgetting | **14.04** / 11.13 | **14.20** / 10.89 |
+
+Experiments 1–4 on the champion (disc, ten arenas):
+
+| | 5a | 6 |
+|---|---|---|
+| 1: meals after 300 s, tags 1 and 2 taken away (sum over arenas) | 123 | 140 |
+| 1: lowest battery after 300 s, the arenas where it lived | 0.31–0.82 | 0.62–0.86 |
+| 1: arenas where it starved | 2 (1000001, 1000007) | the same 2 |
+| 2: went round the barrier to the far tag | 0 | 0 |
+| 4: found the tag behind the barrier, of 11 | 0 | 0 |
+| 4: found a lone tag with no barrier, of 20 | 15 | 15 |
+
+Held-out test (experiment 9): no change 13.7, gap on the near side −7.7 (5a: −11.5), food back 14.7, food moves 7.5
+(16 meals, 826 s), slow food 14.6, 1.3 times larger 13.7.
+
+![Experiment 6 when the food it knows is taken away](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp6-forgetting-two-tags-removed.gif)
+
+Arena 1000001, tags 1 and 2 taken away at 300 s: it had found only those two. After they go it circles where they
+were until its battery runs out at 520 s; the other two tags, which it never saw, are two metres away.
+
+**Lessons.**
+
+- Prediction partly right. Forgetting evolved positive and moderate, and the guess of the regrow time matched the
+  world's to a third of a second, without being told it. Experiments 2–4 did not change, as predicted. But the meals
+  after 300 s grew 14 %, not twice, and the nominal gain (+2.9) came with a robust loss (−2.1): it is better in the
+  world it was evolved in and worse with a different sonar and different speeds.
+- Forgetting tells it where *not* to go. It does not tell it where to go instead. Where all the food it knows has
+  failed, it stays and starves, though more food is near. The missing piece is search: when the known food fails,
+  explore. That is the same thing experiment 4 lacks (it never finds the tag behind the barrier), so the two failures
+  are one.
+- Not saved to `gaits/`: better nominal, worse robust; 5a (memory2) stays the reference until a brain wins both.
 
 ## 7. A way, not a bearing (2026-12-10, running)
 
