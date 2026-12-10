@@ -19,7 +19,10 @@ How we know we are there:
 - **Days on its own:** how long it lives with no one stepping in.
 - **The tests of change:** [Experiments](Experiments) 1–4 and the held-out ones.
 - **Does it look alive:** whether an observer reads its behaviour as an animal's. A Turing test for animals. The bar:
-  told "a real spider's brain was put into this robot", a friend still believes it after hours of watching. A robot
+  told "a real animal's brain was put into this robot", a friend still believes it after hours of watching. The
+  animal is a ladder: first an insect's brain, then a rat's. A rat maps its territory, takes detours, gets used to
+  people and plays with them, which are points 2–4 in full. Rat and mouse tracks are also the best-studied
+  (open-field tests, Tolman's mazes), so the blind test has plenty to compare with. A robot
   vacuum passes for a minute, so every check below runs for hours. People see intent even in moving triangles
   (Heider and Simmel, 1944); what gives a vacuum away over time is behaviour with no state, no history and no
   structure. The checks:
