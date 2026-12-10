@@ -626,6 +626,22 @@ trained for, so for this brain they are no longer held out; the other four still
 - Held-out: gap on the near side above 0 (trained now); the four untrained changes unchanged.
 - The seeds will differ by a couple of points, as in 5; only what both seeds agree on counts.
 
+### 10c. The same world, from 7b (frontier and the way)
+
+**Why.** 7b has the way as well as the frontier, but in the changing world evolution never needed to search, so it
+used the way only to touch less (7). In the harder world searching pays. From 7b's champion, `--harder --frontier
+--path` (no forgetting, so that the only change from 7b is the world), two seeds on the Mac, run
+`runs/planner2d-reflex-frontier-and-path-harder-world-from-7b-seedS`, otherwise as above. The start in the harder
+world: 8.72 / 9.84.
+
+**Prediction.**
+
+- Harder world: +2–3 over its start (to about 11–12.5), so it ends near 10's brains, not clearly above them.
+- Experiment 4: 1–3 of 11, more than 10's brains, because with the way the frontier no longer leads into the barrier.
+  Still few, because the battery leaves about 200 s and the way leads round only the part of the barrier it has seen.
+- Experiment 2: some crossings for the first time (1–3 arenas).
+- Held-out gap on the near side: above 10's brains.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
