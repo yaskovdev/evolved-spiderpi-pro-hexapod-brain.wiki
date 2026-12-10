@@ -345,6 +345,61 @@ experiment 2, and loses to them in touching and meals. If it reaches 5a's test, 
 way: the changing world as it is doesn't need evolution, and the next world has to be harder (several rooms, moving
 food, things that move by themselves).
 
+## 9. The held-out test (2026-12-10, running)
+
+**Question.** Every brain so far has been scored only on changes that evolution had already seen. Does any of them
+cope with changes it never met? This is the test that separates a brain that understands its world from one that has
+learned the training set.
+
+**Setup.** `python -m spider.heldout <brains>`, over ten arenas never used before (seeds 2000001–2000010), 900 s each,
+with the heat on. The changes:
+
+- none (the control);
+- only tags 0 and 3 left, with a barrier between them whose gap is on the side nearer the middle (in training the gap
+  was always on the far side);
+- only tag 0 left; the others come back at 300 s;
+- only tag 0 left; at 300 s it moves to the other end of its wall;
+- food takes 120 s to grow back instead of 30;
+- the arena is 1.3 times larger.
+
+The brains are memory1, memory2 (5a), the 5b champion and the untuned hand-written rules. The champions of 6, 7 and 8
+are added when their runs end.
+
+**Prediction** (written before the run):
+
+- Gap on the near side: no brain gets round. The evolved ones have only ever been rewarded for the far-side gap, and
+  the rules' path planner sees the barrier only once it has been touched.
+- Food back at 300 s: the evolved brains do not return to tags they have already marked as empty, so they eat less
+  than the rules, whose frontier makes them look again.
+- Food moves: the brains do as well as with "food back", because finding the moved tag means searching.
+- Slow food: small losses for all.
+- Larger arena: the evolved brains fall apart. On two arenas, checked while the code was being written, memory2 at
+  1.5 times the size made no meals at all. The map covers a fixed square, so the rules suffer too, but less.
+
+**First result** (the four brains above; 6, 7 and 8 to come). Each cell: test score (lived/60 − touching s, at most
+15), then meals, lived and touching, as means over the ten arenas.
+
+| Change | memory1 | memory2 (5a) | 5b | rules, untuned |
+|---|---|---|---|---|
+| none | 10.0 (46 meals, 900 s, 5 s touching) | 13.3 (37 meals, 900 s, 2 s touching) | 10.9 (43 meals, 900 s, 4 s touching) | -4.1 (8 meals, 900 s, 19 s touching) |
+| gap on the near side | -21.3 (26 meals, 900 s, 36 s touching) | -11.5 (21 meals, 878 s, 26 s touching) | -16.2 (24 meals, 900 s, 31 s touching) | -96.4 (7 meals, 900 s, 111 s touching) |
+| food back at 300 s | 15.0 (35 meals, 900 s, 0 s touching) | 13.5 (27 meals, 900 s, 2 s touching) | 14.7 (33 meals, 900 s, 0 s touching) | -4.3 (8 meals, 900 s, 19 s touching) |
+| food moves at 300 s | 5.7 (12 meals, 780 s, 7 s touching) | 8.6 (14 meals, 836 s, 5 s touching) | 12.1 (12 meals, 782 s, 1 s touching) | -15.4 (6 meals, 822 s, 29 s touching) |
+| food slow to grow | 13.3 (21 meals, 900 s, 2 s touching) | 13.3 (19 meals, 900 s, 2 s touching) | 13.3 (20 meals, 900 s, 2 s touching) | -4.9 (8 meals, 900 s, 20 s touching) |
+| arena 1.3 times larger | 15.0 (35 meals, 900 s, 0 s touching) | 13.8 (27 meals, 829 s, 0 s touching) | 15.0 (33 meals, 900 s, 0 s touching) | 3.4 (8 meals, 900 s, 12 s touching) |
+
+Against the prediction so far:
+
+- Gap on the near side: right. Every evolved brain drops below zero, touching the barrier for 26–36 s; it was 2–5 s
+  with no change. This is the clearest failure.
+- Food back at 300 s: no failure. The scores are as high as with no change. Whether the brains really go back to the
+  tags that returned has not been checked tag by tag yet.
+- Food moves: the second real failure. Meals drop to 12–14 and some robots run out of battery (lived 780–836 s).
+  Food that comes back where it was is easy; food that turns up somewhere else is not.
+- Slow food and a 1.3 times larger arena: no loss. The score's ceiling hides some differences here. The earlier
+  check at 1.5 times was two arenas only, so a larger size is worth adding.
+- The untuned rules are far below every evolved brain; their tuned version (experiment 8) is still running.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
