@@ -769,6 +769,50 @@ seeds on the Mac, run `runs/planner2d-reflex-curious-0.3-frontier-and-path-harde
 **Prediction.** It walks into 40–60 squares; experiment 4 no better than 11 (it wanders, rather than searches);
 test 1–2 points below 10c, as it spends battery on walking.
 
+**Interim result (08:55).** The champion is chosen by the test, which has no hint, so it can stay an old,
+uncurious brain; the evolution's own mean (CMA's) was checked instead. Squares walked a 900 s episode, harder world,
+16 arenas:
+
+| | 10c, seed 2 (no hint) | 11, 0.1, gen 680 (seeds 1 / 2) | 11b, 0.3, gen 950 (seeds 1 / 2) |
+|---|---|---|---|
+| Squares walked | 13.4 | 15.1 / 16.3 | 16.4 / 16.6 |
+| Experiment 4, found / saw (of 11) | 0 / 0 | | 0 / 0 (both seeds) |
+
+So far wrong: it walks a little more (predicted 25–40 and 40–60), and searches no better. The film of 11b's mean in
+experiment 4: it wanders more than before, but round the start, and the battery is down from 82 % to 5 % at 177 s.
+11 was stopped at generation 680 to free the PC for 12; 11b runs to the end.
+
+## 12. Time to search: a three times larger energy store (2026-12-10, running)
+
+**Question.** The battery here is not the real one (that lasts 40 minutes) but the animal's store of energy: 300 s
+standing, and in experiment 4 a robot has about 190 s. The tuned rules (8), which do search, reach the tag's side in
+124 s and die there. A rat lives days without food. Is there no search because searching cannot pay with so small a
+store, so that evolution never sees a search succeed?
+
+**Check first, without evolution** (experiment 4 with `life` 900 in the brain's args):
+
+| | Found | Saw it | Reached its side | Lived (s) |
+|---|---|---|---|---|
+| Tuned rules, 300 s | 0 | 3 | 1 | about 180 |
+| Tuned rules, 900 s | 2 | 2 | 3 | 589 |
+| 7b (`memory3`), 900 s | 0 | 0 | 0 | 548 |
+
+With three times the store, searching finds the food sometimes; 7b does not search at all, so it gains nothing.
+
+**Setup.** As 10c (from `memory3` = 7b, `--harder --frontier --path`, no curiosity) with `--life 900`, two seeds on
+the PC:
+`python -m spider.planner2d evolve --agent reflex --harder --frontier --path --life 900 --init gaits/memory3.npz
+--model gaits/self-model1.npz --meal 0.5 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500
+--seed S --run runs/planner2d-reflex-frontier-and-path-harder-world-900-s-store-from-memory3-seedS`.
+Its scores are with its own store, so not comparable with the others; experiment 4 is the measure.
+
+**Prediction.**
+
+- Experiment 4: 2–5 of 11 found (all before: 0), and it reaches the tag's side in more.
+- Squares walked: 20–30 (10c: 13).
+- Risk: with more store there is less hurry in every other episode, so evolution may again learn to wait, just
+  longer; the episodes where waiting fails are as rare as before (an eighth, and the fifth with moving food).
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
