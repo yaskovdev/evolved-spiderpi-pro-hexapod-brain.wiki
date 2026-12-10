@@ -721,6 +721,15 @@ runs/planner2d-reflex-with-memory-frontier-and-path-changing-world-from-5b/champ
 - Risk: it learns to wander, not to search: walking in circles over new ground near the start, which the hint pays
   for as well. The film of experiment 4 will tell.
 
+### 11b. A stronger drive: 0.3 a square
+
+**Why.** If 0.1 is too little to make evolution leave the start, 11 shows nothing; if it is enough, a stronger drive
+shows whether more curiosity means more search or only more wandering. The same as 11 with `--explore 0.3`, two
+seeds on the Mac, run `runs/planner2d-reflex-curious-0.3-frontier-and-path-harder-world-from-7b-seedS`.
+
+**Prediction.** It walks into 40–60 squares; experiment 4 no better than 11 (it wanders, rather than searches);
+test 1–2 points below 10c, as it spends battery on walking.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
