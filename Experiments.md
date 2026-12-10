@@ -798,7 +798,7 @@ by 177 s.*
 - The likely limit is the store: walking costs energy, so with 300 s every extra square is paid for in life, and
   0.3 a square does not cover it far from the start. This is what 12 and 12b test.
 
-## 12. Time to search: a three times larger energy store (2026-12-10, running)
+## 12. Time to search: a three times larger energy store (2026-12-10)
 
 **Question.** The battery here is not the real one (that lasts 40 minutes) but the animal's store of energy: 300 s
 standing, and in experiment 4 a robot has about 190 s. The tuned rules (8), which do search, reach the tag's side in
@@ -845,7 +845,7 @@ generation 726: 14.6 and 14.5); experiment 4: found 0, saw 0, reached the side 0
 means too. Neither the store nor the drive nor both move the walking off about 15 squares. 12b was stopped to free
 the Mac for 13: its answer was in.
 
-## 13. Can this brain learn to search at all? (2026-12-10, running)
+## 13. Can this brain learn to search at all? (2026-12-10)
 
 **Question.** Neither more time (12) nor a drive (11, 12b) brings a search. Two causes are left: the training has
 too few episodes where waiting fails (in the harder world one in ten: half of the fifth with the barrier), or the
@@ -898,6 +898,36 @@ two seeds on the Mac. **Prediction:** as 13's: squares walked up (15–25), meal
 the PC, run `runs/planner2d-reflex-frontier-and-path-harder-world-600-s-store-from-memory3-seedS`. **Prediction:**
 fewer finds than 13b (one episode in ten needs a search), 0–3 of 11; it walks more than 12 (15–20 squares). If 13b
 searches and 12c does not, the training needs more such episodes (a curriculum); if both do, the store was the cause.
+
+**Result of 13b and 12c (generation about 400, 12:15).** 13b's means walk into 4.8 and 5.5 squares and live 500 and
+513 s in this world; 12c's walk into 14.0 and 13.5. Experiment 4: 0 of 11, never saw the tag, all four. Both stopped.
+
+**Lessons (12, 12b, 13, 13b, 12c).**
+
+- The comparison in 13's interim was wrong: the right one for "does searching pay" is not 7b but a robot that stands
+  still. Walking flat out drains the store 1.5 times as fast as standing (`EFFORT` 0.5), so with a 600 s store
+  standing lives 600 s, more than the searching tuned rules (514 s). With any store, if the food is found rarely,
+  standing is the optimum of a score that is time alive, and evolution finds it: 13 and 13b walk *less*.
+- So it is not the store, not the drive, not the share of such episodes: it is what is scored. Time alive rewards
+  waiting. An animal is selected by what it gathers (its offspring need energy), not by how long it waits; a rat
+  that waits leaves none.
+
+## 14. Scoring what it gathers (2026-12-10, running)
+
+**Question.** If a meal is worth more than the time a search costs, does evolution learn to search?
+
+**Setup.** The hint for a meal from 0.5 to 3 (`--meal 3`; the test, which selects the champion, still has no hints,
+so the CMA means are measured). In the world of one tag by a barrier with a 600 s store the tuned rules eat 1.5
+meals more than 7b and live 135 s less than a robot that stands: +4.5 against −2.25, searching pays. Mac, two seeds:
+`python -m spider.planner2d evolve --agent reflex --alone --frontier --path --life 600 --init gaits/memory3.npz
+--model gaits/self-model1.npz --meal 3 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500
+--seed S --threads 5 --run runs/planner2d-reflex-meal-3-frontier-and-path-alone-world-600-s-store-from-memory3-seedS`.
+14b, the same in the harder (mixed) world, `--harder` for `--alone`, run
+`runs/planner2d-reflex-meal-3-frontier-and-path-harder-world-600-s-store-from-memory3-seedS`, two seeds on the PC.
+
+**Prediction.** 14: it walks more (15–25 squares), eats more in this world (2.5–3.5), experiment 4: 2–6 of 11.
+14b: less, 0–3 of 11. If 14 still walks less than 7b, the brain cannot express a search and the next step is the
+brain.
 
 ## What the literature says
 
