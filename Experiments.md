@@ -331,7 +331,7 @@ were until its battery runs out at 520 s; the other two tags, which it never saw
   are one.
 - Not saved to `gaits/`: better nominal, worse robust; 5a (memory2) stays the reference until a brain wins both.
 
-## 7. A way, not a bearing (2026-12-10, running)
+## 7. A way, not a bearing (2026-12-10)
 
 **Question.** In experiment 2 the barrier stands between the robot and food it remembers, and it pushes at the
 barrier; in experiment 4 the only food is behind one, and neither 5a nor 5b ever got through the gap (0 of the 11
@@ -366,7 +366,47 @@ Controls: 5a and 5b. Then experiments 1–4.
   it and the target, so evolution may barely weigh the new inputs. A wrong map (noise, the gap not yet seen) makes the
   way point badly, and then ignoring it is the better policy.
 
-## 8. A hand-written baseline (2026-12-10, running)
+**Result.** Test (lived/60 − touching s, at most 15), nominal / robust, and experiments 1–4 on the disc:
+
+| | 5a | 7a | 5b | 7b |
+|---|---|---|---|---|
+| Test, changing world | 11.16 / 13.23 | 11.80 / 13.30 | 10.83 / −1.21 | **14.43 / 13.56** |
+| Test, still world | 12.91 / 11.21 | 13.19 / 12.31 | 14.68 / 2.76 | 14.49 / 11.43 |
+| 1: meals after the tags are taken (300–900 s, 10 arenas) | 123 | 117 | | 134 |
+| 2: crossings to the tag behind the barrier | 0 | 0 | 0 | 0 |
+| 2: touching, all 10 arenas (s) | 134 | 67 | | 58 |
+| 3: born behind the barrier: meals, lived, touching | 16.9, 880 s, 12.6 s | 17.4, 887 s, 6.2 s | | 18.6, 900 s, 10.0 s |
+| 4: the only tag behind the barrier, found | 0 of 11 | 0 of 11 | 0 of 11 | **0 of 11** |
+
+Against the prediction:
+
+- **7a, experiment 2: wrong.** No crossings at all (predicted: about half). What it did learn is to stop pushing:
+  touching halved (134 → 67 s). It uses the way to avoid the barrier, not to go round it.
+- **7a, experiment 4:** right, unchanged (0).
+- **7b, experiment 4: wrong.** 0 of 11 (predicted: a third to a half). In the film it never leaves the start: it
+  turns on the spot until the battery is flat at 183 s.
+- **Test:** 7b is the best brain so far in the changing world on both scores: +3.6 nominal over 5b, against a
+  predicted +0.5–1. Part of that is likely the seed (5b's second seed reached 14.09 without the way). 7a: +0.6
+  nominal, as predicted.
+- **The risk came true:** evolution weighed the way only as far as it lowers touching.
+
+![7b alone, its only food behind the barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp7b-alone-behind-barrier.gif)
+
+7b, experiment 4, arena 1000003: knowing of no food, it stays near the start and turns until the battery runs out.
+(The film runs on after that; a flat robot is drawn in black.)
+
+**Lessons.**
+
+- Giving a brain the information is not enough: evolution uses an input only where the fitness pays for it. In the
+  training worlds the only food is never unseen behind a barrier, so searching is never paid for, and every brain has
+  learned to wait. Searching has to be part of the training world (experiment 10 has food that moves).
+- Put another way: every evolved brain so far forages well on food it knows about, and none of them explores.
+- An artifact found by the film of 7a: in experiment 2 the barrier can rise right where the robot stands, which counts
+  as touching for every brain alike. It inflates touching in experiment 2, but not the comparison between brains.
+- 7b is the best brain so far. In the harder world it scores 8.72 / 9.84 (memory2 8.26 / 8.43): no answer to that
+  world either.
+
+## 8. A hand-written baseline (2026-12-10)
 
 **Question.** Does evolution do better than the obvious hand-written controller on the same memory, the same frontier
 and the same way, tuned with the same budget? If not, the world is too easy to need evolution, and must be made harder.
@@ -408,7 +448,56 @@ experiment 2, and loses to them in touching and meals. If it reaches 5a's test, 
 way: the changing world as it is doesn't need evolution, and the next world has to be harder (several rooms, moving
 food, things that move by themselves).
 
-## 9. The held-out test (2026-12-10, running)
+**Result.** Best training test 11.83 at the end of 1500 generations. Scores (nominal / robust):
+
+| World | Tuned rules | 7b (best network) | 5a |
+|---|---|---|---|
+| Changing | −17.0 / 10.80 | 14.43 / 13.56 | 11.16 / 13.23 |
+| Still | 11.25 / 11.66 | 14.49 / 11.43 | 12.91 / 11.21 |
+| Harder (experiment 10) | −20.1 / 10.59 | 8.72 / 9.84 | 8.26 / 8.43 |
+
+The nominal −17 in the changing world comes from one stuck episode: it lived to the end in 81 % of the episodes.
+Robust, it is about 11. Experiments 1–4:
+
+| | Tuned rules | 7b |
+|---|---|---|
+| 1: meals after the tags are taken (300–900 s) | 44 | 134 |
+| 2: crossings / touching, all arenas (s) / starved | 0 / 184 / 3 of 10 | 0 / 58 / 0 |
+| 3: born behind the barrier: meals, lived, touching | 7.4, 720 s, 29.5 s | 18.6, 900 s, 10.0 s |
+| 4: the only tag behind the barrier: found / saw it / reached its side | 0 / 3 / 1 of 11 | 0 / 0 / 0 of 11 |
+
+Tuning drove most numbers to their extremes:
+
+- the turn's gain went to e^29.7 and the alignment to e^262, which is bang-bang turning;
+- the look-around turn went to −10^7;
+- exploring when not hungry was switched off;
+- the critical battery went to zero.
+
+![The tuned rules, alone with the food behind the barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp8-tuned-alone-behind-barrier.gif)
+
+Tuned rules, experiment 4, arena 1000003: unlike every network, it goes looking. It goes round the barrier's end and
+reaches the tag's side at 124 s, but by then the battery is nearly empty, and it dies pressed against the wall at
+169 s.
+
+Against the prediction:
+
+- **Ends near 5a:** right for the robust score (10.8 against 13.2), but the nominal score is poor because one stuck
+  episode costs everything. Here the rules are not more robust than the networks; the opposite.
+- **Beats the networks in experiments 4 and 2: wrong.** It does go looking where the networks don't, but finds
+  nothing in time. In experiment 2 it pushes against the barrier more than any network.
+- **Loses in touching and meals:** right, by a lot (44 meals against 134 in experiment 1).
+
+**Lessons.**
+
+- **Evolution wins:** about 14 against 11. The world is not so easy that a short hand-written controller, with the
+  same senses and the same tuning budget, matches the networks. The caveat: the rules were written in an evening, and
+  a better programmer would do better.
+- The rules' one real strength is that they search, and searching is exactly what the networks lack (experiment 7).
+  Search pays only if it is fast: in experiment 4 the battery lasts about 200 s, and the rules, which do search, are
+  too slow.
+- Tuning with CMA-ES under a noisy fitness pushes thresholds to the extremes, and the rules turn into bang-bang control.
+
+## 9. The held-out test (2026-12-10)
 
 **Question.** Every brain so far has been scored only on changes that evolution had already seen. Does any of them
 cope with changes it never met? This is the test that separates a brain that understands its world from one that has
@@ -476,7 +565,34 @@ memory2, food moves (arena 2000002): the tag moves near a corner. The robot find
 from the side, and spends the rest of its battery turning in front of it: one meal in 335 s.
 - Slow food and a 1.3 times larger arena: no loss. The score's ceiling hides some differences here. The earlier
   check at 1.5 times was two arenas only, so a larger size is worth adding.
-- The untuned rules are far below every evolved brain; their tuned version (experiment 8) is still running.
+- The untuned rules are far below every evolved brain; the tuned ones are in the table below.
+
+**Later brains.** Test score only, means over the same ten arenas:
+
+| Change | 6 | 7a | 7b | rules, tuned |
+|---|---|---|---|---|
+| none | 13.7 | 14.1 | 13.9 | 15.0 |
+| gap on the near side | −7.7 | −24.6 | **6.4** | −60.2 |
+| food back at 300 s | 14.7 | 14.7 | 15.0 | 14.8 |
+| food moves at 300 s | 7.5 | 12.3 | 12.3 | 11.8 |
+| food slow to grow | 14.6 | 10.3 | 13.9 | 13.0 |
+| arena 1.3 times larger | 13.7 | 13.7 | 15.0 | 11.9 |
+
+Meals with food that moves (means): 7b 15, tuned rules 7; with the gap on the near side: 7b 20 meals and 8 s
+touching, tuned rules 14 meals and 75 s touching.
+
+**Lessons.**
+
+- Two changes no brain was trained on break all of them: a barrier's gap where it has never been, and food that moves
+  somewhere else. Both need the same thing: finding food it does not know about (search), and finding a way round
+  where the remembered one fails. The same gap as in experiments 4 and 7.
+- 7b is the only brain that stays above zero with the gap on the near side (6.4, against −7.7 to −24.6 for the others).
+  The way and the frontier help a little, even though they never help it cross in experiment 2.
+- The rules suffer most from the unfamiliar barrier (−60): planning on a map that learns a barrier only by touching it
+  is not a substitute for going round.
+- The score's ceiling of 15 hides differences in the easy rows; meals tell more there.
+- Next: train on these changes (experiment 10) and keep held-out changes that 10 has not seen either: a larger arena
+  (1.6 times) and two barriers.
 
 ## 10. A harder world: food that moves, a gap on either side (2026-12-10, running)
 
