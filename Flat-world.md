@@ -91,3 +91,24 @@ wander2 and wander3, one each.
 
 Next ([#5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/5)): fit the sonar to the real
 sensor ([Measuring the sonar](Measuring-the-sonar)) and run both brains on the Pi.
+
+## Rules and reality
+
+Every rule of the flat world either matches the real robot (measured) or is an assumption, which can mislead
+evolution without anyone noticing. Experiments 14–19 spent a day on one: the 6 cm margin made eating by a wall count as
+touching (Experiments, 20). Check here before blaming the brain; turn assumptions into measurements when the robot can.
+
+| Rule (code) | In the room | Status |
+|---|---|---|
+| The body is a disc, radius 0.28 m (`RADIUS`) | Six legs that reach out and step; corners, not a circle | Assumption; check in MuJoCo |
+| Speeds forward / back / sideways / turn | Robot session 0: 0.235, 0.19, 0.088 m/s, 31.5 °/s | Measured |
+| Speed error ±10 %, drift, lag 0.5 s (`SPEED_ERROR`, `LAG`) | Unknown; robust episodes spread them wide | Assumption, covered by robust |
+| An obstacle stops the disc; it slides along | Legs may snag, push or climb | Assumption |
+| Closer than 6 cm counts as touching (`--margin 0.06`) | Brushing a wall is harmless | Assumption, misled 14–19 |
+| Touching costs a minute of life a second (`COLLISION`) | Only hard knocks may hurt (servos, shell) | Our choice; to be replaced by knocks |
+| Sonar: 3 rays ±8°, noise 1 cm, 2 % dropouts, 4 m (`SONAR_*`) | See Measuring the sonar | Partly measured |
+| Camera: a tag within ±30°, 2 m, slant under 60°, 10 % missed | The AprilTag detector on the robot's camera | Assumption |
+| Eating: within 0.5 m facing a tag for 3 s (`EAT_RANGE`, `EAT`) | The same rule, run on the robot | True by definition |
+| Battery: virtual, 600 s standing, 1.5× faster walking | Virtual on the robot too; the real one drains otherwise | By definition; real drain not measured |
+| Heat (`--heat measured`) | Fitted to the hottest servo, heat session 2 | Measured |
+| A square arena 2.5–4 m, round obstacles, tags on walls | A room: furniture, corners, legs of chairs, people | Assumption |
