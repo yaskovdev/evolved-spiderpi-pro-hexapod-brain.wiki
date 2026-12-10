@@ -948,7 +948,7 @@ tuned rules, with about a tenth of their touching (7.8 s against 61).
 at about 16 % sets off, goes round the barrier's end, sees the tag at 295 s and eats twelve times; it lives to the
 end. Waiting first and searching when hungry is what an animal with a store does.*
 
-## 15. Can blind wandering find the food? (2026-12-10, running)
+## 15. Can blind wandering find the food? (2026-12-10)
 
 **Question.** The flat world's wanderer ([Flat-world](Flat-world): `wander1`, 39 numbers, sonar only, no map) was
 evolved with the floor area it covers as its whole score, walking costing nothing, in 60 s episodes; it walks 11.1 m a
@@ -963,6 +963,37 @@ away: "when hungry and knowing no food, wander".
 **Prediction.** It sees the tag in 4–8 of 11 and eats in 3–6 (all evolved foragers: 0; the tuned rules: 0, seeing it
 in 3): a room is small, and walking flat out for its about 130 s it covers 25 m. Risk: it circles along the same
 walls (its 60 s episodes never asked for more), or the barrier, a row of posts, traps it.
+
+**Result** (commit [see `experiments.Wanderer`](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/blob/master/spider/experiments.py)),
+the 11 valid episodes (the tag truly behind the barrier):
+
+| | Found | Saw it | Reached its side | Lived (s) |
+|---|---|---|---|---|
+| `wander1` | 0 | 0 | 0 | 122–195 |
+| `wander2` (robust) | 1 (10 meals, lived to the end) | 1 | 2 | 122–195, 900 in the find |
+| 14's mean at generation 415 (for comparison) | 1 | 1 | 1 | |
+
+In the invalid ones (the barrier does not cut the tag off) both wanderers find the tag often (wander1 in 3 of 9,
+wander2 in 2).
+
+![wander2 finds the food behind the barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp15-wander2-finds-food-behind-barrier.gif)
+
+*wander2, arena 1000003: it loops over the open half of the room, at 85 s slips round the barrier's end, sees the tag
+and eats ten times. The red is my hand-written approach to the tag, not the wanderer: it presses it against the
+posts (touching 345 s).*
+
+**Lessons.**
+
+- Wrong prediction (4–8 seen): blind wandering is not a search that pays either. Flat out it lives about 165 s (walking
+  drains 1.5 times as fast) and in that time it loops over the open half of the room, the side it started on; the gap
+  round the barrier's end is found by chance, once.
+- So the foragers' missing search is not one module away; it is about *where* to look: the open half is explored,
+  the cut-off half is not. What is needed is going for the unexplored (the frontier, which the foragers sense but
+  don't use when hungry), or going round obstacles on purpose, not covering ground.
+- The wanderer is no better than 14's evolved forager, which also waits first and so has the energy to search later.
+  16 (wanderer as a module) is now less promising than evolving the use of the frontier under 14's scoring (17 as it
+  stands, or 14 longer).
+
 
 ## 16. The wanderer as a module (planned)
 
