@@ -871,6 +871,34 @@ From `memory3`, `--alone --frontier --path --life 900` (the best chance: time to
 falls), which does not matter for this question. If experiment 4 stays at 0, the brain's inputs or form are the
 limit, and the next step is to change the brain, not the training.
 
+**Interim result (generation about 380, 11:25): a flaw in the setup.** The means walk *less*: 6.1 and 5.3 squares
+(from 12–15), live 717 and 676 s of 900, eat 2.2 and 1.0; experiment 4: 0 of 11, never saw the tag. Evolution learned
+to stand still. The score is time alive, and with a 900 s store in a 900 s episode a robot that stands lives almost to
+the end: waiting pays nearly in full, a search can add almost nothing. The same holds for 12 and 12b, which is why the
+store did not help there. The store must be shorter than the episode, so that waiting dies before the end but a
+search still has time. With 600 s (scored in this world before training):
+
+| | Lived (s) | Meals |
+|---|---|---|
+| 7b (`memory3`) | 465 | 1.6 |
+| Tuned rules (search) | 514 | 3.1 |
+| 13's mean at generation 380 | 534 | 2.3 |
+
+Searching pays here. 13 was stopped and restarted as 13b.
+
+### 13b. The same with a 600 s store
+
+`--life 600`, otherwise as 13, run `runs/planner2d-reflex-frontier-and-path-alone-world-600-s-store-from-memory3-seedS`,
+two seeds on the Mac. **Prediction:** as 13's: squares walked up (15–25), meals in this world 2.5–3.5, experiment 4
+3–7 of 11 found. If 0: the brain is the limit.
+
+### 12c. The mixed world with a 600 s store
+
+12 is stopped at generation about 1150 for the same flaw (its means: 0 of 11). As 12 with `--life 600`, two seeds on
+the PC, run `runs/planner2d-reflex-frontier-and-path-harder-world-600-s-store-from-memory3-seedS`. **Prediction:**
+fewer finds than 13b (one episode in ten needs a search), 0–3 of 11; it walks more than 12 (15–20 squares). If 13b
+searches and 12c does not, the training needs more such episodes (a curriculum); if both do, the store was the cause.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
