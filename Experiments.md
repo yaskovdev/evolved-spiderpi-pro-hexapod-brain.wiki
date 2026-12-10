@@ -209,7 +209,7 @@ frontier happens to lead there, because it still has no path. Experiments 2 and 
 still blocks the straight line to the remembered food. Test a little above 5a, +0.5–1. Risk: wandering after the
 frontier costs battery and touches, and in the still world it may lose a little to memory1.
 
-## 6. Forgetting: giving up on empty food (code ready, waiting for cores)
+## 6. Forgetting: giving up on empty food (2026-12-10, running)
 
 **Question.** Experiment 1's brain never forgets: a tag taken away stays "gone for 42 s" and it keeps coming back.
 If it can give up on a tag found empty, more so each time in a row, does it stop wasting trips?
@@ -229,6 +229,48 @@ otherwise as 5; the control is that run itself. Then experiments 1–4 on the ch
 does come back and giving up on it too soon costs meals. Regrow stays near 30–45 s (the world's is 30). Experiments
 2–4 unchanged, since forgetting gives neither a path nor search. Test +0.5–1 over its start, mostly from the
 taken-away quarter of episodes.
+
+**Run.** From 5a, the better of the two in the changing world (test 11.2 nominal / 13.2 robust against 5b's 10.8 /
+−1.2): `python -m spider.planner2d evolve --agent reflex --changing --forgetting --init
+runs/planner2d-reflex-with-memory-changing-world-from-memory1/champion.npz --model gaits/self-model1.npz --meal 0.5
+--near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500 --threads 6 --device cpu --run
+runs/planner2d-reflex-with-memory-and-forgetting-changing-world-from-5a`
+([4c031fb](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/4c031fb)).
+
+## 7. A way, not a bearing (2026-12-10, running)
+
+**Question.** In experiment 2 the barrier stands between the robot and food it remembers, and it pushes at the
+barrier; in experiment 4 the only food is behind one, and neither 5a nor 5b ever got through the gap (0 of the 11
+runs). If the reflex also senses which way a shortest path over its own map goes, does it go round?
+
+**Setup.** Three more inputs (`--path`,
+[9eb4a49](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/9eb4a49)): the direction of the first
+steps of a shortest way over its occupancy map to its target (sin, cos, relative to its heading) and the way's length.
+The target is the nearest food not gone, else (with the frontier) the nearest frontier. A* over the map's cells:
+cells the map holds as occupied, grown by 0.2 m for the body, cost 20 times as much to cross rather than being
+forbidden (the map is often wrong, and a robot already inside one must get out); cells not yet seen count as free.
+Replanned every decision; where the straight line is clear the way is the straight line. With zero weights on the new
+inputs the brain is exactly the one before (checked: identical tracks on 64 seeds). Two runs, as 6 otherwise:
+
+- **7a:** from 5a, `--path`, run `runs/planner2d-reflex-with-memory-and-path-changing-world-from-5a`;
+- **7b:** from 5b, `--path` (with its frontier), run `runs/planner2d-reflex-with-memory-frontier-and-path-changing-world-from-5b`.
+
+Controls: 5a and 5b. Then experiments 1–4.
+
+**Prediction.**
+
+- **7a, experiment 2:** after the barrier goes up it goes round through the gap to the tag behind it on about half
+  of the arenas where the barrier parts the tags (5a: crossings 0 on every arena), and touches the barrier much less.
+  The map learns the barrier only where the sonar has hit it, so the first way often leads into its unseen part and
+  has to be replanned: slow, but it gets there.
+- **7a, experiment 4:** unchanged (0 found): without the frontier it has no target until it sees the tag.
+- **7b, experiment 4:** finds the tag behind the barrier on a third to a half of the runs: the frontier gives a
+  target and the way leads round the part of the barrier it has seen.
+- **Test (changing world):** +0.5–1 over the start, from the quarter of episodes with a barrier; the still world
+  unchanged.
+- **Risk:** barriers are in only half of the evolution's episodes and the way matters only while one stands between
+  it and the target, so evolution may barely weigh the new inputs. A wrong map (noise, the gap not yet seen) makes the
+  way point badly, and then ignoring it is the better policy.
 
 ## What the literature says
 
