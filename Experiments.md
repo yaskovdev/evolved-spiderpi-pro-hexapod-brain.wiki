@@ -1060,7 +1060,7 @@ experiment 4 at least half of 15's, with the foragers' other skills kept.
 from `memory3`, a lineage of waiters) keep searching? **Prediction:** it walks more than `memory3`'s descendants in
 every world and finds the food behind the barrier in some of experiment 4, under the scoring of 14.
 
-## 18. A ladder: a wide gap first, then narrower (2026-12-10; stopped after step 1, control running)
+## 18. A ladder: a wide gap first, then narrower (2026-12-10; stopped after step 1; control: no better)
 
 **Question.** If evolution starts where it can succeed (a 2 m gap) and the gap narrows as it learns, does it get
 through the 1 m gap of experiment 4?
@@ -1117,6 +1117,24 @@ rates them a little higher. The ladder is stopped here (the rule written at the 
 the risk worth taking first (19), then a ladder if still needed. The control on the PC keeps running: it answers
 whether 1200 generations at 1 m alone do any better.
 
+**Control result (1200 generations, 21:05).** Scored in the world of one tag by a barrier, gap 1 m, life 600:
+
+| | Start | Seed 1 mean | Seed 1 champion | Seed 2 mean | Seed 2 champion |
+|---|---|---|---|---|---|
+| Lived the whole time (% of episodes) | 25 | 19 | 19 | 19 | 19 |
+| meals / touching (s) | 5.0 / 11 | 2.4 / 8.7 | 1.5 / 22 | 1.7 / 25 | 1.7 / 5.7 |
+| test (standing 8.1) | | 0.4 | −13.0 | −15.7 | 3.3 |
+| Experiment 4: found (of 11) | 0 | 0 | 0 | 0 | 0 |
+
+1200 generations at 1 m make it a little worse than its start: fewer meals, never through the gap. Neither the
+ladder nor plain time helps under this score.
+
+![18's control mean in the 1 m gap world](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp18-control-mean-gap-1-no-search.gif)
+
+*18's control mean (seed 1), one tag by a barrier, gap 1 m, arena 1000003: the tag is behind the barrier, down by
+the wall. The robot heads away from it, wanders the open side once, stops in the middle and dies at 458 s. It never
+touches anything.*
+
 ## 19. Touching cheaper: is the gap a risk not worth taking? (2026-12-10, running)
 
 **Question.** If a second of touching costs 6 s of life rather than 60 (`--collision 0.1`), does evolution learn to
@@ -1154,7 +1172,7 @@ pointless: the Mac runs 19 instead of step 2.
 After an early wobble (more touching, seed 1 a little more searching) both seeds are back where they started:
 cheap touching alone does not teach the gap. The prediction (40–60 %, 2–5 of 11) is failing so far.
 
-## 20. Touching free: what the hand rules pay to get through (2026-12-10, planned)
+## 20. Touching free: what the hand rules pay to get through (2026-12-10, running)
 
 **Question.** With touching free (`--collision 0`: the posts still block, they just cost nothing), does evolution
 learn to go through the 1 m gap?
@@ -1180,6 +1198,8 @@ Judged by lived and whole-time share, experiment 4, and against the hand rules.
 **Prediction.** Touching goes up (40–100 s), lives the whole time in 40–60 % (start 25 %), experiment 4: 1–4 of 11.
 If it still does not, the reflex brain cannot steer through a gap, whatever the score (a brain limit, not a score
 limit), and next is giving it what the hand rules use.
+
+**Started** 21:00 on the PC, commit 406b48a, about 14 s a generation (done about 01:40).
 
 ## What the literature says
 
