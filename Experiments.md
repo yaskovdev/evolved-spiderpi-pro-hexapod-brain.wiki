@@ -913,7 +913,7 @@ searches and 12c does not, the training needs more such episodes (a curriculum);
   waiting. An animal is selected by what it gathers (its offspring need energy), not by how long it waits; a rat
   that waits leaves none.
 
-## 14. Scoring what it gathers (2026-12-10, running)
+## 14. Scoring what it gathers (2026-12-10)
 
 **Question.** If a meal is worth more than the time a search costs, does evolution learn to search?
 
@@ -947,6 +947,58 @@ tuned rules, with about a tenth of their touching (7.8 s against 61).
 *14's mean (seed 1, generation 415), experiment 4, arena 1000003: it waits at the start while the store lasts, and
 at about 16 % sets off, goes round the barrier's end, sees the tag at 295 s and eats twelve times; it lives to the
 end. Waiting first and searching when hungry is what an animal with a store does.*
+
+**Result (generation 1500, Mac 15:00).** The find at generation 415 did not last:
+
+| | 14, seed 1 mean | 14, seed 2 mean | 14, seed 1 champion | 14, seed 2 champion | Standing |
+|---|---|---|---|---|---|
+| Test in the world of one tag by a barrier, life 600 | 1.8 | −2.7 | 3.4 | 2.7 | **8.1** |
+| Lived there (s) | 506 | 527 | 481 | 464 | 486 |
+| Meals | 4.2 | 5.0 | 2.4 | 2.1 | 0 |
+| Touching (s) | 6.7 | 11.5 | 4.6 | 5.0 | 0 |
+| Experiment 4: found (of 11) | 0 | 0 | 0 | 0 | 0 |
+
+The meals come from the easy episodes (the robot starts on the tag's side, about a fifth): it lives the whole time
+in 25 % of episodes, about the fifth that is easy. In the hard ones nobody in the population gets round, so
+selection has nothing to choose between, and the hint only teaches it to eat more where eating was already possible.
+
+![14's final mean never finds the food behind the barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp14-final-mean-never-looks-behind-barrier.gif)
+
+*14's final mean (seed 2, generation 1500), experiment 4, arena 1000003: it walks a little near the start, never
+goes round, and dies at 404 s.*
+
+**14b (the harder world, PC, generation 1500).** Scored in its own world with life 600:
+
+| | Seed 1 mean | Seed 2 mean | Seed 1 champion | Seed 2 champion | memory3 | Standing |
+|---|---|---|---|---|---|---|
+| Test | 6.3 | 10.5 | 12.6 | 13.0 | 13.0 | 8.1 |
+| Meals | 34.7 | 33.4 | 29.6 | 28.3 | 28.1 | 0 |
+| Experiment 4: found (of 11) | 0 | 0 | 0 | 0 | 0 | 0 |
+
+The hint made the means eat more and touch more; the champions only caught up with memory3. Nothing new.
+
+![14b's champion in experiment 4](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp14b-champion-harder-world-no-find-behind-barrier.gif)
+
+*14b's champion (seed 2), experiment 4, arena 1000003: it wanders on its side of the barrier and dies at 372 s.
+(After it dies the film still moves it: a film bug, issue to come; the score stops at death.)*
+
+**Why nobody gets round: the gap.** The same brains scored with a wider gap in the barrier (`planner2d score BRAIN
+--alone --life 600 --gap G`, added for this):
+
+| Gap (m) | 1 (training) | 1.5 | 2 | 2.5 | 3 |
+|---|---|---|---|---|---|
+| 14 seed 2 mean: lived the whole time (% of episodes) | 25 | 56 | 81 | 88 | 94 |
+| its meals / touching (s) | 5.0 / 11 | 11 / 24 | 18 / 4.4 | 21 / 2.0 | 21 / 2.5 |
+| its test (standing 8.1) | −2.7 | −12.9 | 9.0 | 12.0 | 12.1 |
+| memory3: lived the whole time (%) | | 31 | 62 | 69 | |
+
+So the brains can go round a barrier; what stops them is the narrow gap: at 1.5 m they squeeze through touching
+the posts. A wider gap also makes the barrier shorter (the tag is nearer round its end), so this is not the gap's
+width alone.
+
+**Lessons.** "No brain searches" was partly "no brain gets through a 1 m gap". The ladder is missing: in the hard
+episodes nobody succeeds, so evolution gets no signal. A curriculum (a wide gap first, then narrower) gives one:
+experiment 18.
 
 ## 15. Can blind wandering find the food? (2026-12-10)
 
@@ -1006,6 +1058,27 @@ experiment 4 at least half of 15's, with the foragers' other skills kept.
 **Question.** Animals moved and explored before they foraged. Does a forager evolved from a wanderer (rather than
 from `memory3`, a lineage of waiters) keep searching? **Prediction:** it walks more than `memory3`'s descendants in
 every world and finds the food behind the barrier in some of experiment 4, under the scoring of 14.
+
+## 18. A ladder: a wide gap first, then narrower (planned)
+
+**Question.** If evolution starts where it can succeed (a 2 m gap) and the gap narrows as it learns, does it get
+through the 1 m gap of experiment 4?
+
+**Setup.** No hints (the score is the test's: lived/60 − touching), the world of one tag by a barrier, life 600,
+from 14's seed 2 mean (in the repo's runs as `runs/exp14-seed2-mean`); three steps of 400 generations each, gap 2, 1.5, 1 m, each from the last step's mean:
+`python -m spider.planner2d evolve --agent reflex --alone --frontier --path --life 600 --gap G --init PREVIOUS
+--model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1 --generations 400 --seed S --threads 5
+--run runs/planner2d-reflex-ladder-gap-G-alone-world-600-s-store-seedS`.
+
+**Prediction.** Step 1 (2 m): above standing (test 9–13, lives the whole time in 80–90 %). Step 3 (1 m): lives the
+whole time in 35–50 % (14: 25 %), experiment 4: 1–4 of 11. If the touching at 1.5 m (24 s) does not come down, the
+body is the limit (too wide or too clumsy for the gap), not the brain.
+
+**Control (PC).** No ladder: 1200 generations at the 1 m gap from the same start, the same score, two seeds
+(`--gap 1 --generations 1200 --threads 3 --device cpu`, run `runs/planner2d-reflex-no-ladder-gap-1-alone-world-600-s-store-seedS`). The
+ladder counts only if it beats this.
+
+**Started** 15:35, commit 6e00c1a: step 1 on the Mac (two seeds, about 20 s a generation), the control on the PC.
 
 ## What the literature says
 
