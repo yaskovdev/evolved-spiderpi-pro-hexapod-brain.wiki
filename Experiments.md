@@ -964,7 +964,7 @@ away: "when hungry and knowing no food, wander".
 in 3): a room is small, and walking flat out for its about 130 s it covers 25 m. Risk: it circles along the same
 walls (its 60 s episodes never asked for more), or the barrier, a row of posts, traps it.
 
-**Result** (commit [see `experiments.Wanderer`](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/blob/master/spider/experiments.py)),
+**Result** ([8c86ebb](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/8c86ebb), `experiments.Wanderer`),
 the 11 valid episodes (the tag truly behind the barrier):
 
 | | Found | Saw it | Reached its side | Lived (s) |
