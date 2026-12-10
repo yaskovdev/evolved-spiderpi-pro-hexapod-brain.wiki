@@ -408,38 +408,6 @@ experiment 2, and loses to them in touching and meals. If it reaches 5a's test, 
 way: the changing world as it is doesn't need evolution, and the next world has to be harder (several rooms, moving
 food, things that move by themselves).
 
-## 10. A harder world: food that moves, a gap on either side (2026-12-10, running)
-
-**Question.** Every brain so far fails at the same thing: when the food it knows is gone, it doesn't search (6's film:
-it starves two metres from food it never saw; experiment 4: 0 of 11). It also fails on the held-out changes (9):
-the barrier's gap on the near side, and food that moves. Is that because the changing world never asked for search?
-If food in training also moves (every tag, to a new place on its wall, midway) and the barrier's gap is on either side,
-does evolution find search?
-
-**Setup.** `--harder` ([1d69504](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/1d69504)):
-the changing world with a fifth kind of episode, each kind a fifth: at a random time between 100 and 500 s every tag
-moves along its wall, a metre or more where it can, to a place with the way to it clear; and the barrier's gap on
-the near or the far side at random. From the best brain so far, 5b seed 2 (frontier, 14.09 / 13.02), with forgetting
-added (6 found it), two seeds, on the PC and the Mac:
-`python -m spider.planner2d evolve --agent reflex --harder --frontier --forgetting --init
-runs/planner2d-reflex-with-memory-and-frontier-changing-world-from-memory1-seed2/champion.npz --model
-gaits/self-model1.npz --meal 0.5 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500 --seed S
---run runs/planner2d-reflex-frontier-forgetting-harder-world-from-5b-seed2-seedS`.
-
-The control is the start in the harder world: 11.64 / 11.66 (memory2: 8.26 / 8.43, alive to the end in 81 % of
-episodes). Then experiments 1–4 and the held-out test. Two of its changes (gap on the near side, food moves) are now
-trained for, so for this brain they are no longer held out; the other four still are.
-
-**Prediction.**
-
-- Harder world: +1.5–2.5 over the start (to about 13.5), mostly from the moving-food fifth.
-- Experiment 1 (two tags taken away): it stops starving on 1000001, because when the known food fails it goes to the
-  frontier.
-- Experiment 4: still 0–2 of 11. Search is now rewarded, but the frontier is a direction, and a direction to the
-  far side of a barrier leads into the barrier. That needs the way (7) together with the frontier, which 7b tests.
-- Held-out: gap on the near side above 0 (trained now); the four untrained changes unchanged.
-- The seeds will differ by a couple of points, as in 5; only what both seeds agree on counts.
-
 ## 9. The held-out test (2026-12-10, running)
 
 **Question.** Every brain so far has been scored only on changes that evolution had already seen. Does any of them
@@ -509,6 +477,38 @@ from the side, and spends the rest of its battery turning in front of it: one me
 - Slow food and a 1.3 times larger arena: no loss. The score's ceiling hides some differences here. The earlier
   check at 1.5 times was two arenas only, so a larger size is worth adding.
 - The untuned rules are far below every evolved brain; their tuned version (experiment 8) is still running.
+
+## 10. A harder world: food that moves, a gap on either side (2026-12-10, running)
+
+**Question.** Every brain so far fails at the same thing: when the food it knows is gone, it doesn't search (6's film:
+it starves two metres from food it never saw; experiment 4: 0 of 11). It also fails on the held-out changes (9):
+the barrier's gap on the near side, and food that moves. Is that because the changing world never asked for search?
+If food in training also moves (every tag, to a new place on its wall, midway) and the barrier's gap is on either side,
+does evolution find search?
+
+**Setup.** `--harder` ([1d69504](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/1d69504)):
+the changing world with a fifth kind of episode, each kind a fifth: at a random time between 100 and 500 s every tag
+moves along its wall, a metre or more where it can, to a place with the way to it clear; and the barrier's gap on
+the near or the far side at random. From the best brain so far, 5b seed 2 (frontier, 14.09 / 13.02), with forgetting
+added (6 found it), two seeds, on the PC and the Mac:
+`python -m spider.planner2d evolve --agent reflex --harder --frontier --forgetting --init
+runs/planner2d-reflex-with-memory-and-frontier-changing-world-from-memory1-seed2/champion.npz --model
+gaits/self-model1.npz --meal 0.5 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500 --seed S
+--run runs/planner2d-reflex-frontier-forgetting-harder-world-from-5b-seed2-seedS`.
+
+The control is the start in the harder world: 11.64 / 11.66 (memory2: 8.26 / 8.43, alive to the end in 81 % of
+episodes). Then experiments 1–4 and the held-out test. Two of its changes (gap on the near side, food moves) are now
+trained for, so for this brain they are no longer held out; the other four still are.
+
+**Prediction.**
+
+- Harder world: +1.5–2.5 over the start (to about 13.5), mostly from the moving-food fifth.
+- Experiment 1 (two tags taken away): it stops starving on 1000001, because when the known food fails it goes to the
+  frontier.
+- Experiment 4: still 0–2 of 11. Search is now rewarded, but the frontier is a direction, and a direction to the
+  far side of a barrier leads into the barrier. That needs the way (7) together with the frontier, which 7b tests.
+- Held-out: gap on the near side above 0 (trained now); the four untrained changes unchanged.
+- The seeds will differ by a couple of points, as in 5; only what both seeds agree on counts.
 
 ## What the literature says
 
