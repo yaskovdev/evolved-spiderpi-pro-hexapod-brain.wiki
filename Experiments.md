@@ -1081,6 +1081,42 @@ ladder counts only if it beats this.
 
 **Started** 15:35, commit 6e00c1a: step 1 on the Mac (two seeds, about 20 s a generation), the control on the PC.
 
+**Interim (16:30–17:10, step 1 at generation about 260; control at about 330).** Step 1's CMA means, scored in the
+world of one tag by a barrier, life 600:
+
+| | Start (14 seed 2 mean) | Step 1 seed 1 | Step 1 seed 2 |
+|---|---|---|---|
+| At a 2 m gap: lived the whole time (% of episodes) | 81 | 62 | 44 |
+| meals / touching (s) | 17.8 / 4.4 | 9.9 / 2.9 | 4.4 / 0.5 |
+| test | 9.0 | 8.9 | 9.5 |
+| At the 1 m gap: lived the whole time (%) | 25 | 12 | 0 |
+
+Evolution is going the wrong way: it searches less, to touch less, and the test calls that progress. A second of
+touching costs as much as a minute of life (`COLLISION` = 1), and touching includes coming within 6 cm of a post
+(the margin), with 12 cm to spare in a 1 m gap. Going round is not worth the risk. Experiment 19.
+
+## 19. Touching cheaper: is the gap a risk not worth taking? (planned)
+
+**Question.** If a second of touching costs 6 s of life rather than 60 (`--collision 0.1`), does evolution learn to
+go through the 1 m gap?
+
+**Why.** 18's interim: evolution trades search for less touching. The margin counts near misses as touching, and the
+real robot brushing a post is harmless; a minute of life for a second of it is our choice, not the world's.
+
+**Setup.** As 18's control, with `--collision 0.1` (commit 406b48a): the world of one tag by a barrier, gap
+1 m, life 600, from 14's seed 2 mean, no hints, 1200 generations, two seeds:
+`python -m spider.planner2d evolve --agent reflex --alone --frontier --path --life 600 --gap 1 --collision 0.1
+--init runs/exp14-seed2-mean/champion.npz --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1
+--generations 1200 --seed S --threads 5 --run runs/planner2d-reflex-cheap-touching-gap-1-alone-world-600-s-store-seedS`.
+Judged by the usual score (collision 1) and experiment 4, against 18's control and standing.
+
+**Prediction.** Lives the whole time in 40–60 % of the alone world's episodes (start 25 %), experiment 4: 2–5 of
+11; touching goes up (10–20 s), so its usual test may not beat standing. If it does not search either, the gap is
+too hard for the body as it moves, and the next step is the movement (a slower, more careful gait near posts).
+
+**When.** If step 1 of 18 ends (about 18:00) still worse than its start, the ladder under the usual score is
+pointless: the Mac runs 19 instead of step 2.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
