@@ -993,7 +993,9 @@ The hint made the means eat more and touch more; the champions only caught up wi
 
 So the brains can go round a barrier; what stops them is the narrow gap: at 1.5 m they squeeze through touching
 the posts. A wider gap also makes the barrier shorter (the tag is nearer round its end), so this is not the gap's
-width alone.
+width alone. How tight 1 m is: the gap runs from the last post's centre to the wall, so about 0.9–1.0 m is free
+(a post's radius is 0.12 m), and the body (radius 0.28 m) with the touching margin (0.06 m) needs 0.68 m: about
+12 cm to spare on each side, crossing a slanted barrier, with a gait that drifts.
 
 **Lessons.** "No brain searches" was partly "no brain gets through a 1 m gap". The ladder is missing: in the hard
 episodes nobody succeeds, so evolution gets no signal. A curriculum (a wide gap first, then narrower) gives one:
