@@ -597,7 +597,7 @@ touching, tuned rules 14 meals and 75 s touching.
 - Next: train on these changes (experiment 10) and keep held-out changes that 10 has not seen either: a larger arena
   (1.6 times) and two barriers.
 
-## 10. A harder world: food that moves, a gap on either side (2026-12-10, running)
+## 10. A harder world: food that moves, a gap on either side (2026-12-10)
 
 **Question.** Every brain so far fails at the same thing: when the food it knows is gone, it doesn't search (6's film:
 it starves two metres from food it never saw; experiment 4: 0 of 11). It also fails on the held-out changes (9):
@@ -628,6 +628,56 @@ trained for, so for this brain they are no longer held out; the other four still
   far side of a barrier leads into the barrier. That needs the way (7) together with the frontier, which 7b tests.
 - Held-out: gap on the near side above 0 (trained now); the four untrained changes unchanged.
 - The seeds will differ by a couple of points, as in 5; only what both seeds agree on counts.
+
+**Result.** Best training test 13.95 (seed 1) and 13.89 (seed 2). Nominal / robust:
+
+| World | Start (5b seed 2) | Seed 1 | Seed 2 |
+|---|---|---|---|
+| Harder | 11.64 / 11.66 | 13.00 / 12.93 | 13.17 / 9.05 |
+| Changing | 14.09 / 13.02 | 12.14 / 13.01 | 14.37 / 12.43 |
+| Still | | 14.28 / 12.43 | 14.53 / 12.93 |
+
+| | 7b | Seed 1 | Seed 2 |
+|---|---|---|---|
+| 1: meals after the tags are taken (300–900 s) | 134 | 154 | 171 |
+| 1: starved on 1000001 | yes (5a, 6, 7a) | yes, at 536 s | no, 15 meals |
+| 2: crossings / touching, all arenas (s) | 0 / 58 | 0 / 59 | 0 / 62 |
+| 3: born behind the barrier: meals, lived, touching | 18.6, 900 s, 10.0 s | 17.9, 900 s, 3.6 s | 20.0, 900 s, 2.5 s |
+| 4: the only tag behind the barrier, found / saw it | 0 / 0 of 11 | 0 / 0 of 11 | 0 / 0 of 11 |
+
+Held-out test (9), the same arenas:
+
+| Change | 7b | Seed 1 | Seed 2 |
+|---|---|---|---|
+| none | 13.9 | 14.6 | 14.4 |
+| gap on the near side (now trained) | 6.4 | −1.7 (17 s touching) | 5.5 (10 s touching) |
+| food back at 300 s | 15.0 | 15.0 | 14.9 |
+| food moves at 300 s (now trained) | 12.3 (15 meals) | 12.1 (16 meals) | 13.1 (14 meals) |
+| food slow to grow | 13.9 | 14.6 | 14.4 |
+| arena 1.3 times larger | 15.0 | 13.8 | 13.8 |
+
+![10, seed 2, the barrier's gap on the near side](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp10-near-gap-seed2.gif)
+
+Seed 2, gap on the near side, arena 2000003 (memory2's film in 9 is the same arena: 75 s touching). It goes through
+the gap at the top between the two tags and back, 22 meals, 12 s touching.
+
+Against the prediction:
+
+- **Harder world +1.5–2.5:** about right, at the low end: +1.4 and +1.5 nominal. Robust, seed 2 is worse (9.05).
+- **Experiment 1, no starving on 1000001:** one seed of two.
+- **Experiment 4, 0–2 of 11:** right: 0, and it never even sees the tag.
+- **Held-out, near gap above 0:** one seed of two (seed 1 −1.7). The other four unchanged: right, except the larger
+  arena (−1.2, one arena where it runs out of battery in both seeds).
+- **Seeds differ:** yes, by up to 4 points on one score (robust harder); what both agree on is experiments 1 and 3
+  getting better and 4 not moving.
+
+**Lessons.**
+
+- Food that moves teaches it to go back to where it last found food more often and to eat more (experiment 1: 154–171
+  meals against 134), but not to look for food it has never seen. Moving food is found by walking along the familiar
+  route; a hidden one needs a search, and that still pays nothing until it succeeds (7's lesson). Hence 11.
+- Training on a change is not enough to cope with it: the near gap is now trained, and still only one seed of two is
+  above zero there.
 
 ### 10c. The same world, from 7b (frontier and the way)
 
