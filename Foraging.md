@@ -120,7 +120,11 @@ fitted to the hottest servo (rms 0.9 °C over 10 minutes walking, 5 lying, 3 sta
 
 In the sim it gives +22 °C in the first minute of walking and +44 °C after 10 (the robot: +21 and +39). The old
 forager in this world: 7.6 / 5.2, never overheats in 900 s (hottest 73–76 °C), never rests. Evolving it in the measured
-world: `runs/forage2d-measured-heat-life300-4foods-regrow30` (from the heat forager, robust 0.5, margin 0.06). Lying
+world: `runs/forage2d-measured-heat-life300-4foods-regrow30` (from the heat forager, robust 0.5, margin 0.06; 1500
+generations, best test 11.6). Its champion (`score ... --heat measured --foods 4 --regrow 30 --life 300`): 8.8 / 10.0,
+lives the whole 900 s in 100 % / 94 % of episodes, 18 / 15 meals. It has not learnt to rest either: it walks until the
+servos hit 85 °C and the forced stop (32 s overheated, hottest 84 °C), so the robust score grew from finding more food,
+not from cooling. Lying
 down to cool is the first behaviour the walking skeleton needs beyond walking and eating; the robot's scripts don't do
 it yet (`walk_brain` would lie down below REST and stand up again).
 
