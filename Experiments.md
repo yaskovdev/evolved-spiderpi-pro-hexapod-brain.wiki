@@ -307,6 +307,44 @@ Controls: 5a and 5b. Then experiments 1–4.
   it and the target, so evolution may barely weigh the new inputs. A wrong map (noise, the gap not yet seen) makes the
   way point badly, and then ignoring it is the better policy.
 
+## 8. A hand-written baseline (2026-12-10, running)
+
+**Question.** Does evolution do better than the obvious hand-written controller on the same memory, the same frontier
+and the same way, tuned with the same budget? If not, the world is too easy to need evolution, and must be made harder.
+
+**Setup.** `--agent hand`
+([1dfe79c](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/1dfe79c), `spider/fast_reflex.py`
+`hand`), rules in priority order:
+
+1. A tag in sight within reach, standing at its approach: stand still and eat.
+2. Too hot (and the battery not critical): stand still and cool.
+3. Hungry and a food not gone remembered: go the A* way to its approach, then turn to face it.
+4. Otherwise (or knowing of no food) a frontier left: go the way to the nearest; give it up when the map holds it cut
+   off (the blocks behind the arena's walls), when there, or when an echo is too near (a block in a corner).
+5. Hungry with nowhere to go: turn and look. Not hungry: rest at home, the start (free, away from the walls), and walk
+   back to it when the gait's drift has taken it off.
+
+Going a way: turn towards its first steps, walk when roughly facing them, push sideways away from the side the map
+holds as nearer, back off from a near echo. Twelve numbers: below what battery it is hungry, the turn's gain, the
+speed, how far off the way it still walks, how near is there, how near the tag it eats, how near an echo makes it back
+off, the sideways push, above what heat it rests, the turn while looking, whether it explores when not hungry, and the
+critical battery. They are tuned by the same CMA-ES, budget and fitness (hints included) as the networks:
+`planner2d evolve --agent hand --changing --model gaits/self-model1.npz --meal 0.5 --near 1.0 --population 64
+--episodes 8 --sigma 0.5 --generations 1500 --device cpu --run runs/planner2d-hand-written-baseline-changing-world`.
+
+Writing it took four rounds of watching it fail, each a lesson the network had learned without being told: the
+frontier includes blocks behind the walls the camera never sees (it kept pushing into the wall after them); a frontier
+block in a corner can't be reached; resting in place drifts into the wall (the gait drifts with no command); and
+eating from the side presses it against the wall. Untuned (all twelve at their defaults), in the changing world: test
+−71 (lived the whole time in all episodes but one, 7.8 meals, touching 86 s).
+
+**Prediction.** Tuning fixes most of the touching (that is thresholds) and it ends near 5a: about 10–12 nominal in the
+changing world, with less spread between nominal and robust (rules don't overfit the noise). It beats every network
+in experiment 4 (the frontier and the way take it round the barrier, so it finds the hidden tag in most runs) and
+experiment 2, and loses to them in touching and meals. If it reaches 5a's test, that answers the question the hard
+way: the changing world as it is doesn't need evolution, and the next world has to be harder (several rooms, moving
+food, things that move by themselves).
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
