@@ -1240,7 +1240,7 @@ robot can eat without touching. No brain has learnt to keep to it.
 591 s, experiment 4: 10 and 10 of 11. Seed 2's mean is saved as `runs/exp20-seed2-mean-gen413` (start of 21).
 
 
-## 21. A searcher learns care: back to the usual score (2026-12-10, running)
+## 21. A searcher learns care: back to the usual score (2026-12-10, running; interim: unlearnt)
 
 **Question.** Starting from a brain that searches (20's seed 2 mean, generation 413), does the usual score
 (collision 1, margin 0.06) teach it to eat in the band clear of the wall, or does it go back to waiting?
@@ -1258,6 +1258,26 @@ search under a score that punishes every try. A curriculum in the score, not the
 the test beats standing (8.1) for the first time with a searcher. If touching falls by searching less (experiment 4
 under 3 of 11), the band is too narrow for this walk, and next is touching only on a knock (moving into an obstacle),
 or a closer `EAT_RANGE`.
+
+**Interim, generation ~280 (2026-12-11 00:25): the failure case.** The CMA means of both seeds (score `--alone --life
+600 --gap 1`, experiment 4, where the touching is):
+
+| Mean | Test nominal / robust | Lived | Meals | Touching | Experiment 4 |
+|---|---|---|---|---|---|
+| seed 1, gen 297 | −6.2 / −37.9 | 335 s, never the whole time | 0.0 | 12 s (9 near the tag, 8 elsewhere) | 0 of 11 |
+| seed 2, gen 276 | 5.8 / 4.7 | 348 s, never the whole time | 0.0 | 0 s | 0 of 11 |
+| 20's mean it started from (gen 413) | | 94 % the whole time | | 591 s | 10 of 11 |
+| standing still | 8.1 | 486 s | 0 | 0 | |
+
+Touching went, and the eating went with it. Seed 2 walks about a little, then turns on the spot in the middle of the
+room until the battery is flat: no touching, no meals, and still worse than standing. In about 200 generations under
+the usual score, the search that 20 had found was unlearnt, not refined: the 16 cm band where eating is free of
+touching is too narrow for evolution to find by small steps from "eat against the wall".
+
+![21, seed 2 mean, generation ~270](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp21-gen270-mean-careful-gap-1.gif)
+
+Left running to 800 generations (done about 03:30) to see whether eating comes back. Next, per the prediction: change
+the rule, not the brain: touching only on a knock (moving into an obstacle), or a closer `EAT_RANGE`.
 
 ## What the literature says
 
