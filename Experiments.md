@@ -813,6 +813,17 @@ Its scores are with its own store, so not comparable with the others; experiment
 - Risk: with more store there is less hurry in every other episode, so evolution may again learn to wait, just
   longer; the episodes where waiting fails are as rare as before (an eighth, and the fifth with moving food).
 
+### 12b. Store and drive together
+
+**Why.** The store gives a search time to succeed; the curiosity hint (11b) pays for a search before it succeeds.
+Alone, 11b only wandered round the start, as with 300 s there was no time to go further. Together, is there both
+time and a slope? The same as 12 with `--explore 0.3`, two seeds on the Mac, run
+`runs/planner2d-reflex-curious-0.3-frontier-and-path-harder-world-900-s-store-from-memory3-seedS`.
+
+**Prediction.** More squares than 12 (25–40); experiment 4 at least as good as 12 (3–6 of 11). If 12 finds none and
+12b does, the drive is the missing piece; if both find none, the cause is elsewhere (the brain cannot represent a
+search, or the training has too few episodes where waiting fails).
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
