@@ -32,6 +32,12 @@ refits the model to what it did, and evolves on, in simulation or on the robot i
 that works best is fair: evolution, classical algorithms or learning. Where in doubt, compare them, as with the
 hand-written baseline in [Experiments](Experiments).
 
+A guiding principle, from the tortoises and from behaviour-based robotics (Brooks' subsumption architecture, 1986:
+"the world is its own best model"): rich behaviour comes from the senses, the world and simple connections, not from
+a central program. Our results agree. A reflex with memory beat a planner that imagines ([Planner](Planner)). The
+limit shows too: reacting alone cannot find a way round a barrier or food out of sight ([Experiments](Experiments) 2,
+4). So the aim is a reactive core plus as little of a picture of the world as works: a map, a path.
+
 ## What it wants
 
 To live on its own, the robot needs motivation. The fitness is how long it lives; the drives only help it, as in
