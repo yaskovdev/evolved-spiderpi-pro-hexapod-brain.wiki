@@ -194,6 +194,10 @@ with zero weights on the new inputs, so at first it moves exactly as memory1 (ch
 Both are repeated with `--seed 2 --device cuda --threads 3` on the PC (runs named as above with `-seed2`), so the
 difference between 5a and 5b can be told from the luck of one seed.
 
+At generations 1184 (5a) and 819 (5b) both were stopped and resumed from their saved state with the flat world
+compiled by numba ([225a84e](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/225a84e): the same
+fitness and tracks, 2–3 times faster). The seed-2 runs were resumed the same way at about generation 60.
+
 **Prediction.** Better than 5a in experiments 1 and 4, where the trouble was not searching. In experiment 4 it finds
 the tag behind the barrier in roughly a third to a half of the arenas. It will go round through the gap only when the
 frontier happens to lead there, because it still has no path. Experiments 2 and 3 about the same as 5a: the barrier
