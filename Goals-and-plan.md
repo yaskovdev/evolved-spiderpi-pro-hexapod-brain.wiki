@@ -1,9 +1,10 @@
 ## The goal
 
 An **artificial animal that lives in a room on its own**. If a magic wand were at hand, it would be an android you
-cannot tell from a person. Without one, an insect is a fair, small version of the hardest part of that: living on
-its own in the world, looking after itself and adapting. The hexapod cannot jump or eat, and has only a claw, but it
-can do the rest.
+cannot tell from a person. Without one, the target is **a rat**: an animal that lives on its own, maps its
+territory, finds detours, learns, and gets used to people and plays with them. That is the hardest part of the android
+on a small scale. An **insect** is the step on the way: looking after itself and coping, without the rat's map, its
+learning and its social side. The hexapod cannot jump or eat, and has only a claw, but it can do the rest.
 
 It should:
 
@@ -19,10 +20,9 @@ How we know we are there:
 - **Days on its own:** how long it lives with no one stepping in.
 - **The tests of change:** [Experiments](Experiments) 1–4 and the held-out ones.
 - **Does it look alive:** whether an observer reads its behaviour as an animal's. A Turing test for animals. The bar:
-  told "a real animal's brain was put into this robot", a friend still believes it after hours of watching. The
-  animal is a ladder: first an insect's brain, then a rat's. A rat maps its territory, takes detours, gets used to
-  people and plays with them, which are points 2–4 in full. Rat and mouse tracks are also the best-studied
-  (open-field tests, Tolman's mazes), so the blind test has plenty to compare with. A robot
+  told "a real rat's brain was put into this robot", a friend still believes it after hours of watching; on the way,
+  the same with an insect's brain. Rat and mouse tracks are also the best-studied (open-field tests, Tolman's mazes),
+  so the blind test has plenty to compare with. A robot
   vacuum passes for a minute, so every check below runs for hours. People see intent even in moving triangles
   (Heider and Simmel, 1944); what gives a vacuum away over time is behaviour with no state, no history and no
   structure. The checks:
