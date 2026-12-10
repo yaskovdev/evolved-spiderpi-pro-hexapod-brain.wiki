@@ -18,7 +18,25 @@ How we know we are there:
 
 - **Days on its own:** how long it lives with no one stepping in.
 - **The tests of change:** [Experiments](Experiments) 1–4 and the held-out ones.
-- **Does it look alive:** whether an observer reads its behaviour as an animal's. A Turing test for animals.
+- **Does it look alive:** whether an observer reads its behaviour as an animal's. A Turing test for animals. The bar:
+  told "a real spider's brain was put into this robot", a friend still believes it after hours of watching. A robot
+  vacuum passes for a minute, so every check below runs for hours. People see intent even in moving triangles
+  (Heider and Simmel, 1944); what gives a vacuum away over time is behaviour with no state, no history and no
+  structure. The checks:
+  - **Measured, in simulation and on the robot:**
+    1. *State shapes behaviour:* the share of time spent searching, resting and exploring changes with charge and
+       heat.
+    2. *History shapes behaviour:* the next action is predicted better from the past than from the current senses
+       alone.
+    3. *Structure over time:* unpredictable over seconds, but with regularities over hours: routes, a careful search
+       near found food, a rhythm of activity and rest. Neither clockwork nor noise.
+    4. *Individuality:* two robots with different histories behave consistently differently.
+    5. *Response to others:* what it does depends on what a person does.
+  - **Judged blind:**
+    - *Turing test on tracks:* observers see hour-long tracks drawn as a dot, of the robot and of real animals from
+      open tracking data (flies, ants, mice), and guess which is which. Chance means it passes.
+    - *Guess the state:* from video, observers say what it wants now (food, rest, exploring). The guesses are checked
+      against its real internal state. Better than chance means it has an inner life that can be read.
 
 The forerunner: Grey Walter's tortoises, Elmer and Elsie (1949). They explored a room and went back to their hutch on
 their own to recharge. This is their descendant, with legs, memory and evolved brains. The sonar makes it partly a
