@@ -1201,6 +1201,32 @@ limit), and next is giving it what the hand rules use.
 
 **Started** 21:00 on the PC, commit 406b48a, about 14 s a generation (done about 01:40).
 
+**Interim (22:10, generation about 200).** CMA means, scored in the world of one tag by a barrier, gap 1 m, life
+600 (nominal; test at the usual collision 1):
+
+| | Start | Hand rules | Seed 1 mean | Seed 2 mean |
+|---|---|---|---|---|
+| Lived the whole time (% of episodes) | 25 | 62 | 94 | 94 |
+| lived (s of 900) | 539 | 711 | 886 | 861 |
+| meals / touching (s) | 5.0 / 11 | 2.2 / 101 | 10.9 / 504 | 11.3 / 419 |
+| Experiment 4: found (of 11) | 0 | 2 | **10** | **8** |
+
+The first brains that search behind the barrier, and they beat the hand rules. Prediction met and passed, except
+touching: 400–500 s, not 40–100.
+
+![20's mean at generation 200](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp20-gen200-mean-free-touching-gap-1.gif)
+
+*20's mean (seed 1) at generation 200, the same arena as 18's control film (1000003). It walks round the open end
+of the barrier, finds the tag by the bottom wall, and from then on stays there and eats (6 meals, lives the whole
+900 s). In the frames it touches by the wall beside the tag and in a corner: a tag by a wall cannot be eaten without
+coming within the 6 cm margin of the wall.*
+
+**What this means.** The barrier's gap was likely not what stopped 14–19 (to check: where the touching is). The tag lies by a wall, and eating there counts
+as touching (within the 6 cm margin). At collision 1, staying by the food cost a minute of life a second; even at
+0.1 a meal by the wall was a loss. Evolution was right to avoid it. The score, not the brain, was the limit.
+Next (after 20 ends): touching without the margin and only when moving into an obstacle, so that a knock costs and
+leaning on a wall does not; then recheck the baselines and earlier brains under it.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
