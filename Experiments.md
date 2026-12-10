@@ -197,6 +197,11 @@ difference between 5a and 5b can be told from the luck of one seed.
 At generations 1184 (5a) and 819 (5b) both were stopped and resumed from their saved state with the flat world
 compiled by numba ([225a84e](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/225a84e): the same
 fitness and tracks, 2–3 times faster). The seed-2 runs were resumed the same way at about generation 60.
+Then 5b at generation 1043 and the seed-2 runs at about generation 120 (now with `--device cpu`) were resumed with the
+reflex itself compiled ([4c031fb](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/4c031fb)): in
+float64 rather than float32, so tracks part where a rounding difference tips a decision, but on 256 seeds 70–88 % of
+the episodes score exactly the same and the mean differs within the noise. 5b went from 6 to 1.2 s a generation, the
+seed-2 runs on the PC from 15 to 3 s.
 
 **Prediction.** Better than 5a in experiments 1 and 4, where the trouble was not searching. In experiment 4 it finds
 the tag behind the barrier in roughly a third to a half of the arenas. It will go round through the gap only when the
