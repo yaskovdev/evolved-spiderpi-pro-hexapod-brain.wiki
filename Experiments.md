@@ -136,6 +136,11 @@ blue to red as the battery empties).
 
 ![memory1 alone, its only food behind a barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1-alone.gif)
 
+The same with memory2 (experiment 5a's champion) on the disc, arena 1000001, as a top-down film: it drifts to the
+corner farthest from the gap and its battery runs out there at 222 s.
+
+![memory2 alone, its only food behind a barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp4-alone-behind-barrier-memory2.gif)
+
 The control: the only tag left, and no barrier.
 
 | | Found and lived on it | First saw it | Farthest it went from the start in its first 120 s |
@@ -338,6 +343,10 @@ block in a corner can't be reached; resting in place drifts into the wall (the g
 eating from the side presses it against the wall. Untuned (all twelve at their defaults), in the changing world: test
 −71 (lived the whole time in all episodes but one, 7.8 meals, touching 86 s).
 
+![The hand-written rules, untuned](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp8-hand-untuned.gif)
+
+Untuned, arena 1000001: it eats when hungry and goes back to rest at the start between meals; 8 meals in 900 s.
+
 **Prediction.** Tuning fixes most of the touching (that is thresholds) and it ends near 5a: about 10–12 nominal in the
 changing world, with less spread between nominal and robust (rules don't overfit the noise). It beats every network
 in experiment 4 (the frontier and the way take it round the barrier, so it finds the hidden tag in most runs) and
@@ -384,7 +393,7 @@ are added when their runs end.
 | none | 10.0 (46 meals, 900 s, 5 s touching) | 13.3 (37 meals, 900 s, 2 s touching) | 10.9 (43 meals, 900 s, 4 s touching) | -4.1 (8 meals, 900 s, 19 s touching) |
 | gap on the near side | -21.3 (26 meals, 900 s, 36 s touching) | -11.5 (21 meals, 878 s, 26 s touching) | -16.2 (24 meals, 900 s, 31 s touching) | -96.4 (7 meals, 900 s, 111 s touching) |
 | food back at 300 s | 15.0 (35 meals, 900 s, 0 s touching) | 13.5 (27 meals, 900 s, 2 s touching) | 14.7 (33 meals, 900 s, 0 s touching) | -4.3 (8 meals, 900 s, 19 s touching) |
-| food moves at 300 s | 5.7 (12 meals, 780 s, 7 s touching) | 8.6 (14 meals, 836 s, 5 s touching) | 12.1 (12 meals, 782 s, 1 s touching) | -15.4 (6 meals, 822 s, 29 s touching) |
+| food moves at 300 s | 8.0 (13 meals, 817 s, 6 s touching) | 9.3 (15 meals, 874 s, 5 s touching) | 13.6 (13 meals, 819 s, 0 s touching) | -14.6 (7 meals, 860 s, 29 s touching) |
 | food slow to grow | 13.3 (21 meals, 900 s, 2 s touching) | 13.3 (19 meals, 900 s, 2 s touching) | 13.3 (20 meals, 900 s, 2 s touching) | -4.9 (8 meals, 900 s, 20 s touching) |
 | arena 1.3 times larger | 15.0 (35 meals, 900 s, 0 s touching) | 13.8 (27 meals, 829 s, 0 s touching) | 15.0 (33 meals, 900 s, 0 s touching) | 3.4 (8 meals, 900 s, 12 s touching) |
 
@@ -394,8 +403,23 @@ Against the prediction so far:
   with no change. This is the clearest failure.
 - Food back at 300 s: no failure. The scores are as high as with no change. Whether the brains really go back to the
   tags that returned has not been checked tag by tag yet.
-- Food moves: the second real failure. Meals drop to 12–14 and some robots run out of battery (lived 780–836 s).
-  Food that comes back where it was is easy; food that turns up somewhere else is not.
+- Food moves: the second real failure. Meals drop to 13–15 and some robots run out of battery (lived 817–874 s).
+  Food that comes back where it was is easy; food that turns up somewhere else is not. (The first version of this
+  test could move the tag next to an obstacle, where it could not be reached. The film showed it; the tag now moves
+  only as far along its wall as the way to it stays clear, as `forage2d.world` keeps it for every tag. The table is
+  the corrected one.)
+
+Films (`python -m spider.film2d`, see its help for what the colours mean):
+
+![memory2 with the barrier's gap on the near side](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/heldout-near-gap-memory2.gif)
+
+memory2, gap on the near side (arena 2000003): it settles at the tag whose way the barrier's end crosses, and eats
+pressed against the posts: 75 s of touching.
+
+![memory2 when the food moves](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/heldout-food-moves-memory2.gif)
+
+memory2, food moves (arena 2000002): the tag moves near a corner. The robot finds it at once and sees it, but only
+from the side, and spends the rest of its battery turning in front of it: one meal in 335 s.
 - Slow food and a 1.3 times larger arena: no loss. The score's ceiling hides some differences here. The earlier
   check at 1.5 times was two arenas only, so a larger size is worth adding.
 - The untuned rules are far below every evolved brain; their tuned version (experiment 8) is still running.
