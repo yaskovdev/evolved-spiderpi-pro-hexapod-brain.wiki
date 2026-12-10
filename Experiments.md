@@ -150,7 +150,7 @@ The control: the only tag left, and no barrier.
 - This explains experiment 1's tags it never found, and experiment 3's never coming near the gap.
 - Food it can't see from where it is, it will never find.
 
-## 5. Evolving in a changing world (2026-12-10, running)
+## 5. Evolving in a changing world (2026-12-10)
 
 **Question.** If evolution sees the changes of experiments 1–4, does memory1 learn to cope with them?
 
@@ -208,6 +208,41 @@ the tag behind the barrier in roughly a third to a half of the arenas. It will g
 frontier happens to lead there, because it still has no path. Experiments 2 and 3 about the same as 5a: the barrier
 still blocks the straight line to the remembered food. Test a little above 5a, +0.5–1. Risk: wandering after the
 frontier costs battery and touches, and in the still world it may lose a little to memory1.
+
+**Result.** Test scores of the champions (`planner2d score <champion> --changing`, and without `--changing` for the
+still world):
+
+| Brain | Changing, nominal | Changing, robust | Still, nominal | Still, robust |
+|---|---|---|---|---|
+| memory1 (the start) | 8.9 | −0.4 | 12.6 | 1.3 |
+| 5a | **11.2** | **13.2** | 12.9 | **11.2** |
+| 5b (with the frontier) | 10.8 | −1.2 | **14.7** | 2.8 |
+
+Experiments 1–4 on both (`python -m spider.experiments N --brain <champion>`, ten arenas each):
+
+| | 5a | 5b |
+|---|---|---|
+| 1, four tags: meals after 300 s (sum), died | 234, 1 (1000007, never ate) | 281, 0 |
+| 1, two tags taken: meals after 300 s (sum), died | **123**, 2 | 92, 2 |
+| 2, barrier: crossings, touching (s, sum) | 2, **134** | 8, 422 |
+| 3, barrier from the start: meals at the far tag where it counts | 0 | 0 |
+| 4, only tag behind the barrier: found | 0 of 11 | 0 of 11 |
+| 4, only one tag, no barrier: found | 15 of 20 | **19 of 20** |
+
+**Lessons.**
+
+- The prediction for 5a held: 8.9 → 11.2, and robust −0.4 → 13.2, so evolution learned to cope with what it has, by
+  living off the tags still there (experiment 1: meals after the taking-away up from memory1's) and pushing at barriers
+  much less (experiment 2).
+- It paid for it in search: alone with one tag and no barrier it finds it 15 times of 20 (memory1 19). It got more
+  settled, not more curious.
+- The prediction for 5b was wrong: the frontier did not help where it was meant to (experiment 4: 0 of 11, like 5a). It
+  kept memory1's search (19 of 20) and is the best in the still world, but in the changing world it is no better than
+  5a nominally and fragile under noise (robust −1.2): it wanders after the frontier into the barrier (touching 3 times
+  5a's).
+- Neither ever goes round a barrier (experiments 3 and 4). A direction to a target, food or frontier, is not enough
+  when the straight line is blocked: that is the question of experiment 7.
+- One seed each so far; the seed-2 runs on the PC will tell how much of 5a vs 5b is luck.
 
 ## 6. Forgetting: giving up on empty food (2026-12-10, running)
 
