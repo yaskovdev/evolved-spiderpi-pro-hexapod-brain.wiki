@@ -191,6 +191,9 @@ frontier is the blocks of 4 × 4 cells (0.4 m) it has looked at less than half o
 ([5937c19](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/5937c19)). It starts from memory1
 with zero weights on the new inputs, so at first it moves exactly as memory1 (checked: identical tracks).
 
+Both are repeated with `--seed 2 --device cuda --threads 3` on the PC (runs named as above with `-seed2`), so the
+difference between 5a and 5b can be told from the luck of one seed.
+
 **Prediction.** Better than 5a in experiments 1 and 4, where the trouble was not searching. In experiment 4 it finds
 the tag behind the barrier in roughly a third to a half of the arenas. It will go round through the gap only when the
 frontier happens to lead there, because it still has no path. Experiments 2 and 3 about the same as 5a: the barrier
