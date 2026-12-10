@@ -70,7 +70,10 @@ With the servo as measured in the model ([Model](Model), commit a357298) the gai
 (omni4 0.13). Retrained from omni4 on 3 cm bumps for 1330 generations (`runs/real-servo-rough-omni-from-omni4`, Mac) it
 became omni5 (`gaits/omni5.npz`): 0.78 on flat ground, 0.78, 0.75 and 0.58 on 2, 3 and 5 cm bumps (omni4 there:
 0.13, 0.18, 0.17, 0.15), its feet sliding half as much (0.48 against 1.0). Retrained on flat ground instead (PC, at
-generation 900) it does as well on flat ground (0.79) but worse on bumps (0.31 on 5 cm). Not yet tried on the robot.
+generation 900) it does as well on flat ground (0.79) but worse on bumps (0.31 on 5 cm). Finished (2000 generations,
+`runs/real-servo-omni-from-omni4` and `-from-omni3`, PC): 0.80 and 0.77 on flat ground, 0.77/0.74, 0.68/0.65 and
+0.29/0.30 on 2, 3 and 5 cm bumps, sliding 0.46 and 0.50. Flat ground alone does not teach bumps, so omni5 stays. Not
+yet tried on the robot.
 
 Of the IMU, only the gyro's yaw rate matters, and only to the brains asked to turn: with it held at zero omni2 scores
 0.38 instead of 0.67 (0.30 instead of 0.52 on 3 cm bumps) and turn3 1.18 instead of 1.38, so they steer by how fast they
