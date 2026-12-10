@@ -1141,6 +1141,19 @@ pointless: the Mac runs 19 instead of step 2.
 
 **Started** 18:07 on the Mac, commit 406b48a, about 22 s a generation (done about 01:30).
 
+**Interim (20:55, generation about 460).** CMA means, scored in the world of one tag by a barrier, gap 1 m, life
+600 (nominal):
+
+| | Start | Gen 127 seed 1 | Gen 127 seed 2 | Gen 460 seed 1 | Gen 460 seed 2 |
+|---|---|---|---|---|---|
+| Lived the whole time (% of episodes) | 25 | 38 | 25 | 25 | 25 |
+| meals / touching (s) | 5.0 / 11 | 6.8 / 35 | 3.9 / 52 | 4.3 / 9.0 | 4.1 / 18 |
+| test at collision 0.1 / 1 (standing 8.1) | | | | 8.1 / 0.0 | 7.2 / −9.1 |
+| Experiment 4: found (of 11) | 0 | | | 0 | 0 |
+
+After an early wobble (more touching, seed 1 a little more searching) both seeds are back where they started:
+cheap touching alone does not teach the gap. The prediction (40–60 %, 2–5 of 11) is failing so far.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
