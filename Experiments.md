@@ -397,9 +397,12 @@ Against the prediction:
 
 **Lessons.**
 
-- Giving a brain the information is not enough: evolution uses an input only where the fitness pays for it. In the
-  training worlds the only food is never unseen behind a barrier, so searching is never paid for, and every brain has
-  learned to wait. Searching has to be part of the training world (experiment 10 has food that moves).
+- Giving a brain the information is not enough: evolution uses an input only where the fitness pays for it. The
+  changing world does have experiment 4's situation (an eighth of the episodes: the two tags and the barrier from the
+  start, no tag on the robot's side), but a search that fails pays nothing: dying at 180 s while looking scores the
+  same as dying at 180 s in place. Only a search that succeeds in about 200 s of battery is rewarded, and no small
+  step towards it is. So every brain has learned to wait. (First written as "the training never has this
+  situation"; that was wrong, corrected after reading `forage2d.changes` again.)
 - Put another way: every evolved brain so far forages well on food it knows about, and none of them explores.
 - An artifact found by the film of 7a: in experiment 2 the barrier can rise right where the robot stands, which counts
   as touching for every brain alike. It inflates touching in experiment 2, but not the comparison between brains.
