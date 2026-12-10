@@ -1135,7 +1135,7 @@ ladder nor plain time helps under this score.
 the wall. The robot heads away from it, wanders the open side once, stops in the middle and dies at 458 s. It never
 touches anything.*
 
-## 19. Touching cheaper: is the gap a risk not worth taking? (2026-12-10, running)
+## 19. Touching cheaper: is the gap a risk not worth taking? (2026-12-10, stopped: no)
 
 **Question.** If a second of touching costs 6 s of life rather than 60 (`--collision 0.1`), does evolution learn to
 go through the 1 m gap?
@@ -1171,6 +1171,12 @@ pointless: the Mac runs 19 instead of step 2.
 
 After an early wobble (more touching, seed 1 a little more searching) both seeds are back where they started:
 cheap touching alone does not teach the gap. The prediction (40–60 %, 2–5 of 11) is failing so far.
+
+**Stopped** at generation about 795 (22:55), once 20 had answered the question better. Means: lived the whole time
+in 31 and 25 % of episodes, touching 28 and 13 s, experiment 4: 1 and 0 of 11. A tenth of the price is still too
+much for eating by a wall (20).
+
+**Lessons.** Cheaper is not enough when the behaviour that pays (staying by food on a wall) touches for minutes.
 
 ## 20. Touching free: what the hand rules pay to get through (2026-12-10, running)
 
@@ -1221,11 +1227,37 @@ of the barrier, finds the tag by the bottom wall, and from then on stays there a
 900 s). In the frames it touches by the wall beside the tag and in a corner: a tag by a wall cannot be eaten without
 coming within the 6 cm margin of the wall.*
 
-**What this means.** The barrier's gap was likely not what stopped 14–19 (to check: where the touching is). The tag lies by a wall, and eating there counts
+**What this means.** The barrier's gap was not what stopped 14–19 (where the touching is, below). The tag lies by a wall, and eating there counts
 as touching (within the 6 cm margin). At collision 1, staying by the food cost a minute of life a second; even at
 0.1 a meal by the wall was a loss. Evolution was right to avoid it. The score, not the brain, was the limit.
-Next (after 20 ends): touching without the margin and only when moving into an obstacle, so that a knock costs and
-leaning on a wall does not; then recheck the baselines and earlier brains under it.
+
+**Where the touching is (22:50, generation 200 means, test episodes).** Within 1 m of a tag: 421 and 330 s per
+episode, elsewhere 66 and 74 s (the hand rules: 58 and 43; 14's mean: 11 and 3). Eating counts within 0.5 m of a tag
+(`EAT_RANGE`) and touching within 0.34 m of the wall (radius 0.28 + margin 0.06), so there is a 16 cm band where a
+robot can eat without touching. No brain has learnt to keep to it.
+
+**Generation about 410 (22:55).** Means: lived the whole time in 88 and 94 %, 9.1 and 12.2 meals, touching 551 and
+591 s, experiment 4: 10 and 10 of 11. Seed 2's mean is saved as `runs/exp20-seed2-mean-gen413` (start of 21).
+
+
+## 21. A searcher learns care: back to the usual score (2026-12-10, running)
+
+**Question.** Starting from a brain that searches (20's seed 2 mean, generation 413), does the usual score
+(collision 1, margin 0.06) teach it to eat in the band clear of the wall, or does it go back to waiting?
+
+**Why.** 20 shows the search pays once touching is free, and that the touching is mostly eating by a wall. Starting
+where searching already pays, evolution may only have to learn the band (16 cm): a smaller step than inventing a
+search under a score that punishes every try. A curriculum in the score, not the world.
+
+**Setup.** The Mac, two seeds, world of one tag by a barrier, gap 1, life 600, no hints, 800 generations:
+`python -m spider.planner2d evolve --agent reflex --alone --frontier --path --life 600 --gap 1 --collision 1
+--init runs/exp20-seed2-mean-gen413/champion.npz --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1
+--generations 800 --seed S --threads 5 --run runs/planner2d-reflex-careful-searcher-gap-1-alone-world-600-s-store-seedS`.
+
+**Prediction.** Touching falls fast (under 50 s by generation 200) and experiment 4 stays at 5 of 11 or more;
+the test beats standing (8.1) for the first time with a searcher. If touching falls by searching less (experiment 4
+under 3 of 11), the band is too narrow for this walk, and next is touching only on a knock (moving into an obstacle),
+or a closer `EAT_RANGE`.
 
 ## What the literature says
 
