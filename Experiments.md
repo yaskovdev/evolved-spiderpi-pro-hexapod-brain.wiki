@@ -929,6 +929,24 @@ meals more than 7b and live 135 s less than a robot that stands: +4.5 against �
 14b: less, 0–3 of 11. If 14 still walks less than 7b, the brain cannot express a search and the next step is the
 brain.
 
+**Interim result (generation about 415, 13:05).** The CMA means:
+
+| | 14, seed 1 | 14, seed 2 | 14b, seed 1 | 14b, seed 2 |
+|---|---|---|---|---|
+| Meals in the world of one tag by a barrier (13b: 1.8, 2.4; tuned rules 3.1) | 2.7 | 3.6 | | |
+| Lived there (s) | 471 | 516 | | |
+| Squares walked (its own world) | 6.4 | 7.4 | 16.3 | 15.6 |
+| Experiment 4: found / saw / reached its side (of 11) | **1** / 1 / 1 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+The first find behind the barrier by any evolved brain. Eating, not living, has gone up: seed 2 eats more than the
+tuned rules, with about a tenth of their touching (7.8 s against 61).
+
+![14's mean finds the food behind the barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp14-mean-first-find-behind-barrier.gif)
+
+*14's mean (seed 1, generation 415), experiment 4, arena 1000003: it waits at the start while the store lasts, and
+at about 16 % sets off, goes round the barrier's end, sees the tag at 295 s and eats twelve times; it lives to the
+end. Waiting first and searching when hungry is what an animal with a store does.*
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
