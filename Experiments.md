@@ -2315,6 +2315,21 @@ with its standard error and takes `--episodes` (default 1024, about a minute: 25
 - One unlucky draw can reverse a verdict (36); the earlier experiments' numbers in this log are the old test's and
   carry its error of about 10–40.
 
+## 45. The dock at once or by a ramp, on four seeds each (2026-12-11, running)
+
+**Question.** Is learning the dock at once really better than by a ramp of 600, as 44's recheck of 36 found for seed 1?
+
+**Why.** 36's verdict reversed on the precise test (at once −29.6 ± 2.5, the ramp −49.2 ± 2.7), but one seed each is an
+anecdote: the difference between seeds may be as large. If at once wins, a knob helps only when the jump is too big to
+cross, and how fast to turn it becomes a setting of its own (issue #20).
+
+**Setup.** As 36 (from 32's mean, `--pad 0.15 --rest 0.1 --charge 120`, budget 30, 1200 generations). At once seeds 1
+(36, pc1), 2 (pc2, since 20:25), 3 and 4; the ramp (`--dock-ramp 600`) seeds 1, 2 (36), 3 (pc2, since 20:25) and 4. The
+new runs on pc2, 8 threads each, from 22:00 (commit 4593ce8). Scored at 1200 by each run's mean on 1024 arenas, robust.
+
+**Expected.** At once better than the ramp by 10 or more in the mean over the four seeds, beyond twice the joint error
+of the two means (taken over seeds); at once touches less and docks more.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
