@@ -2124,7 +2124,7 @@ decisions. The knob is for later, when the brain decides faster (or walks faster
 every few seconds. No film: nothing to see.
 
 
-## 39. The best searcher, touching less (2026-12-11, running)
+## 39. The best searcher, touching less (2026-12-11, done: touching less, searching less)
 
 **Question.** 32 seed 2 searches perfectly (experiment 4 11 of 11) but loses its score to touching (56 s in the mixed
 test). Does a tighter touching budget keep the search and cut the touching?
@@ -2138,6 +2138,29 @@ trades off against the search when it is fixed; the budget sets the touching and
 
 **Expected.** At generation 1200, robust: touching in the mixed test under 30 s, experiment 4 at least 9 of 11, mixed
 −15 or better, roam above 6.
+
+**Actual.** Partly: the touching fell, but none of the four numbers reached its mark. The mean at 1200
+(`runs/exp39-mean-gen1200`) against its start (32 seed 2's mean), robust:
+
+| | Mixed | Touching (mixed), s | Roam | Barrier alone | Experiment 4 |
+|---|---|---|---|---|---|
+| Start (32 seed 2) | −40.9 | 56 | 6.7 | −90 | 11 of 11 |
+| 39 at 1200 | −25.7 | 40 | 5.8 | −61 | 8 of 11 |
+| Expected | −15 or better | under 30 | above 6 | | at least 9 |
+
+Touching by a tag 30 s, elsewhere 7 s (`spider.where_touch`). The price of touching reached only 0.041 (0.020 at 300),
+and the population's touching swung between 9 and 88 s around the budget of 15: as in 36, the price had not converged.
+Searching paid for it: 11 of 11 fell to 8.
+
+![39's mean in arena 1000003, behind the barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/blob/master/films/exp39-mean-alone-barrier.gif)
+
+*39's mean in arena 1000003: it wanders on its own side of the barrier, never round the open end, and starves at
+380 s, 0 meals.*
+
+**Lessons.**
+- A tighter budget trades searching for touching: with the price rising this slowly, the cheapest way to touch less was
+  to explore less. 42 asks whether a faster price changes the trade.
+- `spider.experiments` failed on runs that save `standoff` as null (fixed in c440bcf).
 
 ## 40. A faster price of touching at the dock (2026-12-11, running)
 
@@ -2171,6 +2194,21 @@ from the wall, just clear of touching) and `--price-step 1e-5`; seed 1, pc2, 8 t
 **Expected.** At 1200, the mean in the final dock's mixed test (`--dock-out 0.49`), robust: touching under 35 s, at
 least 10 dockings an episode, −30 or better (36's ramp: −50, 13 dockings, 60 s), and the touching by a tag no more
 than elsewhere (`spider.where_touch`).
+
+## 42. A faster price of touching, without the dock (2026-12-11, running)
+
+**Question.** Does a ten times faster price bring 39's touching down to its budget of 15 s, and at what cost to
+searching?
+
+**Why.** 39 and 36 both ended with the price far from converged. 40 asks this at the dock; this is the same in the
+barrier and roaming worlds, where searching is what the touching costs.
+
+**Setup.** From 39's mean (`runs/exp39-mean-gen1200`), as 39 (`--budget 15`) with `--collision 0.041 --price-step
+1e-5`, 600 generations, seed 1, Mac, 3 threads, from 21:45 (commit c440bcf). Run
+`runs/planner2d-reflex-hidden-16-mixed-from-exp39-price-step-1e-5-touching-budget-15-gap-1-world-600-s-store`.
+
+**Expected.** At 600, robust: touching in the mixed test under 25 s, mixed −20 or better, roam above 5, experiment 4
+at least 6 of 11 (searching falling further, as it did in 39).
 
 ## What the literature says
 
