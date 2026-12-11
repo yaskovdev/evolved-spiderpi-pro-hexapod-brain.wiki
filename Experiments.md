@@ -1728,7 +1728,7 @@ other episodes for comparison.
 (over 98 %). If 8 units also reach near zero, size is not what stops 28, and the next suspect is the search
 (evolution's sample size, the budget's noise).
 
-## 31. The new brains in MuJoCo (2026-12-11, planned)
+## 31. The new brains in MuJoCo (2026-12-11, done: the roamer holds, the barrier brains less)
 
 **Question.** Do 22's, 26's, 27's and 28's brains behave in MuJoCo as in the flat world?
 
@@ -1742,6 +1742,30 @@ mixed worlds (27, 28) need issue #19. A 3D film of 27's roamer for the user (3×
 
 **Prediction.** Meals and living within a fifth of the flat world's; touching higher in MuJoCo (the legs reach further
 than the disc); 27's roamer still follows the food from wall to wall.
+
+**As run.** Issue #19 done (commit `9aff180`). 13:50 on the Mac, seeds 1000001–1000008, walking gait `omni5`, each
+brain in its own world (22, 26: one tag by a barrier; 27: roaming food; 28: mixed), from a clean worktree at that
+commit. MuJoCo's touching is real contact; the flat world's counts margin 0.06, so the two are not the same measure.
+
+**Result.**
+
+| Brain | World | lived the whole time: flat / MuJoCo | meals: flat / MuJoCo | touching (s): flat / MuJoCo |
+|---|---|---|---|---|
+| 22's final (price 0.003) | barrier | 7 / 6 of 8 | 11.0 / 7.4 | 105 / 70 |
+| 26's final (budget, from the pupil) | barrier | 5 / 2 of 8 | 3.4 / 0.9 | 34 / 18 |
+| 27's final (roaming food) | roam | 8 / 8 of 8 | 9.8 / 6.2 | 4 / 3 |
+| 28's final (mixed) | mixed | 6 / 6 of 8 | 6.5 / 5.0 | 51 / 17 |
+
+**Lessons.**
+- The prediction held for 27 and 28 and failed for 26. 27's roamer lives through every episode in MuJoCo too and
+  follows the food, with about a third fewer meals (each meal takes longer when the legs, not a disc, have to line it
+  up). 28 keeps its living and most of its meals.
+- 26 falls apart in MuJoCo (2 of 8 live, under 1 meal), like 25's pupil it started from: its behaviour sits on a
+  knife's edge the flat world does not show. 22's searcher mostly holds (6 of 8).
+- Seed by seed the two worlds disagree a lot (22: seed 5 starves in MuJoCo, 20 meals flat; seed 1 the other way), so
+  8 seeds give the means, not much more.
+- A 3D film of 27's roamer for the user: `~/Movies/exp27-roaming-food-3d-3x.mp4` (not on GitHub).
+
 
 ## What the literature says
 
