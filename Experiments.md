@@ -1294,7 +1294,7 @@ there is under this score in this world. Neither seed beats it after 800 generat
 - Under collision 1 and margin 0.06 nothing we have evolved beats standing still in this world. Either the band
   (16 cm) is too narrow for this walk, or the price is too steep to climb; 22 separates the two.
 
-## 22. A gentle price on touching (2026-12-11, planned)
+## 22. A gentle price on touching (2026-12-11, running)
 
 **Question.** Is 21's failure the narrow band, or the steep price? With touching made cheap but not free, does a
 searcher learn to touch less while it keeps searching?
@@ -1305,12 +1305,14 @@ searchers touch about 590 s. At collision 1 that is −580: the quickest way up 
 saved: at collision c a searcher beats standing while c × touching < 1.9, so c < 0.003 at 590 s. A curriculum by the
 weight, not the world; no new code.
 
-**Setup.** The PC, after 20 ends. Start from 20's final CMA mean (seed 2, generation 1200), world of one tag by a
+**Setup.** Run on the Mac (started 2026-12-11 05:30), not the PC as first planned: 20 was paused for a user
+experiment, so it starts from 20's seed 2 mean at generation 413 (`runs/exp20-seed2-mean-gen413`, the start of 21)
+instead of the final mean. Planned at first: start from 20's final CMA mean (seed 2, generation 1200), world of one tag by a
 barrier, gap 1, life 600, margin 0.06, no hints, 1200 generations, one seed each of two prices:
 `spider.planner2d evolve --agent reflex --alone --frontier --path --life 600 --gap 1 --collision C --init
 runs/exp20-seed2-mean-gen1200/champion.npz --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1
 --generations 1200 --seed 1 --threads 3 --device cpu --run runs/planner2d-reflex-gentle-touching-C-gap-1-alone-world-600-s-store`,
-C = 0.001 and 0.003.
+C = 0.001 and 0.003. As run: `--init runs/exp20-seed2-mean-gen413/champion.npz --threads 5`, no `--device`.
 
 **Prediction.** At both prices touching falls below 200 s by generation 400 while experiment 4 stays at 7 of 11 or
 more and the whole time at 80 % or more; at 0.003 touching falls further. Scored under the usual collision 1, these
