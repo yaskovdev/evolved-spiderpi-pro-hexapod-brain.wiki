@@ -1481,6 +1481,12 @@ on the Mac (`--threads 3`, about 9 s a generation):
 **Prediction.** By generation 400: test above 0 at the usual price, touching under 60 s, 5 meals or more, experiment 4
 still 7 of 11 or more.
 
+**Interim (07:50, generation 760; not 400, the tick missed it).** Price 0.031 (holds the population at about 30 s).
+CMA mean, alone, gap 1, life 600, collision 1: test −33 (robust −36), lived 672 s (the whole time in 56 % of episodes),
+2.4 meals, touching 44 s; experiment 4: 7 of 11. Against the pupil it started from: touching 110 → 44 s, test −97 → −33,
+but meals 3.1 → 2.4 and lived 740 → 672 s. So far the budget buys care, and pays with eating; the prediction holds on
+touching and searching, fails on meals (5) and test (above 0).
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
