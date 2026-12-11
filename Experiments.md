@@ -1819,7 +1819,7 @@ commit. MuJoCo's touching is real contact; the flat world's counts margin 0.06, 
 - A 3D film of 27's roamer for the user: `~/Movies/exp27-roaming-food-3d-3x.mp4` (not on GitHub).
 
 
-## 32. A bigger reflex in the mixed world: 16 hidden units (2026-12-11, running)
+## 32. A bigger reflex in the mixed world: 16 hidden units (2026-12-11, done: both skills better, touching worse)
 
 **Question.** Does a reflex with 16 hidden units, started from 28's final, learn the mixed world better than 28's
 8 units did?
@@ -1843,7 +1843,30 @@ population 64, 8 episodes, sigma 0.1, 1200 generations, seed 1, Mac, 3 threads, 
 test 10 or more. If it ends at 28's level, size is not what limits evolution here (the search is), even though it
 limits copying.
 
-## 33. The mixed world, gradually (2026-12-11, running)
+**Result** (done 16:05). The CMA mean at generation 1200 (`runs/exp32-mean-gen1200`), robust tests, against 28's final
+(8 units, same start) and 28 seed 2:
+
+| | 32 (16 units) | 28 | 28 seed 2 |
+|---|---|---|---|
+| Mixed test | −28 | −11 | −17 |
+| Roam test | 12.9 | 10.3 | 9.7 |
+| Experiment 4 (found behind the barrier) | 9 of 11 | 5 of 11 | 7 of 11 |
+| Barrier alone | −78, touching 90 s | | |
+| Touching, mixed | 42 s | | 31 s |
+
+The best test along the way (the run's champion): mixed −9.7, roam 13.8, experiment 4 7 of 11.
+
+![32](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp32-hidden-16-mixed-gen1200-mean-barrier.gif)
+
+In the film it walks round the barrier, finds the food, then stays by it, eating 12 meals, and touches the wall by
+the tag for 113 s of 900.
+
+**Lessons.**
+- The prediction held for both skills (experiment 4 9 of 11, the best of all mixed runs; roam 12.9) and failed for the
+  mixed test (−28, not about 0). The bigger network learnt both skills better; the score lost it to touching.
+- So size was limiting, and touching by the food is now the main loss. 23 and 24 (no margin, a budget) on pc1 are
+  about exactly that; 34 tries 16 and 32 units with a population of 256.
+ The mixed world, gradually (2026-12-11, running)
 
 **Question.** If the roaming episodes come in gradually (none at first, half by generation 1000), does evolution from
 22's searcher keep the search and learn the roaming food with less loss than when they come in at once (29)?
