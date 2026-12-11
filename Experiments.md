@@ -2139,6 +2139,22 @@ trades off against the search when it is fixed; the budget sets the touching and
 **Expected.** At generation 1200, robust: touching in the mixed test under 30 s, experiment 4 at least 9 of 11, mixed
 −15 or better, roam above 6.
 
+## 40. A faster price of touching at the dock (2026-12-11, running)
+
+**Question.** Does the budget bring the docker's touching down to 30 s if its price rises ten times as fast?
+
+**Why.** In 36 the price had reached only 0.084 by generation 2400, and the touching stayed at about 60 s: the budget
+had not converged. If a faster price brings it down without losing the dockings, the dock is solved in this world.
+
+**Setup.** From 36 seed 2's mean at 2400 (`runs/exp36-ramp600-s2-mean-gen2400`), the final dock (`--pad 0.15 --rest
+0.1 --charge 120`, plate at 0.42 as before), `--budget 30 --collision 0.084 --price-step 1e-5` (ten times the default),
+otherwise as 36; seed 1, 600 generations, Mac, 3 threads, from 20:40 (commit fde626f). Run
+`runs/planner2d-reflex-hidden-16-mixed-dock-from-exp36-s2-gen2400-price-step-1e-5-touching-budget-30-gap-1-world-600-s-store`.
+
+**Expected.** At 600, the mean in the final dock's mixed test, robust: touching under 35 s, at least 10 dockings, −35
+or better (from −49.4, 15.9 and 58 s). Most of the touching left by the plate's near edge (`spider.where_touch`), since
+the plate reaches into the touching distance.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
@@ -2177,19 +2193,3 @@ Candidate changes, from smallest:
 If the classical baseline matches the evolved brains, the task is too easy to show what evolution adds. Then we make
 the world harder until evolution does better than hand-written rules, or we find that it never does. Either way is
 worth knowing.
-
-## 40. A faster price of touching at the dock (2026-12-11, running)
-
-**Question.** Does the budget bring the docker's touching down to 30 s if its price rises ten times as fast?
-
-**Why.** In 36 the price had reached only 0.084 by generation 2400, and the touching stayed at about 60 s: the budget
-had not converged. If a faster price brings it down without losing the dockings, the dock is solved in this world.
-
-**Setup.** From 36 seed 2's mean at 2400 (`runs/exp36-ramp600-s2-mean-gen2400`), the final dock (`--pad 0.15 --rest
-0.1 --charge 120`, plate at 0.42 as before), `--budget 30 --collision 0.084 --price-step 1e-5` (ten times the default),
-otherwise as 36; seed 1, 600 generations, Mac, 3 threads, from 20:40 (commit fde626f). Run
-`runs/planner2d-reflex-hidden-16-mixed-dock-from-exp36-s2-gen2400-price-step-1e-5-touching-budget-30-gap-1-world-600-s-store`.
-
-**Expected.** At 600, the mean in the final dock's mixed test, robust: touching under 35 s, at least 10 dockings, −35
-or better (from −49.4, 15.9 and 58 s). Most of the touching left by the plate's near edge (`spider.where_touch`), since
-the plate reaches into the touching distance.
