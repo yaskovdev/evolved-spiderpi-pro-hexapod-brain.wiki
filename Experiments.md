@@ -2046,6 +2046,10 @@ the dock is learnt either way, and what is left is the touching, which the budge
 touching under 30 s, and does at once catch up with the ramp given the time? Expected at 2400, robust: the ramp −25
 or better, touching under 30 s, at least 8 dockings; at once within 10 of the ramp.
 
+**Repeats (pc2, from 20:25, 8 threads each, 1200 generations).** At once with seed 2 and the ramp with seed 3, since
+one seed is an anecdote (see [Lessons](Lessons)). Expected at 1200, as seeds 1 and 2: the ramp's mean −50 ± 10 with
+about 13 dockings and 60 s of touching; at once at least 20 worse than the ramp.
+
 ## 37. Growing the brain: 16 units to 32 after a plateau (2026-12-11, running)
 
 **Question.** When a brain has stopped improving, does adding units that at first change nothing (zero weights in and
