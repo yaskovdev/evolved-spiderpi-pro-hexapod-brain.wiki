@@ -1625,6 +1625,20 @@ runs/exp27-mean-gen1200/champion.npz --model gaits/self-model1.npz --population 
 
 **Prediction.** By generation 600: mixed test above 0, roam test above 5, experiment 4 at 5 of 11 or more.
 
+**Interim (12:30, generation 889).** Price 0.019, the population's touching back at the budget (27 s; it was 94 s at
+generation 553). CMA mean, gap 1, life 600, collision 1:
+
+| | 27's final (start) | Generation 889 |
+|---|---|---|
+| mixed: test | −68 | −32 |
+| mixed: lived the whole time | 75 % | 94 % |
+| mixed: touching (s) | 81 | 47 |
+| roam: test | 12.5 | 7.0 |
+| experiment 4: found (of 11) | 2 | 7 |
+
+Searching behind the barrier came back (2 → 7 of 11), the roaming food it still follows (94 % live, 6 meals), but
+less cleanly (roam test 12.5 → 7). Both skills in one brain, so far each a little worse than alone.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
