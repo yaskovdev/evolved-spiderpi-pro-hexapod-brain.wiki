@@ -1570,6 +1570,32 @@ life 600, collision 1: test **8.8** (robust 7.3), lived the whole time in 100 % 
 touching 6 s, overheated 15 s (56 °C). The first forager above standing still (8.1) at the full price. But experiment 4
 (the barrier) fell from 7 to 2 of 11: the roaming world has no barrier, and what it learnt there was lost.
 
+## 28. Both worlds at once: searching behind a barrier and following food that roams (2026-12-11, planned)
+
+**Question.** Can one brain keep both skills, 26's search behind a barrier and 27's following of roaming food, if
+evolution sees both worlds?
+
+**Why.** 27's brain lives through the roaming world (test 8.8, above standing still), but forgot the barrier
+(experiment 4: 7 → 2 of 11). A rat has to do both. New option `--mixed` (commit `22a2c76`): half the episodes `--roam`,
+half `--alone` (seed by seed, `forage2d.roaming`).
+
+Scores in the mixed world (gap 1, life 600, collision 1):
+
+| Brain | test | lived the whole time | meals | touching (s) |
+|---|---|---|---|---|
+| 26's mean (barrier) | −3.9 | 62 % | 2.3 | 17 |
+| 27's mean at generation 907 (roaming) | −52 | 69 % | 6.8 | 64 |
+| Hand rules (untuned) | −47 | 94 % | 3.4 | 61 |
+| Standing still | 8.1 | | 0 | 0 |
+
+**Setup.** From 27's final mean, `--mixed --gap 1`, life 600, budget 30, 1200 generations, seed 1, on the Mac when 27
+ends:
+`spider.planner2d evolve --agent reflex --mixed --gap 1 --frontier --path --life 600 --budget 30 --init
+runs/exp27-mean-gen1200/champion.npz --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1
+--generations 1200 --seed 1 --threads 3 --device cpu --run runs/planner2d-reflex-mixed-roam-and-barrier-touching-budget-30-gap-1-world-600-s-store`.
+
+**Prediction.** By generation 600: mixed test above 0, roam test above 5, experiment 4 at 5 of 11 or more.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
