@@ -203,7 +203,8 @@ Any method that works best is fair: evolution, classical algorithms or learning.
 3. **A curriculum of changes, kept feasible** (inspired by [ATLAS](https://arxiv.org/abs/2511.12706)): known feeder →
    feeder gone → route blocked → a barrier with another opening, changes during the episode, easy cases kept.
    Extends experiment 5.
-   *In progress as the world's knobs (#20): 33 (roaming food by a ramp), 35 (food out in the room), 36 (a charging
+   Knobs turn smoothly and exist for the world, the brain (#21) and the senses (a new sense from noise to signal;
+   its use measured by turning it off). *In progress as the world's knobs (#20): 33 (roaming food by a ramp), 35 (food out in the room), 36 (a charging
    dock).*
 4. **Homeostatic drive as the score** ([Yoshida et al. 2025](https://arxiv.org/abs/2507.04998)): reward the fall in
    need (battery below safe, heat above safe), not meals. We have both needs already; test whether it removes the hand
