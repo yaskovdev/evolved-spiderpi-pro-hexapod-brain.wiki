@@ -1560,6 +1560,8 @@ next to 22:
 runs/exp26-mean-gen1200/champion.npz --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1
 --generations 1200 --seed 1 --threads 3 --device cpu --run runs/planner2d-reflex-roaming-food-touching-budget-30-world-600-s-store`.
 
+**As run.** Started 09:25 on the Mac, about 4 s a generation (done about 10:50). The training score is capped at 15 (lived the whole time): the population's mean starts at 13.7, so most of the pressure is on the rest that starve, and on touching through the price.
+
 **Prediction.** By generation 600, lived the whole time in 90 % of episodes or more, 4 meals or more, touching under
 40 s, test above standing still (8.1). Experiment 4 (the barrier) stays at 7 of 11 or better.
 
