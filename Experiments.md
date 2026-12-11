@@ -1708,6 +1708,41 @@ On the Mac from 13:20, next to 28's seed 2.
 
 **Prediction.** At generation 1200: mixed test above 28's (−11), experiment 4 at 7 of 11 or more, roam test 8 or more.
 
+## 30. Is 8 hidden units enough? An overfitting test (2026-12-11, planned)
+
+**Question.** Can the reflex network with 8 hidden units copy the hand rules exactly on a few fixed episodes, and do
+16 or 32 units do it where 8 cannot?
+
+**Why.** In 28 one brain learnt both the barrier and the roaming food, but each skill weaker than in a brain that learnt
+only it, as if the two compete for room. In 25 the distillation loss grew from 0.27 to 0.58 and the pupil could not
+copy the rules' sharp switches. The usual check (the user's suggestion): try to overfit. A network that cannot even
+memorise a small training set cannot express the function; if a larger one can, size is the limit.
+
+**Setup.** Needs issue #18 (hidden size as a setting). Behavioural cloning only (`spider.distil`, one round, the rules
+drive), teacher the untuned hand rules (they live through both worlds: 94 % in the mixed one), 16 fixed episodes of the
+mixed world (needs `--mixed` in `distil`), 2000 epochs, no early stop; hidden 8, 16, 32. Measure the training loss
+and the share of decisions where the pupil's command is within 0.1 of the rules', on the same 16 episodes, and on 64
+other episodes for comparison.
+
+**Prediction.** 8 units stay well above zero loss on the 16 episodes (agreement under 90 %), 32 units go near zero
+(over 98 %). If 8 units also reach near zero, size is not what stops 28, and the next suspect is the search
+(evolution's sample size, the budget's noise).
+
+## 31. The new brains in MuJoCo (2026-12-11, planned)
+
+**Question.** Do 22's, 26's, 27's and 28's brains behave in MuJoCo as in the flat world?
+
+**Why.** In 25 the flat world and MuJoCo disagreed: the pupil left the food in one and stayed in the other. Every
+result since is flat world only. Before building on the roaming-food results, check them one level closer to the
+robot.
+
+**Setup.** `spider.forage` with each brain on 8 seeds of its world, the same seeds in the flat world; compare lived,
+meals, touching and the route (does it go to the same walls?). The barrier world (22, 26) works now; the roaming and
+mixed worlds (27, 28) need issue #19. A 3D film of 27's roamer for the user (3×, arena's bottom edge in frame).
+
+**Prediction.** Meals and living within a fifth of the flat world's; touching higher in MuJoCo (the legs reach further
+than the disc); 27's roamer still follows the food from wall to wall.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
