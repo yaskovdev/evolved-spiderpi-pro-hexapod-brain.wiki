@@ -1910,7 +1910,7 @@ roam 6.7, experiment 4 **11 of 11** (the first brain to find the food behind the
 alone −90 (touching 104 s). So the size, not the seed: both 16-unit seeds search better than both 8-unit ones (9 and
 11 of 11 against 5 and 7), and both lose their score to touching. No film yet.
 
-## 33. The mixed world, gradually (2026-12-11, running)
+## 33. The mixed world, gradually (2026-12-11, done: the ramp no better, searching worse)
 
 **Question.** If the roaming episodes come in gradually (none at first, half by generation 1000), does evolution from
 22's searcher keep the search and learn the roaming food with less loss than when they come in at once (29)?
@@ -1941,6 +1941,31 @@ ramp of 1000.
 experiment 4 at 6 of 11 (expected 8 or more), roam 6.8 (expected 10 or more). The CMA mean at generation 1200
 (`runs/exp33-ramp300-mean-gen1200`), robust tests: mixed −37.6 (lived 862 s, 11.4 meals, touching 52 s), roam 6.8,
 barrier alone −120 (touching 133 s). The run's champion: mixed −16.2. Against the controls once they finish.
+
+**Actual (all done; scored on 1024 arenas, robust, see 44).** Not met: the ramp did no better than the change at once,
+and searched worse. The CMA means at 1200 (`runs/exp33-{ramp1000-s1,ramp1000-s2,ramp1000-s3,control-s2,control-s3}-mean-gen1200`;
+the control's seed 1 is 29's mean):
+
+| Brain | Mixed | Roam | Alone | Experiment 4 |
+|---|---|---|---|---|
+| Start (22's mean) | −51.9 ± 3.1 | −4.7 ± 1.0 | −109.9 ± 4.1 | 9 of 11 |
+| At once, seeds 1, 2, 3 | −20.4, −10.5, −20.2 | 7.8, 8.7, 7.0 | −58.6, −39.8, −55.9 | 8, 7, 5 |
+| At once, mean of seeds | −17.1 ± 3.2 | 7.9 ± 0.5 | −51.4 ± 5.9 | 6.7 |
+| Ramp 1000, seeds 1, 2, 3 | −16.4, −15.6, −22.2 | 7.5, 9.4, 5.7 | −46.7, −48.6, −55.4 | 4, 3, 4 |
+| Ramp 1000, mean of seeds | −18.1 ± 2.1 | 7.5 ± 1.1 | −50.2 ± 2.6 | 3.7 |
+| Ramp 300 | −20.8 ± 2.3 | 8.4 ± 0.4 | −57.3 ± 3.2 | 6 |
+| Expected (ramp 1000) | controls +15 | 10 or more | | 8 or more |
+
+The mean-of-seeds errors are over the seeds. Mixed, roam and alone: no difference between the ramp and at once. Experiment
+4 (one fixed set of 11 arenas behind a barrier): the ramp's every seed below every control's, 3.7 against 6.7. No
+dip to avoid either: the start scored −52 in the mixed world, so the change at once was large, yet the population
+followed it.
+
+**Lessons.**
+- The seeds differ more than the precise test's error: at once's mixed from −20 to −10 between seeds, with an error of
+  2 each. A comparison needs several seeds and the error over them, not one run's.
+- A ramp spends its first generations in worlds that later go away; here (as in 36's recheck) it bought nothing, and
+  cost searching. The change at once was large in score but not one the population could not follow.
 
 ## 34. A bigger network and a bigger population (2026-12-11, running)
 
