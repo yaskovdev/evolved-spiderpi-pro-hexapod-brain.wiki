@@ -1984,7 +1984,7 @@ population grows with the log of the dimensions, and our runs are noisy). The ne
 **Expected.** At generation 1200, 32 units and 256 above 8 units and 256 by 10 or more in the mixed test, and both
 above 29's final (−59).
 
-## 35. Food out in the room (2026-12-11, running)
+## 35. Food out in the room (2026-12-11, seed 1 done: no gain from evolution)
 
 **Question.** If the food stands out in the room, 0.6 m from the walls, instead of on them, does touching stop being a
 problem, and does it pay to move the food out gradually?
@@ -2010,6 +2010,26 @@ out-0.6-ramp-600-from-exp32-touching-budget-30-gap-1-world-600-s-store-seed{1,2}
 (food out) 8 of 11 or more, roam 12 or more. At once: lower than the ramp by 10 or more at generation 300, within 5 of
 it at 1200. If the ramp's final is not above 32's −28, moving the food is not the fix and touching comes from elsewhere
 (the barrier, the margin).
+
+**Actual (seed 1 of each, done 22:45; the ramp's seed 2 still runs).** Not met: evolution added nothing in 1200
+generations. On 1024 arenas, robust, all with the food 0.6 m out (CMA means `runs/exp35-{at-once-s1,ramp-s1}-mean-gen1200`):
+
+| Brain | Mixed | Touching (mixed) | Roam | Alone | Touching (alone) |
+|---|---|---|---|---|---|
+| Start: 32's mean, food out | −11.2 ± 1.3 | 23 s | 13.8 ± 0.2 | −37.7 ± 1.8 | 47 s |
+| At once, seed 1 | −11.4 ± 1.8 | 24 s | 11.5 ± 0.4 | −37.5 ± 2.3 | 47 s |
+| Ramp 600, seed 1 | −11.0 ± 1.6 | 24 s | 13.2 ± 0.3 | −35.7 ± 2.1 | 46 s |
+| Expected (ramp) | +5 or more | under 15 s | 12 or more | | |
+
+Moving the food out helps 32's brain by itself (−11.2 against −16.4 on the walls, see 44), but the touching stays at 23
+s, and evolution does not lower it. Where (`spider.where_touch`, the ramp's mean): 29 s within 1 m of a tag, 2 s
+elsewhere; it spends 655 of its 738 s by a tag. So the touching is by the food still, even 0.6 m out from the wall:
+the brain hugs the tag's surroundings. Experiment 4 in the food-out world: the at once mean finds 2 of 9 (32 on the
+walls: 9 of 11; not the same arenas).
+
+**Lessons.**
+- The touching left with the food out is not the wall by the tag; what it is needs a look (a film of the touching),
+  before more runs on it.
 
 ## 36. The food a charging dock (2026-12-11, running)
 
