@@ -1790,6 +1790,30 @@ commit. MuJoCo's touching is real contact; the flat world's counts margin 0.06, 
 - A 3D film of 27's roamer for the user: `~/Movies/exp27-roaming-food-3d-3x.mp4` (not on GitHub).
 
 
+## 32. A bigger reflex in the mixed world: 16 hidden units (2026-12-11, running)
+
+**Question.** Does a reflex with 16 hidden units, started from 28's final, learn the mixed world better than 28's
+8 units did?
+
+**Why.** In 30 the 8-unit network could not even memorise the hand rules on 16 episodes, and the error fell with every
+doubling of size (0.24, 0.21, 0.16), while a big network without memory reached 0.06. In 28 one brain learnt both the
+barrier and the roaming food, but each skill weaker than a brain that learnt only it. Both point to too little room.
+
+**Why 16 and not 32 or more.** The parameters grow with the square of the units: 8 units have 283, 16 have 691, 32
+have 1891, 64 have 5827. Evolution (64 brains a generation) has to search all of them, and its progress per
+generation slows roughly with their number, so 32 units could need several times more generations than we can give.
+The step also costs more. 16 is the smallest doubling that 30 shows to help (and on held-out episodes 32 was no
+better than 16). If 16 helps, 32 is the next step.
+
+**Setup.** As 28, but `--hidden 16`, started from 28's mean at generation 1200 (`runs/exp28-mean-gen1200`), the 8 new
+units with zero weights in and out, so generation 0 behaves exactly like 28's final. Mixed world, gap 1, budget 30,
+population 64, 8 episodes, sigma 0.1, 1200 generations, seed 1, Mac, 3 threads, about 7 s a generation. Run
+`runs/planner2d-reflex-hidden-16-mixed-from-exp28-touching-budget-30-gap-1-world-600-s-store`.
+
+**Prediction.** Mixed test above 28's −11 (say about 0), with both skills kept: experiment 4 at 6 of 11 or more, roam
+test 10 or more. If it ends at 28's level, size is not what limits evolution here (the search is), even though it
+limits copying.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
