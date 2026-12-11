@@ -14,6 +14,7 @@ built and matched to the real robot, every experiment with its numbers, and the 
 - [GPU](GPU): evolving on an NVIDIA GPU with MuJoCo MJX.
 - [Computing on PCs](Computing-on-PCs): setting up a Windows PC with WSL for long runs, and running them there.
 - [Reproducing results](Reproducing-results): how every brain in `gaits/` was grown: the run, the commit, the command.
+- [Lessons](Lessons): what the project has learnt about evolution, the model and the robot, and method; read before planning.
 - [Goals and plan](Goals-and-plan): the goal (an artificial animal living in a room on its own), what it should learn to want, and the steps there.
 - [Power supply](Power-supply): powering the robot from a bench supply for long experiments.
 
