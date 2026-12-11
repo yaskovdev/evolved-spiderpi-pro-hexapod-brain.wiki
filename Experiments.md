@@ -2099,6 +2099,9 @@ standard error: at once (seed 1) −29.6 ± 2.5, 23.0 dockings, touching 40 s; t
 16 arenas (its error there 38). Seed 2's "no better at 2400 than at 1200" holds. Whether the ramp helps at all waits
 for the repeats; one seed each is still an anecdote.
 
+**Seed 1's ramp at 2400 (pc1, done 22:30).** On 1024 arenas, robust: −36.2 ± 2.6 (from −49.2 ± 2.7 at 1200), 21.6
+dockings, touching 45 s: a real gain, and close to where at once was at 1200 (−29.6). The ramp seems to get there, later.
+
 ## 37. Growing the brain: 16 units to 32 after a plateau (2026-12-11, running)
 
 **Question.** When a brain has stopped improving, does adding units that at first change nothing (zero weights in and
@@ -2354,6 +2357,23 @@ new runs on pc2, 8 threads each, from 22:00 (commit 4593ce8). Scored at 1200 by 
 
 **Expected.** At once better than the ramp by 10 or more in the mean over the four seeds, beyond twice the joint error
 of the two means (taken over seeds); at once touches less and docks more.
+
+## 46. The dock at once, the plate clear of the wall (2026-12-11, running)
+
+**Question.** With the plate clear of the touching distance (`--dock-out 0.49`), does learning the dock at once bring
+the touching under the budget without losing the docking?
+
+**Why.** At once was the better way to the dock (44's recheck of 36; 45 checks it on more seeds), and 36 found most of
+the touching on the plate's near edge, which reaches into the touching distance by the wall. 41 tries the plate clear
+with a ramp and a faster price; this is the plainer case: at once, the default price step.
+
+**Setup.** As 36's at once (from 32's mean, `--pad 0.15 --rest 0.1 --charge 120`, budget 30), plus `--dock-out 0.49`;
+seed 1, 1200 generations, pc1, 4 threads, from 22:40 (commit 4593ce8).
+Run `runs/planner2d-reflex-hidden-16-mixed-dock-out-0.49-pad-0.15-rest-0.1-charge-120-at-once-from-exp32-touching-budget-30-gap-1-world-600-s-store-seed1`.
+
+**Expected.** At 1200, the mean on 1024 arenas, robust, in its own world: touching under 30 s (36's at once seed 1: 40
+s), at least 20 dockings (23), score −20 or better (−29.6); most of the touching left away from the tags
+(`spider.where_touch`).
 
 ## What the literature says
 
