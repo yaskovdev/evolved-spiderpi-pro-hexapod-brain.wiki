@@ -1347,6 +1347,26 @@ more and the whole time at 80 % or more; at 0.003 touching falls further. Scored
 brains still lose to standing still, so if it works the next step is raising the price in stages (0.01, 0.03, …).
 If touching does not fall at either price, the band is the problem, and next is touching only on a knock.
 
+**Interim (08:40, generation 490).** CMA means, alone, gap 1, life 600 (robust in brackets):
+
+| Price | 0.001 | 0.003 |
+|---|---|---|
+| lived the whole time (% of episodes) | 75 | 88 |
+| meals | 9.8 | 9.5 |
+| touching (s) | 253 (333) | 246 (281) |
+| test at its own price | 12.0 | 13.6 |
+| test at collision 1 | −240 | −232 |
+| experiment 4: found (of 11) | 8 | 9 |
+| touching near the tag / elsewhere (s) | 203 / 37 | 208 / 42 |
+
+![22, price 0.003, generation 490 mean](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp22-gentle-touching-0.003-gen490-mean-gap-1.gif)
+
+*Price 0.003, mean at generation 490 (1000003): round the barrier, 10 meals, touching 232 s, mostly while it eats by
+the tag.*
+
+Touching more than halved (593 → 250 s) and searching stayed (8–9 of 11), but it is above the predicted 200 s and the
+price 0.001 already costs living (75 %). Most of what is left is by the tag, where it eats: the wall there is in the way.
+
 ## 23. Stop pushing: no margin, gentle price (2026-12-11, running)
 
 **Question.** If standing next to a wall is free and only pushing into it costs, does the searcher learn to stop at
