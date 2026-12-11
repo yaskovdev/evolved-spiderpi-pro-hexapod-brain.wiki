@@ -66,3 +66,9 @@ goes here once it has held beyond one experiment or would have saved time had it
     60–130) and reversed 36's verdict: at once looked 33 worse than the ramp and is 20 better on 1024 arenas (44).
     Score on 1024 arenas with the standard error, and count a difference only beyond twice the joint error. The same
     run on another device (mps) diverges too, since the episodes are chaotic: compare on the CPU.
+    The seeds differ more still (33: one setting from −20 to −10 between seeds, each ±2): compare the mean over
+    several seeds, with the error over the seeds.
+21. **A gradual world is not better by default.** A ramp spends half the run in worlds that then go away. In 33 (the
+    mixed world) and 36 (the dock, seed 1) the change at once did as well or better, and in 33 the ramp searched worse,
+    though the start lost 35 points at the change. A knob is for a jump the population cannot follow; turning it
+    should follow the population (issue #20), not a fixed schedule. 45 checks the dock on four seeds.
