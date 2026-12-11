@@ -2420,7 +2420,11 @@ Run `runs/planner2d-reflex-hidden-16-mixed-dock-out-0.49-pad-0.15-rest-0.1-charg
 s), at least 20 dockings (23), score −20 or better (−29.6); most of the touching left away from the tags
 (`spider.where_touch`).
 
-## 47. Meta: a controller for the price of touching (2026-12-11, running)
+**Seed 4 (Mac, done 00:10; seeds 1–3 on the PCs, paused at 23:45).** The mean (`runs/exp46-s4-mean-gen1200`) on 1024
+arenas, robust: −23.4 ± 2.8, 14.9 dockings, touching 32 s; `where_touch` (16 arenas) 56 s by a tag, 11 s elsewhere.
+Near the expected touching and score, short of the dockings; the price only reached 0.011.
+
+## 47. Meta: a controller for the price of touching (2026-12-11, seed 1 done: worse than the step)
 
 **Question.** Does a controller on the smoothed touching (issue #23) bring the touching to the budget and hold it
 there, without the price winding up, better than the fixed price step?
@@ -2443,6 +2447,29 @@ threads each, from 23:15: the controller (`runs/exp47-price-control-dock-out-0.4
 peak at most 1.5 times its final value; at 600, at least 30 dockings (80 % of the start's) and touching under 40 s on
 1024 arenas. The step: touching under 15 s for over 100 generations (wound up), the price's peak more than twice its
 final value, fewer dockings than the controller.
+
+**Actual (seed 1, done 00:15; seed 2 on pc2, paused).** Not met: the controller did worse than the step.
+
+| | Price peak (generation) | Final price | Touching by 100 generations (s) | Mean at 600: score, dockings, touching |
+|---|---|---|---|---|
+| Controller | 0.190 (17) | 0.005 | 25, 15, 12, 19, 20, 35 | −22.9 ± 2.4, 7.3, 31 s |
+| Step 1e-5 | 0.089 (150) | 0.031 | 32, 28, 18, 16, 15, 18 | −1.1 ± 1.4, 4.8, 9 s |
+
+Start: −54.0 ± 3.8, 37.1 dockings, 64 s. The controller's proportional part acted on the first generation's touching
+(96 s, the error clipped at +1) and lifted the price by 65 % at once; then the integral wound up to a peak of 0.19 in
+17 generations, the touching fell under the budget, and the price decayed to 0.005, by when the touching was rising
+again: a slow oscillation, not a hold. The smoothed touching was under 15 s for 171 generations (the step: 115) and
+within 24–36 s for 128 (the same). Both lost most of the docking even with the plate clear of the wall: 37 dockings to
+5–7.
+
+**Lessons.**
+- A controller's gains need the population's lag: CMA-ES answers a price in tens of generations, so a 2 % a
+  generation integral with a 50 % proportional kick is too fast. The fixed step stays; a slower controller (gains a
+  tenth of these, the proportional part on the smoothed touching only after it has settled) would be the next try,
+  not now.
+- 36 seed 2's brain docks by walking up to the tag (36), so with any real price on touching it gives up docking: the
+  plate's place does not save its docking. A brain that has to dock should learn it with the plate clear from the
+  start (46).
 
 ## What the literature says
 
