@@ -1688,7 +1688,9 @@ barrier's end, then stays by the tag (11 meals, touching 81 s, mostly while eati
   (−11): the barrier episodes still cost touching by the tag.
 - One brain of 8 hidden units now does both: follows roaming food and gets round a barrier. Each skill is weaker than
   in the brain that learnt only it (roam 12.5 → 10.3, experiment 4 7 → 5).
-- Repeating with seed 2 (`...-seed2`, started 12:45) to see whether this is the run or the method.
+- Seed 2 (`...-seed2`, done 15:35), the mean at generation 1200 (`runs/exp28s2-mean-gen1200`): mixed test −17
+  (seed 1: −11), roam 9.7 (10.3), experiment 4 7 of 11 (5), touching 31 s in the mixed world. So it is the method,
+  not the run: the two seeds agree within the noise, and the search is kept a little better by seed 2.
 
 
 ## 29. Both worlds, from the best searcher: does the start matter? (2026-12-11, done: yes, the searcher stays a searcher, and still touches)
