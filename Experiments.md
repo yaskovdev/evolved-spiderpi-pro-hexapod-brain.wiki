@@ -1862,8 +1862,13 @@ On the new PC (pc2), 8 threads each (first 3; raised at 15:25 since half the CPU
 15:22. Runs `runs/planner2d-reflex-mixed-ramp-1000-from-gentle-touching-searcher-touching-budget-30-gap-1-world-600-s-store-seed{1,2,3}`
 and the controls `runs/planner2d-reflex-mixed-from-gentle-touching-searcher-touching-budget-30-gap-1-world-600-s-store-seed{2,3}`.
 
+A faster ramp on the Mac (started 15:40, 5 threads): `--ramp 300`, seed 1,
+`runs/planner2d-reflex-mixed-ramp-300-from-gentle-touching-searcher-touching-budget-30-gap-1-world-600-s-store-seed1`:
+does the speed of the change matter, or only that it is not sudden?
+
 **Prediction.** With the ramp, the mean over seeds at generation 1200: experiment 4 at 8 of 11 or more, roam test 10
-or more, mixed test above the controls' mean by 15 or more. The training curve has no dip when the roaming comes in.
+or more, mixed test above the controls' mean by 15 or more. The training curve has no dip when the roaming comes in. The ramp of 300 lands between the controls and the
+ramp of 1000.
 
 ## 34. A bigger network and a bigger population (2026-12-11, running)
 
