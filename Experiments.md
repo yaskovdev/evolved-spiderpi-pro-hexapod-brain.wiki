@@ -2046,6 +2046,22 @@ the dock is learnt either way, and what is left is the touching, which the budge
 touching under 30 s, and does at once catch up with the ramp given the time? Expected at 2400, robust: the ramp −25
 or better, touching under 30 s, at least 8 dockings; at once within 10 of the ramp.
 
+**Actual (seed 2 at generation 2400).** Not met. The mean (`runs/exp36-ramp600-s2-mean-gen2400`) in the final dock's
+mixed test: −49.4 robust (−61.4 nominal), 15.9 dockings, touching 58 s; at 1200 it was −51.5, 12.1 and 60 s. The
+champion −34.9, 29.4 dockings, touching 45 s. The price of touching rose steadily (0.044 at 1200, 0.084 at 2400, still
+far below the test's 1), while the population's touching swung between 13 and 120 s around a level above the budget
+of 30. Where it touches (`python -m spider.where_touch`, new): by a tag 61 s and elsewhere 13 s an episode (at 1200:
+30 and 33): the search learned not to touch, and the dock is where the touching is now. 49 of the 61 s are within
+0.27–0.45 m of a tag, on the plate's near edge: the plate (centre 0.42 m out, radius 0.15) reaches 0.27 m from the
+wall, inside the touching distance of 0.34 m (radius 0.28 and the margin of 0.06), as 22's margin did with the food.
+Moving the plate out to 0.49 m (new `--dock-out`, default 0.42 as before) does not help this brain by itself (touching
+62 s): it walks up close to the tag either way.
+
+**Lessons.**
+- The budget's price rises at `price_step` × (touching − budget) a generation, too slowly for 2400 generations to
+  converge from 0; experiment 40 tries a tenfold step.
+- The plate should lie clear of the touching distance; a dock in a later run should use `--dock-out` 0.49 or more.
+
 **Repeats (pc2, from 20:25, 8 threads each, 1200 generations).** At once with seed 2 and the ramp with seed 3, since
 one seed is an anecdote (see [Lessons](Lessons)). Expected at 1200, as seeds 1 and 2: the ramp's mean −50 ± 10 with
 about 13 dockings and 60 s of touching; at once at least 20 worse than the ramp.
@@ -2161,3 +2177,19 @@ Candidate changes, from smallest:
 If the classical baseline matches the evolved brains, the task is too easy to show what evolution adds. Then we make
 the world harder until evolution does better than hand-written rules, or we find that it never does. Either way is
 worth knowing.
+
+## 40. A faster price of touching at the dock (2026-12-11, running)
+
+**Question.** Does the budget bring the docker's touching down to 30 s if its price rises ten times as fast?
+
+**Why.** In 36 the price had reached only 0.084 by generation 2400, and the touching stayed at about 60 s: the budget
+had not converged. If a faster price brings it down without losing the dockings, the dock is solved in this world.
+
+**Setup.** From 36 seed 2's mean at 2400 (`runs/exp36-ramp600-s2-mean-gen2400`), the final dock (`--pad 0.15 --rest
+0.1 --charge 120`, plate at 0.42 as before), `--budget 30 --collision 0.084 --price-step 1e-5` (ten times the default),
+otherwise as 36; seed 1, 600 generations, Mac, 3 threads, from 20:40 (commit fde626f). Run
+`runs/planner2d-reflex-hidden-16-mixed-dock-from-exp36-s2-gen2400-price-step-1e-5-touching-budget-30-gap-1-world-600-s-store`.
+
+**Expected.** At 600, the mean in the final dock's mixed test, robust: touching under 35 s, at least 10 dockings, −35
+or better (from −49.4, 15.9 and 58 s). Most of the touching left by the plate's near edge (`spider.where_touch`), since
+the plate reaches into the touching distance.
