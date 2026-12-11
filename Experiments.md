@@ -1691,6 +1691,23 @@ barrier's end, then stays by the tag (11 meals, touching 81 s, mostly while eati
 - Repeating with seed 2 (`...-seed2`, started 12:45) to see whether this is the run or the method.
 
 
+## 29. Both worlds, from the best searcher: does the start matter? (2026-12-11, running)
+
+**Question.** Starting from 22's final (price 0.003: finds the tag behind the barrier 9 times of 11, 11 meals), does
+evolution in the mixed world end better than 28, which started from 27's roamer?
+
+**Why.** 28 kept both skills but each weaker; its start had forgotten the barrier. 22's final already follows
+roaming food fairly well (roam test 6.0, lived the whole time in 100 %, 9.4 meals) and is the best searcher we have;
+in the mixed world it scores −51 (100 % live, 10.9 meals, touching 66 s). Its weak point is touching by the food.
+
+**Setup.** As 28, from `runs/exp22-0.003-mean-gen1200`: `spider.planner2d evolve --agent reflex --mixed --gap 1
+--frontier --path --life 600 --budget 30 --init runs/exp22-0.003-mean-gen1200/champion.npz --model
+gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1 --generations 1200 --seed 1 --threads 6 --device cpu
+--run runs/planner2d-reflex-mixed-from-gentle-touching-searcher-touching-budget-30-gap-1-world-600-s-store`.
+On the Mac from 13:20, next to 28's seed 2.
+
+**Prediction.** At generation 1200: mixed test above 28's (−11), experiment 4 at 7 of 11 or more, roam test 8 or more.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
