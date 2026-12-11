@@ -2209,6 +2209,8 @@ from the wall, just clear of touching) and `--price-step 1e-5`; seed 1, pc2, 8 t
 least 10 dockings an episode, −30 or better (36's ramp: −50, 13 dockings, 60 s), and the touching by a tag no more
 than elsewhere (`spider.where_touch`).
 
+**Repeat.** Seed 2 on pc2 from 21:55, the same otherwise (run name ending `-seed2`).
+
 ## 42. A faster price of touching, without the dock (2026-12-11, running)
 
 **Question.** Does a ten times faster price bring 39's touching down to its budget of 15 s, and at what cost to
