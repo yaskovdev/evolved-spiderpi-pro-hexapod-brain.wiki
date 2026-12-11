@@ -185,6 +185,33 @@ camera's `.avi`, and `showcase3-both.mp4` side by side).
   seed 3 cold at 11.55 V, seed 4 warm (mean 53 °C) at 11.16–11.19 V under load, seed 5 at 11.44 V with servo 5 at 78 °C.
 - Two `Board()` objects in one process garble each other's reads ("multiple access on port"): the scripts now pass one.
 
+## Camera session: the camera's lag, the gyro, the sonar walking (2026-12-11)
+
+`camera_lag.py` (robot/): the robot stands and twists its body in place in sharp jerks of the coxae (12°, 16 jerks,
+1.2 s apart), a thread reads the claw camera and stamps each frame with the time `read()` returned it, the main loop
+reads the gyro at 100 Hz, both on the robot's clock. `python robot/camera_lag.py analyse FILE` on the Mac. The frames
+(160×120 grey) are in `~/Movies/spiderpi/camera-20261211/` on the Mac, not in git (13 MB).
+
+- **The camera's lag and rate depend on the light.** In the evening room (one lamp): 6.4 frames a second whatever the
+  resolution (320 or 640 wide), and the first frame that shows the turn arrives 110–180 ms after the gyro sees it
+  starting. Facing the brightest spot of the room: 22.6 frames a second and 40–80 ms (the best match of the image's
+  turn rate to the gyro's: 30 ms). Earlier recordings in daylight gave 12.5. Auto-exposure lengthens each frame in
+  the dark. So the camera's lag is a sense's knob of its own: 0.05–0.2 s and 6–23 frames a second.
+- **Its field of view:** the gyro's turn between still frames against the image's shift (phase correlation): 63–68°
+  horizontally (`tag_camera.py` assumes 62°; the 30° FIELD of the forager's tag detector in `forage2d` is narrower than
+  the camera).
+- **The gyro is good for heading.** A 12° twist of all coxae turns the body 11.4° (the feet hardly slip). Integrated
+  standing and twisting for 20 s, the heading drifts 1.3–1.9° (about 0.08°/s) once its bias is measured standing.
+  So the brain's perfect odometry is near the truth for heading over a minute; distance is another matter.
+- **The sonar walking** (`walk_brain.py gaits/omni3.npz 4 sonar ahead=1,-1`, `robot/captures/camera-20261211/`):
+  a chair leg 33 cm ahead of the right front foot, off the sensor's axis. Standing, the sonar saw it at 0.44 m; walking
+  towards it, it lost it and read 0.43–0.79 m (the rest of the chair or beyond), so the robot touched the leg without
+  the sonar seeing it near. A thin obstacle off the axis drops out of the narrow beam exactly when it is close. Over
+  2 s forward and 2 s back the gyro turned 5°.
+- Tooling fixed on the way: `deploy.sh` now sets `COPYFILE_DISABLE=1` (macOS put `._*` files into the archive and the
+  copy failed), and `sim_robot.py` ignores the arm's servos 21–25 (`stand_up` holds the arm, which broke every script
+  in the simulator).
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
