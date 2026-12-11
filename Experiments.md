@@ -2028,8 +2028,9 @@ the brain hugs the tag's surroundings. Experiment 4 in the food-out world: the a
 walls: 9 of 11; not the same arenas).
 
 **Lessons.**
-- The touching left with the food out is not the wall by the tag; what it is needs a look (a film of the touching),
-  before more runs on it.
+- The touching left with the food out is near the tags, but `where_touch`'s 1 m around a tag also takes in the wall
+  0.6 m behind it: whether the brain walks past the tag into the wall, or touches something else there, needs a look
+  (a film of the touching) before more runs on it.
 
 ## 36. The food a charging dock (2026-12-11, running)
 
