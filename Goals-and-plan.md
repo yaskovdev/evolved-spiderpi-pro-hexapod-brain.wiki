@@ -212,6 +212,34 @@ equal budgets; evolution plus gradients ([CoERL](https://arxiv.org/abs/2404.1476
 data for the blind test ([MABe22](https://proceedings.mlr.press/v202/sun23g.html)). Not now: learning to walk from
 scratch on the robot (heat and wear), replacing the map with a large end-to-end network.
 
+**The brain's structure, survey of 2026-12-11** (newest first; how it fits a small brain evolved by CMA-ES that grows
+gradually, #21):
+
+1. **A revisable place graph** next to the tag memory: a bounded set of places, the moves between them, when food was
+   last seen; it routes around a barrier where a straight vector to the food cannot. Ideas from cognitive maps:
+   dynamic map ([2024](https://arxiv.org/abs/2411.08447)), clone-structured graphs
+   ([CSCG, 2021](https://doi.org/10.1038/s41467-021-22559-5)), the Tolman–Eichenbaum machine
+   ([2020](https://doi.org/10.1016/j.cell.2020.10.024)). Test on a moved dock and barrier detours. Risk: the
+   simulation's exact coordinates hide real odometry noise.
+2. **Plasticity: learning within a life.** One small block whose connections change by an evolved Hebbian rule, bounded
+   or normalised: plastic legged robots ([2025](https://arxiv.org/abs/2503.12406)), rules per neuron instead of per
+   connection, far fewer parameters ([2024](https://arxiv.org/abs/2403.12076)), Najarro and Risi
+   ([2020](https://arxiv.org/abs/2007.02686)). Test: the dock moves mid-episode; recovery with and without plasticity.
+3. **Another recurrent cell** with the same number of parameters: minGRU ([2024](https://arxiv.org/abs/2410.01201)),
+   liquid CfC ([2021](https://arxiv.org/abs/2106.13898); [LiquidMPPI 2026](https://arxiv.org/abs/2611.40124)). Mamba
+   and xLSTM only if memory runs out; GRU/LSTM hold up on moderate memory ([RLBenchNet 2025](https://arxiv.org/abs/2505.15040)).
+4. **Safe growth** (#21): the old brain frozen, a new branch joined through a gate at zero (progressive networks,
+   [2016](https://arxiv.org/abs/1606.04671); Net2Net, [2015](https://arxiv.org/abs/1511.05641)). Check first that the
+   paths are identical at the start; then measure the new skill and the old one kept. A recurrent net's growth must
+   keep its state transition, and CMA-ES needs a new covariance for the new parameters.
+5. **Evolving the topology** (NEAT, [TensorNEAT 2024](https://arxiv.org/abs/2404.01817)): later, if growth by hand
+   works.
+
+Context, not to copy: the virtual rodent ([2024](https://doi.org/10.1038/s41586-024-07633-4)) is about the body and
+motion, not a small foraging brain; recurrent agents without a map can plan-like forage under partial view
+(ForageWorld, 2025), so measure behaviour before assuming a map is needed; large ecologies of evolved agents
+([2025](https://arxiv.org/abs/2510.18221)).
+
 - **Walking**
   - Smoother: CAPS ([arXiv:2012.06644](https://arxiv.org/abs/2012.06644)).
   - Style commands such as step frequency and height: Walk These Ways
