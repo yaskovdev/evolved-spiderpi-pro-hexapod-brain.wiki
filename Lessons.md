@@ -62,3 +62,7 @@ goes here once it has held beyond one experiment or would have saved time had it
 19. **Fix a slow or broken tool at once.** The pace of the experiments came from making the simulation fast (numba)
     and checking robot scripts in the model (`robot/sim_robot.py`); a broken tool silently stops a whole kind of
     experiment.
+20. **Measure the noise before reading a difference.** The 16-episode test had an error of 10–40 (per-episode spread
+    60–130) and reversed 36's verdict: at once looked 33 worse than the ramp and is 20 better on 1024 arenas (44).
+    Score on 1024 arenas with the standard error, and count a difference only beyond twice the joint error. The same
+    run on another device (mps) diverges too, since the episodes are chaotic: compare on the CPU.

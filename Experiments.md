@@ -2067,6 +2067,13 @@ Moving the plate out to 0.49 m (new `--dock-out`, default 0.42 as before) does n
 one seed is an anecdote (see [Lessons](Lessons)). Expected at 1200, as seeds 1 and 2: the ramp's mean −50 ± 10 with
 about 13 dockings and 60 s of touching; at once at least 20 worse than the ramp.
 
+**Rechecked (experiment 44).** The 16-episode test misled here. On 1024 other arenas, on the CPU, robust, with its
+standard error: at once (seed 1) −29.6 ± 2.5, 23.0 dockings, touching 40 s; the ramp (seed 1) −49.2 ± 2.7, 16.2 and
+58 s; the ramp seed 2 −53.1 ± 3.7 at 1200 and −58.5 ± 4.1 at 2400. So for seed 1 **at once is better than the ramp by
+20**, about five times the joint error, the reverse of "the ramp ends 33 better": at once's −82 was an unlucky draw of
+16 arenas (its error there 38). Seed 2's "no better at 2400 than at 1200" holds. Whether the ramp helps at all waits
+for the repeats; one seed each is still an anecdote.
+
 ## 37. Growing the brain: 16 units to 32 after a plateau (2026-12-11, running)
 
 **Question.** When a brain has stopped improving, does adding units that at first change nothing (zero weights in and
@@ -2163,7 +2170,12 @@ Searching paid for it: 11 of 11 fell to 8.
   to explore less. 42 asks whether a faster price changes the trade.
 - `spider.experiments` failed on runs that save `standoff` as null (fixed in c440bcf).
 
-## 40. A faster price of touching at the dock (2026-12-11, done: no touching, and no docking)
+**Rechecked (experiment 44).** On 1024 other arenas, CPU, robust, against its start (32 seed 2's mean): mixed −19.5 ±
+1.8 from −22.8 ± 2.1 (within the noise, not the −41 to −26 above), touching 33 s from 37; alone −49.2 ± 2.4 from −57.0
+± 2.8 (real, about two joint errors); roam 6.1 ± 0.5 from 5.2 ± 0.7. So the gain in mixed was mostly noise, the touching
+fell a little, and experiment 4's 8 of 11 (a fixed check, not rescored) still shows the searching lost.
+
+## 40. A faster price of touching at the dock (2026-12-11, done: less touching, and little docking)
 
 **Question.** Does the budget bring the docker's touching down to 30 s if its price rises ten times as fast?
 
@@ -2192,6 +2204,10 @@ docking back by itself (5.6, 2.2 dockings).
   it falls: the budget's step is a knob that needs to be slow, as 36 and 39 showed it should not be too slow.
 - A reward and a penalty in the same place train the robot to avoid both: the plate has to lie clear of the wall.
   43 continues from this brain with the plate clear; 41 starts clear from 32.
+
+**Rechecked (experiment 44).** On 1024 other arenas, CPU, robust: −10.9 ± 2.5, 5.8 dockings, touching 19 s (not 2),
+lived 495 s; standing still 7.9. Against the start (36 seed 2 at 2400: −58.5 ± 4.1, 36.8 dockings, 69 s) the verdict
+holds: much less touching, most of the docking gone, worse than standing still.
 
 ## 41. The dock clear of the wall, with a faster price, from the start (2026-12-11, running)
 
@@ -2241,7 +2257,7 @@ final price), `--price-step 1e-5`, 600 generations, seed 1, Mac, 3 threads, from
 **Expected.** At 600, the mean in the final dock's mixed test with `--dock-out 0.49`, robust: at least 8 dockings,
 touching under 15 s, 10 or better (above standing still's 8.1).
 
-## 44. Meta: how noisy is the test? (2026-12-11, running)
+## 44. Meta: how noisy is the test? (2026-12-11, done: noisier than expected; 36's verdict reversed)
 
 **Question.** How much of a difference between two brains in `planner2d score` is noise, and which of the recent
 conclusions survive a larger test?
@@ -2266,6 +2282,38 @@ the error); 39 better than its start in mixed by more than the error.
 ([#25](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/25)), a world config file
 ([#26](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/26)), shorter runs with interim evaluation
 ([#27](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/27)).
+
+**Actual.** Partly met, and worse than expected. `planner2d score` now runs on the CPU by default, prints every mean
+with its standard error and takes `--episodes` (default 1024, about a minute: 256 were cheap enough to go further;
+`--episodes 0` gives the old 16). Each brain in its own world, robust, mixed test:
+
+| Brain | Old test (16, CPU) | 1024 arenas | Per-episode spread |
+|---|---|---|---|
+| 32's mean | −18.5 ± 11.0 | −16.4 ± 1.9 | 60 |
+| 32 seed 2's mean | −24.6 ± 16.3 | −22.8 ± 2.1 | 68 |
+| 36 at once, seed 1, 1200 | −86.1 ± 37.6 | −29.6 ± 2.5 | 79 |
+| 36 ramp, seed 1, 1200 | −52.6 ± 18.1 | −49.2 ± 2.7 | 85 |
+| 36 ramp, seed 2, 1200 | −54.7 ± 20.7 | −53.1 ± 3.7 | 119 |
+| 36 ramp, seed 2, 2400 | −65.4 ± 26.2 | −58.5 ± 4.1 | 132 |
+| 39's mean | −21.7 ± 13.5 | −19.5 ± 1.8 | 59 |
+| 40's mean | 5.8 ± 1.3 | −10.9 ± 2.5 | 80 |
+| Expected | | error 4–6 on 256 | 60–100 |
+
+- The spread is 60–130 (the docks' the widest), so the old test's error was 11–38, as large as most differences we
+  read off it.
+- 36: **reversed.** At once beats the ramp by 20 (joint error 3.7), not the other way by 33. Not met.
+- 36 seed 2 at 2400 no better than at 1200: met (−58.5 against −53.1).
+- 39 better than its start in mixed by more than the error: not met (3.3, joint error 2.8); it is better alone (7.8,
+  joint 3.7).
+- 40's touching is 19 s, not 2: the 16 arenas happened to be easy ones; its verdict holds.
+- The device: the same brain on the CPU and on mps differs by up to 16 on 16 episodes; on 1024 it no longer matters
+  which, but the CPU matches evolution's runs exactly.
+
+**Lessons.**
+- Read no difference from the 16-episode test; score on 1024 arenas and compare with the joint standard error
+  (√(e₁² + e₂²)). Twice the joint error is a finding, less is not.
+- One unlucky draw can reverse a verdict (36); the earlier experiments' numbers in this log are the old test's and
+  carry its error of about 10–40.
 
 ## What the literature says
 
