@@ -2162,7 +2162,7 @@ Searching paid for it: 11 of 11 fell to 8.
   to explore less. 42 asks whether a faster price changes the trade.
 - `spider.experiments` failed on runs that save `standoff` as null (fixed in c440bcf).
 
-## 40. A faster price of touching at the dock (2026-12-11, running)
+## 40. A faster price of touching at the dock (2026-12-11, done: no touching, and no docking)
 
 **Question.** Does the budget bring the docker's touching down to 30 s if its price rises ten times as fast?
 
@@ -2177,6 +2177,20 @@ otherwise as 36; seed 1, 600 generations, Mac, 3 threads, from 20:40 (commit fde
 **Expected.** At 600, the mean in the final dock's mixed test, robust: touching under 35 s, at least 10 dockings, −35
 or better (from −49.4, 15.9 and 58 s). Most of the touching left by the plate's near edge (`spider.where_touch`), since
 the plate reaches into the touching distance.
+
+**Actual.** Partly, in the wrong way: the touching went, and the docking with it. The mean at 600
+(`runs/exp40-mean-gen600`), robust: 5.9 (from −49.4), 2.2 dockings (from 15.9), touching 2 s (from 58), lived 483 s;
+standing still scores 8.1, so it is now worse than doing nothing. The price overshot: from 0.085 it rose to about 0.09
+by generation 100, the population's touching fell below the budget by 200 (7 s, 0.7 s at 300), and the price fell back
+to 0.038 at 600, but by then the dock was gone. With the plate's near edge inside the touching distance, every docking
+cost touching, so the quickest way to touch less was to dock less. Moving the plate out to 0.49 m does not bring the
+docking back by itself (5.6, 2.2 dockings).
+
+**Lessons.**
+- A price that rises fast overshoots, and what is lost while it is too high (here the docking) does not come back as
+  it falls: the budget's step is a knob that needs to be slow, as 36 and 39 showed it should not be too slow.
+- A reward and a penalty in the same place train the robot to avoid both: the plate has to lie clear of the wall.
+  43 continues from this brain with the plate clear; 41 starts clear from 32.
 
 ## 41. The dock clear of the wall, with a faster price, from the start (2026-12-11, running)
 
@@ -2209,6 +2223,20 @@ barrier and roaming worlds, where searching is what the touching costs.
 
 **Expected.** At 600, robust: touching in the mixed test under 25 s, mixed −20 or better, roam above 5, experiment 4
 at least 6 of 11 (searching falling further, as it did in 39).
+
+## 43. The plate clear of the wall, after the docking was lost (2026-12-11, running)
+
+**Question.** Once docking no longer costs touching, does 40's brain, which unlearnt docking, learn it again?
+
+**Why.** 40 lost the dock because the plate lay inside the touching distance. If the docking comes back with the
+plate clear, the dock and the touching are separable and the world, not the search, was the trouble.
+
+**Setup.** From 40's mean (`runs/exp40-mean-gen600`), as 40 with `--dock-out 0.49` and `--collision 0.038` (40's
+final price), `--price-step 1e-5`, 600 generations, seed 1, Mac, 3 threads, from 22:00 (commit c440bcf). Run
+`runs/planner2d-reflex-hidden-16-mixed-dock-out-0.49-from-exp40-price-step-1e-5-touching-budget-30-gap-1-world-600-s-store`.
+
+**Expected.** At 600, the mean in the final dock's mixed test with `--dock-out 0.49`, robust: at least 8 dockings,
+touching under 15 s, 10 or better (above standing still's 8.1).
 
 ## What the literature says
 
