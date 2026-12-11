@@ -1691,7 +1691,7 @@ barrier's end, then stays by the tag (11 meals, touching 81 s, mostly while eati
 - Repeating with seed 2 (`...-seed2`, started 12:45) to see whether this is the run or the method.
 
 
-## 29. Both worlds, from the best searcher: does the start matter? (2026-12-11, running)
+## 29. Both worlds, from the best searcher: does the start matter? (2026-12-11, done: yes, the searcher stays a searcher, and still touches)
 
 **Question.** Starting from 22's final (price 0.003: finds the tag behind the barrier 9 times of 11, 11 meals), does
 evolution in the mixed world end better than 28, which started from 27's roamer?
@@ -1707,6 +1707,33 @@ gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1 --generations 120
 On the Mac from 13:20, next to 28's seed 2.
 
 **Prediction.** At generation 1200: mixed test above 28's (−11), experiment 4 at 7 of 11 or more, roam test 8 or more.
+
+**Result.** The CMA mean at generation 1200 (`runs/exp29-mean-gen1200`), against 28's final:
+
+| | 22's final (start) | 29, generation 1200 | 28, generation 1200 |
+|---|---|---|---|
+| Mixed test | −51 | −59 (robust −70) | −11 |
+| Lived the whole time (mixed) | 100 % | 94 % | 94 % |
+| Meals (mixed) | 10.9 | 7.2 | 6.9 |
+| Touching (mixed) | 66 s | 74 s | 26 s |
+| Roam test | 6.0 | 13.2 | 10.3 |
+| Experiment 4 | 9 of 11 | 8 of 11 | 5 of 11 |
+| Alone (gap 1) | | −124, 136 s touching | −85 |
+
+The best test along the way was −16.7. Of the touching alone, 88 s is near the tag and 19 s elsewhere; it stays near
+the tag 539 s of each episode.
+
+![29 at generation 1200, behind the barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp29-mixed-from-gentle-searcher-gen1200-mean-barrier.gif)
+
+**Lessons.**
+- The prediction held in two of three: experiment 4 at 8 of 11 (28: 5) and roam 13.2 (28: 10.3, the best roam
+  test yet). The mixed test did not: −59 against −11.
+- The start decides what stays: from the searcher, the search stays and the roaming is learnt on top; from the roamer
+  (28), the roaming stays and the search is half lost. Both skills fit in one 8-unit network after all, as long as
+  evolution starts from the harder one.
+- What the mixed test punishes here is touching by the food (budget 30, 74 s), the start's old habit, which 1200
+  generations did not remove. The next fix is the touching, not the search: for example 29's final with the
+  gentle-touching price of 22 (collision 0.003) in the mixed world, or the bigger network of 32 started from 29.
 
 ## 30. Is 8 hidden units enough? An overfitting test (2026-12-11, done: size limits, but no small net memorises)
 
