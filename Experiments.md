@@ -1370,6 +1370,31 @@ with experiment 4 at 5 of 11 or more: then the mean beats standing still (8.1) a
 keeps rising and the search goes as in 21, only slower, the band is too narrow for this walk whatever the price
 schedule, and 23 (no margin, stop pushing) is the way.
 
+## 25. The hand rules taught to the reflex (2026-12-11, running)
+
+**Question.** Can gradient descent teach the reflex the hand rules' care, so that evolution starts from a brain that
+already keeps off the walls?
+
+**Why.** Priority 2 of the survey (Goals-and-plan, "Methods to try"). Evolution from scratch found a searcher that eats
+12 meals but pushes into the walls (20: touching 586 s, test −571). The hand rules touch ten times less but eat little:
+untuned, 711 s lived, 2.2 meals, touching 39 s, test −27; tuned (experiment 8's champion), 514 s, 3.1 meals, 36 s, −27
+(all alone, gap 1, life 600, margin 0). Where there is a right answer to copy, gradient descent is far cheaper than
+evolution.
+
+**Setup.** `spider.distil` (commit 2281cb9), DAgger (Ross et al. 2011):
+- the same reflex as 20 (frontier and way, 8 hidden units), from small random weights;
+- 8 rounds of 64 episodes. In each episode a coin decides who drives: the rules or the pupil. The rules' share is 1 in
+  round 0 (plain behavioural cloning), then halves each round. The rules always say what they would do;
+- after every round the network is trained on everything so far: Adam, 40 epochs, windows of 50 decisions starting from
+  the hidden state it had there; overheated and dead decisions are left out;
+- the teacher: the untuned rules; margin 0; on the Mac:
+  `python -m spider.distil --teacher hand --alone --gap 1 --life 600 --margin 0 --rounds 8 --episodes 64 --epochs 40
+  --threads 4 --run runs/distil-reflex-from-hand-rules-dagger-gap-1-alone-world-600-s`.
+
+**Prediction.** The pupil gets within reach of the teacher: test between −60 and −20, touching under 80 s. Round 0
+alone (cloning) is clearly worse than the last rounds. If it works, the next step is evolution with a budget (24) from
+the pupil, to learn eating on top of the care.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
