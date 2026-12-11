@@ -2423,7 +2423,10 @@ s), at least 20 dockings (23), score −20 or better (−29.6); most of the touc
 **Seed 4 (Mac, done 00:10; seeds 1–3 on the PCs, paused at 23:45).** The mean (`runs/exp46-s4-mean-gen1200`) on 1024
 arenas, robust: −23.4 ± 2.8, 14.9 dockings, touching 32 s; `where_touch` (16 arenas) 56 s by a tag, 11 s elsewhere.
 Near the expected touching and score, short of the dockings; the price only reached 0.011.
-Seeds 5 and 6 started on the Mac (00:25, 7 threads each), since the PCs are paused.
+Seeds 5 and 6 (Mac, done 01:15–01:25): −18.0 ± 2.7, 11.6 dockings, touching 27 s (by a tag 24 s, elsewhere 3 s;
+experiment 4: 1 of 11) and −23.7 ± 3.1, 17.8 dockings, 33 s (by a tag 81 s, elsewhere 13 s; 0 of 11). So far, with
+seed 4: the touching meets the budget, the score is near −20, but the dockings (12–18) stay short of 20: the clear
+plate halves the touching away from the tags, it does not keep 36's docking.
 
 ## 47. Meta: a controller for the price of touching (2026-12-11, seed 1 done: worse than the step)
 
