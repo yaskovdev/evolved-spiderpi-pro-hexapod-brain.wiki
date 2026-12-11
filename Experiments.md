@@ -2260,6 +2260,13 @@ and test seeds) and the CPU by default, and prints each mean with its standard e
 better than at once by more than twice the joint error (still true); 36 seed 2 at 2400 no better than at 1200 (within
 the error); 39 better than its start in mixed by more than the error.
 
+**Next meta-experiments** (planned as issues): a budget controller for the collision price
+([#23](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/23)), a run queue on the PCs
+([#24](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/24)), a one-command report
+([#25](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/25)), a world config file
+([#26](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/26)), shorter runs with interim evaluation
+([#27](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/27)).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
