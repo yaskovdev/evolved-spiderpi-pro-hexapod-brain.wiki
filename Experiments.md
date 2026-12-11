@@ -1708,7 +1708,7 @@ On the Mac from 13:20, next to 28's seed 2.
 
 **Prediction.** At generation 1200: mixed test above 28's (−11), experiment 4 at 7 of 11 or more, roam test 8 or more.
 
-## 30. Is 8 hidden units enough? An overfitting test (2026-12-11, planned)
+## 30. Is 8 hidden units enough? An overfitting test (2026-12-11, done: size limits, but no small net memorises)
 
 **Question.** Can the reflex network with 8 hidden units copy the hand rules exactly on a few fixed episodes, and do
 16 or 32 units do it where 8 cannot?
@@ -1727,6 +1727,29 @@ other episodes for comparison.
 **Prediction.** 8 units stay well above zero loss on the 16 episodes (agreement under 90 %), 32 units go near zero
 (over 98 %). If 8 units also reach near zero, size is not what stops 28, and the next suspect is the search
 (evolution's sample size, the budget's noise).
+
+**Result.** About 145 s per run; runs `runs/distil-overfit-hand-rules-hidden-{8,16,32}-16-episodes-mixed-gap-1-world-600-s`
+(commit e45bc73, `distil --holdout 64 --window 900 --epochs 2000`). The "Test" column is the pupil driving the mixed world alone.
+
+| Hidden | Error, trained | Within 0.1, trained | Error, held out | Within 0.1, held out | Test |
+|---|---|---|---|---|---|
+| 8 | 0.242 | 14.7 % | 0.336 | 8.7 % | −235 |
+| 16 | 0.212 | 19.0 % | 0.314 | 14.2 % | −152 |
+| 32 | 0.162 | 21.8 % | 0.327 | 14.4 % | −103 |
+
+The losses flatten: 8 units stopped at 0.24 by epoch 1200, 16 is almost flat, and 32 was still falling slowly (0.168 → 0.162
+over the last 400 epochs). As a control, a big feed-forward net (two layers of 256, no memory) trained on the same
+13 952 decisions (every input distinct) for 3000 epochs reached error 0.060 with 50 % within 0.1, and was still falling.
+
+**Lessons.**
+- The prediction half held: 8 units are stuck well above zero, but 32 do not get near zero either (22 %, not 98 %).
+- Size is a real limit: error falls with every doubling, and the big control net fits four times better. The inputs carry
+  most of what the rules need; the 8-unit network cannot express it.
+- No network copies the rules exactly; their sharp switches are hard even for 2×256. The 0.1 measure is strict.
+- Held out, 16 and 32 are hardly better than 8 (0.31–0.33): with 16 episodes they partly memorise. Yet as drivers they
+  are better (−103 against −235), so the extra size helps where it matters.
+- Next: evolve the mixed world with a bigger reflex (`--hidden 16` or 32, grown from 28's final with zero-weight new units).
+  A bigger net costs more per step and gives evolution more dimensions to search, so expect slower progress per generation.
 
 ## 31. The new brains in MuJoCo (2026-12-11, done: the roamer holds, the barrier brains less)
 
