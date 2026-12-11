@@ -1984,7 +1984,7 @@ population grows with the log of the dimensions, and our runs are noisy). The ne
 **Expected.** At generation 1200, 32 units and 256 above 8 units and 256 by 10 or more in the mixed test, and both
 above 29's final (−59).
 
-## 35. Food out in the room (2026-12-11, seed 1 done: no gain from evolution)
+## 35. Food out in the room (2026-12-11, done: one seed of three gained)
 
 **Question.** If the food stands out in the room, 0.6 m from the walls, instead of on them, does touching stop being a
 problem, and does it pay to move the food out gradually?
@@ -2011,14 +2011,15 @@ out-0.6-ramp-600-from-exp32-touching-budget-30-gap-1-world-600-s-store-seed{1,2}
 it at 1200. If the ramp's final is not above 32's −28, moving the food is not the fix and touching comes from elsewhere
 (the barrier, the margin).
 
-**Actual (seed 1 of each, done 22:45; the ramp's seed 2 still runs).** Not met: evolution added nothing in 1200
-generations. On 1024 arenas, robust, all with the food 0.6 m out (CMA means `runs/exp35-{at-once-s1,ramp-s1}-mean-gen1200`):
+**Actual (all done by 23:05).** Not met, and the seeds disagree: seed 1 of each added nothing in 1200 generations,
+the ramp's seed 2 gained 8 in mixed and halved the touching in alone (`runs/exp35-ramp-s2-mean-gen1200`). On 1024 arenas, robust, all with the food 0.6 m out (CMA means `runs/exp35-{at-once-s1,ramp-s1}-mean-gen1200`):
 
 | Brain | Mixed | Touching (mixed) | Roam | Alone | Touching (alone) |
 |---|---|---|---|---|---|
 | Start: 32's mean, food out | −11.2 ± 1.3 | 23 s | 13.8 ± 0.2 | −37.7 ± 1.8 | 47 s |
 | At once, seed 1 | −11.4 ± 1.8 | 24 s | 11.5 ± 0.4 | −37.5 ± 2.3 | 47 s |
 | Ramp 600, seed 1 | −11.0 ± 1.6 | 24 s | 13.2 ± 0.3 | −35.7 ± 2.1 | 46 s |
+| Ramp 600, seed 2 | −3.4 ± 1.2 | 15 s | 12.9 ± 0.3 | −20.3 ± 1.7 | 30 s |
 | Expected (ramp) | +5 or more | under 15 s | 12 or more | | |
 
 Moving the food out helps 32's brain by itself (−11.2 against −16.4 on the walls, see 44), but the touching stays at 23
@@ -2119,6 +2120,9 @@ standard error: at once (seed 1) −29.6 ± 2.5, 23.0 dockings, touching 40 s; t
 20**, about five times the joint error, the reverse of "the ramp ends 33 better": at once's −82 was an unlucky draw of
 16 arenas (its error there 38). Seed 2's "no better at 2400 than at 1200" holds. Whether the ramp helps at all waits
 for the repeats; one seed each is still an anecdote.
+
+**Seed 1's at once at 2400 (pc1, done 23:05).** −24.6 ± 2.7, 19.7 dockings, touching 34 s: from −29.6 at 1200, within
+twice the joint error. The ramp at 2400 −36.2 ± 2.6.
 
 **Seed 1's ramp at 2400 (pc1, done 22:30).** On 1024 arenas, robust: −36.2 ± 2.6 (from −49.2 ± 2.7 at 1200), 21.6
 dockings, touching 45 s: a real gain, and close to where at once was at 1200 (−29.6). The ramp seems to get there, later.
