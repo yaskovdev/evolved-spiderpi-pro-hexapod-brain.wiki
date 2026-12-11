@@ -1565,6 +1565,11 @@ runs/exp26-mean-gen1200/champion.npz --model gaits/self-model1.npz --population 
 **Prediction.** By generation 600, lived the whole time in 90 % of episodes or more, 4 meals or more, touching under
 40 s, test above standing still (8.1). Experiment 4 (the barrier) stays at 7 of 11 or better.
 
+**Interim (10:10, generation 907).** Population touching 18 s, under the budget, so the price stayed 0. CMA mean, roam,
+life 600, collision 1: test **8.8** (robust 7.3), lived the whole time in 100 % of episodes (robust 94 %), 9.8 meals,
+touching 6 s, overheated 15 s (56 °C). The first forager above standing still (8.1) at the full price. But experiment 4
+(the barrier) fell from 7 to 2 of 11: the roaming world has no barrier, and what it learnt there was lost.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
