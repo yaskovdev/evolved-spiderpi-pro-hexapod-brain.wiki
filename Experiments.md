@@ -1395,7 +1395,7 @@ price 0.001 already costs living (75 %). Most of what is left is by the tag, whe
   11): the gentle price keeps more of 20's appetite.
 
 
-## 23. Stop pushing: no margin, gentle price (2026-12-11, running)
+## 23. Stop pushing: no margin, gentle price (2026-12-11, done: no)
 
 **Question.** If standing next to a wall is free and only pushing into it costs, does the searcher learn to stop at
 the tag instead of pressing on, and finally beat standing still under the full price?
@@ -1422,7 +1422,25 @@ C = 0.01 and 0.1.
 price matters more than the margin; if both lose the search, the walk cannot stop softly at a wall and the next step
 is a stop command (or a slower approach) in the body.
 
-## 24. A touching budget instead of a price (2026-12-11, running)
+**Result.** Final CMA means (generation 1200), `score --alone --gap 1 --life 600` with each run's own settings
+(margin 0, its price), then at the usual margin 0.06 and collision 1; experiment 4 is how many of 11 rooms the food is
+found in:
+
+| Price | Test (own) | Lived | Whole time | Meals | Touching | Test (0.06, 1) | Touching (0.06) | Experiment 4 |
+|---|---|---|---|---|---|---|---|---|
+| 0.01 | −50.7 | 801 s | 81 % | 13.8 | 64 s | −171 | 185 s | 9 of 11 |
+| 0.1 | −0.7 | 507 s | 19 % | 2.7 | 9 s | −36 | 45 s | 0 of 11 |
+
+The prediction failed at both prices. At 0.01 the searcher kept the search (9 of 11, the best of all runs so far) and
+cut pushing from 396 s to 64 s, but not below 50 s, and at the usual margin it still stands next to walls 185 s. At 0.1
+it bought the low touching by giving up the search, as 21 did.
+
+**Lessons.**
+- A gentle price on pushing alone is not enough: the searcher keeps leaning on walls near the tag.
+- Between 0.01 and 0.1 the population jumps from "search and push" to "stay home": the price is a cliff, not a slope.
+  This is why the later runs (24, 32, 35, 36) moved to a budget and to gradual knobs.
+
+## 24. A touching budget instead of a price (2026-12-11, done: no)
 
 **Question.** If evolution is given a budget of touching (30 s per episode) and the price of touching moves by itself
 to keep the population near it, does the searcher learn care without unlearning the search?
@@ -1449,6 +1467,22 @@ Machine: the first free one.
 with experiment 4 at 5 of 11 or more: then the mean beats standing still (8.1) at the usual price. If instead the price
 keeps rising and the search goes as in 21, only slower, the band is too narrow for this walk whatever the price
 schedule, and 23 (no margin, stop pushing) is the way.
+
+**Result.** Final CMA means (generation 1200), `score --alone --gap 1 --life 600` (usual margin 0.06, price 1):
+
+| Seed | Test | Lived | Whole time | Meals | Touching | Experiment 4 |
+|---|---|---|---|---|---|---|
+| 1 | −62.8 | 618 s | 44 % | 6.8 | 73 s | 5 of 11 |
+| 2 | −26.7 | 555 s | 31 % | 4.3 | 36 s | 0 of 11 |
+
+Neither beats standing still (−8.1). Seed 1 kept half the search and reached the predicted 5 of 11, but touching stayed
+at 73 s, above the budget's 60 s; seed 2 met the touching and lost the search.
+
+**Lessons.**
+- The budget reached the band between the two answers more gently than a fixed price, but within a seed the result is
+  still one side of the cliff or the other: the run, not the method, decides.
+- Care and search compete inside the same small brain and the same world; changing only the price cannot separate
+  them. Hence the next steps: a bigger brain (32, 34) and a world that removes the conflict (35's standoff, 36's dock).
 
 ## 25. The hand rules taught to the reflex (2026-12-11, done: yes, roughly)
 
