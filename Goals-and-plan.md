@@ -203,7 +203,7 @@ Any method that works best is fair: evolution, classical algorithms or learning.
 3. **A curriculum of changes, kept feasible** (inspired by [ATLAS](https://arxiv.org/abs/2511.12706)): known feeder →
    feeder gone → route blocked → a barrier with another opening, changes during the episode, easy cases kept.
    Extends experiment 5.
-   Knobs turn smoothly, and every link between the brain and the world joins by one: the world, the body (senses and
+   Knobs turn smoothly, and everything around the robot or part of it changes by them: the world, the body (senses and
    actuators, e.g. the camera's arm turning from 0° to its full sweep: freeing degrees of freedom, Bernstein 1967) and
    the brain (#21); a part's use is measured by turning it off. *In progress as the world's knobs (#20): 33 (roaming food by a ramp), 35 (food out in the room), 36 (a charging
    dock).*
