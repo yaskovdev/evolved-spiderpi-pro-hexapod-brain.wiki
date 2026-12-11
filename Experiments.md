@@ -1938,6 +1938,38 @@ out-0.6-ramp-600-from-exp32-touching-budget-30-gap-1-world-600-s-store-seed{1,2}
 it at 1200. If the ramp's final is not above 32's −28, moving the food is not the fix and touching comes from elsewhere
 (the barrier, the margin).
 
+## 36. The food a charging dock (2026-12-11, running)
+
+**Question.** Can the forager learn to eat as at a real charging dock: walk onto a small plate in front of the tag, lie
+still on it, and stay while the battery fills slowly? And does it get there if the old food turns into the dock
+gradually?
+
+**Why.** The food should lead to the goal: an animal that lives in the room on its own has to charge itself.
+Quadrupeds such as the Unitree B2 and DEEP Robotics X30 dock by lying down on a contact plate, finding it by a visual
+fiducial and creeping in on it (a summary by YUANZHI ROBOTICS, 2026); issue #14's bowl, where the robot waits for a
+person, is the same place where it settles. A dock stands at a wall (its cable), but its plate keeps the robot clear
+of the wall, so eating no longer means touching (35 asks the same with the food out in the room). The old food
+vanished when eaten (regrowing), which kept the robot moving but is not true of a dock; whatever should drive the robot
+away from a full charger (a second need elsewhere, curiosity) is for later experiments.
+
+**Setup.** New `--pad R --rest S --charge C` (commit cbdbde6): a plate of radius R, its centre 0.42 m out from each tag
+(the robot's edge 0.14 m from the wall, clear of the margin); the robot charges while its centre is on it and it moves
+less than S of any command, the battery filling from empty in C s; the dock never runs out (the reflex's memory no
+longer marks it gone after a meal), and a meal is a docking. `--dock-ramp G`: from the old food's like (plate 0.5 m,
+any move, filling in 3 s) to R, S, C linearly over G generations. Without `--pad` the world is exactly the old one
+(scores identical). From 32's mean at generation 1200 (`runs/exp32-mean-gen1200`): R 0.15, S 0.1 (the robot lying,
+as `heat measured`'s REST), C 120; as 32 otherwise (`--mixed --gap 1 --frontier --path --life 600 --budget 30`,
+16 hidden units, population 64, 8 episodes, sigma 0.1, 1200 generations). Ramp of 600, seed 1 (pc1, 4 threads) and
+seed 2 (Mac, 3 threads); at once, seed 1 (pc1, 4 threads); started about 17:15. Runs
+`runs/planner2d-reflex-hidden-16-mixed-dock-pad-0.15-rest-0.1-charge-120-{ramp-600,at-once}-from-exp32-touching-budget-30-gap-1-world-600-s-store-seed{1,2}`.
+
+Before evolution, 32's final in the mixed test: −28 with the old food, −21 with the ramp's starting dock, −53 with the
+final dock (0.2 dockings an episode: it does not stop on the plate).
+
+**Prediction.** With the ramp, at generation 1200 in the final dock's mixed test: −10 or better, at least 2 dockings an
+episode, touching under 20 s; at once: still below −30 at generation 300, catching up by 1200 at most to within 10 of
+the ramp. The roaming food keeps it moving; in the barrier world it will find the dock and stay on it.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
