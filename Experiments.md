@@ -1489,7 +1489,7 @@ Film: one episode, 4 meals, lived 900 s, touching 41 s; it goes through the gap 
   world its walk away looks like a failed "go home", not curiosity. Lesson: what looks like curiosity in the flat
   film is fragile; a promising brain must also be checked in MuJoCo, on several seeds.
 
-## 26. Evolution with a touching budget, from the pupil (2026-12-11, running)
+## 26. Evolution with a touching budget, from the pupil (2026-12-11, done: as good as the teacher, not better)
 
 **Question.** Starting from 25's pupil, does evolution with a touching budget of 30 s learn to eat more while keeping the
 care?
@@ -1506,6 +1506,62 @@ CMA mean, alone, gap 1, life 600, collision 1: test −33 (robust −36), lived 
 2.4 meals, touching 44 s; experiment 4: 7 of 11. Against the pupil it started from: touching 110 → 44 s, test −97 → −33,
 but meals 3.1 → 2.4 and lived 740 → 672 s. So far the budget buys care, and pays with eating; the prediction holds on
 touching and searching, fails on meals (5) and test (above 0).
+
+**Final (09:15, generation 1200).** Price 0.032 at the end. CMA mean, alone, gap 1, life 600, collision 1:
+
+| | Pupil (start) | Generation 760 | Generation 1200 | Hand rules (teacher, tuned) |
+|---|---|---|---|---|
+| test (robust) | −97 (−82) | −33 (−36) | −27 (−26) | −27 |
+| lived (s of 900) | 740 | 672 | 728 | 514 |
+| whole time (% of episodes) | | 56 | 62 | |
+| meals | 3.1 | 2.4 | 3.2 | 3.1 |
+| touching (s) | 110 | 44 | 39 | 36 |
+| experiment 4: found (of 11) | 7 | 7 | 7 | |
+
+Touching near the tag 30 s, elsewhere 14 s; 395 s a episode near the tag. Best champion's test −20.
+
+![26's mean at generation 1200](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp26-budget-30-from-pupil-gen1200-mean-gap-1.gif)
+
+*Mean at generation 1200 (1000003): it wanders for 5 minutes, finds the tag when its battery is at 22 %, then stays and
+eats (9 meals, touching 77 s).*
+
+**Lessons.**
+- The budget did what it is for: the price settled at 0.03 by itself and touching fell from 110 to 39 s.
+- Evolution from the pupil reached the teacher (−27) and stopped there; the prediction (test above 0, 5 meals) failed.
+  At collision 1 every forager so far is below standing still (8.1): in this world 39 s of touching outweighs the
+  extra living.
+- In MuJoCo not yet checked (the 25 lesson).
+
+
+## 27. Food that roams: does curiosity pay? (2026-12-11, running)
+
+**Question.** In a world where the food does not stay, does evolution make a brain that keeps looking (curiosity), as
+the hand rules do?
+
+**Why.** Talking about 25's film, the user and I saw the pupil walk away from the food, and asked if it was curiosity.
+It was not (a failed way home). For curiosity to be learnt, it has to pay. New world `--roam` (commit `17c8c34`): one
+tag at a time; every 2–4 minutes (`forage2d.ROAM`) it goes and appears on another wall. A brain that stays by the old
+place starves; one that keeps a map and searches when the food is gone lives.
+
+First scores (life 600, collision 1, margin 0.06):
+
+| Brain | test | lived the whole time | meals | touching (s) |
+|---|---|---|---|---|
+| Hand rules (untuned) | −7 (robust −20) | 100 % | 3.6 | 22 |
+| 26's mean | 8.1 | 56 % | 2.2 | 6 |
+| 20's final mean (seed 2) | −151 | 94 % | 9.4 | 166 |
+| Standing still | 8.1 | | 0 | 0 |
+
+So the hand rules live through it; 26's mean, which learnt to stay by the tag, starves in half the episodes.
+
+**Setup.** From 26's mean at generation 1200, `--roam`, life 600, budget 30 (as 26), 1200 generations, seed 1, on the Mac
+next to 22:
+`spider.planner2d evolve --agent reflex --roam --frontier --path --life 600 --budget 30 --init
+runs/exp26-mean-gen1200/champion.npz --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1
+--generations 1200 --seed 1 --threads 3 --device cpu --run runs/planner2d-reflex-roaming-food-touching-budget-30-world-600-s-store`.
+
+**Prediction.** By generation 600, lived the whole time in 90 % of episodes or more, 4 meals or more, touching under
+40 s, test above standing still (8.1). Experiment 4 (the barrier) stays at 7 of 11 or better.
 
 ## What the literature says
 
