@@ -1370,7 +1370,7 @@ with experiment 4 at 5 of 11 or more: then the mean beats standing still (8.1) a
 keeps rising and the search goes as in 21, only slower, the band is too narrow for this walk whatever the price
 schedule, and 23 (no margin, stop pushing) is the way.
 
-## 25. The hand rules taught to the reflex (2026-12-11, running)
+## 25. The hand rules taught to the reflex (2026-12-11, done: yes, roughly)
 
 **Question.** Can gradient descent teach the reflex the hand rules' care, so that evolution starts from a brain that
 already keeps off the walls?
@@ -1394,6 +1394,53 @@ evolution.
 **Prediction.** The pupil gets within reach of the teacher: test between −60 and −20, touching under 80 s. Round 0
 alone (cloning) is clearly worse than the last rounds. If it works, the next step is evolution with a budget (24) from
 the pupil, to learn eating on top of the care.
+
+**Result.** First try (40 epochs, batch 256): only about 200 gradient steps a round, the network underfitted (loss
+0.36 to 0.58), best test −76. Second try, 300 epochs and batch 64
+(`runs/distil-reflex-from-hand-rules-dagger-300-epochs-gap-1-alone-world-600-s`), all of it in about 10 minutes:
+
+| round | rules' share | loss after training | test |
+|---|---|---|---|
+| 0 (cloning) | 1 | 0.27 | −320 |
+| 1 | 0.5 | 0.38 | −149 |
+| 3 | 0.125 | 0.52 | −66 |
+| 5 | 0.03 | 0.55 | **−58** (champion) |
+| 7 | 0.008 | 0.58 | −86 |
+
+Scored fully (margin 0): lived 740 s (the whole time in 62 %), 3.1 meals, touching 110 s, test −97 nominal and −82
+robust. Experiment 4: 7 of 11 (21's searcher: 0 of 11).
+
+| brain | lived | meals | touching | exp. 4 |
+|---|---|---|---|---|
+| hand rules (teacher) | 711 s | 2.2 | 39 s | |
+| pupil (25) | 740 s | 3.1 | 110 s | 7 of 11 |
+| 20 searcher | 861 s | 12.4 | 586 s | |
+
+Film: one episode, 4 meals, lived 900 s, touching 41 s; it goes through the gap and finds the food behind it.
+
+![25](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp25-pupil-of-hand-rules-gap-1.gif)
+
+**Lessons.**
+- The prediction held only for the test: the pupil touches three times more than its teacher (110 s, not under 80 s).
+  As predicted, cloning alone (round 0) was the worst: it copies the rules best (loss 0.27) but drives worst, because it
+  never saw its own mistakes.
+- The loss grows round by round. The states where the pupil itself drives are harder to copy, and with 8 hidden units
+  the network cannot copy the rules' sharp switches. A larger network would copy better, but evolution's reflex is this
+  size, so we keep it.
+- Ten minutes of gradient descent gave what evolution did not find in 800 generations (21): a brain that both eats a
+  little and keeps mostly off the walls. A good start for evolution: experiment 26.
+
+## 26. Evolution with a touching budget, from the pupil (2026-12-11, running)
+
+**Question.** Starting from 25's pupil, does evolution with a touching budget of 30 s learn to eat more while keeping the
+care?
+
+**Setup.** As 24 (budget 30 s, margin 0.06, price step 1e-6), but `--init` is 25's champion; seed 1, 1200 generations,
+on the Mac (`--threads 3`, about 9 s a generation):
+`runs/planner2d-reflex-from-distilled-hand-rules-touching-budget-30-gap-1-alone-world-600-s-store`.
+
+**Prediction.** By generation 400: test above 0 at the usual price, touching under 60 s, 5 meals or more, experiment 4
+still 7 of 11 or more.
 
 ## What the literature says
 
