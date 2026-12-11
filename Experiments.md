@@ -1429,6 +1429,13 @@ Film: one episode, 4 meals, lived 900 s, touching 41 s; it goes through the gap 
   size, so we keep it.
 - Ten minutes of gradient descent gave what evolution did not find in 800 generations (21): a brain that both eats a
   little and keeps mostly off the walls. A good start for evolution: experiment 26.
+- In MuJoCo (six legs, omni5, `spider.forage ... 1000003 --speed 3`), the same episode goes differently: first meal at
+  187 s (flat world: 109 s), 3 meals, touching 150 s (41 s); after eating it stands by the food until hungry. In the
+  flat world it leaves the barrier's room and walks 3 m away. A frontier is left in both worlds the whole time, so it
+  is not "nothing left to look at". The teacher in MuJoCo eats, goes home (where it started) and rests there. The
+  pupil has no input for home, so it cannot learn this rule. In MuJoCo it rests by the food instead, and in the flat
+  world its walk away looks like a failed "go home", not curiosity. Lesson: what looks like curiosity in the flat
+  film is fragile; a promising brain must also be checked in MuJoCo, on several seeds.
 
 ## 26. Evolution with a touching budget, from the pupil (2026-12-11, running)
 
