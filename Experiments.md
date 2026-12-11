@@ -2416,6 +2416,30 @@ Run `runs/planner2d-reflex-hidden-16-mixed-dock-out-0.49-pad-0.15-rest-0.1-charg
 s), at least 20 dockings (23), score −20 or better (−29.6); most of the touching left away from the tags
 (`spider.where_touch`).
 
+## 47. Meta: a controller for the price of touching (2026-12-11, running)
+
+**Question.** Does a controller on the smoothed touching (issue #23) bring the touching to the budget and hold it
+there, without the price winding up, better than the fixed price step?
+
+**Why.** The price moves by `price_step` × (touching − budget) every generation, on one generation's noisy touching
+(it swings from 13 to 120 s in 36). At 1e-6 it is too slow (36, 39); at 1e-5 it overshoots and winds up: in 40 the
+touching fell to 0.7 s and the price stayed high for hundreds of generations, falling to 0.038 only by 600. (42 and 40
+also show the other trouble, what the brain gives up to touch less; a controller cannot fix that, so here the plate is
+clear of the wall.)
+
+**Setup.** `--price-control` (new, commit 231019e): a PI controller on the logarithm of the price, on the touching
+smoothed over about 20 generations, the error relative to the budget and clipped to ±1: the price moves by at most 2 %
+a generation from the integral (doubling in about 35 generations), plus a proportional part of up to ±50 % at once;
+floor 0.001. Two runs from 36 seed 2's mean at 2400 (in this world: −54.0 ± 3.8, 37.1 dockings, touching 64 s), the
+final dock with the plate clear (`--dock-out 0.49`), `--budget 30 --collision 0.084`, 600 generations, seed 1, Mac, 3
+threads each, from 23:15: the controller (`runs/exp47-price-control-dock-out-0.49-from-exp36-s2-gen2400`) and the step
+1e-5 as in 40 (`runs/exp47-price-step-1e-5-dock-out-0.49-from-exp36-s2-gen2400`).
+
+**Expected.** The controller: the smoothed touching within 30 ± 6 s by generation 200 and staying there; the price's
+peak at most 1.5 times its final value; at 600, at least 30 dockings (80 % of the start's) and touching under 40 s on
+1024 arenas. The step: touching under 15 s for over 100 generations (wound up), the price's peak more than twice its
+final value, fewer dockings than the controller.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
