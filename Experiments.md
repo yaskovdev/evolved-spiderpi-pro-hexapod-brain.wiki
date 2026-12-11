@@ -1841,6 +1841,42 @@ population 64, 8 episodes, sigma 0.1, 1200 generations, seed 1, Mac, 3 threads, 
 test 10 or more. If it ends at 28's level, size is not what limits evolution here (the search is), even though it
 limits copying.
 
+## 33. The mixed world, gradually (2026-12-11, planned)
+
+**Question.** If the roaming episodes come in gradually (none at first, half by generation 1000), does evolution from
+22's searcher keep the search and learn the roaming food with less loss than when they come in at once (29)?
+
+**Why.** Real evolution deals with worlds that change gradually; a sudden change wipes a population out (the user's
+remark). Ours shows it: in 28 the switch to the mixed world at once lost half the search (experiment 4 from 7 to 5
+of 11). POET and curriculum learning grow the tasks as fast as the learners can follow. 29 started from the searcher,
+kept the search (8 of 11), but carried its touching by the food on.
+
+**Setup.** `--ramp 1000` (new, commit 028530a): the share of roaming episodes in training grows linearly from none to
+half over 1000 generations, then stays at half; a seed that roams at one share roams at every larger one, and the test
+is always the full mixed world. Otherwise as 29: from `runs/exp22-0.003-mean-gen1200`, `--mixed --gap 1 --frontier
+--path --life 600 --budget 30`, population 64, 8 episodes, sigma 0.1, 1200 generations. Seeds 1, 2 and 3 with the ramp
+and, as controls, 29 again with seeds 2 and 3 (29 itself is seed 1), so the difference is told from the seed's noise.
+On the new PC (pc2), 3 threads each.
+
+**Prediction.** With the ramp, the mean over seeds at generation 1200: experiment 4 at 8 of 11 or more, roam test 10
+or more, mixed test above the controls' mean by 15 or more. The training curve has no dip when the roaming comes in.
+
+## 34. A bigger network and a bigger population (2026-12-11, planned)
+
+**Question.** With 16 or 32 hidden units and a population of 256 instead of 64, does evolution in the mixed world
+go further from 29's final than with 8 units?
+
+**Why.** 30: 8 units cannot even copy the hand rules, and every doubling helps. 32 tries 16 units with the usual
+population of 64 on the Mac; but with more parameters evolution needs more samples per generation (CMA-ES's usual
+population grows with the log of the dimensions, and our runs are noisy). The new PC has 128 threads.
+
+**Setup.** From `runs/exp29-mean-gen1200`, the new units with zero weights; `--mixed --gap 1 --frontier --path --life
+600 --budget 30`, sigma 0.1, 8 episodes, 1200 generations, seed 1. Three runs: 16 units with population 256, 32 with
+256, and 8 with 256 (to tell the population's effect from the size's). On pc2, 16 threads each.
+
+**Prediction.** At generation 1200, 32 units and 256 above 8 units and 256 by 10 or more in the mixed test, and both
+above 29's final (−59).
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
