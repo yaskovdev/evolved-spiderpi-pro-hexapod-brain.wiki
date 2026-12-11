@@ -1,4 +1,5 @@
-A log of experiments on the evolved brains, newest last. Each one has its Question, Why, Setup, Expected (written down
+A log of experiments on the evolved brains, newest last; experiments on the process itself (how we measure, run and
+decide: meta-experiments) go here too, marked *Meta*. Each one has its Question, Why, Setup, Expected (written down
 before it runs, with numbers that can be checked), Actual (opening with a verdict against Expected: met, partly or not,
 and where it differs) and Lessons, like a test's expected and actual values. Changes an experiment leads to (a new model, a new world) are made
 as usual and linked from here. A run's result is usually its population's mean (CMA-ES's mean), saved as a brain by
@@ -2239,6 +2240,25 @@ final price), `--price-step 1e-5`, 600 generations, seed 1, Mac, 3 threads, from
 
 **Expected.** At 600, the mean in the final dock's mixed test with `--dock-out 0.49`, robust: at least 8 dockings,
 touching under 15 s, 10 or better (above standing still's 8.1).
+
+## 44. Meta: how noisy is the test? (2026-12-11, running)
+
+**Question.** How much of a difference between two brains in `planner2d score` is noise, and which of the recent
+conclusions survive a larger test?
+
+**Why.** The test is 16 episodes (`TEST_SEEDS`). On 64 other arenas, 36 seed 2's mean at 2400 scored −47.1 with a
+standard error of 9.8, so the per-episode spread is about 78 and the 16-episode test's error about 20. Also, `score`
+ran on the Mac's GPU (`mps`, its default device) while evolution runs on the CPU, and the same brain scored −49.4 there
+and −65.4 on the CPU: rounding sends the episodes apart. Conclusions such as 36's "the ramp ends 33 better than at once"
+were drawn from differences of the size of the noise.
+
+**Setup.** `planner2d score` gets `--episodes N` (default 256: arenas from 2,000,000, apart from evolution's training
+and test seeds) and the CPU by default, and prints each mean with its standard error. Rescore with it: 32's and 32 seed
+2's means, 36's ramp (seeds 1 and 2 at 1200, seed 2 at 2400) and at once (seed 1), 39, 40.
+
+**Expected.** Per-episode spread 60–100 in the dock's mixed test, so a standard error of 4–6 on 256 episodes. 36's ramp
+better than at once by more than twice the joint error (still true); 36 seed 2 at 2400 no better than at 1200 (within
+the error); 39 better than its start in mixed by more than the error.
 
 ## What the literature says
 
