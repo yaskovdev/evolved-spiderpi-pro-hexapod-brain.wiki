@@ -2155,6 +2155,23 @@ otherwise as 36; seed 1, 600 generations, Mac, 3 threads, from 20:40 (commit fde
 or better (from −49.4, 15.9 and 58 s). Most of the touching left by the plate's near edge (`spider.where_touch`), since
 the plate reaches into the touching distance.
 
+## 41. The dock clear of the wall, with a faster price, from the start (2026-12-11, running)
+
+**Question.** With both of 36's flaws fixed from the start (the plate clear of the touching distance, the price ten
+times as fast), does the dock come without the touching?
+
+**Why.** 36 learnt to dock but touched about 60 s an episode, most of it on the plate's near edge, which lay inside the
+touching distance, while the price rose too slowly to push it off. 40 fixes the price for a brain that already docks;
+this asks whether a run from 32 gets there without the habit forming at all.
+
+**Setup.** As 36's ramp (from `runs/exp32-mean-gen1200`, `--dock-ramp 600`, `--pad 0.15 --rest 0.1 --charge 120`,
+16 hidden units, population 64, 8 episodes, 1200 generations), with `--dock-out 0.49` (the plate's near edge 0.34 m
+from the wall, just clear of touching) and `--price-step 1e-5`; seed 1, pc2, 8 threads, from 21:40 (commit c30e707). Run `runs/planner2d-reflex-hidden-16-mixed-dock-out-0.49-pad-0.15-rest-0.1-charge-120-ramp-600-from-exp32-price-step-1e-5-touching-budget-30-gap-1-world-600-s-store-seed1`.
+
+**Expected.** At 1200, the mean in the final dock's mixed test (`--dock-out 0.49`), robust: touching under 35 s, at
+least 10 dockings an episode, −30 or better (36's ramp: −50, 13 dockings, 60 s), and the touching by a tag no more
+than elsewhere (`spider.where_touch`).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
