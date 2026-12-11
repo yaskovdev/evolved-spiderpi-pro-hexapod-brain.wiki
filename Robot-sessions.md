@@ -189,8 +189,9 @@ camera's `.avi`, and `showcase3-both.mp4` side by side).
 
 `camera_lag.py` (robot/): the robot stands and twists its body in place in sharp jerks of the coxae (12°, 16 jerks,
 1.2 s apart), a thread reads the claw camera and stamps each frame with the time `read()` returned it, the main loop
-reads the gyro at 100 Hz, both on the robot's clock. `python robot/camera_lag.py analyse FILE` on the Mac. The frames
-(160×120 grey) are in `~/Movies/spiderpi/camera-20261211/` on the Mac, not in git (13 MB).
+reads the gyro at 100 Hz, both on the robot's clock. `python robot/camera_lag.py analyse FILE` on the Mac. The
+recordings are in `robot/captures/camera-20261211/` with the frames halved to 80×60 (3.5 MB; the analysis gives the
+same within a few ms and degrees), the full 160×120 ones in `~/Movies/spiderpi/camera-20261211/` on the Mac (13 MB).
 
 - **The camera's lag and rate depend on the light.** In the evening room (one lamp): 6.4 frames a second whatever the
   resolution (320 or 640 wide), and the first frame that shows the turn arrives 110–180 ms after the gyro sees it
@@ -208,6 +209,10 @@ reads the gyro at 100 Hz, both on the robot's clock. `python robot/camera_lag.py
   towards it, it lost it and read 0.43–0.79 m (the rest of the chair or beyond), so the robot touched the leg without
   the sonar seeing it near. A thin obstacle off the axis drops out of the narrow beam exactly when it is close. Over
   2 s forward and 2 s back the gyro turned 5°.
+- **The real speed, by the sonar** (the same walk facing a big box 1.00 m from the sensor, `walk_sonar_wall.json`):
+  the sonar followed it smoothly, 0.99 → 0.55 → 0.87 m, with no dropouts. Forward 0.24 m/s once under way, back
+  0.21 m/s, 4° of turn by the gyro; omni3 walks about 0.22 m/s in the model. The first 0.4 s of each part is slower
+  (starting up), so the back half did not return to the start (0.12 m short).
 - Tooling fixed on the way: `deploy.sh` now sets `COPYFILE_DISABLE=1` (macOS put `._*` files into the archive and the
   copy failed), and `sim_robot.py` ignores the arm's servos 21–25 (`stand_up` holds the arm, which broke every script
   in the simulator).
