@@ -2011,6 +2011,29 @@ final dock (0.2 dockings an episode: it does not stop on the plate).
 episode, touching under 20 s; at once: still below −30 at generation 300, catching up by 1200 at most to within 10 of
 the ramp. The roaming food keeps it moving; in the barrier world it will find the dock and stay on it.
 
+
+## 37. Growing the brain: 16 units to 32 after a plateau (2026-12-11, running)
+
+**Question.** When a brain has stopped improving, does adding units that at first change nothing (zero weights in and
+out) let evolution go further than going on with the same brain?
+
+**Why.** The first test of #21 (growing the brain as needed, like the world's knobs). 32 (16 units, grown from 28's 8)
+learnt both skills better than 28, but its CMA mean had levelled off by generation 1200, losing on touching. Growth is
+already function-preserving in `planner2d.grow`: the new units have zero weights in and out, so the brain behaves
+exactly as before until evolution gives them weights.
+
+**Setup.** From 32's final mean (`runs/exp32-mean-gen1200`, 16 units), 32's settings: `--mixed --gap 1 --frontier
+--path --life 600 --budget 30`, population 64, 8 episodes, sigma 0.1, 1200 generations, seed 1. Two runs, differing
+only in `--hidden`: 32 (grown) and 16 (the control, going on unchanged), so a gain is told from simply evolving longer.
+Mac, 3 threads each, started 17:40 at commit 518b571, about 6.5 s a generation (done about 19:50). Runs
+`runs/planner2d-reflex-grown-16-to-{32,16}-mixed-from-exp32-touching-budget-30-gap-1-world-600-s-store-seed1`.
+Later compared with 34's 32 units from the start (pc2).
+
+**Expected.** The grown brain's mean at generation 1200 beats the control's on the mixed test by 10 or more, with
+experiment 4 kept at 8 of 11 or more and touching (mixed) below 35 s. If both end equal, size is no longer the limit
+at this point and growing needs a reason (a new sense, a new need) rather than a plateau. One seed: a difference
+under 10 is noise.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
