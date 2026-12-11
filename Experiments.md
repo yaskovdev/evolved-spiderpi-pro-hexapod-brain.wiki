@@ -1903,6 +1903,11 @@ the tag for 113 s of 900.
   about exactly that; 34 tries 16 and 32 units with a population of 256.
 - Repeating with seed 2 (`...-store-seed2`, Mac, started 16:20) to tell the size from the seed.
 
+**Seed 2** (done 18:58; mean at generation 1200, `runs/exp32-seed2-mean-gen1200`, robust): mixed −40.9 (touching 56 s),
+roam 6.7, experiment 4 **11 of 11** (the first brain to find the food behind the barrier on every arena), barrier
+alone −90 (touching 104 s). So the size, not the seed: both 16-unit seeds search better than both 8-unit ones (9 and
+11 of 11 against 5 and 7), and both lose their score to touching. No film yet.
+
 ## 33. The mixed world, gradually (2026-12-11, running)
 
 **Question.** If the roaming episodes come in gradually (none at first, half by generation 1000), does evolution from
@@ -2079,6 +2084,22 @@ With 0 the scores are exactly 32's final (the lag's code is off then). Meals fal
 **Lessons.** With decisions once a second the real camera's lag costs nothing; it starts to matter at about two
 decisions. The knob is for later, when the brain decides faster (or walks faster), or for a camera that sees only
 every few seconds. No film: nothing to see.
+
+
+## 39. The best searcher, touching less (2026-12-11, running)
+
+**Question.** 32 seed 2 searches perfectly (experiment 4 11 of 11) but loses its score to touching (56 s in the mixed
+test). Does a tighter touching budget keep the search and cut the touching?
+
+**Why.** Touching is the main loss of every 16-unit brain (32, 32 seed 2, 36). 22 showed that a price on touching
+trades off against the search when it is fixed; the budget sets the touching and lets the price find itself.
+
+**Setup.** From `runs/exp32-seed2-mean-gen1200`, as 32 but `--budget 15` (was 30): `planner2d evolve --agent reflex
+--hidden 16 --mixed --gap 1 --frontier --path --life 600 --budget 15 --sigma 0.1 --episodes 8 --population 64
+--generations 1200 --seed 1`, Mac, 3 threads, started 19:05.
+
+**Expected.** At generation 1200, robust: touching in the mixed test under 30 s, experiment 4 at least 9 of 11, mixed
+−15 or better, roam above 6.
 
 ## What the literature says
 
