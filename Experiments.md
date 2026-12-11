@@ -2427,6 +2427,8 @@ Seeds 5 and 6 (Mac, done 01:15–01:25): −18.0 ± 2.7, 11.6 dockings, touching
 experiment 4: 1 of 11) and −23.7 ± 3.1, 17.8 dockings, 33 s (by a tag 81 s, elsewhere 13 s; 0 of 11). So far, with
 seed 4: the touching meets the budget, the score is near −20, but the dockings (12–18) stay short of 20: the clear
 plate halves the touching away from the tags, it does not keep 36's docking.
+Seed 1 (pc1, done 01:34): −31.1 ± 2.6, 20.1 dockings, touching 41 s (by a tag 118 s, elsewhere 12 s; experiment 4:
+0 of 11). The most docking and the most touching: seed 1 kept 36's habit of walking up to the tag.
 
 ## 47. Meta: a controller for the price of touching (2026-12-11, seed 1 done: worse than the step)
 
@@ -2452,7 +2454,7 @@ peak at most 1.5 times its final value; at 600, at least 30 dockings (80 % of th
 1024 arenas. The step: touching under 15 s for over 100 generations (wound up), the price's peak more than twice its
 final value, fewer dockings than the controller.
 
-**Actual (seed 1, done 00:15; seed 2 on pc2, paused).** Not met: the controller did worse than the step.
+**Actual (seed 1, done 00:15; seed 2 on pc2, seed 3 on the Mac, seed 4 on pc1, running).** Not met: the controller did worse than the step.
 
 | | Price peak (generation) | Final price | Touching by 100 generations (s) | Mean at 600: score, dockings, touching |
 |---|---|---|---|---|
