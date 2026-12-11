@@ -1322,7 +1322,7 @@ there is under this score in this world. Neither seed beats it after 800 generat
 - Under collision 1 and margin 0.06 nothing we have evolved beats standing still in this world. Either the band
   (16 cm) is too narrow for this walk, or the price is too steep to climb; 22 separates the two.
 
-## 22. A gentle price on touching (2026-12-11, running)
+## 22. A gentle price on touching (2026-12-11, done: touching down by three quarters, searching kept)
 
 **Question.** Is 21's failure the narrow band, or the steep price? With touching made cheap but not free, does a
 searcher learn to touch less while it keeps searching?
@@ -1366,6 +1366,34 @@ the tag.*
 
 Touching more than halved (593 → 250 s) and searching stayed (8–9 of 11), but it is above the predicted 200 s and the
 price 0.001 already costs living (75 %). Most of what is left is by the tag, where it eats: the wall there is in the way.
+
+**Final (13:05, generation 1200).** CMA means, alone, gap 1, life 600 (robust in brackets):
+
+| Price | 0.001 | 0.003 |
+|---|---|---|
+| lived the whole time (% of episodes) | 69 | 88 |
+| meals | 10.0 | 11.1 |
+| touching (s) | 174 (186) | 152 (181) |
+| test at its own price | 12.3 | 13.4 |
+| test at collision 1 | −161 | −138 |
+| experiment 4: found (of 11) | 7 | 9 |
+| touching near the tag / elsewhere (s) | 165 / 29 | 146 / 23 |
+
+![22, price 0.003, generation 1200 mean](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp22-gentle-touching-0.003-gen1200-mean-gap-1.gif)
+
+*Price 0.003, mean at generation 1200 (1000003): searches, gets round the barrier at 18 % battery, stays by the tag,
+10 meals, touching 150 s, nearly all of it while eating by the wall.*
+
+**Lessons.**
+- At price 0.003 the prediction held by generation 1200 (not 400): touching 593 → 152 s, experiment 4 at 9 of 11,
+  lived the whole time in 88 %. A gentle price lowers touching without killing the search; 0.001 is too gentle
+  (touching 174 s, and living falls to 69 %).
+- What is left is almost all by the tag (146 of 152 s): the tag is on a wall, and eating means being within 0.34 m of
+  it. With margin 0.06 that counts as touching; it is not knocking. The score's touching near food is partly an
+  artefact of the margin, worth taking into account (23 tests margin 0).
+- 26's budget gets lower touching (39 s) but from a different start (the pupil) and with less eating (3 meals against
+  11): the gentle price keeps more of 20's appetite.
+
 
 ## 23. Stop pushing: no margin, gentle price (2026-12-11, running)
 
