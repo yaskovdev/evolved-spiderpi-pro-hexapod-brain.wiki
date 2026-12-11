@@ -1597,7 +1597,7 @@ never below 90 %.*
   yet (roaming food is only in the flat world).
 
 
-## 28. Both worlds at once: searching behind a barrier and following food that roams (2026-12-11, running)
+## 28. Both worlds at once: searching behind a barrier and following food that roams (2026-12-11, done: both skills, each weaker)
 
 **Question.** Can one brain keep both skills, 26's search behind a barrier and 27's following of roaming food, if
 evolution sees both worlds?
@@ -1638,6 +1638,30 @@ generation 553). CMA mean, gap 1, life 600, collision 1:
 
 Searching behind the barrier came back (2 → 7 of 11), the roaming food it still follows (94 % live, 6 meals), but
 less cleanly (roam test 12.5 → 7). Both skills in one brain, so far each a little worse than alone.
+
+**Final (12:40, generation 1200).** Price 0.021. CMA mean, gap 1, life 600, collision 1 (robust in brackets):
+
+| | 27's final (start) | Generation 889 | Generation 1200 |
+|---|---|---|---|
+| mixed: test | −68 | −32 | −11 (−13) |
+| mixed: lived the whole time | 75 % | 94 % | 94 % (81 %) |
+| mixed: meals / touching (s) | 6.4 / 81 | 6.4 / 47 | 6.9 / 26 |
+| roam: test | 12.5 | 7.0 | 10.3 (9.0) |
+| alone: test / touching (s) | | | −85 / 98 |
+| experiment 4: found (of 11) | 2 | 7 | 5 |
+
+![28's mean at generation 1200, by the barrier](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp28-mixed-gen1200-mean-barrier.gif)
+
+*Mean at generation 1200 in the barrier world (1000003): it searches the room, at 20 % battery finds the way round the
+barrier's end, then stays by the tag (11 meals, touching 81 s, mostly while eating by the wall).*
+
+**Lessons.**
+- Two of three predictions held: roam test above 5 (10.3) and experiment 4 at 5 of 11. The mixed test stayed below 0
+  (−11): the barrier episodes still cost touching by the tag.
+- One brain of 8 hidden units now does both: follows roaming food and gets round a barrier. Each skill is weaker than
+  in the brain that learnt only it (roam 12.5 → 10.3, experiment 4 7 → 5).
+- Repeating with seed 2 (`...-seed2`, started 12:45) to see whether this is the run or the method.
+
 
 ## What the literature says
 
