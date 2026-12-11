@@ -2277,7 +2277,7 @@ than elsewhere (`spider.where_touch`).
 
 **Repeat.** Seed 2 on pc2 from 21:55, the same otherwise (run name ending `-seed2`).
 
-## 42. A faster price of touching, without the dock (2026-12-11, running)
+## 42. A faster price of touching, without the dock (2026-12-11, done: touching gone, searching gone)
 
 **Question.** Does a ten times faster price bring 39's touching down to its budget of 15 s, and at what cost to
 searching?
@@ -2292,7 +2292,17 @@ barrier and roaming worlds, where searching is what the touching costs.
 **Expected.** At 600, robust: touching in the mixed test under 25 s, mixed −20 or better, roam above 5, experiment 4
 at least 6 of 11 (searching falling further, as it did in 39).
 
-## 43. The plate clear of the wall, after the docking was lost (2026-12-11, running)
+**Actual.** Partly: the touching went, and the searching with it. The mean at 600 (`runs/exp42-mean-gen600`) on 1024
+arenas, robust, against its start (39's mean): mixed +2.1 ± 0.8 (from −19.5 ± 1.8), touching 10 s (from 33), 3.8
+meals (from 5.7); roam 11.6 ± 0.3 (from 6.1); alone −11.6 ± 1.4 (from −49.2), touching 21 s, 3.0 meals; experiment 4: 0
+of 11 (from 8). Standing still scores 8.0, so even the best mixed score so far is below doing nothing. The price rose
+from 0.042 to 0.087 by generation 100 and stayed near 0.10; the population's touching fell from 86 s to about 20.
+
+**Lessons.**
+- With touching priced, the cheapest way to touch less is to go fewer places: the barrier's way round is lost first
+  (39, 42). Searching needs to pay more than the touching on the way costs, or touching be avoidable while searching.
+
+## 43. The plate clear of the wall, after the docking was lost (2026-12-11, done: the docking not regained)
 
 **Question.** Once docking no longer costs touching, does 40's brain, which unlearnt docking, learn it again?
 
@@ -2305,6 +2315,16 @@ final price), `--price-step 1e-5`, 600 generations, seed 1, Mac, 3 threads, from
 
 **Expected.** At 600, the mean in the final dock's mixed test with `--dock-out 0.49`, robust: at least 8 dockings,
 touching under 15 s, 10 or better (above standing still's 8.1).
+
+**Actual.** Not met: the docking did not come back. The mean at 600 (`runs/exp43-mean-gen600`), plate at 0.49, on
+1024 arenas, robust, collision 1 as in the other tests: −10.0 ± 2.2, 7.8 dockings, touching 18 s, lived 506 s; its
+start (40's mean) in the same test −10.4 ± 2.4, 6.5 dockings, 19 s; standing still 8.0. The price fell from 0.038 to
+0 by generation 500, and the population's touching stayed under the budget, so nothing pushed against docking, and
+still it was not relearnt in 600 generations.
+
+**Lessons.**
+- A skill lost is not regained by removing the cause: once the population has left docking, nothing in a nearby
+  brain is rewarded for it. Better to keep it from being lost (a slower price, the plate clear from the start: 41, 46).
 
 ## 44. Meta: how noisy is the test? (2026-12-11, done: noisier than expected; 36's verdict reversed)
 
