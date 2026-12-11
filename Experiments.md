@@ -1,5 +1,6 @@
-A log of experiments on the evolved brains, newest last. Each one has its question, a prediction written down before
-it runs, the setup, the result and what it teaches. Changes an experiment leads to (a new model, a new world) are made
+A log of experiments on the evolved brains, newest last. Each one has its Question, Why, Setup, Expected (written down
+before it runs, with numbers that can be checked), Actual (opening with a verdict against Expected: met, partly or not,
+and where it differs) and Lessons, like a test's expected and actual values. Changes an experiment leads to (a new model, a new world) are made
 as usual and linked from here.
 
 The brain so far is memory1 ([Planner](Planner)): the reflex with the planner's memory (a map, the food it has seen),
@@ -13,7 +14,7 @@ its far end (`forage2d.barrier`).
 
 **Question.** Tags 1 and 2 vanish for good at 300 s. What does it do?
 
-**Prediction.** It survives on the two left and eats less (about a third less). Its memory never forgets a tag; an
+**Expected.** It survives on the two left and eats less (about a third less). Its memory never forgets a tag; an
 empty spot is only marked eaten for its guessed regrowth (~42 s), so it keeps checking the empty spots, again and
 again. Some risk of hovering at an empty spot.
 
@@ -22,7 +23,7 @@ again. Some risk of hovering at an empty spot.
 `python -m spider.forage gaits/memory1.npz gaits/omni5.npz 1000003 memory1-remove2.gif --seconds 900 --speed 15
 --size 560 380 --remove 300 1 2`.
 
-**Result.** MuJoCo: lived 900 s, 25 meals (44 without removing), no touching.
+**Actual.** MuJoCo: lived 900 s, 25 meals (44 without removing), no touching.
 
 ![memory1, two tags removed at 300 s](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1-remove2.gif)
 
@@ -45,7 +46,7 @@ On the disc, in the last 600 s:
 
 **Question.** After experiment 1, at 450 s a barrier goes up between tags 0 and 3. Does it find the long way round?
 
-**Prediction.** No. Its map does learn the barrier (the sonar, being stopped), but it reads the map only next to its
+**Expected.** No. Its map does learn the barrier (the sonar, being stopped), but it reads the map only next to its
 body and steers straight at the food it remembers. Evolution only ever showed it small round posts, and nothing in it
 learns within a life. So it would be stuck in front of the barrier or wander, live on the tag on its own side, eat
 much less, and starve on some arenas.
@@ -53,7 +54,7 @@ much less, and starve on some arenas.
 **Setup.** `--remove 300 1 2 --block 450 0 3`
 ([1214d8b](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/1214d8b)).
 
-**Result.** MuJoCo: lived 900 s, but after 450 s it ate only at the tag on its side, 7 times. It never went through
+**Actual.** MuJoCo: lived 900 s, but after 450 s it ate only at the tag on its side, 7 times. It never went through
 the gap, though the gap is right beside where it spends its time. Arena 1000010 was the same.
 
 ![memory1, two tags removed at 300 s and a barrier at 450 s](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/memory1-barrier.gif)
@@ -76,7 +77,7 @@ On the disc, from 450 s on:
 
 **Question.** The same barrier and the same two tags, but from the first second. Can it feed?
 
-**Prediction.** It starts knowing nothing, so no false memories pull it into the posts. It finds the tag on its side
+**Expected.** It starts knowing nothing, so no false memories pull it into the posts. It finds the tag on its side
 and lives off it, a meal every 60–70 s, touching little. It reaches the far tag only if it wanders through the gap by
 chance, and pushes at the barrier if it sees the far tag through the gap.
 
@@ -84,7 +85,7 @@ chance, and pushes at the barrier if it sees the far tag through the gap.
 is moved 0.6 m from the robot, towards the first tag named
 ([8cd63f6](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/8cd63f6)).
 
-**Result.** MuJoCo:
+**Actual.** MuJoCo:
 
 | Arena | Started by | Lived (s) | Meals | Touching (s) |
 |---|---|---|---|---|
@@ -115,7 +116,7 @@ approach was not at least 0.4 m behind the barrier's line, so the barrier didn't
 **Question.** As experiment 3, but the only tag is behind the barrier and it starts on the empty side. Can it find
 the tag and stay there?
 
-**Prediction.** With no food known it wanders, as when it found its tag in experiment 3. Whether it gets through the
+**Expected.** With no food known it wanders, as when it found its tag in experiment 3. Whether it gets through the
 gap is chance: its wandering isn't a search, and it has 180–300 s of battery. Once it sees the tag it goes straight
 there and, as in experiment 3, stays. Expected: it finds it on a minority of arenas, perhaps a third, and starves on
 the rest.
@@ -124,7 +125,7 @@ the rest.
 `python -m spider.forage gaits/memory1.npz gaits/omni5.npz 1000003 memory1-alone.gif --seconds 240 --speed 6
 --size 560 380 --remove 0 1 2 3 --block 0 0 3`.
 
-**Result.** It starved on every arena; it never got through the gap, and never even saw the tag:
+**Actual.** It starved on every arena; it never got through the gap, and never even saw the tag:
 
 | | Found the tag | Starved | Lived (s) |
 |---|---|---|---|
@@ -178,7 +179,7 @@ it is the same brain, only now paid for coping. memory1 in this world (`planner2
 | Nominal | 8.9 | 88 % | 29.9 | 5.5 |
 | Robust | −0.4 | 75 % | 28.2 | 14.3 |
 
-**Prediction.** Some gain, not a cure. The brain has the same senses: no way to forget, no sense of the unexplored, no
+**Expected.** Some gain, not a cure. The brain has the same senses: no way to forget, no sense of the unexplored, no
 path. Evolution can tune how it uses what it has: leave a tag sooner when it doesn't come back, push less at
 barriers, and wander more when it knows of no food (experiment 4 asks for this, and the same weights must still do
 well in the still world). Expected test from about 8.6 to 10–11. Experiment 4 solved on a few arenas at most.
@@ -208,13 +209,13 @@ float64 rather than float32, so tracks part where a rounding difference tips a d
 the episodes score exactly the same and the mean differs within the noise. 5b went from 6 to 1.2 s a generation, the
 seed-2 runs on the PC from 15 to 3 s.
 
-**Prediction.** Better than 5a in experiments 1 and 4, where the trouble was not searching. In experiment 4 it finds
+**Expected.** Better than 5a in experiments 1 and 4, where the trouble was not searching. In experiment 4 it finds
 the tag behind the barrier in roughly a third to a half of the arenas. It will go round through the gap only when the
 frontier happens to lead there, because it still has no path. Experiments 2 and 3 about the same as 5a: the barrier
 still blocks the straight line to the remembered food. Test a little above 5a, +0.5–1. Risk: wandering after the
 frontier costs battery and touches, and in the still world it may lose a little to memory1.
 
-**Result.** Test scores of the champions (`planner2d score <champion> --changing`, and without `--changing` for the
+**Actual.** Test scores of the champions (`planner2d score <champion> --changing`, and without `--changing` for the
 still world):
 
 | Brain | Changing, nominal | Changing, robust | Still, nominal | Still, robust |
@@ -278,7 +279,7 @@ By hand, memory1 with growth 1 on arena 1000001 of experiment 1 went back to the
 ate 8 meals after 300 s instead of 4. Evolved in the changing world of 5 from the better of 5a/5b (with its senses),
 otherwise as 5; the control is that run itself. Then experiments 1–4 on the champion.
 
-**Prediction.** Experiment 1 fixed: after a couple of empty visits it stops going to the taken tags, and meals after
+**Expected.** Experiment 1 fixed: after a couple of empty visits it stops going to the taken tags, and meals after
 300 s roughly double, as in the hand check. Growth evolves positive but not huge, because in the still world eaten food
 does come back and giving up on it too soon costs meals. Regrow stays near 30–45 s (the world's is 30). Experiments
 2–4 unchanged, since forgetting gives neither a path nor search. Test +0.5–1 over its start, mostly from the
@@ -291,7 +292,7 @@ runs/planner2d-reflex-with-memory-changing-world-from-memory1/champion.npz --mod
 runs/planner2d-reflex-with-memory-and-forgetting-changing-world-from-5a`
 ([4c031fb](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/4c031fb)).
 
-**Result.** The two numbers evolved to just what the world is: eaten food is guessed gone for 30.3 s (the world's is
+**Actual.** The two numbers evolved to just what the world is: eaten food is guessed gone for 30.3 s (the world's is
 30) and the give-up grows by 0.64 with each empty visit in a row (gone 57 s after one, 108 s after two, 385 s after
 four).
 
@@ -351,7 +352,7 @@ inputs the brain is exactly the one before (checked: identical tracks on 64 seed
 
 Controls: 5a and 5b. Then experiments 1–4.
 
-**Prediction.**
+**Expected.**
 
 - **7a, experiment 2:** after the barrier goes up it goes round through the gap to the tag behind it on about half
   of the arenas where the barrier parts the tags (5a: crossings 0 on every arena), and touches the barrier much less.
@@ -366,7 +367,7 @@ Controls: 5a and 5b. Then experiments 1–4.
   it and the target, so evolution may barely weigh the new inputs. A wrong map (noise, the gap not yet seen) makes the
   way point badly, and then ignoring it is the better policy.
 
-**Result.** Test (lived/60 − touching s, at most 15), nominal / robust, and experiments 1–4 on the disc:
+**Actual.** Test (lived/60 − touching s, at most 15), nominal / robust, and experiments 1–4 on the disc:
 
 | | 5a | 7a | 5b | 7b |
 |---|---|---|---|---|
@@ -444,14 +445,14 @@ eating from the side presses it against the wall. Untuned (all twelve at their d
 
 Untuned, arena 1000001: it eats when hungry and goes back to rest at the start between meals; 8 meals in 900 s.
 
-**Prediction.** Tuning fixes most of the touching (that is thresholds) and it ends near 5a: about 10–12 nominal in the
+**Expected.** Tuning fixes most of the touching (that is thresholds) and it ends near 5a: about 10–12 nominal in the
 changing world, with less spread between nominal and robust (rules don't overfit the noise). It beats every network
 in experiment 4 (the frontier and the way take it round the barrier, so it finds the hidden tag in most runs) and
 experiment 2, and loses to them in touching and meals. If it reaches 5a's test, that answers the question the hard
 way: the changing world as it is doesn't need evolution, and the next world has to be harder (several rooms, moving
 food, things that move by themselves).
 
-**Result.** Best training test 11.83 at the end of 1500 generations. Scores (nominal / robust):
+**Actual.** Best training test 11.83 at the end of 1500 generations. Scores (nominal / robust):
 
 | World | Tuned rules | 7b (best network) | 5a |
 |---|---|---|---|
@@ -520,7 +521,7 @@ with the heat on. The changes:
 The brains are memory1, memory2 (5a), the 5b champion and the untuned hand-written rules. The champions of 6, 7 and 8
 are added when their runs end.
 
-**Prediction** (written before the run):
+**Expected** (written before the run):
 
 - Gap on the near side: no brain gets round. The evolved ones have only ever been rewarded for the far-side gap, and
   the rules' path planner sees the barrier only once it has been touched.
@@ -619,7 +620,7 @@ The control is the start in the harder world: 11.64 / 11.66 (memory2: 8.26 / 8.4
 episodes). Then experiments 1–4 and the held-out test. Two of its changes (gap on the near side, food moves) are now
 trained for, so for this brain they are no longer held out; the other four still are.
 
-**Prediction.**
+**Expected.**
 
 - Harder world: +1.5–2.5 over the start (to about 13.5), mostly from the moving-food fifth.
 - Experiment 1 (two tags taken away): it stops starving on 1000001, because when the known food fails it goes to the
@@ -629,7 +630,7 @@ trained for, so for this brain they are no longer held out; the other four still
 - Held-out: gap on the near side above 0 (trained now); the four untrained changes unchanged.
 - The seeds will differ by a couple of points, as in 5; only what both seeds agree on counts.
 
-**Result.** Best training test 13.95 (seed 1) and 13.89 (seed 2). Nominal / robust:
+**Actual.** Best training test 13.95 (seed 1) and 13.89 (seed 2). Nominal / robust:
 
 | World | Start (5b seed 2) | Seed 1 | Seed 2 |
 |---|---|---|---|
@@ -687,7 +688,7 @@ used the way only to touch less (7). In the harder world searching pays. From 7b
 `runs/planner2d-reflex-frontier-and-path-harder-world-from-7b-seedS`, otherwise as above. The start in the harder
 world: 8.72 / 9.84.
 
-**Prediction.**
+**Expected.**
 
 - Harder world: +2–3 over its start (to about 11–12.5), so it ends near 10's brains, not clearly above them.
 - Experiment 4: 1–3 of 11, more than 10's brains, because with the way the frontier no longer leads into the barrier.
@@ -695,7 +696,7 @@ world: 8.72 / 9.84.
 - Experiment 2: some crossings for the first time (1–3 arenas).
 - Held-out gap on the near side: above 10's brains.
 
-**Result.** Best training test 13.92 (seed 1) and 13.52 (seed 2). Nominal / robust:
+**Actual.** Best training test 13.92 (seed 1) and 13.52 (seed 2). Nominal / robust:
 
 | World | Start (7b) | Seed 1 | Seed 2 |
 |---|---|---|---|
@@ -751,7 +752,7 @@ runs/planner2d-reflex-with-memory-frontier-and-path-changing-world-from-5b/champ
 --meal 0.5 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500 --seed S
 --run runs/planner2d-reflex-curious-frontier-and-path-harder-world-from-7b-seedS`.
 
-**Prediction.**
+**Expected.**
 
 - It walks much more: 25–40 squares an episode.
 - Experiment 4: 2–4 of 11 found (10c: fewer). The battery's 200 s is the limit, so not most.
@@ -766,7 +767,7 @@ runs/planner2d-reflex-with-memory-frontier-and-path-changing-world-from-5b/champ
 shows whether more curiosity means more search or only more wandering. The same as 11 with `--explore 0.3`, two
 seeds on the Mac, run `runs/planner2d-reflex-curious-0.3-frontier-and-path-harder-world-from-7b-seedS`.
 
-**Prediction.** It walks into 40–60 squares; experiment 4 no better than 11 (it wanders, rather than searches);
+**Expected.** It walks into 40–60 squares; experiment 4 no better than 11 (it wanders, rather than searches);
 test 1–2 points below 10c, as it spends battery on walking.
 
 **Interim result (08:55).** The champion is chosen by the test, which has no hint, so it can stay an old,
@@ -782,7 +783,7 @@ So far wrong: it walks a little more (predicted 25–40 and 40–60), and search
 experiment 4: it wanders more than before, but round the start, and the battery is down from 82 % to 5 % at 177 s.
 11 was stopped at generation 680 to free the PC for 12; 11b runs to the end.
 
-**Result (11b, generation 1500).** The final means walk into 15.5 and 16.3 squares, as at generation 950; the
+**Actual (11b, generation 1500).** The final means walk into 15.5 and 16.3 squares, as at generation 950; the
 champions (chosen by the test) 14.2 and 13.9. Experiment 4 for both means: found 0, saw the tag 0, reached its side
 0, of 11. Their best test scores, 13.58 and 12.35, are no better than 10c's (13.50 seed 2).
 
@@ -822,7 +823,7 @@ the PC:
 --seed S --run runs/planner2d-reflex-frontier-and-path-harder-world-900-s-store-from-memory3-seedS`.
 Its scores are with its own store, so not comparable with the others; experiment 4 is the measure.
 
-**Prediction.**
+**Expected.**
 
 - Experiment 4: 2–5 of 11 found (all before: 0), and it reaches the tag's side in more.
 - Squares walked: 20–30 (10c: 13).
@@ -836,11 +837,11 @@ Alone, 11b only wandered round the start, as with 300 s there was no time to go 
 time and a slope? The same as 12 with `--explore 0.3`, two seeds on the Mac, run
 `runs/planner2d-reflex-curious-0.3-frontier-and-path-harder-world-900-s-store-from-memory3-seedS`.
 
-**Prediction.** More squares than 12 (25–40); experiment 4 at least as good as 12 (3–6 of 11). If 12 finds none and
+**Expected.** More squares than 12 (25–40); experiment 4 at least as good as 12 (3–6 of 11). If 12 finds none and
 12b does, the drive is the missing piece; if both find none, the cause is elsewhere (the brain cannot represent a
 search, or the training has too few episodes where waiting fails).
 
-**Result (stopped at generations 957 / 913, 10:45).** The means walk into 15.1 and 15.6 squares (11b's: 16, 12's at
+**Actual (stopped at generations 957 / 913, 10:45).** The means walk into 15.1 and 15.6 squares (11b's: 16, 12's at
 generation 726: 14.6 and 14.5); experiment 4: found 0, saw 0, reached the side 0, of 11, for both, and for 12's
 means too. Neither the store nor the drive nor both move the walking off about 15 squares. 12b was stopped to free
 the Mac for 13: its answer was in.
@@ -866,7 +867,7 @@ From `memory3`, `--alone --frontier --path --life 900` (the best chance: time to
 --model gaits/self-model1.npz --meal 0.5 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500
 --seed S --threads 5 --run runs/planner2d-reflex-frontier-and-path-alone-world-900-s-store-from-memory3-seedS`.
 
-**Prediction.** It learns to search: meals in this world 2.5–3.5 (from 1.5) with little touching; experiment 4
+**Expected.** It learns to search: meals in this world 2.5–3.5 (from 1.5) with little touching; experiment 4
 (life 900): 3–7 of 11 found, 5–9 reaching the tag's side. It forgets other skills (the harder world's score
 falls), which does not matter for this question. If experiment 4 stays at 0, the brain's inputs or form are the
 limit, and the next step is to change the brain, not the training.
@@ -889,17 +890,17 @@ Searching pays here. 13 was stopped and restarted as 13b.
 ### 13b. The same with a 600 s store
 
 `--life 600`, otherwise as 13, run `runs/planner2d-reflex-frontier-and-path-alone-world-600-s-store-from-memory3-seedS`,
-two seeds on the Mac. **Prediction:** as 13's: squares walked up (15–25), meals in this world 2.5–3.5, experiment 4
+two seeds on the Mac. **Expected:** as 13's: squares walked up (15–25), meals in this world 2.5–3.5, experiment 4
 3–7 of 11 found. If 0: the brain is the limit.
 
 ### 12c. The mixed world with a 600 s store
 
 12 is stopped at generation about 1150 for the same flaw (its means: 0 of 11). As 12 with `--life 600`, two seeds on
-the PC, run `runs/planner2d-reflex-frontier-and-path-harder-world-600-s-store-from-memory3-seedS`. **Prediction:**
+the PC, run `runs/planner2d-reflex-frontier-and-path-harder-world-600-s-store-from-memory3-seedS`. **Expected:**
 fewer finds than 13b (one episode in ten needs a search), 0–3 of 11; it walks more than 12 (15–20 squares). If 13b
 searches and 12c does not, the training needs more such episodes (a curriculum); if both do, the store was the cause.
 
-**Result of 13b and 12c (generation about 400, 12:15).** 13b's means walk into 4.8 and 5.5 squares and live 500 and
+**Actual of 13b and 12c (generation about 400, 12:15).** 13b's means walk into 4.8 and 5.5 squares and live 500 and
 513 s in this world; 12c's walk into 14.0 and 13.5. Experiment 4: 0 of 11, never saw the tag, all four. Both stopped.
 
 **Lessons (12, 12b, 13, 13b, 12c).**
@@ -926,7 +927,7 @@ meals more than 7b and live 135 s less than a robot that stands: +4.5 against �
 14b, the same in the harder (mixed) world, `--harder` for `--alone`, run
 `runs/planner2d-reflex-meal-3-frontier-and-path-harder-world-600-s-store-from-memory3-seedS`, two seeds on the PC.
 
-**Prediction.** 14: it walks more (15–25 squares), eats more in this world (2.5–3.5), experiment 4: 2–6 of 11.
+**Expected.** 14: it walks more (15–25 squares), eats more in this world (2.5–3.5), experiment 4: 2–6 of 11.
 14b: less, 0–3 of 11. If 14 still walks less than 7b, the brain cannot express a search and the next step is the
 brain.
 
@@ -948,7 +949,7 @@ tuned rules, with about a tenth of their touching (7.8 s against 61).
 at about 16 % sets off, goes round the barrier's end, sees the tag at 295 s and eats twelve times; it lives to the
 end. Waiting first and searching when hungry is what an animal with a store does.*
 
-**Result (generation 1500, Mac 15:00).** The find at generation 415 did not last:
+**Actual (generation 1500, Mac 15:00).** The find at generation 415 did not last:
 
 | | 14, seed 1 mean | 14, seed 2 mean | 14, seed 1 champion | 14, seed 2 champion | Standing |
 |---|---|---|---|---|---|
@@ -1013,11 +1014,11 @@ away: "when hungry and knowing no food, wander".
 `memory3`'s world (300 s store), the wanderer deciding, and once it sees a tag turning to it and walking up to eat
 (`experiments.Wanderer`); no evolution. Also with `--wander gaits/wander2.npz` (robust).
 
-**Prediction.** It sees the tag in 4–8 of 11 and eats in 3–6 (all evolved foragers: 0; the tuned rules: 0, seeing it
+**Expected.** It sees the tag in 4–8 of 11 and eats in 3–6 (all evolved foragers: 0; the tuned rules: 0, seeing it
 in 3): a room is small, and walking flat out for its about 130 s it covers 25 m. Risk: it circles along the same
 walls (its 60 s episodes never asked for more), or the barrier, a row of posts, traps it.
 
-**Result** ([8c86ebb](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/8c86ebb), `experiments.Wanderer`),
+**Actual** ([8c86ebb](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/8c86ebb), `experiments.Wanderer`),
 the 11 valid episodes (the tag truly behind the barrier):
 
 | | Found | Saw it | Reached its side | Lived (s) |
@@ -1051,13 +1052,13 @@ posts (touching 345 s).*
 ## 16. The wanderer as a module (planned)
 
 **Question.** Given an input "what the wanderer would do", does evolution learn when to follow it (hungry, no food
-known), so that search is one weight away rather than across a plateau? **Prediction:** if 15 finds food, 16's
+known), so that search is one weight away rather than across a plateau? **Expected:** if 15 finds food, 16's
 experiment 4 at least half of 15's, with the foragers' other skills kept.
 
 ## 17. Wanderer first, forager on top (planned)
 
 **Question.** Animals moved and explored before they foraged. Does a forager evolved from a wanderer (rather than
-from `memory3`, a lineage of waiters) keep searching? **Prediction:** it walks more than `memory3`'s descendants in
+from `memory3`, a lineage of waiters) keep searching? **Expected:** it walks more than `memory3`'s descendants in
 every world and finds the food behind the barrier in some of experiment 4, under the scoring of 14.
 
 ## 18. A ladder: a wide gap first, then narrower (2026-12-10; stopped after step 1; control: no better)
@@ -1071,7 +1072,7 @@ from 14's seed 2 mean (in the repo's runs as `runs/exp14-seed2-mean`); three ste
 --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1 --generations 400 --seed S --threads 5
 --run runs/planner2d-reflex-ladder-gap-G-alone-world-600-s-store-seedS`.
 
-**Prediction.** Step 1 (2 m): above standing (test 9–13, lives the whole time in 80–90 %). Step 3 (1 m): lives the
+**Expected.** Step 1 (2 m): above standing (test 9–13, lives the whole time in 80–90 %). Step 3 (1 m): lives the
 whole time in 35–50 % (14: 25 %), experiment 4: 1–4 of 11. If the touching at 1.5 m (24 s) does not come down, the
 body is the limit (too wide or too clumsy for the gap), not the brain.
 
@@ -1150,7 +1151,7 @@ real robot brushing a post is harmless; a minute of life for a second of it is o
 --generations 1200 --seed S --threads 5 --run runs/planner2d-reflex-cheap-touching-gap-1-alone-world-600-s-store-seedS`.
 Judged by the usual score (collision 1) and experiment 4, against 18's control and standing.
 
-**Prediction.** Lives the whole time in 40–60 % of the alone world's episodes (start 25 %), experiment 4: 2–5 of
+**Expected.** Lives the whole time in 40–60 % of the alone world's episodes (start 25 %), experiment 4: 2–5 of
 11; touching goes up (10–20 s), so its usual test may not beat standing. If it does not search either, the gap is
 too hard for the body as it moves, and the next step is the movement (a slower, more careful gait near posts).
 
@@ -1201,7 +1202,7 @@ touches walls all the time; only a hard knock hurts, and we do not model knocks.
 hints, 1200 generations, two seeds, run `runs/planner2d-reflex-free-touching-gap-1-alone-world-600-s-store-seedS`.
 Judged by lived and whole-time share, experiment 4, and against the hand rules.
 
-**Prediction.** Touching goes up (40–100 s), lives the whole time in 40–60 % (start 25 %), experiment 4: 1–4 of 11.
+**Expected.** Touching goes up (40–100 s), lives the whole time in 40–60 % (start 25 %), experiment 4: 1–4 of 11.
 If it still does not, the reflex brain cannot steer through a gap, whatever the score (a brain limit, not a score
 limit), and next is giving it what the hand rules use.
 
@@ -1282,7 +1283,7 @@ search under a score that punishes every try. A curriculum in the score, not the
 --init runs/exp20-seed2-mean-gen413/champion.npz --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1
 --generations 800 --seed S --threads 5 --run runs/planner2d-reflex-careful-searcher-gap-1-alone-world-600-s-store-seedS`.
 
-**Prediction.** Touching falls fast (under 50 s by generation 200) and experiment 4 stays at 5 of 11 or more;
+**Expected.** Touching falls fast (under 50 s by generation 200) and experiment 4 stays at 5 of 11 or more;
 the test beats standing (8.1) for the first time with a searcher. If touching falls by searching less (experiment 4
 under 3 of 11), the band is too narrow for this walk, and next is touching only on a knock (moving into an obstacle),
 or a closer `EAT_RANGE`.
@@ -1342,7 +1343,7 @@ runs/exp20-seed2-mean-gen1200/champion.npz --model gaits/self-model1.npz --popul
 --generations 1200 --seed 1 --threads 3 --device cpu --run runs/planner2d-reflex-gentle-touching-C-gap-1-alone-world-600-s-store`,
 C = 0.001 and 0.003. As run: `--init runs/exp20-seed2-mean-gen413/champion.npz --threads 5`, no `--device`.
 
-**Prediction.** At both prices touching falls below 200 s by generation 400 while experiment 4 stays at 7 of 11 or
+**Expected.** At both prices touching falls below 200 s by generation 400 while experiment 4 stays at 7 of 11 or
 more and the whole time at 80 % or more; at 0.003 touching falls further. Scored under the usual collision 1, these
 brains still lose to standing still, so if it works the next step is raising the price in stages (0.01, 0.03, …).
 If touching does not fall at either price, the band is the problem, and next is touching only on a knock.
@@ -1416,13 +1417,13 @@ C = 0.01 and 0.1.
 
 **As run.** On the PC, started 2026-12-11 06:58 at commit d9a0515, `--threads 2` (four runs share the PC: 23's two and 24's two), about 22 s a generation (done about 14:15).
 
-**Prediction.** Touching (margin 0) falls below 50 s by generation 400 at both prices while experiment 4 stays at 7 of
+**Expected.** Touching (margin 0) falls below 50 s by generation 400 at both prices while experiment 4 stays at 7 of
 11 or more and the whole time at 80 % or more. Then, scored at margin 0 and collision 1, the mean beats standing still
 (8.1): the first searcher to do so. If touching stays above 200 s at 0.01 but falls at 0.1 with searching kept, the
 price matters more than the margin; if both lose the search, the walk cannot stop softly at a wall and the next step
 is a stop command (or a slower approach) in the body.
 
-**Result.** Final CMA means (generation 1200), `score --alone --gap 1 --life 600` with each run's own settings
+**Actual.** Final CMA means (generation 1200), `score --alone --gap 1 --life 600` with each run's own settings
 (margin 0, its price), then at the usual margin 0.06 and collision 1; experiment 4 is how many of 11 rooms the food is
 found in:
 
@@ -1463,12 +1464,12 @@ Machine: the first free one.
 
 **As run.** On the PC, started 2026-12-11 06:58 at commit d9a0515, `--threads 2` (four runs share the PC: 23's two and 24's two), about 22 s a generation (done about 14:15).
 
-**Prediction.** The price levels off below 0.1 and the population's touching reaches 60 s or less by generation 800,
+**Expected.** The price levels off below 0.1 and the population's touching reaches 60 s or less by generation 800,
 with experiment 4 at 5 of 11 or more: then the mean beats standing still (8.1) at the usual price. If instead the price
 keeps rising and the search goes as in 21, only slower, the band is too narrow for this walk whatever the price
 schedule, and 23 (no margin, stop pushing) is the way.
 
-**Result.** Final CMA means (generation 1200), `score --alone --gap 1 --life 600` (usual margin 0.06, price 1):
+**Actual.** Final CMA means (generation 1200), `score --alone --gap 1 --life 600` (usual margin 0.06, price 1):
 
 | Seed | Test | Lived | Whole time | Meals | Touching | Experiment 4 |
 |---|---|---|---|---|---|---|
@@ -1505,11 +1506,11 @@ evolution.
   `python -m spider.distil --teacher hand --alone --gap 1 --life 600 --margin 0 --rounds 8 --episodes 64 --epochs 40
   --threads 4 --run runs/distil-reflex-from-hand-rules-dagger-gap-1-alone-world-600-s`.
 
-**Prediction.** The pupil gets within reach of the teacher: test between −60 and −20, touching under 80 s. Round 0
+**Expected.** The pupil gets within reach of the teacher: test between −60 and −20, touching under 80 s. Round 0
 alone (cloning) is clearly worse than the last rounds. If it works, the next step is evolution with a budget (24) from
 the pupil, to learn eating on top of the care.
 
-**Result.** First try (40 epochs, batch 256): only about 200 gradient steps a round, the network underfitted (loss
+**Actual.** First try (40 epochs, batch 256): only about 200 gradient steps a round, the network underfitted (loss
 0.36 to 0.58), best test −76. Second try, 300 epochs and batch 64
 (`runs/distil-reflex-from-hand-rules-dagger-300-epochs-gap-1-alone-world-600-s`), all of it in about 10 minutes:
 
@@ -1560,7 +1561,7 @@ care?
 on the Mac (`--threads 3`, about 9 s a generation):
 `runs/planner2d-reflex-from-distilled-hand-rules-touching-budget-30-gap-1-alone-world-600-s-store`.
 
-**Prediction.** By generation 400: test above 0 at the usual price, touching under 60 s, 5 meals or more, experiment 4
+**Expected.** By generation 400: test above 0 at the usual price, touching under 60 s, 5 meals or more, experiment 4
 still 7 of 11 or more.
 
 **Interim (07:50, generation 760; not 400, the tick missed it).** Price 0.031 (holds the population at about 30 s).
@@ -1624,7 +1625,7 @@ runs/exp26-mean-gen1200/champion.npz --model gaits/self-model1.npz --population 
 
 **As run.** Started 09:25 on the Mac, about 4 s a generation (done about 10:50). The training score is capped at 15 (lived the whole time): the population's mean starts at 13.7, so most of the pressure is on the rest that starve, and on touching through the price.
 
-**Prediction.** By generation 600, lived the whole time in 90 % of episodes or more, 4 meals or more, touching under
+**Expected.** By generation 600, lived the whole time in 90 % of episodes or more, 4 meals or more, touching under
 40 s, test above standing still (8.1). Experiment 4 (the barrier) stays at 7 of 11 or better.
 
 **Interim (10:10, generation 907).** Population touching 18 s, under the budget, so the price stayed 0. CMA mean, roam,
@@ -1685,7 +1686,7 @@ runs/exp27-mean-gen1200/champion.npz --model gaits/self-model1.npz --population 
 
 **As run.** Started 10:57 on the Mac at commit 22a2c76, about 8 s a generation (done about 13:40).
 
-**Prediction.** By generation 600: mixed test above 0, roam test above 5, experiment 4 at 5 of 11 or more.
+**Expected.** By generation 600: mixed test above 0, roam test above 5, experiment 4 at 5 of 11 or more.
 
 **Interim (12:30, generation 889).** Price 0.019, the population's touching back at the budget (27 s; it was 94 s at
 generation 553). CMA mean, gap 1, life 600, collision 1:
@@ -1742,9 +1743,9 @@ gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1 --generations 120
 --run runs/planner2d-reflex-mixed-from-gentle-touching-searcher-touching-budget-30-gap-1-world-600-s-store`.
 On the Mac from 13:20, next to 28's seed 2.
 
-**Prediction.** At generation 1200: mixed test above 28's (−11), experiment 4 at 7 of 11 or more, roam test 8 or more.
+**Expected.** At generation 1200: mixed test above 28's (−11), experiment 4 at 7 of 11 or more, roam test 8 or more.
 
-**Result.** The CMA mean at generation 1200 (`runs/exp29-mean-gen1200`), against 28's final:
+**Actual.** The CMA mean at generation 1200 (`runs/exp29-mean-gen1200`), against 28's final:
 
 | | 22's final (start) | 29, generation 1200 | 28, generation 1200 |
 |---|---|---|---|
@@ -1787,11 +1788,11 @@ mixed world (needs `--mixed` in `distil`), 2000 epochs, no early stop; hidden 8,
 and the share of decisions where the pupil's command is within 0.1 of the rules', on the same 16 episodes, and on 64
 other episodes for comparison.
 
-**Prediction.** 8 units stay well above zero loss on the 16 episodes (agreement under 90 %), 32 units go near zero
+**Expected.** 8 units stay well above zero loss on the 16 episodes (agreement under 90 %), 32 units go near zero
 (over 98 %). If 8 units also reach near zero, size is not what stops 28, and the next suspect is the search
 (evolution's sample size, the budget's noise).
 
-**Result.** About 145 s per run; runs `runs/distil-overfit-hand-rules-hidden-{8,16,32}-16-episodes-mixed-gap-1-world-600-s`
+**Actual.** About 145 s per run; runs `runs/distil-overfit-hand-rules-hidden-{8,16,32}-16-episodes-mixed-gap-1-world-600-s`
 (commit e45bc73, `distil --holdout 64 --window 900 --epochs 2000`). The "Test" column is the pupil driving the mixed world alone.
 
 | Hidden | Error, trained | Within 0.1, trained | Error, held out | Within 0.1, held out | Test |
@@ -1826,14 +1827,14 @@ robot.
 meals, touching and the route (does it go to the same walls?). The barrier world (22, 26) works now; the roaming and
 mixed worlds (27, 28) need issue #19. A 3D film of 27's roamer for the user (3×, arena's bottom edge in frame).
 
-**Prediction.** Meals and living within a fifth of the flat world's; touching higher in MuJoCo (the legs reach further
+**Expected.** Meals and living within a fifth of the flat world's; touching higher in MuJoCo (the legs reach further
 than the disc); 27's roamer still follows the food from wall to wall.
 
 **As run.** Issue #19 done (commit `9aff180`). 13:50 on the Mac, seeds 1000001–1000008, walking gait `omni5`, each
 brain in its own world (22, 26: one tag by a barrier; 27: roaming food; 28: mixed), from a clean worktree at that
 commit. MuJoCo's touching is real contact; the flat world's counts margin 0.06, so the two are not the same measure.
 
-**Result.**
+**Actual.**
 
 | Brain | World | lived the whole time: flat / MuJoCo | meals: flat / MuJoCo | touching (s): flat / MuJoCo |
 |---|---|---|---|---|
@@ -1873,11 +1874,11 @@ units with zero weights in and out, so generation 0 behaves exactly like 28's fi
 population 64, 8 episodes, sigma 0.1, 1200 generations, seed 1, Mac, 3 threads, about 7 s a generation. Run
 `runs/planner2d-reflex-hidden-16-mixed-from-exp28-touching-budget-30-gap-1-world-600-s-store`.
 
-**Prediction.** Mixed test above 28's −11 (say about 0), with both skills kept: experiment 4 at 6 of 11 or more, roam
+**Expected.** Mixed test above 28's −11 (say about 0), with both skills kept: experiment 4 at 6 of 11 or more, roam
 test 10 or more. If it ends at 28's level, size is not what limits evolution here (the search is), even though it
 limits copying.
 
-**Result** (done 16:05). The CMA mean at generation 1200 (`runs/exp32-mean-gen1200`), robust tests, against 28's final
+**Actual** (done 16:05). The CMA mean at generation 1200 (`runs/exp32-mean-gen1200`), robust tests, against 28's final
 (8 units, same start) and 28 seed 2:
 
 | | 32 (16 units) | 28 | 28 seed 2 |
@@ -1924,7 +1925,7 @@ A faster ramp on the Mac (started 15:40, 5 threads): `--ramp 300`, seed 1,
 `runs/planner2d-reflex-mixed-ramp-300-from-gentle-touching-searcher-touching-budget-30-gap-1-world-600-s-store-seed1`:
 does the speed of the change matter, or only that it is not sudden?
 
-**Prediction.** With the ramp, the mean over seeds at generation 1200: experiment 4 at 8 of 11 or more, roam test 10
+**Expected.** With the ramp, the mean over seeds at generation 1200: experiment 4 at 8 of 11 or more, roam test 10
 or more, mixed test above the controls' mean by 15 or more. The training curve has no dip when the roaming comes in. The ramp of 300 lands between the controls and the
 ramp of 1000.
 
@@ -1942,7 +1943,7 @@ population grows with the log of the dimensions, and our runs are noisy). The ne
 256, and 8 with 256 (to tell the population's effect from the size's). On pc2, 16 threads each, started 2026-12-11
 15:22; runs `runs/planner2d-reflex-hidden-{8,16,32}-population-256-mixed-from-exp29-touching-budget-30-gap-1-world-600-s-store`.
 
-**Prediction.** At generation 1200, 32 units and 256 above 8 units and 256 by 10 or more in the mixed test, and both
+**Expected.** At generation 1200, 32 units and 256 above 8 units and 256 by 10 or more in the mixed test, and both
 above 29's final (−59).
 
 ## 35. Food out in the room (2026-12-11, running)
@@ -1967,7 +1968,7 @@ the tags move out from the walls linearly over G generations (the test is always
 out-0.6-ramp-600-from-exp32-touching-budget-30-gap-1-world-600-s-store-seed{1,2}` and `...-food-out-0.6-at-once-...
 -seed1`).
 
-**Prediction.** At generation 1200, with the ramp: mixed test (food out) +5 or more, touching under 15 s, experiment 4
+**Expected.** At generation 1200, with the ramp: mixed test (food out) +5 or more, touching under 15 s, experiment 4
 (food out) 8 of 11 or more, roam 12 or more. At once: lower than the ramp by 10 or more at generation 300, within 5 of
 it at 1200. If the ramp's final is not above 32's −28, moving the food is not the fix and touching comes from elsewhere
 (the barrier, the margin).
@@ -2000,7 +2001,7 @@ seed 2 (Mac, 3 threads); at once, seed 1 (pc1, 4 threads); started about 17:15. 
 Before evolution, 32's final in the mixed test: −28 with the old food, −21 with the ramp's starting dock, −53 with the
 final dock (0.2 dockings an episode: it does not stop on the plate).
 
-**Prediction.** With the ramp, at generation 1200 in the final dock's mixed test: −10 or better, at least 2 dockings an
+**Expected.** With the ramp, at generation 1200 in the final dock's mixed test: −10 or better, at least 2 dockings an
 episode, touching under 20 s; at once: still below −30 at generation 300, catching up by 1200 at most to within 10 of
 the ramp. The roaming food keeps it moving; in the barrier world it will find the dock and stay on it.
 
