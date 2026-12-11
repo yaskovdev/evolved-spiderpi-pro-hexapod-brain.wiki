@@ -125,3 +125,19 @@ turning 24 °/s left and 31 °/s right where 28.6 °/s is asked; omni2 14.9 (12)
 2 s each, its heading off by 2° at the end.
 
 ![mod4 before the robot's senses, twitching, and mod5 after them, on the real robot](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/gaits/mod4-mod5-real.gif)
+
+Which senses the gaits use (`python -m spider.senses_used GAIT TASK`, 2026-12-11): the fitness in the model on 16
+seeds with groups of inputs held fixed (the joints at the stand, gravity level, the gyro still); ± is the standard error.
+
+| Held fixed | omni5 (omni) | omni3 (omni) | mod5 (walk) |
+|---|---|---|---|
+| nothing | 0.60 ± 0.03 | −0.07 ± 0.06 | 0.86 ± 0.04 |
+| joints | −0.51 ± 0.09 | −1.80 ± 0.15 | 0.10 ± 0.07 |
+| IMU (gravity and gyro) | 0.56 ± 0.03 | −0.43 ± 0.09 | 0.91 ± 0.04 |
+| gravity only | 0.60 ± 0.03 | −0.03 ± 0.06 | 0.92 ± 0.04 |
+| gyro only | 0.55 ± 0.03 | −0.49 ± 0.08 | 0.84 ± 0.05 |
+
+Unlike gait4, all three are closed loops through their own joints: without them they fall apart. The IMU matters
+little: omni3 leans on the gyro, omni5 a little, mod5 not at all, and none on gravity (mod5 walks slightly better with
+it level). So the noisy accelerometer that made mod4 twitch is now mostly ignored.
+
