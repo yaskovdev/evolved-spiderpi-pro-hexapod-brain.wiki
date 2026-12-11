@@ -1344,6 +1344,32 @@ C = 0.01 and 0.1.
 price matters more than the margin; if both lose the search, the walk cannot stop softly at a wall and the next step
 is a stop command (or a slower approach) in the body.
 
+## 24. A touching budget instead of a price (2026-12-11, planned)
+
+**Question.** If evolution is given a budget of touching (30 s per episode) and the price of touching moves by itself
+to keep the population near it, does the searcher learn care without unlearning the search?
+
+**Why.** The first priority of the survey of 2026-12-11 ([Goals and plan](Goals-and-plan), "Methods to try"):
+constrained optimisation with a Lagrange multiplier, as in safe RL ([GUARD](https://arxiv.org/abs/2305.13681)). 21
+jumped the price from 0 to 1 and lost the search; 22 and 23 try fixed gentle prices chosen by hand. A budget raises the
+price only as fast as the population can follow, and lowers it again if touching falls below the budget, so the
+answer "stand still" stops paying more once the budget is met.
+
+**Setup.** New option `planner2d evolve --budget B --price-step K` (commit `d9a0515`): every generation, price ←
+max(0, price + K × (mean touching s − B)); the price is logged in `price.csv`; the champion is still judged at the
+usual price 1. K = 1e-6: at 590 s of touching the price rises about 0.0006 a generation (to about 0.1 in 170
+generations). Usual margin 0.06, so it compares with 21. From 20's seed 2 mean at generation 413, world of one tag by a
+barrier, gap 1, life 600, no hints, 1200 generations, two seeds:
+`spider.planner2d evolve --agent reflex --alone --frontier --path --life 600 --gap 1 --budget 30 --init
+runs/exp20-seed2-mean-gen413/champion.npz --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1
+--generations 1200 --seed S --run runs/planner2d-reflex-touching-budget-30-gap-1-alone-world-600-s-store-seedS`.
+Machine: the first free one.
+
+**Prediction.** The price levels off below 0.1 and the population's touching reaches 60 s or less by generation 800,
+with experiment 4 at 5 of 11 or more: then the mean beats standing still (8.1) at the usual price. If instead the price
+keeps rising and the search goes as in 21, only slower, the band is too narrow for this walk whatever the price
+schedule, and 23 (no margin, stop pushing) is the way.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
