@@ -1533,7 +1533,7 @@ eats (9 meals, touching 77 s).*
 - In MuJoCo not yet checked (the 25 lesson).
 
 
-## 27. Food that roams: does curiosity pay? (2026-12-11, running)
+## 27. Food that roams: does curiosity pay? (2026-12-11, done: yes, it follows the food; it forgot the barrier)
 
 **Question.** In a world where the food does not stay, does evolution make a brain that keeps looking (curiosity), as
 the hand rules do?
@@ -1570,7 +1570,34 @@ life 600, collision 1: test **8.8** (robust 7.3), lived the whole time in 100 % 
 touching 6 s, overheated 15 s (56 °C). The first forager above standing still (8.1) at the full price. But experiment 4
 (the barrier) fell from 7 to 2 of 11: the roaming world has no barrier, and what it learnt there was lost.
 
-## 28. Both worlds at once: searching behind a barrier and following food that roams (2026-12-11, planned)
+**Final (10:55, generation 1200).** Touching stayed under the budget the whole run (price 0). CMA mean, life 600,
+collision 1 (robust in brackets):
+
+| | 26's mean (start) | Generation 907 | Generation 1200 |
+|---|---|---|---|
+| roam: test | 8.1 | 8.8 (7.3) | **12.5** (6.6) |
+| roam: lived the whole time | 56 % | 100 % | 100 % (100 %) |
+| roam: meals | 2.2 | 9.8 | 9.3 |
+| roam: touching (s) | 6 | 6 | 2.5 (8.4) |
+| mixed: test | −3.9 | −52 | −68 |
+| experiment 4: found (of 11) | 7 | 2 | 2 |
+
+![27's mean at generation 1200](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp27-roaming-food-gen1200-mean.gif)
+
+*Mean at generation 1200 (1000003): it eats on three walls in turn as the tag moves, 11 meals, touching 1 s, battery
+never below 90 %.*
+
+**Lessons.**
+- The prediction held: in a world where the food moves, evolution made a brain that keeps looking and follows the food,
+  and it is the first forager clearly above standing still at the full price (12.5 against 8.1), with almost no
+  touching. Curiosity was learnt when it paid.
+- It paid with the other skill: behind a barrier it now finds the tag 2 times of 11 (26: 7). Evolution keeps only what
+  the world it sees asks for. 28 gives it both worlds.
+- Robust test (6.6) is well below nominal: more touching (8 s) with noisier walking; check in MuJoCo is not possible
+  yet (roaming food is only in the flat world).
+
+
+## 28. Both worlds at once: searching behind a barrier and following food that roams (2026-12-11, running)
 
 **Question.** Can one brain keep both skills, 26's search behind a barrier and 27's following of roaming food, if
 evolution sees both worlds?
@@ -1593,6 +1620,8 @@ ends:
 `spider.planner2d evolve --agent reflex --mixed --gap 1 --frontier --path --life 600 --budget 30 --init
 runs/exp27-mean-gen1200/champion.npz --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1
 --generations 1200 --seed 1 --threads 3 --device cpu --run runs/planner2d-reflex-mixed-roam-and-barrier-touching-budget-30-gap-1-world-600-s-store`.
+
+**As run.** Started 10:57 on the Mac at commit 22a2c76, about 8 s a generation (done about 13:40).
 
 **Prediction.** By generation 600: mixed test above 0, roam test above 5, experiment 4 at 5 of 11 or more.
 
