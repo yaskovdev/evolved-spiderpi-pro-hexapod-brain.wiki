@@ -1911,6 +1911,33 @@ population grows with the log of the dimensions, and our runs are noisy). The ne
 **Prediction.** At generation 1200, 32 units and 256 above 8 units and 256 by 10 or more in the mixed test, and both
 above 29's final (−59).
 
+## 35. Food out in the room (2026-12-11, running)
+
+**Question.** If the food stands out in the room, 0.6 m from the walls, instead of on them, does touching stop being a
+problem, and does it pay to move the food out gradually?
+
+**Why.** Since 19, much of the work has gone into touching, and much of what is left of it is by the food (29, 32): the
+tag is on the wall and eating means coming within 0.5 m of it, so a robot that eats is next to a wall, and margin 0.06
+counts that as touching. We have been pricing a conflict we built into the world. For the goal it is also the wrong
+food: a rat's food is on the floor and it walks right up to it; later the food may be a charging dock, which the robot
+has to touch. The user suggested rethinking the tag on the wall. A first check with no evolution: 32's final at once
+in a world with the food 0.6 m out gets −6 in the mixed test instead of −28, touching 20 s instead of 42, but in some
+episodes the barrier, which stands between the tags, moves with them and the brain no longer finds its way.
+
+**Setup.** New `--standoff D` (commit 47a8008): every tag on a thin post D m from its wall, still facing the room; the
+post is not an obstacle, and obstacles that would stand in the way of it go, as on the walls. `--standoff-ramp G`:
+the tags move out from the walls linearly over G generations (the test is always at D). From 32's mean at generation
+1200 (`runs/exp32-mean-gen1200`, 16 hidden units), as 32 otherwise: `--mixed --gap 1 --frontier --path --life 600
+--budget 30`, population 64, 8 episodes, sigma 0.1, 1200 generations. Three runs on pc2, 8 threads each, started about
+17:00: D 0.6 with a ramp of 600, seeds 1 and 2, and D 0.6 at once, seed 1 (`runs/planner2d-reflex-hidden-16-mixed-food-
+out-0.6-ramp-600-from-exp32-touching-budget-30-gap-1-world-600-s-store-seed{1,2}` and `...-food-out-0.6-at-once-...
+-seed1`).
+
+**Prediction.** At generation 1200, with the ramp: mixed test (food out) +5 or more, touching under 15 s, experiment 4
+(food out) 8 of 11 or more, roam 12 or more. At once: lower than the ramp by 10 or more at generation 300, within 5 of
+it at 1200. If the ramp's final is not above 32's −28, moving the food is not the fix and touching comes from elsewhere
+(the barrier, the margin).
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
