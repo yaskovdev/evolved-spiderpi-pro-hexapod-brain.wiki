@@ -1,7 +1,8 @@
 A log of experiments on the evolved brains, newest last. Each one has its Question, Why, Setup, Expected (written down
 before it runs, with numbers that can be checked), Actual (opening with a verdict against Expected: met, partly or not,
 and where it differs) and Lessons, like a test's expected and actual values. Changes an experiment leads to (a new model, a new world) are made
-as usual and linked from here.
+as usual and linked from here. A run's result is usually its population's mean (CMA-ES's mean), saved as a brain by
+`python -m spider.population_mean RUN OUT` (more robust than the champion).
 
 The brain so far is memory1 ([Planner](Planner)): the reflex with the planner's memory (a map, the food it has seen),
 driving omni5. The world: life 300 s, regrow 30 s, four tags on different walls. In MuJoCo, arena 1000003 unless
@@ -2016,17 +2017,34 @@ final dock (0.2 dockings an episode: it does not stop on the plate).
 episode, touching under 20 s; at once: still below −30 at generation 300, catching up by 1200 at most to within 10 of
 the ramp. The roaming food keeps it moving; in the barrier world it will find the dock and stay on it.
 
-**Actual (interim: ramp seed 2 only).** Partly. It learned to dock, but not without touching. The population's mean at
+**Actual (ramp seed 2, generation 1200).** Partly. It learned to dock, but not without touching. The population's mean at
 generation 1200 (`runs/exp36-ramp600-s2-mean-gen1200`) in the final dock's mixed test: −51.5 robust (−69 nominal),
 12.1 dockings an episode, touching 60 s; the champion −43.6, 22.4 dockings, touching 53 s. Before evolution it was −53
 with 0.2 dockings: dockings rose sixtyfold as expected, the score did not, as the touching grew (expected under 20 s).
-Seed 1 and at once (pc1) still running.
 
 **Continued (seed 2, to generation 2400, Mac, from 18:50).** The price of touching was still rising at 1200 (0.044,
 from 0.024 at 600) and the population's touching falling (75 → 35 s): the budget had not caught up yet. Same command
 with `--generations 2400` (it resumes). Expected at 2400, the mean in the final dock's mixed test: touching under 30 s
 robust, at least 8 dockings an episode, −25 or better (32's −28 with the old food).
 
+
+**Actual (seed 1, ramp and at once, generation 1200, pc1).** The ramp helped, as expected; the touching, as for seed 2,
+did not fall. The population's means in the final dock's mixed test, robust (nominal):
+
+| Run, seed 1 | Score | Dockings an episode | Touching, s | Lived, s of 900 |
+|---|---|---|---|---|
+| Ramp of 600, mean (`runs/exp36-ramp-600-s1-mean-gen1200`) | −49.5 (−45.8) | 13.9 (9.2) | 58 (54) | 500 |
+| At once, mean (`runs/exp36-at-once-s1-mean-gen1200`) | −82.2 (−130.6) | 21.2 (23.8) | 92 (142) | 595 |
+| Ramp of 600, champion | −61.7 | 18.2 | 70 | 495 |
+| At once, champion | −59.8 | 1.9 | 67 | 405 |
+
+At once docks more and lives longer, but leans on the wall by the dock half as much again; the ramp ends 33 better
+(expected: within 10), and both seeds of the ramp land on the same −50 with about 13 dockings and 60 s of touching. So
+the dock is learnt either way, and what is left is the touching, which the budget's price has not caught up with.
+
+**Continued (seed 1, both, to generation 2400, pc1, from 20:20).** As seed 2: does a converged price bring the
+touching under 30 s, and does at once catch up with the ramp given the time? Expected at 2400, robust: the ramp −25
+or better, touching under 30 s, at least 8 dockings; at once within 10 of the ramp.
 
 ## 37. Growing the brain: 16 units to 32 after a plateau (2026-12-11, running)
 

@@ -52,5 +52,7 @@ too old for it.
 - `spider\start.cmd` starts the task, `spider\stop.cmd` stops every run. Runs resume from their `es.pkl`, so stopping,
   editing `args.txt` (for example the threads) and starting again loses at most a generation.
 - From the Mac: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` prints the last generation of each run.
+- `pc/watch.sh [hosts]` on the Mac exits as soon as a machine (the Mac or a PC) runs fewer evolutions than when it
+  started; left running in the background, it tells at once that a machine needs new work.
 - Start brains and results are not in git: copy them with `scp` (a tar of `runs/<name>`) and unpack in WSL's clone.
 - To update the scripts: stop, `git pull`, run `install.ps1` again, start (a running `run.sh` cannot be replaced).
