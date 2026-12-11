@@ -1178,7 +1178,7 @@ much for eating by a wall (20).
 
 **Lessons.** Cheaper is not enough when the behaviour that pays (staying by food on a wall) touches for minutes.
 
-## 20. Touching free: what the hand rules pay to get through (2026-12-10, running)
+## 20. Touching free: what the hand rules pay to get through (2026-12-10, done: yes, by scraping)
 
 **Question.** With touching free (`--collision 0`: the posts still block, they just cost nothing), does evolution
 learn to go through the 1 m gap?
@@ -1239,6 +1239,34 @@ robot can eat without touching. No brain has learnt to keep to it.
 **Generation about 410 (22:55).** Means: lived the whole time in 88 and 94 %, 9.1 and 12.2 meals, touching 551 and
 591 s, experiment 4: 10 and 10 of 11. Seed 2's mean is saved as `runs/exp20-seed2-mean-gen413` (start of 21).
 
+
+**Final (2026-12-11 06:35, generation 1200; resumed twice after pauses).** CMA means (`runs/exp20-seedS-mean-gen1200`),
+same world, nominal (robust in brackets for the test):
+
+| | Seed 1 | Seed 2 |
+|---|---|---|
+| Lived the whole time (% of episodes) | 81 | 94 |
+| lived (s of 900) | 825 | 883 |
+| meals | 7.8 | 12.5 |
+| touching, margin 0.06 / margin 0 (s) | 604 / 454 | 497 / 286 |
+| test at collision 1 | −590 (−549) | −482 (−430) |
+| Experiment 4: found (of 11) | 9 | 8 |
+
+Seed 2: touching within 1 m of the tag 417 s, elsewhere 53 s; 701 s a episode near the tag.
+
+![20's mean at generation 1200](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp20-gen1200-mean-free-touching-gap-1.gif)
+
+*Seed 2's mean at generation 1200 (1000003): it goes round the barrier's open end, finds the tag and stays, 10 meals,
+touching 582 s, nearly all of it by the tag.*
+
+**Lessons.**
+- The prediction was right about searching (8–10 of 11, from 0) and wrong about touching (500–600 s, not 40–100):
+  with touching free, nothing stops it from leaning on the wall by the food.
+- After generation 400 little changed: searching stayed at 8–10 of 11, seed 1 got worse at living (94 → 81 %).
+  Most of what touching-free evolution gives, it gives in the first 400 generations.
+- Seed 2 learnt by itself to touch less where it costs nothing (margin 0: 286 s, against 396 s at generation 413).
+  It pushes into the wall less, a little, though no score asks for it (maybe pushing slows it down).
+- This brain is the starting point of 23 (margin 0, gentle prices, on the PC).
 
 ## 21. A searcher learns care: back to the usual score (2026-12-10, done: unlearnt)
 
@@ -1319,7 +1347,7 @@ more and the whole time at 80 % or more; at 0.003 touching falls further. Scored
 brains still lose to standing still, so if it works the next step is raising the price in stages (0.01, 0.03, …).
 If touching does not fall at either price, the band is the problem, and next is touching only on a knock.
 
-## 23. Stop pushing: no margin, gentle price (2026-12-11, planned)
+## 23. Stop pushing: no margin, gentle price (2026-12-11, running)
 
 **Question.** If standing next to a wall is free and only pushing into it costs, does the searcher learn to stop at
 the tag instead of pressing on, and finally beat standing still under the full price?
@@ -1338,13 +1366,15 @@ runs/exp20-seed2-mean-gen1200/champion.npz --model gaits/self-model1.npz --popul
 --generations 1200 --seed 1 --threads 3 --device cpu --run runs/planner2d-reflex-stop-pushing-C-gap-1-alone-world-600-s-store`,
 C = 0.01 and 0.1.
 
+**As run.** On the PC, started 2026-12-11 06:58 at commit d9a0515, `--threads 2` (four runs share the PC: 23's two and 24's two), about 22 s a generation (done about 14:15).
+
 **Prediction.** Touching (margin 0) falls below 50 s by generation 400 at both prices while experiment 4 stays at 7 of
 11 or more and the whole time at 80 % or more. Then, scored at margin 0 and collision 1, the mean beats standing still
 (8.1): the first searcher to do so. If touching stays above 200 s at 0.01 but falls at 0.1 with searching kept, the
 price matters more than the margin; if both lose the search, the walk cannot stop softly at a wall and the next step
 is a stop command (or a slower approach) in the body.
 
-## 24. A touching budget instead of a price (2026-12-11, planned)
+## 24. A touching budget instead of a price (2026-12-11, running)
 
 **Question.** If evolution is given a budget of touching (30 s per episode) and the price of touching moves by itself
 to keep the population near it, does the searcher learn care without unlearning the search?
@@ -1364,6 +1394,8 @@ barrier, gap 1, life 600, no hints, 1200 generations, two seeds:
 runs/exp20-seed2-mean-gen413/champion.npz --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1
 --generations 1200 --seed S --run runs/planner2d-reflex-touching-budget-30-gap-1-alone-world-600-s-store-seedS`.
 Machine: the first free one.
+
+**As run.** On the PC, started 2026-12-11 06:58 at commit d9a0515, `--threads 2` (four runs share the PC: 23's two and 24's two), about 22 s a generation (done about 14:15).
 
 **Prediction.** The price levels off below 0.1 and the population's touching reaches 60 s or less by generation 800,
 with experiment 4 at 5 of 11 or more: then the mean beats standing still (8.1) at the usual price. If instead the price
