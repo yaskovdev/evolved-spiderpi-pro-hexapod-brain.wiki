@@ -1418,7 +1418,7 @@ robust. Experiment 4: 7 of 11 (21's searcher: 0 of 11).
 
 Film: one episode, 4 meals, lived 900 s, touching 41 s; it goes through the gap and finds the food behind it.
 
-![25](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp25-pupil-of-hand-rules-gap-1.gif)
+![25: the pupil, one episode](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp25-pupil-of-hand-rules-gap-1.gif)
 
 **Lessons.**
 - The prediction held only for the test: the pupil touches three times more than its teacher (110 s, not under 80 s).
