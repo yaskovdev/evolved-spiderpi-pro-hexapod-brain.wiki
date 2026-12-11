@@ -1841,7 +1841,7 @@ population 64, 8 episodes, sigma 0.1, 1200 generations, seed 1, Mac, 3 threads, 
 test 10 or more. If it ends at 28's level, size is not what limits evolution here (the search is), even though it
 limits copying.
 
-## 33. The mixed world, gradually (2026-12-11, planned)
+## 33. The mixed world, gradually (2026-12-11, running)
 
 **Question.** If the roaming episodes come in gradually (none at first, half by generation 1000), does evolution from
 22's searcher keep the search and learn the roaming food with less loss than when they come in at once (29)?
@@ -1856,12 +1856,14 @@ half over 1000 generations, then stays at half; a seed that roams at one share r
 is always the full mixed world. Otherwise as 29: from `runs/exp22-0.003-mean-gen1200`, `--mixed --gap 1 --frontier
 --path --life 600 --budget 30`, population 64, 8 episodes, sigma 0.1, 1200 generations. Seeds 1, 2 and 3 with the ramp
 and, as controls, 29 again with seeds 2 and 3 (29 itself is seed 1), so the difference is told from the seed's noise.
-On the new PC (pc2), 3 threads each.
+On the new PC (pc2), 8 threads each (first 3; raised at 15:25 since half the CPU stood idle), started 2026-12-11
+15:22. Runs `runs/planner2d-reflex-mixed-ramp-1000-from-gentle-touching-searcher-touching-budget-30-gap-1-world-600-s-store-seed{1,2,3}`
+and the controls `runs/planner2d-reflex-mixed-from-gentle-touching-searcher-touching-budget-30-gap-1-world-600-s-store-seed{2,3}`.
 
 **Prediction.** With the ramp, the mean over seeds at generation 1200: experiment 4 at 8 of 11 or more, roam test 10
 or more, mixed test above the controls' mean by 15 or more. The training curve has no dip when the roaming comes in.
 
-## 34. A bigger network and a bigger population (2026-12-11, planned)
+## 34. A bigger network and a bigger population (2026-12-11, running)
 
 **Question.** With 16 or 32 hidden units and a population of 256 instead of 64, does evolution in the mixed world
 go further from 29's final than with 8 units?
@@ -1872,7 +1874,8 @@ population grows with the log of the dimensions, and our runs are noisy). The ne
 
 **Setup.** From `runs/exp29-mean-gen1200`, the new units with zero weights; `--mixed --gap 1 --frontier --path --life
 600 --budget 30`, sigma 0.1, 8 episodes, 1200 generations, seed 1. Three runs: 16 units with population 256, 32 with
-256, and 8 with 256 (to tell the population's effect from the size's). On pc2, 16 threads each.
+256, and 8 with 256 (to tell the population's effect from the size's). On pc2, 16 threads each, started 2026-12-11
+15:22; runs `runs/planner2d-reflex-hidden-{8,16,32}-population-256-mixed-from-exp29-touching-budget-30-gap-1-world-600-s-store`.
 
 **Prediction.** At generation 1200, 32 units and 256 above 8 units and 256 by 10 or more in the mixed test, and both
 above 29's final (−59).
