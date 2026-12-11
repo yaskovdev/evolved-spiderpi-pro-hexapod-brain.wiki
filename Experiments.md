@@ -1902,7 +1902,8 @@ the tag for 113 s of 900.
 - So size was limiting, and touching by the food is now the main loss. 23 and 24 (no margin, a budget) on pc1 are
   about exactly that; 34 tries 16 and 32 units with a population of 256.
 - Repeating with seed 2 (`...-store-seed2`, Mac, started 16:20) to tell the size from the seed.
- The mixed world, gradually (2026-12-11, running)
+
+## 33. The mixed world, gradually (2026-12-11, running)
 
 **Question.** If the roaming episodes come in gradually (none at first, half by generation 1000), does evolution from
 22's searcher keep the search and learn the roaming food with less loss than when they come in at once (29)?
@@ -1928,6 +1929,11 @@ does the speed of the change matter, or only that it is not sudden?
 **Expected.** With the ramp, the mean over seeds at generation 1200: experiment 4 at 8 of 11 or more, roam test 10
 or more, mixed test above the controls' mean by 15 or more. The training curve has no dip when the roaming comes in. The ramp of 300 lands between the controls and the
 ramp of 1000.
+
+**Actual, ramp 300 (done 17:30; the ramp of 1000 and the controls still run on pc2).** Not met on its own numbers:
+experiment 4 at 6 of 11 (expected 8 or more), roam 6.8 (expected 10 or more). The CMA mean at generation 1200
+(`runs/exp33-ramp300-mean-gen1200`), robust tests: mixed −37.6 (lived 862 s, 11.4 meals, touching 52 s), roam 6.8,
+barrier alone −120 (touching 133 s). The run's champion: mixed −16.2. Against the controls once they finish.
 
 ## 34. A bigger network and a bigger population (2026-12-11, running)
 
