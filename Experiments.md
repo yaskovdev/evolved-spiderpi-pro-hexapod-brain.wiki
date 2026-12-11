@@ -1240,7 +1240,7 @@ robot can eat without touching. No brain has learnt to keep to it.
 591 s, experiment 4: 10 and 10 of 11. Seed 2's mean is saved as `runs/exp20-seed2-mean-gen413` (start of 21).
 
 
-## 21. A searcher learns care: back to the usual score (2026-12-10, running; interim: unlearnt)
+## 21. A searcher learns care: back to the usual score (2026-12-10, done: unlearnt)
 
 **Question.** Starting from a brain that searches (20's seed 2 mean, generation 413), does the usual score
 (collision 1, margin 0.06) teach it to eat in the band clear of the wall, or does it go back to waiting?
@@ -1276,8 +1276,23 @@ touching is too narrow for evolution to find by small steps from "eat against th
 
 ![21, seed 2 mean, generation ~270](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/raw/master/films/exp21-gen270-mean-careful-gap-1.gif)
 
-Left running to 800 generations (done about 03:30) to see whether eating comes back. Next, per the prediction: change
-the rule, not the brain: touching only on a knock (moving into an obstacle), or a closer `EAT_RANGE`.
+**Final, generation 800 (2026-12-11, paused 01:35–01:47 for a user experiment and resumed from `es.pkl`).** Eating did
+not come back:
+
+| Mean | Test nominal / robust | Lived | Meals | Touching | Hottest | Experiment 4 |
+|---|---|---|---|---|---|---|
+| seed 1 | −1.4 / −7.8 | 341 s | 0.0 | 7 s (3 near the tag) | 50 °C | 0 of 11 |
+| seed 2 | 5.8 / 3.0 | 436 s | 0.0 | 1.5 s | 39 °C | 0 of 11 |
+| standing still | 8.1 | 486 s | 0 | 0 | | |
+
+Seed 2 lives longer and runs cooler than at generation 280: it is drifting toward standing still, the best answer
+there is under this score in this world. Neither seed beats it after 800 generations.
+
+**Lessons.**
+- A brain that searches and eats does not keep that skill when the price of touching jumps from 0 to 1: the
+  quickest gain is to stop moving, not to eat with more care. A curriculum in the score has to be gentle (22).
+- Under collision 1 and margin 0.06 nothing we have evolved beats standing still in this world. Either the band
+  (16 cm) is too narrow for this walk, or the price is too steep to climb; 22 separates the two.
 
 ## 22. A gentle price on touching (2026-12-11, planned)
 
