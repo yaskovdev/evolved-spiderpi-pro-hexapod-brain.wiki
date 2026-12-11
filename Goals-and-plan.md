@@ -186,6 +186,32 @@ Days on its own is the measure. The way there:
 
 Any method that works best is fair: evolution, classical algorithms or learning.
 
+**Priorities after the survey of 2026-12-11** (2023–2026 work, checked against the papers; what fits our findings):
+
+1. **A collision budget instead of a fixed weight** (constrained optimisation, Lagrangian multiplier; benchmark
+   [GUARD](https://arxiv.org/abs/2305.13681)). Keep eating and touching apart; raise the price between generations only
+   while the mean touching is over a budget. Our 21 (price 0 → 1: search unlearnt) and 22/23 (gentle fixed prices) are
+   hand-made versions of this. Cheap: a few lines in `planner2d evolve`. Watch for standing still: log time stopped.
+2. **Distil the hand rules into the reflex** (behavioural cloning, then DAgger:
+   [Ross et al. 2011](https://proceedings.mlr.press/v15/ross11a.html)). The hand rules get through the barrier gap
+   (experiment 20, "Why"); evolution does not. A right answer exists, so gradient descent on the teacher's actions,
+   then CMA-ES from the student. Compare rules, cloning, DAgger and evolution from scratch on held-out gaps.
+3. **A curriculum of changes, kept feasible** (inspired by [ATLAS](https://arxiv.org/abs/2511.12706)): known feeder →
+   feeder gone → route blocked → a barrier with another opening, changes during the episode, easy cases kept.
+   Extends experiment 5.
+4. **Homeostatic drive as the score** ([Yoshida et al. 2025](https://arxiv.org/abs/2507.04998)): reward the fall in
+   need (battery below safe, heat above safe), not meals. We have both needs already; test whether it removes the hand
+   tuning of meal bonuses.
+5. **Measured servo model, then a closer hexapod reference**: low-cost hexapod sim-to-real
+   ([Qu et al. 2024](https://arxiv.org/abs/2412.10628)); physics plus a learned residual
+   ([SSRL](https://arxiv.org/abs/2410.09163), a Go1 walking in minutes). This is #12.
+
+Later: a reflex trained in imagination ([DreamerV3](https://arxiv.org/abs/2301.04104)) in a fair contest with CMA-ES at
+equal budgets; evolution plus gradients ([CoERL](https://arxiv.org/abs/2404.14763)); insect vector memory for homing
+([Goulard et al. 2023](https://journals.plos.org/ploscompbiol/article?id=10.1371/journal.pcbi.1011480)); animal track
+data for the blind test ([MABe22](https://proceedings.mlr.press/v202/sun23g.html)). Not now: learning to walk from
+scratch on the robot (heat and wear), replacing the map with a large end-to-end network.
+
 - **Walking**
   - Smoother: CAPS ([arXiv:2012.06644](https://arxiv.org/abs/2012.06644)).
   - Style commands such as step frequency and height: Walk These Ways
