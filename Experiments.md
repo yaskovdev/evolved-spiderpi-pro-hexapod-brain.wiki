@@ -1319,6 +1319,31 @@ more and the whole time at 80 % or more; at 0.003 touching falls further. Scored
 brains still lose to standing still, so if it works the next step is raising the price in stages (0.01, 0.03, …).
 If touching does not fall at either price, the band is the problem, and next is touching only on a knock.
 
+## 23. Stop pushing: no margin, gentle price (2026-12-11, planned)
+
+**Question.** If standing next to a wall is free and only pushing into it costs, does the searcher learn to stop at
+the tag instead of pressing on, and finally beat standing still under the full price?
+
+**Why.** 20's seed 2 mean (generation 413), scored at margin 0 instead of 0.06, still touches 396 s of its 593 s
+(nominal; meals 12.4, the whole time in 94 % of episodes): most of its touching is pushing into the wall while it eats,
+not being near it. With margin 0 only pushing counts (the disc is pushed back out of an obstacle or clipped at a wall),
+so the skill to learn is one evolution can find by small steps: slow down at the tag. The margin is also the rule that
+misled 14–19 ([Flat world](Flat-world), "Rules and reality"). Pushing into a wall is costly on the robot too (legs slip,
+servos heat), so this rule is closer to the room than the margin was.
+
+**Setup.** The PC, after 20 ends. From 20's final CMA mean (seed 2, generation 1200), world of one tag by a barrier,
+gap 1, life 600, margin 0, no hints, 1200 generations, seed 1, two prices:
+`spider.planner2d evolve --agent reflex --alone --frontier --path --life 600 --gap 1 --margin 0 --collision C --init
+runs/exp20-seed2-mean-gen1200/champion.npz --model gaits/self-model1.npz --population 64 --episodes 8 --sigma 0.1
+--generations 1200 --seed 1 --threads 3 --device cpu --run runs/planner2d-reflex-stop-pushing-C-gap-1-alone-world-600-s-store`,
+C = 0.01 and 0.1.
+
+**Prediction.** Touching (margin 0) falls below 50 s by generation 400 at both prices while experiment 4 stays at 7 of
+11 or more and the whole time at 80 % or more. Then, scored at margin 0 and collision 1, the mean beats standing still
+(8.1): the first searcher to do so. If touching stays above 200 s at 0.01 but falls at 0.1 with searching kept, the
+price matters more than the margin; if both lose the search, the walk cannot stop softly at a wall and the next step
+is a stop command (or a slower approach) in the body.
+
 ## What the literature says
 
 Searched 2026-12-10. The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
