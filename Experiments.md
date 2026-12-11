@@ -2017,6 +2017,11 @@ generation 1200 (`runs/exp36-ramp600-s2-mean-gen1200`) in the final dock's mixed
 with 0.2 dockings: dockings rose sixtyfold as expected, the score did not, as the touching grew (expected under 20 s).
 Seed 1 and at once (pc1) still running.
 
+**Continued (seed 2, to generation 2400, Mac, from 18:50).** The price of touching was still rising at 1200 (0.044,
+from 0.024 at 600) and the population's touching falling (75 → 35 s): the budget had not caught up yet. Same command
+with `--generations 2400` (it resumes). Expected at 2400, the mean in the final dock's mixed test: touching under 30 s
+robust, at least 8 dockings an episode, −25 or better (32's −28 with the old food).
+
 
 ## 37. Growing the brain: 16 units to 32 after a plateau (2026-12-11, running)
 
