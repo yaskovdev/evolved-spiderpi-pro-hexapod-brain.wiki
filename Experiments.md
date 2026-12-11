@@ -2011,6 +2011,12 @@ final dock (0.2 dockings an episode: it does not stop on the plate).
 episode, touching under 20 s; at once: still below −30 at generation 300, catching up by 1200 at most to within 10 of
 the ramp. The roaming food keeps it moving; in the barrier world it will find the dock and stay on it.
 
+**Actual (interim: ramp seed 2 only).** Partly. It learned to dock, but not without touching. The population's mean at
+generation 1200 (`runs/exp36-ramp600-s2-mean-gen1200`) in the final dock's mixed test: −51.5 robust (−69 nominal),
+12.1 dockings an episode, touching 60 s; the champion −43.6, 22.4 dockings, touching 53 s. Before evolution it was −53
+with 0.2 dockings: dockings rose sixtyfold as expected, the score did not, as the touching grew (expected under 20 s).
+Seed 1 and at once (pc1) still running.
+
 
 ## 37. Growing the brain: 16 units to 32 after a plateau (2026-12-11, running)
 
