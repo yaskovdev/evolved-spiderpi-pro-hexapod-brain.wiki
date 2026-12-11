@@ -1866,6 +1866,7 @@ the tag for 113 s of 900.
   mixed test (−28, not about 0). The bigger network learnt both skills better; the score lost it to touching.
 - So size was limiting, and touching by the food is now the main loss. 23 and 24 (no margin, a budget) on pc1 are
   about exactly that; 34 tries 16 and 32 units with a population of 256.
+- Repeating with seed 2 (`...-store-seed2`, Mac, started 16:20) to tell the size from the seed.
  The mixed world, gradually (2026-12-11, running)
 
 **Question.** If the roaming episodes come in gradually (none at first, half by generation 1000), does evolution from
