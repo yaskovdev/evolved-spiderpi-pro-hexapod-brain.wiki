@@ -2040,6 +2040,41 @@ experiment 4 kept at 8 of 11 or more and touching (mixed) below 35 s. If both en
 at this point and growing needs a reason (a new sense, a new need) rather than a plateau. One seed: a difference
 under 10 is noise.
 
+
+## 38. The camera's lag: does the brain care? (2026-12-11, done: yes)
+
+**Question.** The real claw camera shows the world 0.05–0.2 s late (40–80 ms in bright light, 110–180 ms in the dark;
+[Robot sessions](Robot-sessions), camera session). The model's camera has no lag. Does the best brain suffer from it?
+
+**Why.** A sense's knob (#20): before evolving with a lag, see whether the lag matters at all. The brain decides once a
+second (`DECIDE`) and walks about 0.22 m/s, so 0.2 s is 4 cm: probably little.
+
+**Setup.** New `--camera-lag S` (forage2d.run's `camera_lag`): the brain gets the camera's view (seen, bearing,
+distance, which tag) of S seconds ago while eating and docking go by the present one; the camera is then taken every
+0.1 s step, a fraction of a step being the chance of the older view, so the knob is continuous. 32's mean at generation
+1200 (`runs/exp32-mean-gen1200`), `planner2d score --mixed --gap 1 --life 600 --camera-lag S` for S = 0, 0.1, 0.2,
+0.5, 1, 2. No evolution.
+
+**Expected.** Within the noise (a few points) up to 0.2 s; at 1 s clearly worse, as the view is then one decision old.
+
+**Actual.** Met for the real lag, wrong at 1 s: the brain did not care up to 1 s.
+
+| lag (s) | robust | nominal | meals | touching (robust, s) | whole time (robust) |
+|---|---|---|---|---|---|
+| 0 | −28.2 | −11.5 | 6.9 | 42 | 81 % |
+| 0.1 | −19.7 | −12.5 | 6.5 | 33 | 81 % |
+| 0.2 | −22.1 | −10.8 | 5.8 | 36 | 81 % |
+| 0.5 | −16.4 | −14.7 | 6.1 | 30 | 81 % |
+| 1 | −18.2 | −14.9 | 5.1 | 32 | 75 % |
+| 2 | −28.8 | −26.2 | 3.2 | 40 | 50 % |
+
+With 0 the scores are exactly 32's final (the lag's code is off then). Meals fall steadily with the lag (6.9 → 5.1 at
+1 s), the score not: fewer meals came with less touching. At 2 s the brain starves (whole time 50 %).
+
+**Lessons.** With decisions once a second the real camera's lag costs nothing; it starts to matter at about two
+decisions. The knob is for later, when the brain decides faster (or walks faster), or for a camera that sees only
+every few seconds. No film: nothing to see.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
