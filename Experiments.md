@@ -3437,6 +3437,11 @@ knob, 600 generations, commit 178c83b:
 At 17:00 on pc2 (12 threads each, in the slots of 64's finished anywhere controls) both knobs at once, `--delay 30
 --reliability 0.7`, seeds 1, 2: `runs/exp66-delay-30-reliability-0.7-seed{1,2}`; the start there **+8.43 ± 0.16**.
 
+**Actual so far.** `exp66-delay-30-seed1` (600 generations, 1024 arenas, robust): **+10.07 ± 0.07** against its
+start's **+9.78 ± 0.07** in the same world: above by about four errors, but by 0.3 only. It sleeps less often (2.8
+sleeps against 4.3) and about as long (145 s), so it wastes fewer of the 30 s delays. At 17:10 the Mac's freed slot
+took `exp66-delay-30-reliability-0.7-seed3`.
+
 `--changing` was also tried as a knob: the start scores higher there (+11.95 against +10.94; the changing world
 replaces the roaming tag), so it is no harder and was not launched.
 
