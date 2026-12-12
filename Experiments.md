@@ -1991,6 +1991,9 @@ backwards, mostly by overheating. 8 and 16 units are near 1200.
 **8 units (03:50).** −13.2 ± 1.8, touching 27 s, overheated 0 s: better than the start (−20.4) by 7, and better than 32
 units by 28. So with population 256 the smaller brain gains and the bigger one loses; 16 units are near 1200.
 
+**Repeat.** 8 units, seed 2, pc2, 16 threads, from 04:25 (commit b9b0dfe), otherwise the same; run
+`runs/exp34-reflex-hidden-8-population-256-mixed-from-exp29-seed2`. Expected: also above the start (−20.4) at 1200.
+
 ## 35. Food out in the room (2026-12-11, done: one seed of three gained)
 
 **Question.** If the food stands out in the room, 0.6 m from the walls, instead of on them, does touching stop being a
