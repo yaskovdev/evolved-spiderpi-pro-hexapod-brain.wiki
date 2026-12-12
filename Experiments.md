@@ -2989,6 +2989,37 @@ posts: above +8), against 52's −13/−17 and 58's −8.7/−12.6; the side com
 If not, near the same as 52 and 58, and the gap is in how DAgger learns (for example, the rare sidesteps drowned by
 the common straight walking), not in the inputs.
 
+**Actual, no posts (pc1, 10:18).** Not met: the near senses do not help. distil's own test (best round) +5.1 and +3.6,
+but on 1024 arenas, robust, no posts: seed 1 **−11.4 ± 2.7** (lived 753 s, 46.5 meals, touching 23.9 s), seed 2
+**−9.7 ± 2.6** (lived 756 s, 45.3 meals, touching 22.3 s). The same as 58 without them (−8.7, −12.6). The fit held
+out is no better either: 58–66 % of decisions within 0.1 of the teacher's.
+
+The standard world's pair on pc2 was started over ssh at 10:07 and died with the session (see 57); it was restarted at
+10:20 through the PC's task, killed again at 10:21 because a second copy of it (and of every pc2 run) started by
+mistake for a minute, and started cleanly at 10:25 through the new `spider-evolve-2` task (`args2.txt`, commit
+f8a7bb8). The duplicate evolutions wrote one generation twice into some `fitness.csv`; nothing else was affected.
+
+**Lessons (so far).** Giving the pupil the geometry is not enough: what the probe in 58 found predictable from exact
+geometry is not what DAgger's fit learns. Either the steps aside are too rare in the data to matter in the loss, or
+the pupil cannot tell when to take them from one decision's inputs. 60 tests the first.
+
+## 60. Weighing the decisions by the plate more (2026-12-12, running)
+
+**Question.** If the decisions within 1 m of the plate weigh ten times as much in DAgger's fit, does the pupil learn to
+step aside there and stop touching?
+
+**Why.** 58 and 59: the pupil eats like the teacher but touches five times as long, all of it by the plate; extra
+inputs did not help. By the plate is a small part of an episode (most decisions are walking and searching), so the
+mean square error hardly feels the rare sidesteps there.
+
+**Setup.** `distil --plate-weight 10` (commit c59f4c9): a decision weighs 10 when the pupil remembers a plate under
+1 m away (inputs 8 and 9). The no-posts world (`--plate-clear 10`), otherwise as 58: with the near senses on pc1
+(`runs/exp60-pupil-plate-weight-10-near-plate-no-posts-seed{1,2}`), without them on pc2
+(`runs/exp60-pupil-plate-weight-10-no-posts-seed{1,2}`).
+
+**Expected.** If rarity is the gap: touching under 12 s, above +5 on 1024 arenas (teacher +10.25, standing still +7.9).
+If not, about 58 and 59: below 0 and touching over 20 s; then look at the pupil's decisions one by one by the plate.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
