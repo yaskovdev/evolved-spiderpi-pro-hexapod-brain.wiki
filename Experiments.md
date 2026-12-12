@@ -1967,7 +1967,7 @@ followed it.
 - A ramp spends its first generations in worlds that later go away; here (as in 36's recheck) it bought nothing, and
   cost searching. The change at once was large in score but not one the population could not follow.
 
-## 34. A bigger network and a bigger population (2026-12-11, running)
+## 34. A bigger network and a bigger population (2026-12-11, done: not met, 16 units best)
 
 **Question.** With 16 or 32 hidden units and a population of 256 instead of 64, does evolution in the mixed world
 go further from 29's final than with 8 units?
@@ -1990,6 +1990,10 @@ backwards, mostly by overheating. 8 and 16 units are near 1200.
 
 **8 units (03:50).** −13.2 ± 1.8, touching 27 s, overheated 0 s: better than the start (−20.4) by 7, and better than 32
 units by 28. So with population 256 the smaller brain gains and the bigger one loses; 16 units are near 1200.
+
+**16 units (04:45).** −7.9 ± 1.6, touching 22 s (by a tag 12 s, elsewhere 8 s), overheated 0 s: the best of the
+three and 12.5 above the start. At population 256: 8 units −13.2, 16 units −7.9, 32 units −41.7. Not met (32 units are
+not above 8); both small ones are above 29's final. Seed 1 only; 32 units lost to overheating, which may be the seed.
 
 **Repeat.** 8 units, seed 2, pc2, 16 threads, from 04:25 (commit b9b0dfe), otherwise the same; run
 `runs/exp34-reflex-hidden-8-population-256-mixed-from-exp29-seed2`. Expected: also above the start (−20.4) at 1200.
@@ -2272,7 +2276,7 @@ docking back by itself (5.6, 2.2 dockings).
 lived 495 s; standing still 7.9. Against the start (36 seed 2 at 2400: −58.5 ± 4.1, 36.8 dockings, 69 s) the verdict
 holds: much less touching, most of the docking gone, worse than standing still.
 
-## 41. The dock clear of the wall, with a faster price, from the start (2026-12-11, running)
+## 41. The dock clear of the wall, with a faster price, from the start (2026-12-11, done: partly met)
 
 **Question.** With both of 36's flaws fixed from the start (the plate clear of the touching distance, the price ten
 times as fast), does the dock come without the touching?
@@ -2293,7 +2297,11 @@ than elsewhere (`spider.where_touch`).
 
 **Actual, seed 1 (03:50).** Three of four met. The mean at 1200 (1024 arenas, robust): −21.7 ± 2.1, 15.9 dockings,
 touching 30 s, lives 500 s; but by a tag 31 s against 8 s elsewhere, so the touching is still mostly at the charger.
-The price peaked at 0.067 (generation 426) and fell to 0.017. Seed 2 is near 1200.
+The price peaked at 0.067 (generation 426) and fell to 0.017.
+
+**Seed 2 (04:45).** −27.5 ± 1.9, 10.8 dockings, touching 36 s (by a tag 30 s, elsewhere 22 s); the price rose to
+0.106 and was still there at 1200. Over both seeds: better than 36's ramp (−50) by 22–28, docks 11–16 times, touches
+30–36 s, still mostly by a tag. Clearing the plate from the start halves the loss but does not remove the touching.
 
 ## 42. A faster price of touching, without the dock (2026-12-11, done: touching gone, searching gone)
 
@@ -2402,7 +2410,7 @@ with its standard error and takes `--episodes` (default 1024, about a minute: 25
 - One unlucky draw can reverse a verdict (36); the earlier experiments' numbers in this log are the old test's and
   carry its error of about 10–40.
 
-## 45. The dock at once or by a ramp, on four seeds each (2026-12-11, running)
+## 45. The dock at once or by a ramp, on four seeds each (2026-12-11, done: at the edge of met)
 
 **Question.** Is learning the dock at once really better than by a ramp of 600, as 44's recheck of 36 found for seed 1?
 
@@ -2421,6 +2429,19 @@ of the two means (taken over seeds); at once touches less and docks more.
 ramp seed 3: −63.3 ± 3.1, 24.6 dockings, 72 s (by a tag 42 s, elsewhere 17 s). With 36's seed 1 (at once −29.6, ramp
 −49.2) and the ramp seed 2 (−53.1): at once −31.1 over 2 seeds, the ramp −55.2 over 3. Seeds 3, 4 of at once and 4 of
 the ramp are on pc2.
+
+**Actual (04:45).** At the edge of met.
+
+| Seed | At once: score, dockings, touching | The ramp |
+|---|---|---|
+| 1 (36) | −29.6 | −49.2 |
+| 2 | −32.6, 13.2, 41 s | −53.1 |
+| 3 | −34.8 ± 2.8, 15.2, 44 s | −63.3, 24.6, 72 s |
+| 4 | −40.5 ± 3.0, 18.5, 50 s | −30.2 ± 2.4, 26.5, 40 s |
+
+At once −34.4 ± 2.3 over the four seeds, the ramp −49.0 ± 6.9: at once better by 14.6, exactly twice the joint error
+(14.6). At once is steadier (−30 to −41); the ramp spreads from −30 to −63, and its seed 4 is the best of all eight, so
+the ramp is a lottery rather than worse every time. The ramp docks more (25 against 15) and touches more.
 
 ## 46. The dock at once, the plate clear of the wall (2026-12-11, running)
 
@@ -2449,7 +2470,7 @@ plate halves the touching away from the tags, it does not keep 36's docking.
 Seed 1 (pc1, done 01:34): −31.1 ± 2.6, 20.1 dockings, touching 41 s (by a tag 118 s, elsewhere 12 s; experiment 4:
 0 of 11). The most docking and the most touching: seed 1 kept 36's habit of walking up to the tag.
 
-## 47. Meta: a controller for the price of touching (2026-12-11, seed 1 done: worse than the step)
+## 47. Meta: a controller for the price of touching (2026-12-11, done: worse than the step on four seeds)
 
 **Question.** Does a controller on the smoothed touching (issue #23) bring the touching to the budget and hold it
 there, without the price winding up, better than the fixed price step?
@@ -2473,7 +2494,7 @@ peak at most 1.5 times its final value; at 600, at least 30 dockings (80 % of th
 1024 arenas. The step: touching under 15 s for over 100 generations (wound up), the price's peak more than twice its
 final value, fewer dockings than the controller.
 
-**Actual (seed 1, done 00:15; seed 2 on pc2, seed 3 on the Mac, seed 4 on pc1, running).** Not met: the controller did worse than the step.
+**Actual (seed 1, done 00:15).** Not met: the controller did worse than the step.
 
 | | Price peak (generation) | Final price | Touching by 100 generations (s) | Mean at 600: score, dockings, touching |
 |---|---|---|---|---|
@@ -2492,7 +2513,9 @@ floor 0.001, the touching at 100-generation marks 18, 5, 20, 4, 3, 34 s; its mea
 The step: peak 0.090 (generation 66), touching 25, 7, 4, 0, 10, 54 s; −3.3 ± 1.4, 2.9 dockings, 11 s. Again the step
 scores better and both lose the docking.
 
-**Seed 2 (pc2, the step, done 03:35):** −11.2 ± 1.7, 0.1 dockings, touching 19 s: docking lost entirely.
+**Seed 2 (pc2, done 03:35 and 04:40).** The step: −11.2 ± 1.7, 0.1 dockings, touching 19 s. The controller: price peak
+0.23 (generation 45), final 0.005; −24.6 ± 2.6, 0.2 dockings, 32 s. Both lost the docking entirely; the step better
+again. Four seeds of four: the step better by 8 to 21.
 
 **Seed 4 (pc1, done 03:05)** again: the controller's price peaked at 0.23 (generation 24) and fell to 0.003, touching
 13, 3, 18, 15, 19, 33 s; −26.0 ± 2.6, 6.5 dockings, 34 s. The step: peak 0.087 (42), touching 8, 7, 15, 23, 6, 61 s;
