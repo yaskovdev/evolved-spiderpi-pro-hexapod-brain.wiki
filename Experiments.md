@@ -2726,7 +2726,7 @@ How the search took shape (64 arenas, robust): block centres +4.8; the roomiest 
 
 **Lessons.** With what the camera has seen, standing still can be beaten without noise. With noise it is close, but the fair teacher is not good enough yet. The remaining gap is touching (7 s robust against the full oracle's 4.6 s), not finding the charger: both oracles get the whole 900 s in about 90 % of arenas.
 
-## 53. Knobs of the world: the plate coming in from far off the wall (2026-12-12, done: docking lost on all four)
+## 53. Knobs of the world: the plate coming in from far off the wall (2026-12-12, done: docking lost on all four; at 0.8 m void, see 56)
 
 **Question.** Does a world that starts easy and gets harder lead the reflex to docking without touching? At first the
 plate is far off the wall (0.8 m), where lying on it needs no touching at all. Over 400 generations it comes in to the
@@ -2766,7 +2766,7 @@ The fast ramp (pc1, `--dock-out-ramp 400`), population means at 1200 (1024 arena
 at 0.8 m, such as a pupil of a teacher at 0.8 m (both oracles work for any distance). Without that, the knob only
 changes the problem.
 
-## 54. The easy version first: a pupil with the plate far out, then the plate coming in (2026-12-12, running)
+## 54. The easy version first: a pupil with the plate far out, then the plate coming in (2026-12-12, running; at 0.8 m void, see 56)
 
 **Question.** Can the reflex learn to dock without touching when the plate is far off the wall (0.8 m), and keep that
 while the plate comes in to 0.42 m?
@@ -2801,7 +2801,7 @@ generation and are noise. Where it touches (`where_touch`, its own world): 40 s 
 elsewhere; the pupil 46 s and 1 s. Even with the plate 0.8 m out, the reflex goes up to the tag on the wall rather than
 stopping on the plate. The touching is in the approach, not in the search.
 
-## 55. Why the pupil copies poorly: a bigger brain, more examples (2026-12-12, running)
+## 55. Why the pupil copies poorly: a bigger brain, more examples (2026-12-12, running; at 0.8 m void, see 56)
 
 **Question.** Is the pupil's poor copy (52, 54: it touches about six times as much as its teacher) for want of room in
 its 16 hidden units, or for want of examples?
@@ -2827,6 +2827,27 @@ is the limit, 256 episodes helps more than hidden 64. If neither run beats 54 by
 **Actual, hidden 64 with 64 episodes (08:50).** No better: best round (10), 1024 arenas at 0.8 m, robust, **−13.1 ± 2.3**,
 46.6 meals, alive 709 s (the whole time in 55 %), touching 24.9 s (54's hidden 16: −10.2, touching 21.6 s). The
 training error stays at 0.32–0.35, so a bigger network alone does not copy better.
+
+## 56. 53 and 54 again, with the plate where the reflex thinks it is (2026-12-12, running)
+
+**A bug in 53–55.** The reflex remembers a tag's food (the dock's plate) at `APPROACH` = 0.42 m out from the tag, a
+constant. With `--dock-out 0.8` it still remembered the plate at 0.42 m, so its memory and its way (the path inputs)
+led it 0.38 m short, towards the wall. This explains 53's "goes to the tag, not to the plate" and 54's touching by the
+tag. Fixed in a765d2b: forage2d gives the agent `dock_out`, and the reflex (both the compiled one and the torch one)
+remembers the plate there. At 0.42 m nothing changes (36's brain on 128 arenas: −27.327 before and after). At 0.8 m,
+36's brain now docks 9.1 times an episode (before: 0.3), scoring −20.5 (before: −25.5). 53's and 54's runs at 0.8 m
+and 55's first pupils are void. 55 restarted with the fix at 09:00.
+
+**Question.** As 53 and 54: with the plate where the reflex thinks it is, can it learn to dock far from the wall and
+keep that while the plate comes in?
+
+**Setup.** 1) The pupils of 54 again: DAgger from `oracle-seen` at 0.8 m, hidden 16, 12 rounds, seeds 1 and 2, Mac, 4
+threads each, from 09:05: `runs/exp56-pupil-0.8-fixed-sensing-seed{1,2}`. 2) Evolution from the better pupil:
+`--dock-out-ramp 800 --dock-out-from 0.8`, sigma 0.03, and the plate kept at 0.8 m, as in 54. 3) 53 again on pc1 or
+pc2 when cores free up (from 36's brain, `--dock-out-ramp 400` and 800).
+
+**Expected.** The pupil at 0.8 m: above +3, with touching under 10 s (54's: −10.2, 21.6 s). From 36's brain with the
+ramp: docking kept (over 10 meals) at 0.42 m, scoring above 51's at once.
 
 ## What the literature says
 
