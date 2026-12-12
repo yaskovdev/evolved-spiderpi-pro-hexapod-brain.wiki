@@ -2790,6 +2790,27 @@ seed 1 with the plate coming in (`--dock-out-ramp 800`), seed 1 with the plate k
 evolution fix the easy version?), seed 2 with the plate coming in. Runs `runs/exp54-evolved-*`. Early on, evolution's
 best reaches +12 at 0.8 m.
 
+## 55. Why the pupil copies poorly: a bigger brain, more examples (2026-12-12, running)
+
+**Question.** Is the pupil's poor copy (52, 54: it touches about six times as much as its teacher) for want of room in
+its 16 hidden units, or for want of examples?
+
+**Why.** In 50, 52 and 54 the pupil gets only about 30 % of the teacher's decisions within 0.1, and its error on its
+own training data stays at about 0.4, higher than on the held-out episodes. That looks like underfitting: either the
+network is too small, or the reflex's inputs (sensors and a short memory) do not carry what the teacher decides on. If
+a bigger pupil or more data copies much better, the way forward is distillation. If neither helps, the inputs are the
+limit, and the pupil needs a memory of where it has been, like the teacher's.
+
+**Setup.** As 54's pupil (`oracle-seen`, plate at 0.8 m, 12 rounds, seed 1), pc1, 2 threads each, from 08:40:
+1. `--hidden 64`, 64 episodes a round;
+2. `--hidden 16`, 256 episodes a round;
+3. `--hidden 64`, 256 episodes a round.
+`runs/exp55-pupil-0.8-hidden-{64,16,64}-episodes-{64,256,256}-seed1`. Compare with 54's seed 1 (hidden 16, 64
+episodes): −10.2 at 0.8 m on 1024 arenas, touching 21.6 s.
+
+**Expected.** If capacity is the limit, hidden 64 trains to an error under 0.3 and scores above −10 at 0.8 m. If data
+is the limit, 256 episodes helps more than hidden 64. If neither run beats 54 by 5 points, the inputs are the limit.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
