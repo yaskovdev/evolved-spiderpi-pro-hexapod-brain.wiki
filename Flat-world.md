@@ -103,6 +103,7 @@ touching (Experiments, 20). Check here before blaming the brain; turn assumption
 | The body is a disc, radius 0.28 m (`RADIUS`) | Six legs that reach out and step; corners, not a circle | Assumption; check in MuJoCo |
 | Speeds forward / back / sideways / turn | Robot session 0: 0.235, 0.19, 0.088 m/s, 31.5 °/s | Measured |
 | Speed error ±10 %, drift, lag 0.5 s (`SPEED_ERROR`, `LAG`) | Unknown; robust episodes spread them wide | Assumption, covered by robust |
+| Drift at any command (the gait treads in place): each arena its own, mean sizes 2.2 mm/s forward/back, 1.2 mm/s sideways, 0.17 °/s turning, growing off the other axes as in MuJoCo; camera field 73° | Measured: omni5 before an AprilTag, 4 minutes | Robot sessions, "Drift session" (commit 5d870f5) |
 | An obstacle stops the disc; it slides along | Legs may snag, push or climb | Assumption |
 | Closer than 6 cm counts as touching (`--margin 0.06`) | Brushing a wall is harmless | Assumption, misled 14–19 |
 | Touching costs a minute of life a second (`COLLISION`) | Only hard knocks may hurt (servos, shell) | Our choice; to be replaced by knocks |

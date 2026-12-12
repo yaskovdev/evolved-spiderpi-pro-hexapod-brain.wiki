@@ -3312,6 +3312,16 @@ walking against 0.7–0.9 A for the Pi, the board and the servos' electronics; t
 the bench supply. Baselines: the start +7.25 ± 0.08 (awake 458 s); the scripted sleepers +6.78, +6.29, +6.96 (awake
 778, 743, 787 s). exp64 relaunched at 13:50 at bb29975.
 
+Then the drift measured on the robot (commit 5d870f5, [Robot sessions](Robot-sessions), "Drift session"): omni5
+treading in place before an AprilTag, 4 clean minutes, creeps 2.2 mm/s back, 1.2 mm/s sideways and turns 0.17 °/s,
+cross-checked by the tag's size against a tape (37.5 and 72.3 cm, within 3 %), the tag's bearing against the gyro
+(within 1–2°). The world now uses these sizes (instead of 3 × MuJoCo's), keeping MuJoCo's growth off the other axes;
+and the camera's field is 73°, not 62° (the tape again), so the tag is seen ±36.5°. Baselines in this world: the start
+**+7.42**; the scripted sleepers **+9.92, +9.41, +10.01** (standing awake they now creep into a wall far slower).
+Relaunched at 14:30 at 5d870f5, all six on the Mac, plus on pc2 (12 threads) the same anywhere and narrowing runs
+with touching free (`--collision 0`, blows still 1): `exp64-sleep-{anywhere,place-narrowing}-touch-0-seed{1,2}`, to
+see whether the touch price is what keeps the brain from sleeping by a wall.
+
 **Expected.** Anywhere: above the scripted sleepers within 600 generations, sleeping when low (a threshold on the
 battery read off the films) and waking near full. Narrowing: at the end, on the plate, above the start and above the
 control by more than twice the error on 1024 arenas; if not, the films and the generation where the score falls
