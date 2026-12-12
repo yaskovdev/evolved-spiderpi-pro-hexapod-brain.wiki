@@ -2909,6 +2909,12 @@ as much, so the bug is not the whole reason for the touching. distil's own test 
 `exp56-evolved-ramp-800-from-0.8-seed{1,2}` and `exp56-evolved-dock-out-0.8-fixed-seed1`.
 
 
+**Actual, the plate kept at 0.8 m (Mac, done 10:46).** Better than the pupil, below standing still. Trained and scored at
+the same price (collision 1). 1024 arenas at 0.8 m, robust: champion (test-best) **+0.34 ± 1.8**, population mean at
+1200 **+1.19 ± 1.7** (lived 648 s, 39.8 meals, touching 9.6 s); the pupil it started from −8.5 (touching 20 s).
+Evolution halves the touching and keeps the docking, but at price 1 that is still about 7 points below standing still
+(+8.0). At price 0.1 the same brain would score about +9.8.
+
 ## 57. Evolution from the fair teacher's pupil, with less noisy selection (2026-12-12, running)
 
 **Question.** 52's pupil eats like its teacher but touches 25 s (the teacher 7 s). Can evolution at sigma 0.03 cut
