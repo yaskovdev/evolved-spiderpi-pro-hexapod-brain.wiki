@@ -3733,6 +3733,25 @@ is weak: with the battery's 600 s and the chargers going dark about 3 times an e
 - If so, the pressure has to come from the world: a shorter battery or a smaller reserve (the charger goes dark more
   often, a search costs more), not from where the chargers are.
 
+## 71. Frequent trips between chargers: a smaller reserve and longer episodes (2026-12-13, running)
+
+**Question.** If the chargers empty twice as fast and the episode lasts an hour, so that the robot must go from charger
+to charger many times, does remembering where they are start to pay?
+
+**Why.** [#37](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/37): exp70's baseline showed
+hidden chargers alone give little pressure (chargers went dark only about 3 times an episode and one blind search fits
+in the battery).
+
+**Setup.** Commit dddc5a8, exp70's flags (`--apart`) with `--reserve 0.25 --seconds 3600`, from `runs/exp68-init`,
+600 generations, pc1 (4 threads) seeds 1, 2 from 01:45: `runs/exp71-apart-reserve-0.25-3600s-seed{1,2}`. Control:
+exp70's and exp68's brains scored in this world (with the world's flags given explicitly).
+
+**Expected.**
+- Above both controls in this world by more than twice the error; the controls die in many episodes (an hour, the
+  heat of [#36](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/36), more dark chargers).
+- A reset of the remembered tags when a charger goes dark costs it more than it costs the controls (about 40 %).
+- Risk, as in exp68's reserve 0.3: leaving early becomes a habit; scored also with `--reserve 1000000`.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
