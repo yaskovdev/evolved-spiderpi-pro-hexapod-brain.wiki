@@ -3220,6 +3220,43 @@ threads, seeds 1 and 2: `runs/exp63-near-senses-new-score-seed{1,2}`.
 (`exp62-blow-a-minute-touch-0.01-seed*`) if the senses matter; in the films of arena 2000003 still on the plate most
 of the time there.
 
+## 64. Sleep to charge: anywhere first, then the place narrowed by a knob (2026-12-12, running)
+
+**Question.** Does a brain learn to sleep when its battery is low and wake when it is charged, if it can sleep
+anywhere? Then, narrowing where a sleep charges (a knob of the world) down to the plate, does it learn to go there
+first, better than one asked for the plate at once? This also tests whether the knobs work at all (risk 2 of the
+curriculum: experiment 56's ramps mixed).
+
+**Why.** How the real robot will charge is unknown: on a wire, a human plugging it in, or a dock with contacts
+([#29](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/29)). Every one of them needs the robot to
+stop and wait while it charges. So charging is now a sleep: a fourth output asks to sleep (above 0) or wake; asleep
+it sits (no walking, no drift), getting up takes 2 s; it senses whether it is asleep and whether it is charging. The
+world's knobs: where a sleep charges (`--pad`, m from a plate; `inf` anywhere; `--pad-ramp` narrows it gradually),
+after how long (`--delay`, 2 s), how fast (`--charge`) and how surely (`--reliability`). The place is marked by its tag
+as before, and the near-plate senses give it at centimetres. Only the time awake scores (a robot asleep forever: 0),
+so sleep is a cost paid to stay awake; blows and touching are priced as in 62.
+
+**Setup.** Commit ea8562e, the Mac, `planner2d evolve --agent reflex --hidden 16 --mixed --gap 1 --frontier --path
+--near-plate --sleep --life 600 --charge 120 --plate-clear 0.51 --collision 0.01 --hit 1`, from 60's pupil seed 1
+(grown with the sleep: zero weights, so it never sleeps at first), population 64, sigma 0.03, 8 episodes, 2 threads,
+seeds 1 and 2:
+
+- `exp64-sleep-anywhere-seed{1,2}`: `--pad inf`, 600 generations;
+- `exp64-sleep-place-narrowing-seed{1,2}`: `--pad 0.15 --pad-ramp 600 --pad-from 6` (6 m covers the arena at
+  first), 1200 generations;
+- `exp64-sleep-place-at-once-seed{1,2}`: `--pad 0.15`, 1200 generations (the control).
+
+Baselines (256 arenas, robust, sleep anywhere): the start +6.85 ± 0.08 (never sleeps, dies at about 435 s);
+standing awake +8 (score's "still"); a scripted robot that stands and sleeps below 5 % and wakes at 98 %
++8.47 ± 0.20 (awake 757 s; standing, it drifts into a wall and touches it about 415 s); below 5 %, waking at
+50 %: +8.69. Sleeping costs about a quarter of the time awake it buys (charging 120 s from empty, life 600 s), so
+at most about 720 s awake, +12.
+
+**Expected.** Anywhere: above the scripted sleepers within 600 generations, sleeping when low (a threshold on the
+battery read off the films) and waking near full. Narrowing: at the end, on the plate, above the start and above the
+control by more than twice the error on 1024 arenas; if not, the films and the generation where the score falls
+(the radius then) say where the knob fails.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
