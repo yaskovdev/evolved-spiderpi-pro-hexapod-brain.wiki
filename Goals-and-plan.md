@@ -119,6 +119,11 @@ walking brain needs MuJoCo.
 
 By the four points of the goal. The tests that drive the work now are on the [Experiments](Experiments) page.
 
+**The main aim now (2026-12-12): homeostasis in the flat world.** In the mixed world with its changes, the robot finds
+the chargers and docks on its own and lives longer than standing still. The score, the same for training and judging
+(Lessons 22): minutes lived, minus a minute of life for every blow and 0.01 for every second at a wall, so care gives a
+small edge and surviving the main one ([Experiments](Experiments) 62). The other points of the goal wait for this one.
+
 **1. Looking after itself**
 
 - Done: the battery and tag food ([Foraging](Foraging)). The servos' heat was measured on the robot and modelled
