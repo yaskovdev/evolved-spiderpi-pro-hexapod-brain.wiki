@@ -3605,6 +3605,12 @@ docked; reserve 0.5 seed 1 docks at the left one, leaves it and at 900 s is at t
 ![control seed 2 with reserve 0.5, arena 2000002](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp68-control-seed2-in-reserve-0.5-arena-2000002.gif)
 ![reserve 0.5 seed 1, arena 2000002](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp68-reserve-0.5-seed1-arena-2000002.gif)
 
+On six legs in MuJoCo (`python -m spider.body3d BRAIN gaits/omni5.npz 2000002 OUT.mp4`, commit fb7e2a5: forage2d's
+world as it is, sleep and the reserve included, with the disc replaced by the robot walked by omni5) the same brain
+also lives to the end: score 24.37 against 25.05 flat, 21 sleeps' charges against 5, touching 17 s against 0. It goes
+another way from the start, to the two chargers at the top right, and goes from one to the other as each empties
+and goes dark: [films/exp68-reserve-0.5-seed1-arena-2000002-3d.mp4](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/blob/master/films/exp68-reserve-0.5-seed1-arena-2000002-3d.mp4).
+
 Other films: `films/exp68-reserve-0.5-seed1-arena-2000003.gif`,
 `films/exp68-reserve-0.3-slow-seed3-arena-{2000002,2000003}.gif`,
 `films/exp68-control-seed2-in-reserve-0.5-arena-2000003.gif`. Scores: `runs/exp68-*/score-1024-in-*.txt` (not in
