@@ -3253,6 +3253,18 @@ wall a walking robot still slides), and none standing. Every score before this i
 the old dock world (62's settings, 256 arenas) goes from +10.89 to +12.26 ± 0.22 in the new: the drift was making
 standing on the plate harder.
 
+Checked in MuJoCo (`python -m spider.drift_check gaits/omni5.npz --seconds 40 --seeds 1 2 3 4 5 6 7 8`: omni5 on flat
+ground, commands held at s = 0 to 1 forward, sideways, turning and forward with half the turn, the nominal physics and
+8 randomised, speeds along the heading after 3 s): the speed asked grows linearly from s = 0.05, no threshold (forward
+0.004 + 0.197 s m/s, sideways 0.094 s, turning 29.1 s °/s), but the gait never stops: at s = 0 it treads in place
+(the joints swing half as far as at full speed) and creeps forward 3.8 ± 0.9 mm/s, as at any command, and turns
+0.08 °/s (mean size). The drift is no larger than that walking forward (0.3 mm/s sideways, 0.11 °/s at s = 1) and grows
+only off the other axes: turning while going sideways 0.08 to 0.44 °/s, sideways while turning 0.3 to 2.4 mm/s. So the
+drift is not proportional to the command: half of it or more is there at s = 0, as on the robot (omni3 treading in
+place drifted 8 cm and 4° in 10 s, Robot sessions). MuJoCo's drift is a tenth of the flat world's, so it tells the
+shape, not the size: drift × (0.5 + 0.5 × stepping) fits it better; none standing holds only if the robot stops the
+gait (holds the stand) when it asks for nothing.
+
 Baselines (256 arenas, robust, sleep anywhere, the new world): the start +7.14 ± 0.07 (never sleeps, dies at about
 443 s); standing awake +8 (score's "still"); a scripted robot that stands, sleeps below 5 % and wakes at 98 %
 +12.62 (awake 757 s); below 30 %, waking at 98 %: +12.09; below 5 %, waking at 50 %: +12.84. That is about the most
