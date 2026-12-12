@@ -2841,6 +2841,20 @@ is the limit, 256 episodes helps more than hidden 64. If neither run beats 54 by
 46.6 meals, alive 709 s (the whole time in 55 %), touching 24.9 s (54's hidden 16: −10.2, touching 21.6 s). The
 training error stays at 0.32–0.35, so a bigger network alone does not copy better.
 
+**Actual, first two (fixed code).** At 0.8 m on 1024 arenas, robust: hidden 64 with 64 episodes **−14.6** (lived 722 s,
+54.2 meals, touching 26.7 s); hidden 16 with window 200 **−16.6** (lived 709 s, 60.4 meals, touching 28.4 s). The
+plain pupil (56, hidden 16, window 50) got −8.5. So neither a bigger brain nor a longer memory copies the teacher
+better: capacity and memory are not what is missing.
+
+**What the teacher knows that the pupil does not** (`where_touch`, f2c104d, now splits touching by posts and walls
+and takes `--world` for a teacher; the few test arenas). The fair teacher still knows the exact map of the walls and
+the barrier's posts; it does not know only the plates it has not seen. The pupil knows its own pose (perfect
+odometry), but learns about posts only by its one sonar. In 52's world: the teacher touches 8 s an episode (posts 2,
+walls 6) and lives 867 s; 52's pupil touches 15 s (posts 6, walls 9) and lives 642 s; 56's pupil at 0.8 m touches 8 s
+(posts 5, walls 3) and lives 667 s. The pupil loses about equally on touching and on dying early, and touches posts
+three times as much as the teacher: the posts are what its sensors hardly show.
+
+
 ## 56. 53 and 54 again, with the plate where the reflex thinks it is (2026-12-12, running)
 
 **A bug in 53–55.** The reflex remembers a tag's food (the dock's plate) at `APPROACH` = 0.42 m out from the tag, a
