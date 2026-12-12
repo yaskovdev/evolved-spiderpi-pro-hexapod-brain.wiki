@@ -2403,6 +2403,11 @@ new runs on pc2, 8 threads each, from 22:00 (commit 4593ce8). Scored at 1200 by 
 **Expected.** At once better than the ramp by 10 or more in the mean over the four seeds, beyond twice the joint error
 of the two means (taken over seeds); at once touches less and docks more.
 
+**Interim (02:35).** At once seed 2: −32.6 ± 2.7, 13.2 dockings, touching 41 s (by a tag 120 s, elsewhere 6 s). The
+ramp seed 3: −63.3 ± 3.1, 24.6 dockings, 72 s (by a tag 42 s, elsewhere 17 s). With 36's seed 1 (at once −29.6, ramp
+−49.2) and the ramp seed 2 (−53.1): at once −31.1 over 2 seeds, the ramp −55.2 over 3. Seeds 3, 4 of at once and 4 of
+the ramp are on pc2.
+
 ## 46. The dock at once, the plate clear of the wall (2026-12-11, running)
 
 **Question.** With the plate clear of the touching distance (`--dock-out 0.49`), does learning the dock at once bring
