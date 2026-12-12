@@ -3371,6 +3371,20 @@ Films of arenas 2000003 and 2000005: `films/exp64-anywhere-seed{1,2}-arena-{2000
 Mid-run (64 arenas, place pad 0.15, robust): at once seed 1 gen 540 **+11.65**, seed 2 gen 240 +10.88; narrowing
 seed 1 gen 120 +10.72, seed 2 gen 410 +10.40.
 
+**Actual (the Mac's place runs, 1200 generations, 1024 arenas, robust).** The start (60's pupil, never sleeps)
+**+7.45 ± 0.04**. At once: seed 1 **+11.08 ± 0.07** (awake 695 s, asleep 106 s in 2.9 sleeps, lives 801 s, the
+whole time in 70 % of episodes), seed 2 **+10.58 ± 0.07** (10.7 short sleeps). Narrowing: seed 1 **+10.91 ± 0.07**,
+seed 2 **+10.10 ± 0.07** (12.8 short sleeps). All far above the start and the scripted sleepers (who sleep anywhere);
+narrowing is no better than at once (by seed, −0.17 and −0.48), so the knob was not needed here. The films (at once
+seed 1): it walks to the plate, the one behind the barrier too, lies down on it and sleeps; when the tag roams to
+another wall it follows and sleeps there. Seeds 2 nap often and briefly (about 11 sleeps) instead of a few long ones.
+pc1's seeds 3, 4 and pc2's touching-free controls still running.
+
+![at once seed 1, arena 2000002](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp64-place-at-once-seed1-arena-2000002.gif)
+![at once seed 1, arena 2000003](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp64-place-at-once-seed1-arena-2000003.gif)
+
+Other films: `films/exp64-place-{at-once,narrowing}-seed1-arena-{2000002,2000003,2000005}.gif`.
+
 ## 65. A sleeping teacher's pupil (2026-12-12, running)
 
 **Question.** Does distilling a sleeping oracle (it goes to a known plate and sleeps there when low) give a better
@@ -3414,6 +3428,11 @@ knob, 600 generations, commit 178c83b:
 - `--delay 30`, the Mac, 2 threads, seeds 1, 2: `runs/exp66-delay-30-seed{1,2}`;
 - `--reliability 0.7`, pc2, 12 threads, seeds 1, 2: `runs/exp66-reliability-0.7-seed{1,2}` (launched directly with
   nohup, the lines also appended to args2.txt).
+- at 16:50 seeds 3 and 4 of both on the Mac (2 threads each), in the slots freed by 64's runs:
+  `runs/exp66-{delay-30,reliability-0.7}-seed{3,4}`.
+
+`--changing` was also tried as a knob: the start scores higher there (+11.95 against +10.94; the changing world
+replaces the roaming tag), so it is no harder and was not launched.
 
 Baselines, the start (256 arenas, robust): in its own world +10.94 ± 0.15; delay 10 s +10.45; delay 30 s
 **+9.71 ± 0.14** (asleep 151 s instead of 95 s); reliability 0.7 **+9.74 ± 0.18**.
