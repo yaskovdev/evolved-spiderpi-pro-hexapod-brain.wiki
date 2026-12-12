@@ -3147,6 +3147,25 @@ blow a minute (`--hit 1`), two seeds each:
   also hide a small cost.
 - A blow a minute, touching 0.01: above standing still by its own score, under 0.5 blows an episode.
 
+## 63. Evolution from the pupil with the near senses, by the new score (2026-12-12, running)
+
+**Question.** Does a brain with the near-plate senses (60's pupil) evolve further than 52's pupil without them (62),
+both by the same new score in the same world with the posts?
+
+**Why.** The films of 62's start show its two failures: on a plate by a wall it fidgets (still 7 % of the time there,
+the battery falls) and dies; a plate behind the barrier it never finds. The near senses tell the brain how close the
+plate is, which is what it needs to stop on it. 60's pupil, judged at price 1 a failure (−7.8), by the new score
+is as good as 52's (+10.89 ± 0.17 with the posts, +12.61 ± 0.14 without, against +10.77 ± 0.12; 512 arenas).
+
+**Setup.** pc1, commit b7961e0 or later, `planner2d evolve --agent reflex --hidden 16 --mixed --gap 1 --frontier
+--path --near-plate --life 600 --pad 0.15 --rest 0.1 --charge 120 --plate-clear 0.51 --collision 0.01 --hit 1`, from
+60's pupil seed 1 (`inits/exp60-near-plate-s1.npz`), population 64, sigma 0.03, 8 episodes, 1200 generations, 4
+threads, seeds 1 and 2: `runs/exp63-near-senses-new-score-seed{1,2}`.
+
+**Expected.** Above its start by more than twice the error on 1024 arenas, and above 62's main runs
+(`exp62-blow-a-minute-touch-0.01-seed*`) if the senses matter; in the films of arena 2000003 still on the plate most
+of the time there.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
