@@ -2780,6 +2780,16 @@ dock with the plate at 0.8 m. The fair teacher of 52 can dock at any distance. W
 since far from the wall small errors cost no touching. 2) After the ramp, at 0.42 m: above 52's pupil and 50's evolved
 (−2.7), and ideally above standing still (+8).
 
+**Actual, the pupils (07:50).** Not met: copying is still poor even far from the wall. Seed 1's best round (10), 1024
+arenas, robust: at 0.8 m **−10.2 ± 2.4**, 30.6 meals, alive 686 s (the whole time in 47 %), touching 21.6 s (the
+teacher: 3.5 s). At 0.42 m: −42.5, 0 meals, touching 49.7 s. Seed 2's best round (9) scored −0.06 in distil's test.
+Either way, the pupil touches about six times as much as its teacher.
+
+**Then, evolution from the pupils** (sigma 0.03, population 64, 1200 generations, Mac, 4 threads each, from 07:55):
+seed 1 with the plate coming in (`--dock-out-ramp 800`), seed 1 with the plate kept at 0.8 m (`--dock-out 0.8`: can
+evolution fix the easy version?), seed 2 with the plate coming in. Runs `runs/exp54-evolved-*`. Early on, evolution's
+best reaches +12 at 0.8 m.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
