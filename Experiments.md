@@ -2814,7 +2814,7 @@ Scored at 0.42 m on 1024 arenas, robust: seed 1's champion −32.6 (26.6 meals, 
 All below standing still (+8.0): docking is kept, but at the price of touching.
 
 
-## 55. Why the pupil copies poorly: a bigger brain, more examples (2026-12-12, running; at 0.8 m void, see 56)
+## 55. Why the pupil copies poorly: a bigger brain, more examples (2026-12-12, done: none helps; at 0.8 m void, see 56)
 
 **Question.** Is the pupil's poor copy (52, 54: it touches about six times as much as its teacher) for want of room in
 its 16 hidden units, or for want of examples?
@@ -2853,6 +2853,18 @@ odometry), but learns about posts only by its one sonar. In 52's world: the teac
 walls 6) and lives 867 s; 52's pupil touches 15 s (posts 6, walls 9) and lives 642 s; 56's pupil at 0.8 m touches 8 s
 (posts 5, walls 3) and lives 667 s. The pupil loses about equally on touching and on dying early, and touches posts
 three times as much as the teacher: the posts are what its sensors hardly show.
+
+
+The other two: hidden 16 with 256 episodes **−20.1** (lived 647 s, 41.4 meals, touching 30.9 s); hidden 64 with 256
+episodes **−13.5** (lived 729 s, 50.6 meals, touching 25.7 s).
+
+**Verdict: not met.** None of the four is better than the plain pupil (−8.5); all touch 26–31 s. More capacity, more
+examples and a longer memory do not make a better copy.
+
+**Lessons.** The pupil is not short of neurons, examples or memory; what it lacks is information. The teacher sees the
+map of the posts; the pupil, one sonar. Copying a teacher that knows more than the pupil teaches it moves it cannot
+make for the right reasons. Next (58): the same pupil in a world without posts, where it knows nearly as much as the
+teacher.
 
 
 ## 56. 53 and 54 again, with the plate where the reflex thinks it is (2026-12-12, running)
@@ -2902,6 +2914,22 @@ and 2: `exp57-evolved-from-fair-pupil-episodes-{8,32}-seed{1,2}`.
 
 **Expected.** With 8 arenas: about 50's result, −3 to 0, docking kept (over 30 meals). With 32 arenas: better, above
 +3 on 1024 arenas, touching under 10 s. If 32 is not better than 8, noise is not what holds evolution back.
+
+
+## 58. Does the pupil copy the teacher where there are no posts? (2026-12-12, running)
+
+**Question.** Without the barrier's posts, does a DAgger pupil come close to its teacher?
+
+**Why.** In 52, 55 and 56 the pupil touches three times as long as the teacher and three times as much of it on the
+posts. The fair teacher knows the map of the posts; the pupil only feels them with one sonar. If the posts make the
+gap, the pupil should come close to the teacher without them; if it does not, the problem is in DAgger itself.
+
+**Setup.** pc1 (09:50), `distil --teacher oracle-seen`, the mixed world at 0.42 m with `--plate-clear 10` (every post
+taken away), hidden 16, 12 rounds, 64 episodes, seeds 1 and 2: `runs/exp58-pupil-no-posts-seed{1,2}`. The teacher
+there on 128 arenas: **+10.25** (lived 896 s, 60.6 meals, touching 4.7 s); standing still +7.9.
+
+**Expected.** If the posts are the gap: the pupil above +5 on 1024 arenas, touching under 10 s. If it is DAgger: as
+in 52, below 0 and touching over 20 s.
 
 
 ## What the literature says
