@@ -3245,7 +3245,7 @@ after how long (`--delay`, 2 s), how fast (`--charge`) and how surely (`--reliab
 as before, and the near-plate senses give it at centimetres. Only the time awake scores (a robot asleep forever: 0),
 so sleep is a cost paid to stay awake; blows and touching are priced as in 62.
 
-**Setup.** Commit 3b39517 (the sleep, ea8562e, and the drift fixes; first launched at d8a955a at 13:08 and relaunched at 13:25 in this world), the Mac, `planner2d evolve --agent reflex --hidden 16 --mixed --gap 1 --frontier --path
+**Setup.** Commit 3b39517 (the sleep, ea8562e, and the drift fixes; first launched at d8a955a at 13:08 and relaunched at 13:25 for the drift, and at 13:40 at commit 45262fe for the heat), the Mac, `planner2d evolve --agent reflex --hidden 16 --mixed --gap 1 --frontier --path
 --near-plate --sleep --life 600 --charge 120 --plate-clear 0.51 --collision 0.01 --hit 1`, from 60's pupil seed 1
 (grown with the sleep: zero weights, so it never sleeps at first), population 64, sigma 0.03, 8 episodes, 2 threads,
 seeds 1 and 2:
@@ -3290,6 +3290,15 @@ time awake it buys). In 3b39517's world (the drift at any command): the start **
 0.01 a second; slow, so hardly a blow). So sleeping anywhere no longer asks for the thresholds alone: the brain has to
 keep off the walls while awake (step away, or hold its place against the drift), and the ceiling is again about
 +12.6 only if it does so for free.
+
+The heat as well (commit 45262fe): planner2d evolved in the guessed heat (standing warms the servos little, walking
+much, cooling below 60 °C), though heat session 2 measured that standing warms them as much as walking; and the
+measured model let them cool, as if lying, whenever the brain asked for under 0.1 of every move, the drift's special
+case again. Now evolution runs in the measured heat (`--heat measured`, the default; runs before it keep `guess`):
+standing, treading and walking warm alike, only lying cools (asleep, or overheated: 85 °C until 70 °C); the brains
+read the heat as its level up to the cutoff (0 at 25 °C, 1 where the servos stop) in either model. The baselines
+hardly move: the start +6.96 ± 0.08, the scripted sleepers the same (in 900 s only a hot room overheats a robot that
+never sleeps).
 
 **Expected.** Anywhere: above the scripted sleepers within 600 generations, sleeping when low (a threshold on the
 battery read off the films) and waking near full. Narrowing: at the end, on the plate, above the start and above the
