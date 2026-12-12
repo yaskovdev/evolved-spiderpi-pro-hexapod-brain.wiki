@@ -3210,6 +3210,11 @@ episode** (weighing 0.13–0.16). So the first criterion holds by far, the secon
 the 0.5 hoped for, though they cost little each (they are weighed by energy, so most are slow). pc2's variations are
 still running.
 
+Rescored at commit 5d870f5 (the drift measured on the robot, field 73°), 1024 arenas, robust: seed 1
+**+13.58 ± 0.09**, seed 3 **+13.73 ± 0.08**, seed 4 **+13.76 ± 0.08** (0.6–0.8 blows, touch 35–40 s). The less noisy
+variations (`...-0.01-episodes-32-seed*`, `...-0.01-population-256-seed*`) were stopped at generations 285–293 at
+14:30, their slot (pc2's second task) given to 64's runs with touching free; their champions are kept for scoring.
+
 ## 63. Evolution from the pupil with the near senses, by the new score (2026-12-12, done)
 
 **Question.** Does a brain with the near-plate senses (60's pupil) evolve further than 52's pupil without them (62),
