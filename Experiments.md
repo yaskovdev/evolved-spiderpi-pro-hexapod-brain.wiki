@@ -2814,7 +2814,7 @@ Scored at 0.42 m on 1024 arenas, robust: seed 1's champion −32.6 (26.6 meals, 
 All below standing still (+8.0): docking is kept, but at the price of touching.
 
 
-## 55. Why the pupil copies poorly: a bigger brain, more examples (2026-12-12, done: none helps; at 0.8 m void, see 56)
+## 55. Why the pupil copies poorly: a bigger brain, more examples (2026-12-12, done: none helps; rerun after the fix in 56)
 
 **Question.** Is the pupil's poor copy (52, 54: it touches about six times as much as its teacher) for want of room in
 its 16 hidden units, or for want of examples?
