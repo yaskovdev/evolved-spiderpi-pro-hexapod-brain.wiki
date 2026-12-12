@@ -2741,7 +2741,8 @@ from 36's dock ramp (the plate's size and stillness) and from 51 (the price of t
 tag goes linearly from 0.8 m to `--dock-out` (default 0.42) over 400 generations. The test is always at the final distance.
 Otherwise exactly 51's at once run (its control): from 36's at once seed 1 at 2400, `--collision 1 --plate-clear 0.51`,
 population 64, sigma 0.1, 1200 generations, seeds 1 and 2, pc1, 4 threads each, from 05:50 (about 3 hours).
-`runs/exp53-dock-out-ramp-400-from-0.8-from-exp36-seed{1,2}`.
+`runs/exp53-dock-out-ramp-400-from-0.8-from-exp36-seed{1,2}`. Also a slower ramp, `--dock-out-ramp 800`, seeds 1 and 2, on the Mac, 6 threads each, from 06:20:
+`runs/exp53-dock-out-ramp-800-from-0.8-from-exp36-seed{1,2}`.
 
 **Expected.** In the first 100 generations, many dockings with little touching (evolution's best > +10). After the
 ramp, some of that is kept. Scored on 1024 arenas: better than 51's at once by 2 or more, and above standing still (+8)
