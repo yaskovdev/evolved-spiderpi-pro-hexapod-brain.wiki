@@ -2512,6 +2512,14 @@ in this world: −85.3 ± 3.3, 10.2 dockings, touching 94 s (113 s by a tag, 17 
 3. Evolved on: at 1200 better than 36's at once seed 1 at 2400 beyond twice the joint error (about −17 or better),
    still at least 20 dockings.
 
+**Interim: the rules tuned (03:05).** Means at 300, 1024 arenas, robust: seed 1 −67.8 ± 3.7, 36.8 dockings, touching
+80 s; seed 2 −71.2 ± 3.7, 31.2, 83 s. Docking learnt (36.8 against the untuned 10.2), the touching not: 181 s by a tag,
+18 elsewhere (16 arenas), and nearly all of it while walking (185 s of 199), not while lying on the plate. The path
+to the plate grazes the wall. So the rules now approach squarely: to a point 0.4 m further out along the wall's normal,
+then straight in (`fast_reflex.PREDOCK`, commit 477414d; this changes the hand baseline too). Seed 1's rules with it:
+−36.5 ± 2.5, 15.2 dockings, 46 s. The rules tuned again with it: from seed 1's (seed 3) and from scratch (seed 4),
+300 generations, Mac, from 03:05.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
