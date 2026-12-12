@@ -3003,7 +3003,7 @@ f8a7bb8). The duplicate evolutions wrote one generation twice into some `fitness
 geometry is not what DAgger's fit learns. Either the steps aside are too rare in the data to matter in the loss, or
 the pupil cannot tell when to take them from one decision's inputs. 60 tests the first.
 
-## 60. Weighing the decisions by the plate more (2026-12-12, running)
+## 60. Weighing the decisions by the plate more (2026-12-12, running; no help with the near senses)
 
 **Question.** If the decisions within 1 m of the plate weigh ten times as much in DAgger's fit, does the pupil learn to
 step aside there and stop touching?
@@ -3019,6 +3019,43 @@ mean square error hardly feels the rare sidesteps there.
 
 **Expected.** If rarity is the gap: touching under 12 s, above +5 on 1024 arenas (teacher +10.25, standing still +7.9).
 If not, about 58 and 59: below 0 and touching over 20 s; then look at the pupil's decisions one by one by the plate.
+
+**Actual, with the near senses (pc1, 10:31).** Not met. 1024 arenas, robust, no posts: seed 1 **−7.8 ± 2.5** (lived 768
+s, 48.8 meals, touching 20.6 s), seed 2 **−11.3 ± 2.1** (touching 23.7 s). The same as 58 and 59.
+
+**Why: the weight weighed nearly everything** (`/tmp/chan.py`, the pupil seed 1 on 32 arenas). 77–83 % of decisions
+are within 1 m of the plate: the robot spends most of its life on it, charging. So the weight hardly changed the fit.
+
+**What the fit gets wrong.** The teacher's commands (turn, forward, side) are bang-bang: about 0 or ±1. Where the
+pupil drives, the teacher wants a big command (|y| > 0.3) 28 % of the time for turning, 10 % for forward, 21 % for
+side; the pupil's mean |output| there is a third of the teacher's, correlations 0.2–0.5. Where the teacher wants full
+left or right turning, the pupil gives +0.07 and −0.06: it cannot tell them apart and averages. A separate classifier
+(two layers of 128) on the pupil's inputs and hidden state, held-out episodes, predicting the sign of the teacher's big
+commands: turn **55 %** (base 52 %, so unpredictable), forward 79 % (base 65 %), side 89 % (base 52 %). So the side is
+in the pupil's information but the 16-unit pupil fits it weakly; which way the teacher turns is not in it at all
+(the teacher picks it from its own plans: which wall stretches are unlooked, which way is shorter to its target).
+Making the pupil's commands sharper (its output weights ×2, ×3; 256 arenas) makes it worse: −13.6, −16.1, −15.8.
+
+**Lessons.** Copying stalls not on the pupil's senses but on the teacher: it acts on plans the pupil cannot see, so
+its commands are not a function of the pupil's information, and the mean-square fit averages opposite choices into
+standing still near walls. A teacher worth copying must decide from what the pupil knows, or the pupil must be fitted
+to the reward directly (evolution, 61; or reinforcement learning) rather than to commands.
+
+## 61. Evolution from the pupil with the near senses, no posts (2026-12-12, running)
+
+**Question.** In the world where the fair teacher beats standing still (no posts: +10.25 against +7.9), does evolution
+from the pupil reach standing still?
+
+**Why.** 60: DAgger cannot copy the teacher's plans; evolution fits the reward itself and starts from a pupil that
+already eats (48.8 meals). In 50 the same from a weaker pupil got to −2.7 in the standard world.
+
+**Setup.** pc1 (10:35), `planner2d evolve --near-plate --plate-clear 10 --collision 1`, from 60's pupil seed 1 (with
+the near senses), population 64, sigma 0.03, 8 episodes, 1200 generations, seeds 1 and 2:
+`runs/exp61-evolved-from-near-plate-pupil-no-posts-seed{1,2}`.
+
+**Expected.** Above standing still (+7.9) on 1024 arenas with over 30 meals and touching under 8 s; at least above
+the pupil (−7.8) by more than twice the error. If evolution gives up docking as in 49–51, the price of touching in the
+score, not the brain, is what blocks.
 
 ## What the literature says
 
