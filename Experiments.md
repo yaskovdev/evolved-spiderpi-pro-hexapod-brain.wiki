@@ -3333,6 +3333,8 @@ and the camera's field is 73°, not 62° (the tape again), so the tag is seen ±
 Relaunched at 14:30 at 5d870f5, all six on the Mac, plus on pc2 (12 threads) the same anywhere and narrowing runs
 with touching free (`--collision 0`, blows still 1): `exp64-sleep-{anywhere,place-narrowing}-touch-0-seed{1,2}`, to
 see whether the touch price is what keeps the brain from sleeping by a wall.
+At 15:00 pc1 (2 threads each) added seeds 3 and 4 of the main comparison:
+`exp64-sleep-place-{narrowing,at-once}-seed{3,4}`, so narrowing against at once has 4 seeds each.
 
 **Expected.** Anywhere: above the scripted sleepers within 600 generations, sleeping when low (a threshold on the
 battery read off the films) and waking near full. Narrowing: at the end, on the plate, above the start and above the
