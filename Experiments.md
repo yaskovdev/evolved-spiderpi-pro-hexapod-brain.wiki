@@ -3378,7 +3378,10 @@ seed 2 **+10.10 ± 0.07** (12.8 short sleeps). All far above the start and the s
 narrowing is no better than at once (by seed, −0.17 and −0.48), so the knob was not needed here. The films (at once
 seed 1): it walks to the plate, the one behind the barrier too, lies down on it and sleeps; when the tag roams to
 another wall it follows and sleeps there. Seeds 2 nap often and briefly (about 11 sleeps) instead of a few long ones.
-pc1's seeds 3, 4 and pc2's touching-free controls still running.
+pc1's seeds 3, 4 and pc2's touching-free place controls still running. pc2's anywhere runs with touching free
+(600 generations, scored by their own price 0): seed 1 **+11.21 ± 0.07** (touch 91 s), seed 2 **+12.02 ± 0.06**
+(touch 146 s, 0.2 blows); priced at 0.01 for touching, about +10.3 and +10.6, as the Mac's anywhere runs (+11.18,
++10.36): free touching lets them lean on walls longer, not sleep better.
 
 ![at once seed 1, arena 2000002](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp64-place-at-once-seed1-arena-2000002.gif)
 ![at once seed 1, arena 2000003](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp64-place-at-once-seed1-arena-2000003.gif)
@@ -3430,6 +3433,9 @@ knob, 600 generations, commit 178c83b:
   nohup, the lines also appended to args2.txt).
 - at 16:50 seeds 3 and 4 of both on the Mac (2 threads each), in the slots freed by 64's runs:
   `runs/exp66-{delay-30,reliability-0.7}-seed{3,4}`.
+
+At 17:00 on pc2 (12 threads each, in the slots of 64's finished anywhere controls) both knobs at once, `--delay 30
+--reliability 0.7`, seeds 1, 2: `runs/exp66-delay-30-reliability-0.7-seed{1,2}`; the start there **+8.43 ± 0.16**.
 
 `--changing` was also tried as a knob: the start scores higher there (+11.95 against +10.94; the changing world
 replaces the roaming tag), so it is no harder and was not launched.
