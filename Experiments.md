@@ -2710,7 +2710,9 @@ How the search took shape (64 arenas, robust): block centres +4.8; the roomiest 
 
 **Expected.** The fair teacher at 1024 arenas: +6 to +8, just below standing still. The pupil: above the −36 of the pupil in 50; above +8 is unlikely.
 
-**Actual (the teacher).** Pending (1024 arenas).
+**Actual (the teacher).** As expected, just below standing still: **+6.97 ± 0.43** robust on 1024 arenas (alive 840 s, the whole time in 90 % of arenas, 57.9 meals, touching 7.0 s). Nominal: +9.06 (touching 5.0 s), above standing still. The full oracle: +9.65 robust. Not knowing where the chargers are costs about 2.7 points, and about 2.4 s more touching. Most of that is spent searching.
+
+**Lessons.** With what the camera has seen, standing still can be beaten without noise. With noise it is close, but the fair teacher is not good enough yet. The remaining gap is touching (7 s robust against the full oracle's 4.6 s), not finding the charger: both oracles get the whole 900 s in about 90 % of arenas.
 
 ## What the literature says
 
