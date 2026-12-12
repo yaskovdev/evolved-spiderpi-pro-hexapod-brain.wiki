@@ -2801,6 +2801,12 @@ generation and are noise. Where it touches (`where_touch`, its own world): 40 s 
 elsewhere; the pupil 46 s and 1 s. Even with the plate 0.8 m out, the reflex goes up to the tag on the wall rather than
 stopping on the plate. The touching is in the approach, not in the search.
 
+**Actual, the ramp runs** (they started before the fix in 56, so their 0.8 m phase saw the plate in the wrong place).
+Scored at 0.42 m on 1024 arenas, robust: seed 1's champion −32.6 (26.6 meals, touching 41.8 s), population mean
+−28.2; seed 2's champion −20.4 (19.2 meals, touching 29.2 s), population mean −11.2 (32.1 meals, touching 21.2 s).
+All below standing still (+8.0): docking is kept, but at the price of touching.
+
+
 ## 55. Why the pupil copies poorly: a bigger brain, more examples (2026-12-12, running; at 0.8 m void, see 56)
 
 **Question.** Is the pupil's poor copy (52, 54: it touches about six times as much as its teacher) for want of room in
@@ -2848,6 +2854,17 @@ pc2 when cores free up (from 36's brain, `--dock-out-ramp 400` and 800).
 
 **Expected.** The pupil at 0.8 m: above +3, with touching under 10 s (54's: −10.2, 21.6 s). From 36's brain with the
 ramp: docking kept (over 10 meals) at 0.42 m, scoring above 51's at once.
+
+**Actual, the pupils: better than 54's, but they still touch.** Scored on 1024 arenas, robust. Seed 1: at 0.8 m
+**−8.5** (lived 702 s, the whole time in 49 %, 54.3 meals, touching 20.2 s); at 0.42 m −45.2 (4.1 meals, touching
+52.9 s). Seed 2: at 0.8 m −12.3 (lived 724 s, 43.9 meals, touching 24.4 s); at 0.42 m −56.3. Expected above +3 with
+touching under 10 s: not met. With sensing fixed, the pupils eat five times more than 54's and live longer, but touch
+as much, so the bug is not the whole reason for the touching. distil's own test jumps from round to round (seed 2:
++1.0, −35.2, −5.4, −16.0 in rounds 7–10), so its "best round" is chosen by noise.
+
+**Evolution** from seed 1's pupil (Mac, 09:20, sigma 0.03, 1200 generations, 4 threads each):
+`exp56-evolved-ramp-800-from-0.8-seed{1,2}` and `exp56-evolved-dock-out-0.8-fixed-seed1`.
+
 
 ## What the literature says
 
