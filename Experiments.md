@@ -2688,7 +2688,7 @@ cut the pupil's touching from 48 s to 13, but not to the 7 s that docking needs 
 (a barrier whose posts `--plate-clear` had all taken away; fixed in 494d409) and was resumed. Lesson: a small sigma
 keeps what the teacher taught. A large one finds the local best of standing still.
 
-## 51. Knobs: the price of touching rising gradually (2026-12-12, running)
+## 51. Knobs: the price of touching rising gradually (2026-12-12, done: all give up docking)
 
 **Question.** Does a brain that already docks (50's pupil, or 36's at once seed 1 at 2400) keep docking and learn to
 stop touching if the price of touching rises slowly from 0.1 to the score's 1, where at once it gives up docking?
@@ -2709,6 +2709,16 @@ rises geometrically over 400 generations, the test always at 1. 50's world (`--m
 **Expected.** Scored at 1 on 1024 arenas, robust, at 1200: the ramps above standing still (+8.0) with at least 10
 meals and touching under 10 s, better than their at once controls beyond twice the joint error. If the at once
 controls also keep docking, the knob is not needed.
+
+**Actual (1200 generations, population means, 1024 arenas, robust, scored at 1).** Not met: all six gave up
+docking (0 to 1.3 meals), ramps and controls alike. At once from 36: seed 1 **−1.15**, seed 2 **−6.95**. Ramp 400 from
+36: seed 1 **−0.87**, seed 2 **−3.30**. Ramp 400 from 50's pupil: seed 1 **−7.9**, seed 2 **−7.8**. All below
+standing still (+8.0). The ramps from 36 end slightly above their at once controls, but by a margin within the noise
+between seeds, and without docking.
+
+**Lessons.** Raising the price slowly does not keep the docking: once touching costs nearly the score's price,
+evolution sheds the docking with the touching, gradual or not. Docking without touching needs a skill these brains do
+not have, so the price alone cannot lead them to it. 58 and 59 look for what that skill needs.
 
 ## 52. A fair teacher: only what the camera has seen (2026-12-12, running)
 
@@ -2915,8 +2925,12 @@ and 2: `exp57-evolved-from-fair-pupil-episodes-{8,32}-seed{1,2}`.
 **Expected.** With 8 arenas: about 50's result, −3 to 0, docking kept (over 30 meals). With 32 arenas: better, above
 +3 on 1024 arenas, touching under 10 s. If 32 is not better than 8, noise is not what holds evolution back.
 
+At 10:02 Windows Update updated WSL on pc2 and killed every run there (57 at generations 58 to 174, 34's seed 2 at
+about 700). They were resumed from their `es.pkl` at 10:10, now through pc2's `spider-evolve` task (`args.txt`),
+since after the update a run started over ssh with `setsid nohup` dies with the session. The episodes-32 runs got 16
+threads instead of 8.
 
-## 58. Does the pupil copy the teacher where there are no posts? (2026-12-12, running)
+## 58. Does the pupil copy the teacher where there are no posts? (2026-12-12, done: no; the posts are not the gap)
 
 **Question.** Without the barrier's posts, does a DAgger pupil come close to its teacher?
 
@@ -2931,6 +2945,49 @@ there on 128 arenas: **+10.25** (lived 896 s, 60.6 meals, touching 4.7 s); stand
 **Expected.** If the posts are the gap: the pupil above +5 on 1024 arenas, touching under 10 s. If it is DAgger: as
 in 52, below 0 and touching over 20 s.
 
+
+**Actual (11:00).** Not met in the sense the plan feared: the posts are not the gap. The pupils' best rounds on 1024
+arenas, robust, no posts: seed 1 **−8.7** (touching 21.5 s), seed 2 **−12.6** (touching 25.8 s); the teacher there
++10.25 (touching 4.7 s). `where_touch` on 256 arenas splits the touching: with no posts it is all at the walls, about
+24 s of it by a tag, where the teacher touches 4 s.
+
+What the pupil does there differently (diagnostic scripts, not in the repository):
+- By the plate the teacher's commands are below the stillness threshold 87–91 % of the time, the pupil's 41–47 %;
+  zeroing the pupil's small commands makes it worse, so this is not the cause by itself.
+- In the second before a touch the teacher commands a strong sidestep (|side| over 0.3) 92 % of the time; the pupil
+  8 %. Overall the pupil's side command is almost always about 0: it has not learned when to step aside.
+- A small network predicting "the teacher steps aside" from the pupil's inputs and hidden state gets AUC 0.78 (it
+  finds 47 % of the sidesteps before touches). Given the exact geometry by the plate (the plate's offset in the
+  robot's frame, the distance to the wall), AUC 0.84 and 81 %. The information is mostly there, but not in a form the
+  pupil can use: it gets the plate only as a bearing and distance/4, and the wall only through the coarse grid.
+- The world's drift (about 1 cm/s even at rest) was tried in proportion to the effort: the pupil went from −16.3 to
+  −14.3, so drift is not the gap either (reverted).
+
+**Lessons.** Capacity (55), examples (55), posts (58) and drift are ruled out. The pupil lacks a fine sense of where
+the plate is relative to its body, at the centimetres docking needs. 59 gives it one.
+
+## 59. Near-plate senses: does the pupil step aside when it knows where the plate is? (2026-12-12, running)
+
+**Question.** With five more inputs that give the plate's position at the centimetres docking needs, does the DAgger
+pupil copy the teacher's care by the wall, and beat standing still?
+
+**Why.** 58: the pupil touches by the plate because it does not step aside where the teacher does, and the
+geometry it needs is in its inputs only coarsely (the plate as a bearing and distance/4; the wall through a 4-way
+danger grid). Exact geometry made the teacher's sidesteps much easier to predict (AUC 0.78 to 0.84, recall before a
+touch 47 % to 81 %).
+
+**Setup.** `--near-plate` for `distil` and `planner2d evolve` (commit 8984f23): `NEAR_INPUTS` 5 more inputs after
+the path inputs, from the remembered nearest plate, zero when it remembers none: the plate's offset ahead and to the
+side in the robot's frame (/0.5 m, clipped to ±1); the distance out from the tag's wall, clipped 0..1 m; the offset
+along that wall (/0.5 m, ±1); 1 within 1 m. Old brains load unchanged (exp36: −27.327 on 128 arenas before and after).
+DAgger from `oracle-seen`, hidden 16, 12 rounds, 64 episodes, holdout 16, seeds 1 and 2: the usual world at 0.42 m
+(`--plate-clear 0.51`) on pc2, `runs/exp59-pupil-near-plate-seed{1,2}`; with no posts (`--plate-clear 10`) on pc1,
+`runs/exp59-pupil-near-plate-no-posts-seed{1,2}`.
+
+**Expected.** If the missing geometry is the gap: touching under 12 s and the pupil above +5 on 1024 arenas (no
+posts: above +8), against 52's −13/−17 and 58's −8.7/−12.6; the side command before touches strong in most cases.
+If not, near the same as 52 and 58, and the gap is in how DAgger learns (for example, the rare sidesteps drowned by
+the common straight walking), not in the inputs.
 
 ## What the literature says
 
