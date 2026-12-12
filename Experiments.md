@@ -2629,6 +2629,41 @@ charges 0.08 of the battery a second, but they stay on the plate only a moment (
 leave as soon as they are no longer hungry and come back again. So the loss is in finding the charger, not only in the
 touching: a brain that does not search pays nothing, and the search fails a third of the time.
 
+## 50. A teacher that knows the world: the ceiling, and a reflex that copies it (2026-12-12, running)
+
+**Question.** Can a teacher that knows where every plate, wall and post is dock without touching and beat standing
+still, and can the reflex, which has only its sensors, copy it by gradient descent (DAgger, as 25)?
+
+**Why.** 48 and 49: hand rules and evolved brains alike either touch too much to dock (at the score's price docking pays
+only under about 7 s of touching an episode) or never find the charger in a third of the arenas. Before more
+evolution, it is worth knowing whether the world allows docking without touching at all, and having a teacher that
+does it: then the reflex has a right answer to learn from, and the only question is how much of it its sensors allow.
+
+**Setup.** `spider.oracle` (commits 49d6e27, 43f3447): the shortest way (Dijkstra on a 5 cm grid) that keeps 0.39 m
+(body, touching's margin and 5 cm) from everything, to the plate nearest by that way; holds the plate's centre facing
+the tag with every command under still. Where no plate can be reached without going through something it waits at
+the roomiest point it can reach (standing anywhere, the gait's drift takes it into a wall). 36's world plus
+`--plate-clear 0.51` (new): no barrier post nearer than 0.51 m to a plate's centre. Without it about one "alone" arena
+in five has a barrier post 0.27 m from the plate, and the robot cannot stand on it without touching.
+1. The ceiling: `planner2d score oracle --mixed --gap 1 --life 600 --pad 0.15 --rest 0.1 --charge 120 --plate-clear
+   0.51`, 1024 arenas.
+2. The pupil: `spider.distil --teacher oracle`, same world, 16 hidden units, 8 rounds of 64 episodes, 40 epochs, holdout
+   16; seed 1 from scratch, seed 2 from 36's at once seed 1 at 2400; Mac, 6 threads each.
+3. If the pupil docks: evolution on from it at the score's price (`--collision 1`), in the plate-clear world.
+
+**Expected.** Scored at the score's price, 1024 arenas, robust:
+1. The oracle: +9 or better (standing still +8.0), touching under 5 s, alive 800 s or more.
+2. The pupil: better than standing still (+8.0), touching under 15 s. It cannot see a charger it has not met, so it
+   will lose some arenas the oracle wins; at least 10 dockings.
+
+**Actual, the oracle (05:30).** Met: +9.65 ± 0.19 (nominal +11.1 ± 0.15), touching 4.6 s, alive 857 s of 900 (the
+whole 900 s in 91 % of arenas), 63 meals; standing still +8.0. The first brain to beat standing still. The rest are
+arenas whose charger no way reaches: a barrier with an "alone" post closes the gap the robot would pass through (wider
+than the gap, 0.56 m against 0.45 m). Getting there: the first version −104.8 (touching 118 s); with the plate clear
+−14.7 (29 s); turning in place before walking and sliding when near +2.5 (12 s); standing where the plate has 4 cm
+to spare +10.3 (4.6 s, 64 arenas); waiting somewhere roomy when no plate can be reached (it had pushed into a post for
+minutes, or stood still and drifted into a wall) removed the last outliers.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
