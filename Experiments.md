@@ -2726,6 +2726,13 @@ How the search took shape (64 arenas, robust): block centres +4.8; the roomiest 
 
 **Lessons.** With what the camera has seen, standing still can be beaten without noise. With noise it is close, but the fair teacher is not good enough yet. The remaining gap is touching (7 s robust against the full oracle's 4.6 s), not finding the charger: both oracles get the whole 900 s in about 90 % of arenas.
 
+**Actual, the pupils** (DAgger, hidden 16, 12 rounds, pc2). Their champions (distil's best round: seed 1 round 10,
+seed 2 round 9) on 1024 arenas, robust: seed 1 **−17.2** (lived 672 s, 36.2 meals, touching 28.4 s), seed 2
+**−13.3** (lived 690 s, 47.2 meals, touching 24.8 s). Better than 50's pupil (−36), but far below the teacher (+6.97,
+touching 7.0 s). As in 56, the pupil copies the eating but not the care near walls: the gap is almost all touching.
+distil's own test jumps by tens from round to round, so its best round is chosen by noise.
+
+
 ## 53. Knobs of the world: the plate coming in from far off the wall (2026-12-12, done: docking lost on all four; at 0.8 m void, see 56)
 
 **Question.** Does a world that starts easy and gets harder lead the reflex to docking without touching? At first the
