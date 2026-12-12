@@ -79,3 +79,10 @@ goes here once it has held beyond one experiment or would have saved time had it
     52, 59 and 60 beat standing still, +8.4 to +10.7, against −8 to −11 at 1). A curriculum or a hint changes the
     road, never the goal: if the goal itself looks wrong, change it for training and judging together, and re-judge
     what it decided.
+23. **Model reality as it is; ease the task by other means.** The flat world had special cases nobody measured: no
+    drift, no heat and the standing drain below 0.1 of every command, as if the robot stopped its gait, which it
+    never does (experiment 64). The end is the real robot, so the world copies what is measured (MuJoCo, the robot's
+    sessions) and marks what is still a guess, even when that makes evolution's task harder. Evolution is helped
+    instead by simplifications that are knobs to turn back later (charging asleep anywhere, then the place narrowed),
+    and a hard world is checked against a scripted baseline, so a task with no solution but standing or sleeping is
+    seen early.
