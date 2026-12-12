@@ -2558,6 +2558,14 @@ the tag. A final approach (face the tag, slide onto the point with forward and s
 wall (radius 0.28 and margin 0.06), the centre is 0.42 out. For the strict price the world's geometry matters as much
 as the teacher: the plate further out (`--dock-out`), or the barrier kept clear of the plate.
 
+**The plate further out, and the square approach kept clear of the barrier (04:20).** Neither helps. Seed 1's rules
+(with the square approach) at dock-out 0.42, 0.49, 0.55 and 0.65: −36.5, −35.6, −34.6, −31.8, touching 46, 45, 44 and
+40 s. Moving the square approach's point nearer the plate when the map holds it as blocked: −53.9 (touching 63 s),
+worse in two arenas by minutes. A closer look at the worst arena: the robot, 0.17 m from the plate and almost square
+on, turns back and forth for 40 s, backing off its front echo and pushed sideways by the side ones, then docks; the
+way the map gives to a point this near the wall keeps changing direction. The hand rules' touching is in their small
+moves near the plate and the posts, not in where they aim.
+
 ## 49. A lower price of touching: a tenth of the score's (2026-12-12, running)
 
 **Question.** If a second of touching costs 0.1 minute of life instead of 1, do the rules and the reflex learn to dock
