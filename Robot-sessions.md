@@ -217,6 +217,44 @@ same within a few ms and degrees), the full 160×120 ones in `~/Movies/spiderpi/
   copy failed), and `sim_robot.py` ignores the arm's servos 21–25 (`stand_up` holds the arm, which broke every script
   in the simulator).
 
+## Drift session: treading in place by a tag, the camera's scale, speeds (2026-12-12)
+
+`robot/drift_test.py` (commit 5d870f5): omni5 treads in place (every command 0) in one-minute parts in front of the kit's
+AprilTag (tag36h11 id 1, black square 3.5 cm, about 10 cm high on a box), walking back to 0.55 m in front of it before each
+part; the camera (`tag_camera`, frames enlarged twice) logs the tag 4 times a second, the gyro the turn. The claw's wrist
+(servo 24) at 230-260 tilts the camera down so the tag stays above the claws from about 0.45 to 1.1 m; standing raises
+the camera and lowers the tag in the frame.
+
+- **The camera's field is about 72°, not 62.** A tape measured 37.5 cm (lying, the tag in the middle) and 72.3 cm
+  (standing, the tag 18° aside) where the camera with 62° read 0.46 and 0.836 m: factors 0.815 and 0.844 (the latter
+  corrected for the tag off the axis), fields 73 and 71°, within the tape's ±1 cm. A turn in place by the gyro could not
+  tell the field apart from where the camera sits ahead of the turn's centre (62 to 80° fit alike). `tag_camera.FOV` and
+  `forage2d.FIELD` take 73.
+- **The drift, four clean minutes** (still standing before and after each, medians; 71 to 73°):
+
+  | Part | Back (cm) | Right (cm) | Turn (gyro, °/s) |
+  |---|---|---|---|
+  | 1 | 15.1-15.6 | 6.1-6.2 | -0.03 |
+  | 2 | 12.9-13.3 | 6.6-6.7 | +0.06 |
+  | 3 | 11.2-11.5 | 12.0-12.6 | +0.28 |
+  | 4 | 15.2-15.7 | 4.1-4.7 | +0.23 |
+
+  Means 2.3 mm/s back, 1.2 mm/s sideways, 0.15 °/s (0.16 with a first minute, -0.23 °/s, before the return walk
+  worked). MuJoCo's omni5 creeps 3.8 mm/s forward, 0.3 mm/s sideways, 0.08 °/s; the flat world took 3 times that (11 mm/s,
+  0.24 °/s) and now takes the robot's: 2.2 mm/s, 1.2 mm/s, 0.17 °/s (commit 5d870f5). The direction held on this floor
+  (hardwood); the turn's sign changed between minutes.
+- **Standing up and lying down move the robot** 5-15 cm (the tag read 0.545 m lying, 0.616 standing at once): drift is
+  taken only between two still standing moments.
+- **Speeds at full command** (omni5, 3 s from standing, the tag before and after): 0.42 m back and 0.42 m forward
+  (about 0.17 m/s each with the 0.5 s lag), 12 and 15 cm sideways in 2 s (about 0.09 m/s), the gyro 35 °/s turning
+  (after about 0.5 s). The flat world's speeds are omni3's (0.235, 0.19, 0.088 m/s, 31.5 °/s, session 0): omni5 goes
+  forward slower; not changed yet, a 10 s walk under the overhead camera should measure it.
+- **Heat treading**: the hottest servo (5) rose 62 → 71 °C in four minutes of treading with the walks back (about
+  2.3 °C a minute); it stood at 79 °C after the robot had stood about 15 minutes before the session.
+- **Battery**: 12.0 V lying, 11.2-11.3 V treading; voltages say little of the current (the OWON supply will measure it).
+
+Logs on the robot: `~/brain/drift1` ... `drift5` (`drift_test.json`, `tread-*.json`, `return-*.json`).
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
