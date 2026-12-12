@@ -6,6 +6,7 @@ built and matched to the real robot, every experiment with its numbers, and the 
 - [Evolving gaits](Evolving-gaits): the task, gaits from scratch, rough ground.
 - [Walking on command](Walking-on-command): turning, then any way on command (omni1–omni3).
 - [Flat world](Flat-world): the higher brain, evolved in a 2D world where the robot is a disc.
+- [Home arena](Home-arena): the robot's flat as a world, the test arena for living at home.
 - [Foraging](Foraging): a virtual battery and AprilTag food, the first drive beyond wandering.
 - [Planner](Planner): a learned world model, memory and a planner with evolved drives; planning or memory?
 - [Experiments](Experiments): a log of experiments on the evolved brains in changed worlds: prediction first, then the test.
