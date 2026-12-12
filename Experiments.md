@@ -3082,6 +3082,28 @@ The starts by the new score (1024 arenas, the dock world, touching 0.01, a full-
 +10.77 ± 0.12 (lived 672 s, 0.6 blows an episode, weighing 0.15, touching 28 s), 36's forager +9.77 ± 0.11; standing
 still +7.98. So the start already beats standing still by this score; the question becomes how far evolution takes it.
 The best brains of the re-judging (Lessons 22) from worlds without the dock score +0.3 to +5.3 here (they cannot dock).
+Films of the start (`python -m spider.planner2d film BRAIN ARENA GIF --collision 0.01 --hit 1`, commit fdefa24;
+yellow: the plates, orange: dockings, crosses: blows where the rim met the obstacle, bigger for harder):
+
+![52's pupil, arena 2000005: docks on one plate and stays (+14.25)](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp62-start-pupil-arena-2000005.gif)
+
+Arena 2000005 (+14.25): it finds a plate early and lives the whole 900 s on it; 112 dockings, i.e. it slides off
+and on again (still 72 % of the time on the plate).
+
+![52's pupil, arena 2000003: on the plate but never still, dies (+5.51)](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp62-start-pupil-arena-2000003.gif)
+
+Arena 2000003 (+5.51, below standing still): on a plate 75 % of its life, but still only 7 % of that, so it hardly
+charges (the battery falls on the plate) and dies at 478 s; touching the wall behind the plate 59 % of that time.
+The plates by a wall seem to make it fidget: whatever it does about touching keeps it from standing.
+
+![52's pupil, arena 2000002: the plate behind the barrier, never found (+6.57)](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp62-start-pupil-arena-2000002.gif)
+
+Arena 2000002 (+6.57): the only plate is behind the barrier; it turns on the spot far from it and starves at 400 s
+without a docking. No search around obstacles.
+
+So the start's two failures are visible in films and not in the numbers: no stillness on a plate near a wall, and no
+search for a plate it cannot see. Watch whether evolution fixes either.
+
 Relaunched with the same names: on the Mac `exp62-blow-a-minute-touch-0.01-seed{1,3,4}` (seed 2 on pc2) instead of the
 blows-only 10 s ones (a ram at full speed for 10 s would be nearly free now; touching 0 with a blow a minute is on
 pc2), and pc2's 11 variations as below.
