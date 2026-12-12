@@ -2478,6 +2478,10 @@ floor 0.001, the touching at 100-generation marks 18, 5, 20, 4, 3, 34 s; its mea
 The step: peak 0.090 (generation 66), touching 25, 7, 4, 0, 10, 54 s; −3.3 ± 1.4, 2.9 dockings, 11 s. Again the step
 scores better and both lose the docking.
 
+**Seed 4 (pc1, done 03:05)** again: the controller's price peaked at 0.23 (generation 24) and fell to 0.003, touching
+13, 3, 18, 15, 19, 33 s; −26.0 ± 2.6, 6.5 dockings, 34 s. The step: peak 0.087 (42), touching 8, 7, 15, 23, 6, 61 s;
+−5.7 ± 1.4, 12.7 dockings, 15 s. Three seeds of three: the step better by 8 to 21.
+
 **Lessons.**
 - A controller's gains need the population's lag: CMA-ES answers a price in tens of generations, so a 2 % a
   generation integral with a 50 % proportional kick is too fast. The fixed step stays; a slower controller (gains a
@@ -2517,8 +2521,8 @@ in this world: −85.3 ± 3.3, 10.2 dockings, touching 94 s (113 s by a tag, 17 
 18 elsewhere (16 arenas), and nearly all of it while walking (185 s of 199), not while lying on the plate. The path
 to the plate grazes the wall. So the rules now approach squarely: to a point 0.4 m further out along the wall's normal,
 then straight in (`fast_reflex.PREDOCK`, commit 477414d; this changes the hand baseline too). Seed 1's rules with it:
-−36.5 ± 2.5, 15.2 dockings, 46 s. The rules tuned again with it: from seed 1's (seed 3) and from scratch (seed 4),
-300 generations, Mac, from 03:05.
+−36.5 ± 2.5, 15.2 dockings, 46 s. The rules tuned again with it: from seed 1's (seeds 3, 5) and from scratch (seeds 4, 6),
+300 generations; 3, 4 on the Mac, 5, 6 on pc1 (4 threads each), from 03:05.
 
 ## What the literature says
 
