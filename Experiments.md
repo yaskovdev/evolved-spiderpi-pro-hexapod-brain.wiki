@@ -3086,8 +3086,11 @@ the run's own price and blow price unless told. 52's pupil (seed 1) evolved in t
 **Expected.**
 - Blows only, on 1024 arenas robust, by its own score: above standing still (+8.0) by more than twice the error, both
   seeds; blows at most 1 an episode.
-- Time touching under 15 s (the pupil 36 s): if it rises past 30 s, the world does not make touching costly and
-  the hypothesis fails here.
+- Time touching: watched, not a criterion. A touch is not harmful in itself, only a little costly (slower, worse
+  senses), and such a cost is selected against slowly, as a too long tail over many generations. In this world only a
+  true collision costs (it stops the robot); the 6 cm margin, most of the "touching", costs nothing, so the time there
+  can drift freely: if it grows, that says the world lacks the cost, not that the brain failed. 8 episodes a brain
+  also hide a small cost.
 - Blows and 0.1: close to blows only, with less time touching.
 
 ## What the literature says
