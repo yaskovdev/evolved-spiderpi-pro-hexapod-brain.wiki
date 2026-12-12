@@ -253,7 +253,7 @@ the camera and lowers the tag in the frame.
   2.3 °C a minute); it stood at 79 °C after the robot had stood about 15 minutes before the session.
 - **Battery**: 12.0 V lying, 11.2-11.3 V treading; voltages say little of the current (the OWON supply will measure it).
 
-Logs on the robot: `~/brain/drift1` ... `drift5` (`drift_test.json`, `tread-*.json`, `return-*.json`).
+Logs in `robot/captures/drift-20261212/` (commit 6d5791c): drift1-5 (`drift_test.json`, `tread-*.json`, `return-*.json`), the speed and turn calibration scripts and logs.
 
 ## Servo temperatures (both sessions)
 
