@@ -2528,7 +2528,7 @@ in this world: −85.3 ± 3.3, 10.2 dockings, touching 94 s (113 s by a tag, 17 
 to the plate grazes the wall. So the rules now approach squarely: to a point 0.4 m further out along the wall's normal,
 then straight in (`fast_reflex.PREDOCK`, commit 477414d; this changes the hand baseline too). Seed 1's rules with it:
 −36.5 ± 2.5, 15.2 dockings, 46 s. The rules tuned again with it: from seed 1's (seeds 3, 5) and from scratch (seeds 4, 6),
-300 generations; 3, 4 on the Mac, 5, 6 on pc1 (4 threads each), from 03:05.
+300 generations; 3, 4 on the Mac, 5, 6 on pc1 (4 threads each), from 03:05; 5 and 6 stopped at 04:15 for 49.
 
 **Re-tuned with the square approach (03:30):** seed 3 (from seed 1's) −71.0 ± 3.1, 24.7 dockings, touching 82 s (76 by
 a tag, 15 elsewhere); seed 4 (from scratch) −66.2 ± 2.8, 22.1, 77 s. Evolution again bought docking with touching: the
@@ -2542,6 +2542,28 @@ price (a minute of life for every second touching) docking pays only if a whole 
 34 s), so by the score every docking brain is worse than standing still, and the honest optimum is to give up eating.
 The stall is in the measure as much as in evolution: the budget's low price (0.01 to 0.2) rewards docking with
 touching, the score's high price forbids it.
+
+## 49. A lower price of touching: a tenth of the score's (2026-12-12, running)
+
+**Question.** If a second of touching costs 0.1 minute of life instead of 1, do the rules and the reflex learn to dock
+and stay, beating standing still?
+
+**Why.** 48: at the score's price docking does not pay unless touching stays under about 7 s an episode; the budget's
+price (0.01 to 0.2) rewards trading touching for docking. On the robot a light touch of a wall does little harm, so a
+tenth is a fair middle. Even at 0.1 every docking brain so far scores below standing still (+8.0): 36's at once seed 1
+at 2400 +6.3 ± 0.3 (19.7 dockings, alive 583 s of 900, touching 34 s); 48's rules seed 1 with the square approach +4.4
+± 0.2. They dock briefly and leave: a robot lying on a plate would live the whole 900 s.
+
+**Setup.** 36's world, fixed price `--collision 0.1` (no budget), commit 477414d.
+1. The rules: from 48's seed 1 (seed 1) and from scratch (seed 2), sigma 0.3, population 64, 300 generations, Mac, 7
+   threads each, from 04:10.
+2. The reflex: from 36's at once seed 1 at 2400, sigma 0.1, population 64, 600 generations, seeds 1 and 2, pc1, 4
+   threads each, from 04:15.
+
+Scored at the same price (`--collision 0.1`), 1024 arenas, robust.
+
+**Expected.** The rules: +10 or better (above standing still by 2), at least 25 dockings, alive 700 s or more. The
+reflex at 600: +9 or better, alive 650 s or more. Touching under 40 s for both.
 
 ## What the literature says
 
