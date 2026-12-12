@@ -3215,6 +3215,12 @@ Rescored at commit 5d870f5 (the drift measured on the robot, field 73°), 1024 a
 variations (`...-0.01-episodes-32-seed*`, `...-0.01-population-256-seed*`) were stopped at generations 285–293 at
 14:30, their slot (pc2's second task) given to 64's runs with touching free; their champions are kept for scoring.
 
+pc2's runs that finished (5d870f5 world, 1024 arenas, robust, each by its own price): touching 0.01 seed 2
+**+13.64 ± 0.08** (1.0 blows, touch 42 s), as the Mac's three; touching free seeds 1, 2 **+14.05 ± 0.08, +14.07 ± 0.08**
+(touch 49 and 47 s, 0.7 and 0.9 blows): priced at 0.01 for the touching they would score about +13.56 and +13.59, the
+same as the runs trained at 0.01. So a price of 0.01 a second cuts the time at a wall by about 10 s of 900 and nothing
+else: blows are the same 0.7–1.0 an episode either way. Touching 0.1 and the start from 36 are still running.
+
 ## 63. Evolution from the pupil with the near senses, by the new score (2026-12-12, done)
 
 **Question.** Does a brain with the near-plate senses (60's pupil) evolve further than 52's pupil without them (62),
