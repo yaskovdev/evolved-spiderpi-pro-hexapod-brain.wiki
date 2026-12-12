@@ -1988,6 +1988,9 @@ above 29's final (−59).
 52 s, overheated 113 s; 29's mean (the start), scored the same way: −20.4 ± 2.0, 34 s, 1 s. The bigger brain went
 backwards, mostly by overheating. 8 and 16 units are near 1200.
 
+**8 units (03:50).** −13.2 ± 1.8, touching 27 s, overheated 0 s: better than the start (−20.4) by 7, and better than 32
+units by 28. So with population 256 the smaller brain gains and the bigger one loses; 16 units are near 1200.
+
 ## 35. Food out in the room (2026-12-11, done: one seed of three gained)
 
 **Question.** If the food stands out in the room, 0.6 m from the walls, instead of on them, does touching stop being a
@@ -2284,6 +2287,10 @@ least 10 dockings an episode, −30 or better (36's ramp: −50, 13 dockings, 60
 than elsewhere (`spider.where_touch`).
 
 **Repeat.** Seed 2 on pc2 from 21:55, the same otherwise (run name ending `-seed2`).
+
+**Actual, seed 1 (03:50).** Three of four met. The mean at 1200 (1024 arenas, robust): −21.7 ± 2.1, 15.9 dockings,
+touching 30 s, lives 500 s; but by a tag 31 s against 8 s elsewhere, so the touching is still mostly at the charger.
+The price peaked at 0.067 (generation 426) and fell to 0.017. Seed 2 is near 1200.
 
 ## 42. A faster price of touching, without the dock (2026-12-11, done: touching gone, searching gone)
 
