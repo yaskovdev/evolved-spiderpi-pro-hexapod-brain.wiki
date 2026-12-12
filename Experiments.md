@@ -2698,6 +2698,20 @@ rises geometrically over 400 generations, the test always at 1. 50's world (`--m
 meals and touching under 10 s, better than their at once controls beyond twice the joint error. If the at once
 controls also keep docking, the knob is not needed.
 
+## 52. A fair teacher: only what the camera has seen (2026-12-12, running)
+
+**Question.** Can a teacher that does not know unseen chargers beat standing still (+8.0)? Can the reflex copy it better than the pupil of 50 copied the full oracle?
+
+**Why.** The oracle of 50 shows that the body and the score allow beating standing still. But it knows where the chargers are before the camera sees them, so the robot's sensors may still not be enough. The pupil of 50 copied it poorly (19–33 % of decisions close). Part of the reason may be that the oracle went to chargers the pupil could not know about.
+
+**Setup.** `oracle-seen` in `spider/oracle.py` (commit 515e1c6). It knows walls and posts (the robot could learn the map), but goes only to tags the camera has seen. It forgets a tag when it comes near the plate and the tag is gone. To search, it splits the walls into 0.25 m stretches and goes to the clear point that shows the most unlooked stretches per metre of way. There it turns toward them (up to 12 s). When it has looked at all of them, it starts again. On the way it keeps 5 cm more room than the oracle. Score as in 50 (`--plate-clear 0.51`). Distillation as in 50 (DAgger, 16 hidden, 64 episodes per round), but 12 rounds, seeds 1 and 2, on pc2: `runs/exp52-pupil-of-seen-oracle-seed{1,2}`.
+
+How the search took shape (64 arenas, robust): block centres +4.8; the roomiest point in a block −0.8; the point nearest the centre with room −15.8 (spinning, drift into walls); plus spinning only with room +5.4 (deaths: the battery starts at about 0.73, about 300 s of life, and 12 s spins in every block waste it); looking at the walls +6.8; plus 5 cm more room on the way **+7.3** (touching 6.6 s, alive 836 s, the whole time in 89 % of arenas). The full oracle on the same arenas: +10.1.
+
+**Expected.** The fair teacher at 1024 arenas: +6 to +8, just below standing still. The pupil: above the −36 of the pupil in 50; above +8 is unlikely.
+
+**Actual (the teacher).** Pending (1024 arenas).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
