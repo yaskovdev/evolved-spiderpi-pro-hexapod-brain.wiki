@@ -3219,7 +3219,10 @@ pc2's runs that finished (5d870f5 world, 1024 arenas, robust, each by its own pr
 **+13.64 ± 0.08** (1.0 blows, touch 42 s), as the Mac's three; touching free seeds 1, 2 **+14.05 ± 0.08, +14.07 ± 0.08**
 (touch 49 and 47 s, 0.7 and 0.9 blows): priced at 0.01 for the touching they would score about +13.56 and +13.59, the
 same as the runs trained at 0.01. So a price of 0.01 a second cuts the time at a wall by about 10 s of 900 and nothing
-else: blows are the same 0.7–1.0 an episode either way. Touching 0.1 and the start from 36 are still running.
+else: blows are the same 0.7–1.0 an episode either way.
+Touching 0.1, seeds 1, 2 (1200 generations): **+11.28 ± 0.23, +11.36 ± 0.18** by their own price (touch 18 and 17 s,
+0.4 blows, 64–72 meals): a high price halves the time at a wall and the blows, but the robot also eats less and
+lives less (790 s), so it pays far more in caution than it saves. The start from 36 is still running.
 
 ## 63. Evolution from the pupil with the near senses, by the new score (2026-12-12, done)
 
@@ -3387,6 +3390,37 @@ runs/exp60-pupil-plate-weight-10-near-plate-no-posts-seed1/champion.npz --rounds
 a second, so the pupils are rescored with exp64's prices; then evolved from (exp64 at once's flags).
 
 **Expected.** The pupil near oracle-seen (≥ +11); evolved from it, above exp64's at-once runs.
+
+**Actual so far.** Distillation ran its 12 rounds (about 5 minutes). Rescored with exp64 at once's prices (256 arenas,
+robust): seed 1 **+10.48 ± 0.18** (round 11 +10.59, round 5 +10.38, round 8 +7.96), seed 2 +9.88 (rounds 5–11
++9.6…+10.1); awake 650 s, asleep 73 s in about 1 sleep. So the pupils sleep, but below the teacher (+11.55) and below
+exp64 at once seed 1 at generation 540 (+11.65): imitation lost about 1 point. Evolution from seed 1's round 11 on
+the Mac from 16:00 (exp64 at once's flags, `--init runs/exp65-sleeping-pupil-seed1/best.npz`, 1200 generations, 2
+threads), seeds 1 and 2: `runs/exp65-evolved-from-sleeping-pupil-seed{1,2}`.
+
+## 66. Harder charging: a delay after lying down, an unreliable charge (2026-12-12, running)
+
+**Question.** Once a brain sleeps on the plate (exp64 at once seed 1, generation 859), does it keep homeostasis when
+the charging gets harder: it starts only 30 s after lying down (`--delay 30`, was 2 s), or works only 70 % of the
+times it lies down (`--reliability 0.7`)?
+
+**Why.** The plan: once evolution copes, turn the knobs toward harder until homeostasis is confident in a changing
+world. A real charger will likely need time to connect and will sometimes miss; both are knobs of ours, not reality's.
+
+**Setup.** Start: `runs/exp66-init/champion.npz` (copy of exp64 at once seed 1 at generation 859, with its args.json:
+16 hidden units; without it the 820 params are misread as 19 units,
+[#31](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/31)). exp64 at once's flags plus the
+knob, 600 generations, commit 178c83b:
+- `--delay 30`, the Mac, 2 threads, seeds 1, 2: `runs/exp66-delay-30-seed{1,2}`;
+- `--reliability 0.7`, pc2, 12 threads, seeds 1, 2: `runs/exp66-reliability-0.7-seed{1,2}` (launched directly with
+  nohup, the lines also appended to args2.txt).
+
+Baselines, the start (256 arenas, robust): in its own world +10.94 ± 0.15; delay 10 s +10.45; delay 30 s
+**+9.71 ± 0.14** (asleep 151 s instead of 95 s); reliability 0.7 **+9.74 ± 0.18**.
+
+**Expected.** Each above its start by more than twice the error on 1024 arenas, back to about the start's own-world
+score (+10.9): with the delay by sleeping longer or less often, with the unreliable charge by noticing the battery
+does not rise and lying down again.
 
 ## What the literature says
 
