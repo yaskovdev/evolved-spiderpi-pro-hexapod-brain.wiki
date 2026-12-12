@@ -2616,6 +2616,17 @@ Scored at the same price (`--collision 0.1`), 1024 arenas, robust.
 **Expected.** The rules: +10 or better (above standing still by 2), at least 25 dockings, alive 700 s or more. The
 reflex at 600: +9 or better, alive 650 s or more. Touching under 40 s for both.
 
+**Actual, the rules (05:10).** Not met: at 0.1 the rules too learn never to dock. Means at 300 (1024 arenas, robust),
+at 0.1: seed 1 (from 48's seed 1) +7.0 ± 0.05, seed 2 +6.7 ± 0.1; both 0 dockings, alive 446 s, touching 4 and 7 s
+(at the price 1: +3.2 and +0.2). Standing still scores +8.0.
+
+Why docking pays so little even at 0.1, from 48's seed 1 rules on 64 arenas: alive 539 s on average, the whole 900 s in
+12 % of them. In a third of the arenas they never dock (alive 343 s, less than standing still, since walking drains
+the battery), and in 9 of those 21 the camera never even sees the tag. Where they dock they live 634 s. A docking
+charges 0.08 of the battery a second, but they stay on the plate only a moment (2 s on the plate for 22 dockings): they
+leave as soon as they are no longer hungry and come back again. So the loss is in finding the charger, not only in the
+touching: a brain that does not search pays nothing, and the search fails a third of the time.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
