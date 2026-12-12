@@ -1984,6 +1984,10 @@ population grows with the log of the dimensions, and our runs are noisy). The ne
 **Expected.** At generation 1200, 32 units and 256 above 8 units and 256 by 10 or more in the mixed test, and both
 above 29's final (−59).
 
+**Actual (04:00).** Not met. 32 units with population 256 at 1200, mean on 1024 arenas, robust: −41.7 ± 2.4, touching
+52 s, overheated 113 s; 29's mean (the start), scored the same way: −20.4 ± 2.0, 34 s, 1 s. The bigger brain went
+backwards, mostly by overheating. 8 and 16 units are near 1200.
+
 ## 35. Food out in the room (2026-12-11, done: one seed of three gained)
 
 **Question.** If the food stands out in the room, 0.6 m from the walls, instead of on them, does touching stop being a
@@ -2478,6 +2482,8 @@ floor 0.001, the touching at 100-generation marks 18, 5, 20, 4, 3, 34 s; its mea
 The step: peak 0.090 (generation 66), touching 25, 7, 4, 0, 10, 54 s; −3.3 ± 1.4, 2.9 dockings, 11 s. Again the step
 scores better and both lose the docking.
 
+**Seed 2 (pc2, the step, done 03:35):** −11.2 ± 1.7, 0.1 dockings, touching 19 s: docking lost entirely.
+
 **Seed 4 (pc1, done 03:05)** again: the controller's price peaked at 0.23 (generation 24) and fell to 0.003, touching
 13, 3, 18, 15, 19, 33 s; −26.0 ± 2.6, 6.5 dockings, 34 s. The step: peak 0.087 (42), touching 8, 7, 15, 23, 6, 61 s;
 −5.7 ± 1.4, 12.7 dockings, 15 s. Three seeds of three: the step better by 8 to 21.
@@ -2528,6 +2534,14 @@ then straight in (`fast_reflex.PREDOCK`, commit 477414d; this changes the hand b
 a tag, 15 elsewhere); seed 4 (from scratch) −66.2 ± 2.8, 22.1, 77 s. Evolution again bought docking with touching: the
 budget's price (0.01 to 0.2 a second) is far below the score's 1, so under it the trade pays. Next, the rules tuned at
 the score's own price (`--collision 1`, no budget): seeds 7 (from seed 1's) and 8 (from scratch), Mac, from 03:30.
+
+**Tuned at the score's price (04:00):** seeds 7 and 8 both found the same answer: never dock. Means +3.4 ± 0.3 and
++3.7 ± 0.2, 0.0 dockings, touching 3.5 s, alive 413–430 s. Standing still scores +8.0 (alive 479 s). At the score's
+price (a minute of life for every second touching) docking pays only if a whole episode's touching stays under about
+7 s: 900 s alive instead of 479 gains 7 minutes. No brain or rules so far docks with so little touching (36's at once:
+34 s), so by the score every docking brain is worse than standing still, and the honest optimum is to give up eating.
+The stall is in the measure as much as in evolution: the budget's low price (0.01 to 0.2) rewards docking with
+touching, the score's high price forbids it.
 
 ## What the literature says
 
