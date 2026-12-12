@@ -3448,6 +3448,10 @@ little: the robot naps less often, but the time lost to the 30 s waits is mostly
 At 17:10 on pc2 (12 threads each, in the slots of 62's finished runs from 36) a gentler step, `--delay 10`, seeds 1,
 2: `runs/exp66-delay-10-seed{1,2}` (start there +10.45 on 256 arenas), to see if the delay is learnt in steps.
 
+17:15, the user: the charging model stays as it is (a definite place that may move; a real station will be just that),
+no harder charging for now. The runs above finish, no new ones; the machines go to bringing the place sleep closer to
+the oracle's ceiling in this world.
+
 `--changing` was also tried as a knob: the start scores higher there (+11.95 against +10.94; the changing world
 replaces the roaming tag), so it is no harder and was not launched.
 
