@@ -2664,6 +2664,18 @@ than the gap, 0.56 m against 0.45 m). Getting there: the first version −104.8 
 to spare +10.3 (4.6 s, 64 arenas); waiting somewhere roomy when no plate can be reached (it had pushed into a post for
 minutes, or stood still and drifted into a wall) removed the last outliers.
 
+**Actual, the pupil (06:00).** Not met. Seed 1 (from scratch), best round (6 of 8): −36.2 ± 3.2, touching 48 s, alive
+682 s (the whole 900 s in 42 % of arenas against the rules' 12 %), 41 meals; its last round −57.7 (69 s). Seed 2 (from
+36's) −47.4 at its best round on 32 arenas. It learnt to dock and stay, not to keep clear. The copy is poor where the
+pupil drives: within 0.1 of the oracle in a quarter to a third of the decisions (error 0.45–0.6) against about half on
+the oracle's own episodes (0.09); the oracle goes to chargers the pupil has never seen and around posts it cannot sense
+in time. The test swings by 40–60 between rounds.
+
+**Then: evolved on from seed 1's pupil at the score's price** (`--collision 1`, no budget, plate clear), population
+64, 600 generations, sigma 0.1 (seed 1) and 0.03 (seed 2), Mac, 6 threads each, from 06:05. Expected: at 600 above
+standing still (+8.0) with at least 10 meals, or, if it gives up docking again, a sign that only a teacher limited to
+what the robot has seen can be copied.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
