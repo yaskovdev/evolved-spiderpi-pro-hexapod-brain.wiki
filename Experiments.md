@@ -3201,6 +3201,15 @@ blow a minute (`--hit 1`), two seeds each:
   also hide a small cost.
 - A blow a minute, touching 0.01: above standing still by its own score, under 0.5 blows an episode.
 
+**Actual (the Mac's runs, partial).** `exp62-blow-a-minute-touch-0.01-seed{1,3,4}` (relaunched with the
+energy-weighted blow detector, old code and old drift) finished 1200 generations at 13:06. Scored with the new code
+(commit d8a955a, the new drift: none when standing, so the world differs from training), 1024 arenas, robust:
+seed 1 **+13.39 ± 0.10**, seed 3 **+13.39 ± 0.10**, seed 4 **+13.51 ± 0.09**; standing still +7.98. They live
+833–842 s of 900 (the whole time in 84–87 % of episodes), 60–70 meals, touch 35–37 s, and strike **0.7–0.9 blows an
+episode** (weighing 0.13–0.16). So the first criterion holds by far, the second does not: blows are about 1.5 times
+the 0.5 hoped for, though they cost little each (they are weighed by energy, so most are slow). pc2's variations are
+still running.
+
 ## 63. Evolution from the pupil with the near senses, by the new score (2026-12-12, running)
 
 **Question.** Does a brain with the near-plate senses (60's pupil) evolve further than 52's pupil without them (62),
