@@ -2814,6 +2814,10 @@ episodes): −10.2 at 0.8 m on 1024 arenas, touching 21.6 s.
 **Expected.** If capacity is the limit, hidden 64 trains to an error under 0.3 and scores above −10 at 0.8 m. If data
 is the limit, 256 episodes helps more than hidden 64. If neither run beats 54 by 5 points, the inputs are the limit.
 
+**Actual, hidden 64 with 64 episodes (08:50).** No better: best round (10), 1024 arenas at 0.8 m, robust, **−13.1 ± 2.3**,
+46.6 meals, alive 709 s (the whole time in 55 %), touching 24.9 s (54's hidden 16: −10.2, touching 21.6 s). The
+training error stays at 0.32–0.35, so a bigger network alone does not copy better.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
