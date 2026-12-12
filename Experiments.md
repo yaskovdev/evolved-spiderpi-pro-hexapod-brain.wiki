@@ -2726,7 +2726,7 @@ How the search took shape (64 arenas, robust): block centres +4.8; the roomiest 
 
 **Lessons.** With what the camera has seen, standing still can be beaten without noise. With noise it is close, but the fair teacher is not good enough yet. The remaining gap is touching (7 s robust against the full oracle's 4.6 s), not finding the charger: both oracles get the whole 900 s in about 90 % of arenas.
 
-## 53. Knobs of the world: the plate coming in from far off the wall (2026-12-12, running)
+## 53. Knobs of the world: the plate coming in from far off the wall (2026-12-12, done: docking lost on all four)
 
 **Question.** Does a world that starts easy and gets harder lead the reflex to docking without touching? At first the
 plate is far off the wall (0.8 m), where lying on it needs no touching at all. Over 400 generations it comes in to the
@@ -2758,6 +2758,9 @@ plate is far out. Its touching comes from going to the tag on the wall, not from
 not make docking easy for this brain. It takes docking away at once, and evolution then settles on standing still.
 
 Seed 2 of the slow ramp: the same, champion (generation 330) **+4.8 ± 0.4**, 0 meals, alive 439 s.
+
+The fast ramp (pc1, `--dock-out-ramp 400`), population means at 1200 (1024 arenas, robust): seed 1 **+0.7 ± 1.0**,
+0.2 meals, touching 6.8 s; seed 2 **−3.5 ± 1.2**, 0.1 meals, touching 11.1 s. Both gave up docking, like the slow ramp.
 
 **Lesson.** A curriculum must start where the brain can already do the easy version. Here that means a brain that docks
 at 0.8 m, such as a pupil of a teacher at 0.8 m (both oracles work for any distance). Without that, the knob only
