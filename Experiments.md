@@ -2915,7 +2915,7 @@ the same price (collision 1). 1024 arenas at 0.8 m, robust: champion (test-best)
 Evolution halves the touching and keeps the docking, but at price 1 that is still about 7 points below standing still
 (+8.0). At price 0.1 the same brain would score about +9.8.
 
-## 57. Evolution from the fair teacher's pupil, with less noisy selection (2026-12-12, running)
+## 57. Evolution from the fair teacher's pupil, with less noisy selection (2026-12-12, stopped: the old score, see 62)
 
 **Question.** 52's pupil eats like its teacher but touches 25 s (the teacher 7 s). Can evolution at sigma 0.03 cut
 the touching while keeping the docking? And does scoring each brain on 32 arenas instead of 8 help?
@@ -3084,8 +3084,15 @@ the run's own price and blow price unless told. 52's pupil (seed 1) evolved in t
 - `exp62-blows-and-0.1-seed1`: `--collision 0.1 --hit 0.1667`, a small price on the time as well (stopped at
   generation 134 for the next one);
 - `exp62-blow-a-minute-touch-0.01-seed{1,2}`: `--collision 0.01 --hit 1`, the user's choice: a blow costs much (a
-  minute of life), the time at a wall very little, so care gives a small edge and surviving the main one. Seed 2
-  after the re-judging frees the Mac.
+  minute of life), the time at a wall very little, so care gives a small edge and surviving the main one. Seed 2 on
+  pc2.
+
+Variations on pc2 (from 11:45; 34's and 57's runs stopped for them, since they trained by the old score), all with a
+blow a minute (`--hit 1`), two seeds each:
+- the price of touching 0 and 0.1 (`exp62-blow-a-minute-touch-{0,0.1}-seed*`): does the time at a wall need a price?
+- less noisy selection at 0.01: 32 episodes a brain (`...-0.01-episodes-32-seed*`) or a population of 256
+  (`...-0.01-population-256-seed*`);
+- another start at 0.01: 36's evolved forager (`exp36-at-once-s1-mean-gen2400`, `...-0.01-from-exp36-seed*`).
 
 **Expected.**
 - Blows only, on 1024 arenas robust, by its own score: above standing still (+8.0) by more than twice the error, both
