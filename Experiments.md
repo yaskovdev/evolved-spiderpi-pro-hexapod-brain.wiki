@@ -3081,7 +3081,11 @@ the run's own price and blow price unless told. 52's pupil (seed 1) evolved in t
 (`--agent reflex --hidden 16 --mixed --gap 1 --frontier --path --life 600 --pad 0.15 --rest 0.1 --charge 120
 --plate-clear 0.51`, population 64, 8 episodes, sigma 0.03, 1200 generations, the Mac):
 - `exp62-blows-only-seed{1,2}`: `--collision 0 --hit 0.1667`;
-- `exp62-blows-and-0.1-seed1`: `--collision 0.1 --hit 0.1667`, a small price on the time as well.
+- `exp62-blows-and-0.1-seed1`: `--collision 0.1 --hit 0.1667`, a small price on the time as well (stopped at
+  generation 134 for the next one);
+- `exp62-blow-a-minute-touch-0.01-seed{1,2}`: `--collision 0.01 --hit 1`, the user's choice: a blow costs much (a
+  minute of life), the time at a wall very little, so care gives a small edge and surviving the main one. Seed 2
+  after the re-judging frees the Mac.
 
 **Expected.**
 - Blows only, on 1024 arenas robust, by its own score: above standing still (+8.0) by more than twice the error, both
@@ -3091,7 +3095,7 @@ the run's own price and blow price unless told. 52's pupil (seed 1) evolved in t
   true collision costs (it stops the robot); the 6 cm margin, most of the "touching", costs nothing, so the time there
   can drift freely: if it grows, that says the world lacks the cost, not that the brain failed. 8 episodes a brain
   also hide a small cost.
-- Blows and 0.1: close to blows only, with less time touching.
+- A blow a minute, touching 0.01: above standing still by its own score, under 0.5 blows an episode.
 
 ## What the literature says
 
