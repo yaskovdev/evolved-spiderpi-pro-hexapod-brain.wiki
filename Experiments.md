@@ -3300,6 +3300,18 @@ read the heat as its level up to the cutoff (0 at 25 °C, 1 where the servos sto
 hardly move: the start +6.96 ± 0.08, the scripted sleepers the same (in 900 s only a hot room overheats a robot that
 never sleeps).
 
+And the battery (commit bb29975): it drained 1 standing and 1.5 walking flat out, linear in the command's largest
+part, and as much asleep. Measured in MuJoCo (`spider.drift_check`, now with the servos' work; omni5, the nominal
+physics and 4 randomised, 20 s): treading in place the summed squared torque is 1.66 (N m)², walking flat out 3.11
+forward (× 1.87), 2.58 sideways (× 1.55), 2.16 turning (× 1.30), growing about as the command squared (the mechanical
+power × 2.8, 1.6, 1.7). The copper losses follow the squared torque, so the drain is now 1 (treading, the gait's
+least) + 0.30 turn² + 0.87 forward² + 0.55 sideways²: a half-speed walk costs 1.22 instead of 1.25, flat out 1.87
+instead of 1.5. Lying with the servos released (asleep, or overheated in the measured heat) drains 0.3, a guess: the
+heat session logged only the voltage (11.2–11.5 V walking, rising to 11.73–11.77 V lying), which suggests about 5 A
+walking against 0.7–0.9 A for the Pi, the board and the servos' electronics; the current is still to be measured on
+the bench supply. Baselines: the start +7.25 ± 0.08 (awake 458 s); the scripted sleepers +6.78, +6.29, +6.96 (awake
+778, 743, 787 s). exp64 relaunched at 13:50 at bb29975.
+
 **Expected.** Anywhere: above the scripted sleepers within 600 generations, sleeping when low (a threshold on the
 battery read off the films) and waking near full. Narrowing: at the end, on the plate, above the start and above the
 control by more than twice the error on 1024 arenas; if not, the films and the generation where the score falls

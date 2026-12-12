@@ -109,6 +109,6 @@ touching (Experiments, 20). Check here before blaming the brain; turn assumption
 | Sonar: 3 rays ±8°, noise 1 cm, 2 % dropouts, 4 m (`SONAR_*`) | See Measuring the sonar | Partly measured |
 | Camera: a tag within ±30°, 2 m, slant under 60°, 10 % missed | The AprilTag detector on the robot's camera | Assumption |
 | Eating: within 0.5 m facing a tag for 3 s (`EAT_RANGE`, `EAT`) | The same rule, run on the robot | True by definition |
-| Battery: virtual, 600 s standing, 1.5× faster walking | Virtual on the robot too; the real one drains otherwise | By definition; real drain not measured |
+| Battery: virtual, 600 s treading in place (the gait never stops), the drain 1 + 0.30 turn² + 0.87 forward² + 0.55 sideways² (1.87 at full speed forward), 0.3 lying (asleep, servos released) | Virtual on the robot too; the real one drains otherwise | The shape from the servos' squared torque in MuJoCo (spider/drift_check.py); lying a guess from the voltages (heat session 2); the current not measured yet |
 | Heat (`--heat measured`) | Fitted to the hottest servo, heat session 2 | Measured |
 | A square arena 2.5–4 m, round obstacles, tags on walls | A room: furniture, corners, legs of chairs, people | Assumption |
