@@ -2681,6 +2681,13 @@ in time. The test swings by 40–60 between rounds.
 standing still (+8.0) with at least 10 meals, or, if it gives up docking again, a sign that only a teacher limited to
 what the robot has seen can be copied.
 
+**Actual, evolved on (06:30).** Not met. Champions (1024 arenas, robust, plate clear): sigma 0.1 (seed 1, generation
+360) **+5.2 ± 0.4**, 0 meals, alive 428 s, touching 1.9 s: it gave up docking, as in 48 and 49. Sigma 0.03 (seed 2,
+generation 270) **−2.7 ± 1.9**, 48.6 meals, alive 639 s (the whole time in 34 %), touching 13.3 s: it kept docking and
+cut the pupil's touching from 48 s to 13, but not to the 7 s that docking needs to pay. Seed 1 crashed at 571 on a bug
+(a barrier whose posts `--plate-clear` had all taken away; fixed in 494d409) and was resumed. Lesson: a small sigma
+keeps what the teacher taught. A large one finds the local best of standing still.
+
 ## 51. Knobs: the price of touching rising gradually (2026-12-12, running)
 
 **Question.** Does a brain that already docks (50's pupil, or 36's at once seed 1 at 2400) keep docking and learn to
