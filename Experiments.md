@@ -2761,6 +2761,23 @@ not make docking easy for this brain. It takes docking away at once, and evoluti
 at 0.8 m, such as a pupil of a teacher at 0.8 m (both oracles work for any distance). Without that, the knob only
 changes the problem.
 
+## 54. The easy version first: a pupil with the plate far out, then the plate coming in (2026-12-12, running)
+
+**Question.** Can the reflex learn to dock without touching when the plate is far off the wall (0.8 m), and keep that
+while the plate comes in to 0.42 m?
+
+**Why.** 53's lesson: a curriculum must start where the brain can already do the easy version. 36's brain could not
+dock with the plate at 0.8 m. The fair teacher of 52 can dock at any distance. With the plate at 0.8 m it scores
+**+11.2 ± 0.8** (64 arenas, robust): alive 882 s, the whole time in 97 %, touching 3.5 s. At 0.42 m it scores +7.3.
+
+**Setup.** 1) DAgger from `oracle-seen` as in 52, but with `--dock-out 0.8`, 12 rounds, seed 1, Mac, 6 threads, from 07:20:
+`runs/exp54-pupil-of-seen-oracle-dock-out-0.8-seed1`. 2) Then evolve from its best round as in 53
+(`--dock-out-ramp 800 --dock-out-from 0.8`, sigma 0.03, since in 50 sigma 0.1 lost the teacher's docking).
+
+**Expected.** 1) The pupil at 0.8 m: above +8, with at least 20 meals. It should be better than 52's pupil at 0.42 m,
+since far from the wall small errors cost no touching. 2) After the ramp, at 0.42 m: above 52's pupil and 50's evolved
+(−2.7), and ideally above standing still (+8).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
