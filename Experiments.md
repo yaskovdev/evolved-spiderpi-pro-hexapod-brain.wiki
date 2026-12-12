@@ -2873,6 +2873,23 @@ as much, so the bug is not the whole reason for the touching. distil's own test 
 `exp56-evolved-ramp-800-from-0.8-seed{1,2}` and `exp56-evolved-dock-out-0.8-fixed-seed1`.
 
 
+## 57. Evolution from the fair teacher's pupil, with less noisy selection (2026-12-12, running)
+
+**Question.** 52's pupil eats like its teacher but touches 25 s (the teacher 7 s). Can evolution at sigma 0.03 cut
+the touching while keeping the docking? And does scoring each brain on 32 arenas instead of 8 help?
+
+**Why.** In 50 evolution from a pupil kept the docking at sigma 0.03 (−2.7, touching 13.3 s), but the start was worse
+(−36). This pupil starts at −13.3. With 8 arenas a generation's best is mostly luck (the champions' tests swing by
+tens), so selection may chase noise; 32 arenas cut the noise by half.
+
+**Setup.** pc2, from `runs/exp52-pupil-of-seen-oracle-seed2/champion.npz`, the usual mixed world at 0.42 m,
+collision 1, population 64, sigma 0.03, 1200 generations, 8 threads each. `--episodes 8` and `--episodes 32`, seeds 1
+and 2: `exp57-evolved-from-fair-pupil-episodes-{8,32}-seed{1,2}`.
+
+**Expected.** With 8 arenas: about 50's result, −3 to 0, docking kept (over 30 meals). With 32 arenas: better, above
++3 on 1024 arenas, touching under 10 s. If 32 is not better than 8, noise is not what holds evolution back.
+
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
