@@ -2468,6 +2468,11 @@ again: a slow oscillation, not a hold. The smoothed touching was under 15 s for 
 within 24–36 s for 128 (the same). Both lost most of the docking even with the plate clear of the wall: 37 dockings to
 5–7.
 
+**Seed 3 (Mac, done 02:10)** repeats it: the controller's price peaked at 0.22 (generation 23) and fell to the
+floor 0.001, the touching at 100-generation marks 18, 5, 20, 4, 3, 34 s; its mean −11.5 ± 2.2, 8.1 dockings, 20 s.
+The step: peak 0.090 (generation 66), touching 25, 7, 4, 0, 10, 54 s; −3.3 ± 1.4, 2.9 dockings, 11 s. Again the step
+scores better and both lose the docking.
+
 **Lessons.**
 - A controller's gains need the population's lag: CMA-ES answers a price in tens of generations, so a 2 % a
   generation integral with a 50 % proportional kick is too fast. The fixed step stays; a slower controller (gains a
