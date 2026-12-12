@@ -2524,6 +2524,11 @@ then straight in (`fast_reflex.PREDOCK`, commit 477414d; this changes the hand b
 −36.5 ± 2.5, 15.2 dockings, 46 s. The rules tuned again with it: from seed 1's (seeds 3, 5) and from scratch (seeds 4, 6),
 300 generations; 3, 4 on the Mac, 5, 6 on pc1 (4 threads each), from 03:05.
 
+**Re-tuned with the square approach (03:30):** seed 3 (from seed 1's) −71.0 ± 3.1, 24.7 dockings, touching 82 s (76 by
+a tag, 15 elsewhere); seed 4 (from scratch) −66.2 ± 2.8, 22.1, 77 s. Evolution again bought docking with touching: the
+budget's price (0.01 to 0.2 a second) is far below the score's 1, so under it the trade pays. Next, the rules tuned at
+the score's own price (`--collision 1`, no budget): seeds 7 (from seed 1's) and 8 (from scratch), Mac, from 03:30.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
