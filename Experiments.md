@@ -3236,7 +3236,7 @@ after how long (`--delay`, 2 s), how fast (`--charge`) and how surely (`--reliab
 as before, and the near-plate senses give it at centimetres. Only the time awake scores (a robot asleep forever: 0),
 so sleep is a cost paid to stay awake; blows and touching are priced as in 62.
 
-**Setup.** Commit ea8562e, the Mac, `planner2d evolve --agent reflex --hidden 16 --mixed --gap 1 --frontier --path
+**Setup.** Commit ea8562e and the drift fix after it, the Mac, `planner2d evolve --agent reflex --hidden 16 --mixed --gap 1 --frontier --path
 --near-plate --sleep --life 600 --charge 120 --plate-clear 0.51 --collision 0.01 --hit 1`, from 60's pupil seed 1
 (grown with the sleep: zero weights, so it never sleeps at first), population 64, sigma 0.03, 8 episodes, 2 threads,
 seeds 1 and 2:
@@ -3246,11 +3246,18 @@ seeds 1 and 2:
   first), 1200 generations;
 - `exp64-sleep-place-at-once-seed{1,2}`: `--pad 0.15`, 1200 generations (the control).
 
-Baselines (256 arenas, robust, sleep anywhere): the start +6.85 ± 0.08 (never sleeps, dies at about 435 s);
-standing awake +8 (score's "still"); a scripted robot that stands and sleeps below 5 % and wakes at 98 %
-+8.47 ± 0.20 (awake 757 s; standing, it drifts into a wall and touches it about 415 s); below 5 %, waking at
-50 %: +8.69. Sleeping costs about a quarter of the time awake it buys (charging 120 s from empty, life 600 s), so
-at most about 720 s awake, +12.
+Before it, a fix of the world: the gait's drift (up to 1 cm/s and 1°/s, each arena its own) was added even when
+the robot stood, so a robot standing crept into a wall within minutes, which the real one does not. Now the drift is
+as strong as the gait steps (the command's largest part, with the walk's lag), whatever the body does (pressed on a
+wall a walking robot still slides), and none standing. Every score before this is in the old world; 60's pupil in
+the old dock world (62's settings, 256 arenas) goes from +10.89 to +12.26 ± 0.22 in the new: the drift was making
+standing on the plate harder.
+
+Baselines (256 arenas, robust, sleep anywhere, the new world): the start +7.14 ± 0.07 (never sleeps, dies at about
+443 s); standing awake +8 (score's "still"); a scripted robot that stands, sleeps below 5 % and wakes at 98 %
++12.62 (awake 757 s); below 30 %, waking at 98 %: +12.09; below 5 %, waking at 50 %: +12.84. That is about the most
+there is (charging costs about a quarter of the time awake it buys): sleeping anywhere asks for nothing but the
+thresholds.
 
 **Expected.** Anywhere: above the scripted sleepers within 600 generations, sleeping when low (a threshold on the
 battery read off the films) and waking near full. Narrowing: at the end, on the plate, above the start and above the
