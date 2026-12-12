@@ -16,3 +16,30 @@ layouts of several rooms and only scored here, so that evolution cannot learn th
 - **Not yet:** furniture that moves (bed, sofa, table: some can be walked under) has to be measured; whether the
   robot passes under furniture and over the bathroom threshold has to be measured on the robot. Until then they are
   left out or count as walls.
+
+## In the simulation
+
+`SPIDER_FLAT=worlds/flat.json` makes forage2d's world the flat (`spider/flat.py`, commit 7f9a424):
+
+- **Walls** for the flat world are rows of overlapping posts (the outline's 0.08 m behind its edges, walls and
+  fixtures filled with posts at most 0.1 m in radius), which the sonar, the camera and the touching already know.
+  They cost about 0.1 s of an 1800 s episode; real wall segments would not be cheaper. In MuJoCo (body3d) they are boxes.
+- **Doors** closed are walls: `SPIDER_FLAT_CLOSED` (comma-separated names; the balcony's if unset).
+- **Each episode:** the start at random where the robot can stand in a room reachable from the living room; four
+  chargers on walls at random, each with a wall behind it, room in front and its plate reachable, at least 1.5 m
+  apart (and with `--apart`, out of each other's sight where they can be).
+- **The map** (planner2d's `EXTENT`) reaches 10 m from the start, enough for the whole flat from anywhere. With the
+  square arenas' 2.8 m the brain below loses a third of its score here (18.7 against 25.7 in arena 2000000).
+  `SPIDER_EXTENT` sets it for any world: 10 m changes nothing in the square arenas (scores within 0.5 on 4 arenas).
+
+### First film: exp68's brain, never trained here
+
+[films/home-exp68-reserve-0.5-seed1-arena-2000000-3d.mp4](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/blob/master/films/home-exp68-reserve-0.5-seed1-arena-2000000-3d.mp4)
+(`SPIDER_FLAT=worlds/flat.json python -m spider.body3d runs/exp68-reserve-0.5-seed1/champion.npz gaits/omni5.npz 2000000 OUT.mp4 --distance 10 --elevation -80`,
+commit 5077d1f).
+
+It starts in the living room, finds the two chargers there and lives on them; when both go dark it searches the
+living room but never goes through the door into the bedroom, where the other two are, and its battery runs out at
+1424 s (score 20.9; flat world 25.7, full time). In the flat world it lives the whole 1800 s in arenas 2000000 and
+2000001 but dies at 810 s and 888 s in 2000002 and 2000003. This is issue 35's gap seen in the home: the brain does
+not explore beyond what it has seen.
