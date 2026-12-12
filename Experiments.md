@@ -2543,6 +2543,14 @@ price (a minute of life for every second touching) docking pays only if a whole 
 The stall is in the measure as much as in evolution: the budget's low price (0.01 to 0.2) rewards docking with
 touching, the score's high price forbids it.
 
+**Where the rules touch (04:50, seed 1's rules with the square approach, 16 test arenas).** Not on the plate (4 of 0.1 s
+steps while charging) and not on the way in: in a few arenas they get stuck for minutes (touching per episode 6 to 195
+s), beside the plate and turning in place against a barrier post, in the alone arenas where the barrier stands close to
+the tag. A final approach (face the tag, slide onto the point with forward and sideways commands) made it worse
+(touching 46 → 63 s) and was dropped. The plate's centre has only 8 cm to spare: touching counts within 0.34 m of a
+wall (radius 0.28 and margin 0.06), the centre is 0.42 out. For the strict price the world's geometry matters as much
+as the teacher: the plate further out (`--dock-out`), or the barrier kept clear of the plate.
+
 ## 49. A lower price of touching: a tenth of the score's (2026-12-12, running)
 
 **Question.** If a second of touching costs 0.1 minute of life instead of 1, do the rules and the reflex learn to dock
