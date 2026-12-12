@@ -3234,10 +3234,10 @@ world of commit 5d870f5 (measured drift, field 73°; the old world's numbers are
 the start (60's pupil) **+12.44 ± 0.11**; seed 1 **+13.75 ± 0.08**, seed 2 **+13.32 ± 0.10** (live 860 and 835 s of
 900, touch 35 and 37 s, about one blow). Both above the start by more than twice the error, as expected. But 62's
 main runs, scored the same way, are as good: seeds 1, 3, 4 **+13.58 ± 0.09, +13.73 ± 0.08, +13.76 ± 0.08**. So the
-near senses start higher (+12.44 against 62's start) but end no higher: by this score the brain without them learns
+near senses end no higher: by this score the brain without them learns
 to stop on the plate as well. Films not made (the world moved on to the sleep, 64).
 
-**Lesson.** A better start is not a better end: 1200 generations wash out what the pupil brings. Keep the near
+**Lesson.** The near senses did not pay by this score: without them, 1200 generations reach the same. Keep the near
 senses (they cost nothing and the sleep's place at centimetres will need them), but do not count on them for the
 score.
 
