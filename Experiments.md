@@ -2471,6 +2471,8 @@ seed 4: the touching meets the budget, the score is near −20, but the dockings
 plate halves the touching away from the tags, it does not keep 36's docking.
 Seed 1 (pc1, done 01:34): −31.1 ± 2.6, 20.1 dockings, touching 41 s (by a tag 118 s, elsewhere 12 s; experiment 4:
 0 of 11). The most docking and the most touching: seed 1 kept 36's habit of walking up to the tag.
+Seed 3 (pc2, done 05:10): −30.1 ± 2.8, 24.8 dockings, touching 39 s (by a tag 71 s, elsewhere 13 s). The same trade
+as seed 1: more docking, more touching by the tag. Seed 2 is near 1200.
 
 ## 47. Meta: a controller for the price of touching (2026-12-11, done: worse than the step on four seeds)
 
