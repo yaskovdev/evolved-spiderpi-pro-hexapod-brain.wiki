@@ -3340,6 +3340,9 @@ with touching free (`--collision 0`, blows still 1): `exp64-sleep-{anywhere,plac
 see whether the touch price is what keeps the brain from sleeping by a wall.
 At 15:00 pc1 (2 threads each) added seeds 3 and 4 of the main comparison:
 `exp64-sleep-place-{narrowing,at-once}-seed{3,4}`, so narrowing against at once has 4 seeds each.
+At 15:13 pc2 added the control with touching free, `exp64-sleep-place-at-once-touch-0-seed{1,2}` (12 threads), in
+the slot freed by 62's finished runs. Restarting pc2's task left the four touch-0 runs' old processes alive for 3
+minutes, so their fitness.csv has generations 236–241 twice (two writers); the runs go on from the new processes.
 
 **Expected.** Anywhere: above the scripted sleepers within 600 generations, sleeping when low (a threshold on the
 battery read off the films) and waking near full. Narrowing: at the end, on the plate, above the start and above the
