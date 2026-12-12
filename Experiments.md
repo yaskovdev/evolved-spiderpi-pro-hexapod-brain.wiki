@@ -3623,6 +3623,16 @@ speeds and drift (which are the real robot's, `--real`; the gait answers in step
 while asleep, getting up or flat (`python -m spider.body3d --speeds gaits/omni5.npz` measures a gait's speeds and
 creep).
 
+How long it lives when the episode does not end at 30 minutes (`--seconds 18000`, the film ends 10 s after the
+battery runs out): in arena 2000002 76 minutes on six legs (4565 s, 15 charges), 80 flat (4782 s); flat in arenas
+2000003 to 2000005, 53, 102 and 97 minutes. It dies awake by a lit charger, its last sleep cut short (in the flat
+arena 2000002 it lay down at 3 % and got up at 37 %). The heat is why: its slow part (`SLOW_TAU` 1120 s) brings the
+servos into a hot state after about 15 minutes, from then on every 100 s or so awake they reach 85 °C and stop to cool
+to 70 °C (none in the first 15 minutes, 2 to 6 every 15 minutes after), the battery draining while they stand and the
+tag often lost. Training's episodes are 30 minutes, only their second half in that state:
+[films/exp68-reserve-0.5-seed1-arena-2000002-3d-5h.mp4](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/blob/master/films/exp68-reserve-0.5-seed1-arena-2000002-3d-5h.mp4).
+The heat model is fitted to 18 minutes on the robot (heat session 2); hours of it are not measured.
+
 How well the brains carry over to six legs, each in its own world (the controls without the reserve), on arenas
 2000000 to 2000063 (`python -m spider.body3d BRAIN gaits/omni5.npz 2000000 --arenas 64 --workers 4`, commit 3c327c2;
 `runs/exp68-*/carry-over-64.txt`, not in git). Means, six legs / flat; the difference with its standard error:
