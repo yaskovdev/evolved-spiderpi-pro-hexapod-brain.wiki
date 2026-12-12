@@ -3065,6 +3065,23 @@ score, not the brain, is what blocks.
 
 ## 62. A price for blows, not for touching (2026-12-12, running)
 
+**Restarted 2026-12-12 ~12:30: the first blow detector was wrong.** It took a blow for a touch after 1 s untouched,
+blind to speed. Scripted cases (`/tmp/scen.py`) showed it counting a slow approach, drift into the 6 cm margin and
+sliding at the margin's edge, and missing a second ram after a 0.5 s back-off. On real brains half its blows were
+under 0.03 m/s (drift is 0.01), 58–72 % never a real contact (only the margin), and 50–67 % within 0.2 m of a plate:
+it punished gentle docking. All the runs below that trained by it are void (moved to `runs/old-detector/`).
+
+The new one (commit b7961e0): a blow is the robot being stopped by a wall or a post (its position clipped) having not
+been stopped the step before; it weighs as its energy, (speed into the obstacle / full speed forward 0.235)², so `--hit`
+is the price of a ram at full speed: half speed is a quarter, drift under 0.002, no threshold. The margin is never a
+blow. All 22 scripted cases pass (re-ram after a back-off, a corner, a post, glancing contact, pressing, sliding,
+turning at a wall). On real brains (256 arenas) contacts below 0.05 m/s have median speed 0.02, blows above it median
+0.08–0.15; 2–40 % of those near a plate. A threshold (each blow ≥ 0.05 m/s a minute) was the other choice: a quarter
+of the contacts are at 0.03–0.07 m/s, so it would hinge on where the line is drawn; the user chose the energy.
+Relaunched with the same names: on the Mac `exp62-blow-a-minute-touch-0.01-seed{1,3,4}` (seed 2 on pc2) instead of the
+blows-only 10 s ones (a ram at full speed for 10 s would be nearly free now; touching 0 with a blow a minute is on
+pc2), and pc2's 11 variations as below.
+
 **Question.** If only a blow costs (a touch after at least 1 s untouched, 10 s of life: `--hit 0.1667`) and the time
 at a wall is free, does evolution find a forager that beats standing still, judged by the same score? Does the time
 at the wall stay low by itself, since touching slows the robot?
