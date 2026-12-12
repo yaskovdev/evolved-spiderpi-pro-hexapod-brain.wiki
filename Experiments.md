@@ -3047,7 +3047,7 @@ its commands are not a function of the pupil's information, and the mean-square 
 standing still near walls. A teacher worth copying must decide from what the pupil knows, or the pupil must be fitted
 to the reward directly (evolution, 61; or reinforcement learning) rather than to commands.
 
-## 61. Evolution from the pupil with the near senses, no posts (2026-12-12, running)
+## 61. Evolution from the pupil with the near senses, no posts (2026-12-12, done: not above standing still by its own score)
 
 **Question.** In the world where the fair teacher beats standing still (no posts: +10.25 against +7.9), does evolution
 from the pupil reach standing still?
@@ -3062,6 +3062,39 @@ the near senses), population 64, sigma 0.03, 8 episodes, 1200 generations, seeds
 **Expected.** Above standing still (+7.9) on 1024 arenas with over 30 meals and touching under 8 s; at least above
 the pupil (−7.8) by more than twice the error. If evolution gives up docking as in 49–51, the price of touching in the
 score, not the brain, is what blocks.
+
+**Actual.** 1024 arenas, robust, by its own score (touching 1 a second, no blows), standing still +7.9:
+
+| brain | own score | new score (0.01, a blow a minute) | lived | meals | touching |
+|---|---|---|---|---|---|
+| start: 60's pupil s1 | −7.8 | +12.61 ± 0.14 | 779 s | 50.5 | 27.4 s |
+| seed 1 champion | +7.27 ± 1.27 | +12.62 ± 0.10 | 762 s | 66.6 | 5.4 s |
+| seed 1 mean | +6.98 ± 1.18 | +12.73 ± 0.10 | 769 s | 65.2 | 5.8 s |
+| seed 2 champion | +4.88 ± 1.64 | +12.63 ± 0.10 | 763 s | 63.2 | 7.9 s |
+| seed 2 mean | +5.43 ± 1.47 | +12.55 ± 0.10 | 758 s | 59.0 | 7.2 s |
+
+Evolution did what its score asked: touching from 27 s to 5–8 s, at the cost of a little life; by its own score from
+−7.8 to about +7 (+15 above the start), yet not above standing still (+7.9), as expected not. By the new score the
+start and the end are the same: the gain was all in the price of touching.
+
+Films (`planner2d film`, its own world, no posts):
+
+![61 seed 1, arena 2000003: docks but dies at 633 s](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp61-seed1-arena-2000003.gif)
+
+Arena 2000003: it finds and docks on both plates, but its battery falls while on them, and it dies at 633 s.
+
+![61 seed 1, arena 2000002: on the plate from the start, the battery stuck at half](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp61-seed1-arena-2000002.gif)
+
+Arena 2000002 (no barrier here): it stands on the plate the whole 900 s, yet its battery stays at about half.
+
+**Why the battery stays at half: brains don't keep still on a plate.** A plate charges only while every command is
+under `rest` 0.1. On 64 arenas the share of the time on a plate that a brain is still enough: 52's pupil 49 %, 60's
+pupil 52 %, 61's seed 1 35 %, 36's forager 36 %; their median command on a plate is 0.10–0.15, right at the limit.
+So they charge in bursts, enough to hover near half (charge 120 s from empty against a 600 s life), and die when
+anything costs more. Evolution here even lowered it (52 % → 35 %): nothing in the score rewards a full battery
+beyond living. A real robot on a charging plate would also lose contact when it fidgets, so the rule is fair; the
+question is how the brain can learn to stand. Ideas: a sense of "charging now" (the real dock has one: the current),
+or a softer charge (rate falling with the command) that gives a gradient toward stillness.
 
 ## 62. A price for blows, not for touching (2026-12-12, running)
 
