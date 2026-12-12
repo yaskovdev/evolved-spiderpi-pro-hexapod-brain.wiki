@@ -1997,6 +1997,8 @@ not above 8); both small ones are above 29's final. Seed 1 only; 32 units lost t
 
 **Repeat.** 8 units, seed 2, pc2, 16 threads, from 04:25 (commit b9b0dfe), otherwise the same; run
 `runs/exp34-reflex-hidden-8-population-256-mixed-from-exp29-seed2`. Expected: also above the start (−20.4) at 1200.
+16 and 32 units, seed 2, the same way from 04:50 (runs `...-hidden-16-...-seed2`, `...-hidden-32-...-seed2`).
+Expected: 16 units again the best of the three; 32 units, if its seed 1 overheated by chance, within 10 of 16 units.
 
 ## 35. Food out in the room (2026-12-11, done: one seed of three gained)
 
