@@ -3567,6 +3567,22 @@ The start on 32 arenas: no reserve +22.9 nominal, +23.3 robust (survives the who
 the films: leaving a charger before it goes dark or as it does, going to another, coming back after it has refilled.
 If the brain only waits by one charger, the reserve is too mild; if it dies, too hard.
 
+## 69. Depleting chargers in the changing world (2026-12-12, running)
+
+**Question.** Does the reserve (68) together with a changing world (tags that roam, `--mixed`) give the brain a reason
+to explore and remember that neither gives alone?
+
+**Why.** [#35](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/35), options 1 and 2 together
+(the review's order put them together): with fixed chargers the chargers' places are worth remembering only while the
+world stays; with roaming tags alone, finding them anew each time was enough (exp64).
+
+**Setup.** Commit 62591c2, exp68's flags with `--mixed` and `--reserve 0.5`, from `runs/exp68-init`, 600 generations:
+pc1 (4 threads) seeds 1, 2 from 22:12; pc2 (12 threads) seeds 3, 4 from 22:50:
+`runs/exp69-reserve-0.5-mixed-seed{1..4}`. pc1's were moved to the queue at generations 116 and 124 (resumed).
+
+**Expected.** Above the start in its own world by more than twice the error on 1024 arenas; in the films, rounds of
+the chargers and returns to a charger that has refilled.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.

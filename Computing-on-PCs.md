@@ -1,5 +1,7 @@
-Long evolution runs go on two Windows PCs besides the Mac. Both run them the same way: in WSL's Ubuntu-22.04, started
-by a Windows scheduled task, so they go on with nobody logged on and resume after a reboot. The scripts are in the
+Long evolution runs go on two Windows PCs besides the Mac. All three run them the same way: from a queue
+([pueue](https://github.com/Nukesor/pueue), issue #24), whose daemon starts the next run as soon as a slot is free. On
+the PCs the daemon lives in WSL's Ubuntu-22.04, started by a Windows scheduled task, so runs go on with nobody logged
+on and resume after a reboot. The scripts are in the
 repository's [`pc/`](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/tree/master/pc).
 
 | | pc1 | pc2 |
@@ -37,9 +39,12 @@ Runs are niced to 10, so the PCs stay usable; a run takes as many threads as its
    are not needed: the scripts always name `-d Ubuntu-22.04` (on pc1 the default is Docker's).
 3. **The code**: clone the repository both in Windows (for `install.ps1`) and in WSL's home, then in WSL
    `bash pc/setup.sh`: it installs uv, Python 3.12 (Ubuntu's 3.10 is too old for mujoco), the packages of
-   `requirements-gpu.txt`, and links `~/spider-status`.
+   `requirements-gpu.txt`, pueue and pueued (in `~/.local/bin`), and links `~/spider-status`.
 4. **The task**: in Windows, `powershell -ExecutionPolicy Bypass -File pc\install.ps1`. It copies the scripts to
-   `%USERPROFILE%\spider` and registers the task `spider-evolve`, which runs `run.sh` in Ubuntu-22.04.
+   `%USERPROFILE%\spider` and registers and starts the task `spider-pueue`, which runs `pc/daemon.sh` (the pueue
+   daemon) in Ubuntu-22.04; it removes the old runner's tasks (`spider-evolve`, `spider-evolve-2`). Then set the slots:
+   `wsl -d Ubuntu-22.04 --cd ~ -- .local/bin/pueue parallel N` (pc1 2, pc2 10). On the Mac: `brew install pueue`,
+   `brew services start pueue`, `pueue parallel 4` (more at once ran it out of memory, see below).
    It also writes `%USERPROFILE%\.wslconfig` with WSL's idle shutdowns off (`instanceIdleTimeout=-1` under
    `[general]`, `vmIdleTimeout=-1` under `[wsl2]`); `wsl --shutdown` applies it. By default WSL stops the distribution
    15 s and its VM 60 s after the last `wsl.exe` session ends, killing runs started without one (`nohup` over ssh):
@@ -50,17 +55,24 @@ too old for it.
 
 ## Running
 
-- `%USERPROFILE%\spider\args.txt`: one run per line; `#` comments a line out. A line starting `spider.` is a module and
-  its arguments (`spider.planner2d evolve ... --run runs/<name>`); anything else is passed to `spider.evolve --gpu`.
-  Windows line endings are fine. Logs go to `spider\logs\<run name>.log`.
-- `spider\start.cmd` starts the task, `spider\stop.cmd` stops every run. Runs resume from their `es.pkl`, so stopping,
-  editing `args.txt` (for example the threads) and starting again loses at most a generation.
-- To write `args.txt` from the Mac, go through WSL: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash -c "cat >
-  /mnt/c/Users/<user>/spider/args.txt"' < args.txt` (user `yaskovdev` on pc2, `yasko` on pc1); `scp` failed or did not
-  take effect. `stop.cmd` sometimes needs a second call: wait until `pgrep -fc "python -u -m spider"` in WSL gives 0
-  before `start.cmd`.
-- From the Mac: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` prints the last generation of each run.
-- `pc/watch.sh [hosts]` on the Mac exits as soon as a machine (the Mac or a PC) runs fewer evolutions than when it
-  started; left running in the background, it tells at once that a machine needs new work.
-- Start brains and results are not in git: copy them with `scp` (a tar of `runs/<name>`) and unpack in WSL's clone.
-- To update the scripts: stop, `git pull`, run `install.ps1` again, start (a running `run.sh` cannot be replaced).
+- **Queue a run** from the Mac: `pc/submit.sh HOST spider.planner2d evolve ... --run runs/<name>`, HOST `mac`, `pc1` or
+  `pc2`. It goes into that machine's queue, labelled with the run's name, and starts when a slot is free; runs already
+  going are not touched. The machine's clone must be at the commit the run needs (`git pull` there first). Args with
+  spaces or shell characters are not supported. A run queued again resumes from its `es.pkl`.
+- **Status**: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` (on the Mac `bash pc/status.sh`): the slots, each
+  queued run's id, state and last generation. A run's log: `pueue log <id>` (in WSL: `.local/bin/pueue`, with
+  `--cd ~`).
+- **Stop a run**: `pueue kill <id>`, then `pueue remove <id>`; otherwise the next start of the daemon resumes it. A run
+  cut off by a reboot or `wsl --shutdown` shows as killed and is resumed in place when the task starts the daemon
+  again (checked on pc2 on 12.12: `wsl --shutdown`, then the task, and both runs went on).
+- **Watch**: `pc/watch.sh [hosts]` on the Mac (hosts `mac pc1 pc2` by default) exits as soon as a queued run ends on any
+  machine, done or failed, or a PC does not answer three polls; left running in the background, it tells at once
+  that a run is to be fetched and scored and a slot is free. (Before the queue it counted processes against the count
+  at its start, so it missed runs started after it.)
+- **Memory**: the Mac has 36 GB. On 12.12 nine 1024-arena scores at once (12 to 27 GB each before `score` ran the arenas
+  in batches) ran it out of memory and a watchdog panic rebooted it. Bound what runs at once by the queue's slots, and
+  keep results under `runs/`, not `/tmp` (cleared at reboot).
+- Start brains and results are not in git: copy them with `scp` (a tar of `runs/<name>`, via
+  `C:/Users/<user>/spider/`) and unpack in WSL's clone.
+- To update the scripts: `git pull` in WSL's clone; runs already going keep the code they started with. After a
+  change to `install.ps1` or `setup.sh`, copy them to `%USERPROFILE%\spider` and run them again.
