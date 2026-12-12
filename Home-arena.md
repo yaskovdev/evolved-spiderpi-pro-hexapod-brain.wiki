@@ -32,7 +32,7 @@ layouts of several rooms and only scored here, so that evolution cannot learn th
   flats from anywhere (the film below was made with 10 m; the flat world's scores are the same). With the square
   arenas' 2.8 m the brain below loses a third of its score here (18.7 against 25.7 in arena 2000000).
   `SPIDER_EXTENT` sets it for any world. It must be a whole number of the frontier's blocks (0.4 m): at 10 or 15.2 m
-  exp68's brain does in the square arenas exactly as at 2.8 m (4 arenas), at 15 m (blocks half a block off) it lost
+  exp68's brain scores in the square arenas within 0.5 of 2.8 m's (4 arenas), at 15 m (blocks half a block off) it lost
   3.5 in one. Runs record it (args.json `extent`, `flat`) and refuse to resume with other settings.
 
 ### First film: exp68's brain, never trained here
