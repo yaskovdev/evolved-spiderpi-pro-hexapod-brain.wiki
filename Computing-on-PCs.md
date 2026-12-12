@@ -40,6 +40,10 @@ Runs are niced to 10, so the PCs stay usable; a run takes as many threads as its
    `requirements-gpu.txt`, and links `~/spider-status`.
 4. **The task**: in Windows, `powershell -ExecutionPolicy Bypass -File pc\install.ps1`. It copies the scripts to
    `%USERPROFILE%\spider` and registers the task `spider-evolve`, which runs `run.sh` in Ubuntu-22.04.
+   It also writes `%USERPROFILE%\.wslconfig` with WSL's idle shutdowns off (`instanceIdleTimeout=-1` under
+   `[general]`, `vmIdleTimeout=-1` under `[wsl2]`); `wsl --shutdown` applies it. By default WSL stops the distribution
+   15 s and its VM 60 s after the last `wsl.exe` session ends, killing runs started without one (`nohup` over ssh):
+   on 12.12 pc2's exp66 delay-10 runs died at generations 577 and 567 when the task's other runs finished.
 
 The GPU walker (`spider.evolve --gpu`, see [GPU](GPU)) needs an NVIDIA driver with CUDA 13; driver 561 (CUDA 12.6) is
 too old for it.
