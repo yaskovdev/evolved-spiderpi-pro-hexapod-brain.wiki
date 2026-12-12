@@ -3078,6 +3078,10 @@ blow. All 22 scripted cases pass (re-ram after a back-off, a corner, a post, gla
 turning at a wall). On real brains (256 arenas) contacts below 0.05 m/s have median speed 0.02, blows above it median
 0.08–0.15; 2–40 % of those near a plate. A threshold (each blow ≥ 0.05 m/s a minute) was the other choice: a quarter
 of the contacts are at 0.03–0.07 m/s, so it would hinge on where the line is drawn; the user chose the energy.
+The starts by the new score (1024 arenas, the dock world, touching 0.01, a full-speed blow a minute): 52's pupil
++10.77 ± 0.12 (lived 672 s, 0.6 blows an episode, weighing 0.15, touching 28 s), 36's forager +9.77 ± 0.11; standing
+still +7.98. So the start already beats standing still by this score; the question becomes how far evolution takes it.
+The best brains of the re-judging (Lessons 22) from worlds without the dock score +0.3 to +5.3 here (they cannot dock).
 Relaunched with the same names: on the Mac `exp62-blow-a-minute-touch-0.01-seed{1,3,4}` (seed 2 on pc2) instead of the
 blows-only 10 s ones (a ram at full speed for 10 s would be nearly free now; touching 0 with a blow a minute is on
 pc2), and pc2's 11 variations as below.
