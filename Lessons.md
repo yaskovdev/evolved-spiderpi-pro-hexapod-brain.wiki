@@ -72,3 +72,10 @@ goes here once it has held beyond one experiment or would have saved time had it
     mixed world) and 36 (the dock, seed 1) the change at once did as well or better, and in 33 the ramp searched worse,
     though the start lost 35 points at the change. A knob is for a jump the population cannot follow; turning it
     should follow the population (issue #20), not a fixed schedule. 45 checks the dock on four seeds.
+22. **Train and judge by one metric.** From experiment 19 on, the price of touching was lowered, budgeted or ramped
+    only for training (most runs settled near 0.01 a second), while the verdict and the champion stayed at the fixed
+    price of 1 (a minute of life a second), a constant carried over from the first world without reason. So a brain
+    was taught one goal and judged by another, and whole directions were dropped on the second (at 0.1 the pupils of
+    52, 59 and 60 beat standing still, +8.4 to +10.7, against −8 to −11 at 1). A curriculum or a hint changes the
+    road, never the goal: if the goal itself looks wrong, change it for training and judging together, and re-judge
+    what it decided.
