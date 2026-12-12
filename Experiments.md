@@ -3063,6 +3063,33 @@ the near senses), population 64, sigma 0.03, 8 episodes, 1200 generations, seeds
 the pupil (−7.8) by more than twice the error. If evolution gives up docking as in 49–51, the price of touching in the
 score, not the brain, is what blocks.
 
+## 62. A price for blows, not for touching (2026-12-12, running)
+
+**Question.** If only a blow costs (a touch after at least 1 s untouched, 10 s of life: `--hit 0.1667`) and the time
+at a wall is free, does evolution find a forager that beats standing still, judged by the same score? Does the time
+at the wall stay low by itself, since touching slows the robot?
+
+**Why.** The price of a second touching (a minute of life) was never chosen (Lessons 22), and up to 70 % of the
+"touching" is only being within the 6 cm margin. What harms the real robot is damage; we have no sensor for it, and a
+blow is a first approximation. A touch should cost by itself in the world (slower, worse senses), not by a rule. A
+blow is clear in the simulation: 0.2–3.8 an episode in four brains, a touch lasting 3–4 s median, touches of one step
+under 1 %, and gaps under 1 s 3–24 % (`/tmp/hits.py`). The score is also far less noisy: 56's champion is +9.9 ± 0.23
+by it against +2.2 ± 2.0 at price 1 (256 arenas).
+
+**Setup.** Commit 7cfd36b: `forage2d.run(hit=)`, `HIT_GAP` 1 s; `planner2d evolve/score --hit`; score now judges at
+the run's own price and blow price unless told. 52's pupil (seed 1) evolved in the usual mixed world with the dock
+(`--agent reflex --hidden 16 --mixed --gap 1 --frontier --path --life 600 --pad 0.15 --rest 0.1 --charge 120
+--plate-clear 0.51`, population 64, 8 episodes, sigma 0.03, 1200 generations, the Mac):
+- `exp62-blows-only-seed{1,2}`: `--collision 0 --hit 0.1667`;
+- `exp62-blows-and-0.1-seed1`: `--collision 0.1 --hit 0.1667`, a small price on the time as well.
+
+**Expected.**
+- Blows only, on 1024 arenas robust, by its own score: above standing still (+8.0) by more than twice the error, both
+  seeds; blows at most 1 an episode.
+- Time touching under 15 s (the pupil 36 s): if it rises past 30 s, the world does not make touching costly and
+  the hypothesis fails here.
+- Blows and 0.1: close to blows only, with less time touching.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
