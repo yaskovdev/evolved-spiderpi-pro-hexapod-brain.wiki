@@ -3210,7 +3210,7 @@ episode** (weighing 0.13–0.16). So the first criterion holds by far, the secon
 the 0.5 hoped for, though they cost little each (they are weighed by energy, so most are slow). pc2's variations are
 still running.
 
-## 63. Evolution from the pupil with the near senses, by the new score (2026-12-12, running)
+## 63. Evolution from the pupil with the near senses, by the new score (2026-12-12, done)
 
 **Question.** Does a brain with the near-plate senses (60's pupil) evolve further than 52's pupil without them (62),
 both by the same new score in the same world with the posts?
@@ -3228,6 +3228,18 @@ threads, seeds 1 and 2: `runs/exp63-near-senses-new-score-seed{1,2}`.
 **Expected.** Above its start by more than twice the error on 1024 arenas, and above 62's main runs
 (`exp62-blow-a-minute-touch-0.01-seed*`) if the senses matter; in the films of arena 2000003 still on the plate most
 of the time there.
+
+**Actual.** Both ran their 1200 generations (best test 13.14 and 12.05 by the 16 seeds). Scored afterwards in the
+world of commit 5d870f5 (measured drift, field 73°; the old world's numbers are not comparable), 1024 arenas, robust:
+the start (60's pupil) **+12.44 ± 0.11**; seed 1 **+13.75 ± 0.08**, seed 2 **+13.32 ± 0.10** (live 860 and 835 s of
+900, touch 35 and 37 s, about one blow). Both above the start by more than twice the error, as expected. But 62's
+main runs, scored the same way, are as good: seeds 1, 3, 4 **+13.58 ± 0.09, +13.73 ± 0.08, +13.76 ± 0.08**. So the
+near senses start higher (+12.44 against 62's start) but end no higher: by this score the brain without them learns
+to stop on the plate as well. Films not made (the world moved on to the sleep, 64).
+
+**Lesson.** A better start is not a better end: 1200 generations wash out what the pupil brings. Keep the near
+senses (they cost nothing and the sleep's place at centimetres will need them), but do not count on them for the
+score.
 
 ## 64. Sleep to charge: anywhere first, then the place narrowed by a knob (2026-12-12, running)
 
