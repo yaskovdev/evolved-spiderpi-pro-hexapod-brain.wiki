@@ -2629,6 +2629,11 @@ charges 0.08 of the battery a second, but they stay on the plate only a moment (
 leave as soon as they are no longer hungry and come back again. So the loss is in finding the charger, not only in the
 touching: a brain that does not search pays nothing, and the search fails a third of the time.
 
+**Actual, the reflex (05:45).** Not met: at 600, as with the rules, the reflex gives up docking. Means at 600 (1024
+arenas, robust, at the score's price 1, `runs/exp49-mean-seed{1,2}`): seed 1 −4.9 ± 1.7 (alive 473 s, 5.7 dockings,
+touching 12.8 s), seed 2 −3.1 ± 1.5 (alive 455 s, 0.3 dockings, touching 10.6 s). In evolution's own test at 0.1 they
+scored +7.6 and +6.8. A lower price alone does not lead to docking: the search fails too often for docking to pay.
+
 ## 50. A teacher that knows the world: the ceiling, and a reflex that copies it (2026-12-12, running)
 
 **Question.** Can a teacher that knows where every plate, wall and post is dock without touching and beat standing
@@ -2713,6 +2718,28 @@ How the search took shape (64 arenas, robust): block centres +4.8; the roomiest 
 **Actual (the teacher).** As expected, just below standing still: **+6.97 ± 0.43** robust on 1024 arenas (alive 840 s, the whole time in 90 % of arenas, 57.9 meals, touching 7.0 s). Nominal: +9.06 (touching 5.0 s), above standing still. The full oracle: +9.65 robust. Not knowing where the chargers are costs about 2.7 points, and about 2.4 s more touching. Most of that is spent searching.
 
 **Lessons.** With what the camera has seen, standing still can be beaten without noise. With noise it is close, but the fair teacher is not good enough yet. The remaining gap is touching (7 s robust against the full oracle's 4.6 s), not finding the charger: both oracles get the whole 900 s in about 90 % of arenas.
+
+## 53. Knobs of the world: the plate coming in from far off the wall (2026-12-12, running)
+
+**Question.** Does a world that starts easy and gets harder lead the reflex to docking without touching? At first the
+plate is far off the wall (0.8 m), where lying on it needs no touching at all. Over 400 generations it comes in to the
+usual 0.42 m.
+
+**Why.** The user's suggestion: turn the world's knobs so that the brain is led gradually to what we want. In 34–51 the
+brains find docking or no touching, but not both: docking by the wall costs touching. In 53 the plate starts where
+docking costs nothing, so docking can be learnt first. It then has to be kept while the plate comes in. This differs
+from 36's dock ramp (the plate's size and stillness) and from 51 (the price of touching).
+
+**Setup.** `planner2d evolve --dock-out-ramp 400 --dock-out-from 0.8` (commit 25e828b): the plate's distance from its
+tag goes linearly from 0.8 m to `--dock-out` (default 0.42) over 400 generations. The test is always at the final distance.
+Otherwise exactly 51's at once run (its control): from 36's at once seed 1 at 2400, `--collision 1 --plate-clear 0.51`,
+population 64, sigma 0.1, 1200 generations, seeds 1 and 2, pc1, 4 threads each, from 05:50 (about 3 hours).
+`runs/exp53-dock-out-ramp-400-from-0.8-from-exp36-seed{1,2}`.
+
+**Expected.** In the first 100 generations, many dockings with little touching (evolution's best > +10). After the
+ramp, some of that is kept. Scored on 1024 arenas: better than 51's at once by 2 or more, and above standing still (+8)
+on at least one seed. If docking is lost as the plate comes in, the ramp is too fast or the step from 0.5 m to 0.42 m
+is the hard part.
 
 ## What the literature says
 
