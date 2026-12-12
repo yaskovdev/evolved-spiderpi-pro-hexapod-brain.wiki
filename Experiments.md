@@ -3608,7 +3608,8 @@ docked; reserve 0.5 seed 1 docks at the left one, leaves it and at 900 s is at t
 On six legs in MuJoCo (`python -m spider.body3d BRAIN gaits/omni5.npz 2000002 OUT.mp4`, commit 3c327c2: forage2d's
 world as it is, sleep and the reserve included, with the disc replaced by the robot walked by omni5) the same brain
 also lives to the end: score 24.93 against 25.05 flat, 6 charges against 5, touching 0 s against 0. It goes another way
-from the start, to the two chargers at the top right, and goes from one to the other as each empties and goes dark:
+from the start, to the two chargers at the top right (flat: the left one first), goes from one to the other as each
+empties and goes dark, and after 1300 s, both spent, to the bottom one, as the flat world's does at 1437 s:
 [films/exp68-reserve-0.5-seed1-arena-2000002-3d.mp4](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/blob/master/films/exp68-reserve-0.5-seed1-arena-2000002-3d.mp4).
 
 The first 3D body (commit fb7e2a5) gave 24.37, 21 charges and 17 s of touching: MuJoCo was the model further from the
@@ -3616,7 +3617,8 @@ real robot, and three of its differences made the gap. omni5 walks a third faste
 (forward 0.198 m/s against 0.150, back 0.202 against 0.128, sideways 0.096 against 0.070; turning about the same, 29°/s);
 at no command it creeps forward 3.9 mm/s where the real robot creeps back 2.2 mm/s (Robot sessions), so waiting by a
 charger it crept up to the wall (every second of touching was the margin rule by the tag, 0.28 to 0.34 m from the
-wall); and asleep it trod in place where the real robot lies down. Now the body asks the gait for the flat world's
+wall); and asleep it trod in place where the real robot lies down. Treading off the plate cut its sleeps short, so it
+docked 21 times for a little each, all at the two top right chargers, and never went to the bottom one. Now the body asks the gait for the flat world's
 speeds and drift (which are the real robot's, `--real`; the gait answers in step with the command) and lies still
 while asleep, getting up or flat (`python -m spider.body3d --speeds gaits/omni5.npz` measures a gait's speeds and
 creep).
