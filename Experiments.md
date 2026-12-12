@@ -2808,6 +2808,8 @@ limit, and the pupil needs a memory of where it has been, like the teacher's.
 1. `--hidden 64`, 64 episodes a round;
 2. `--hidden 16`, 256 episodes a round;
 3. `--hidden 64`, 256 episodes a round.
+4. `--hidden 16`, 64 episodes, `--window 200` (back-propagation through 200 s instead of 50: the teacher plans far
+   ahead, and the reflex's memory may need longer stretches to learn from), 4 threads, from 08:55.
 `runs/exp55-pupil-0.8-hidden-{64,16,64}-episodes-{64,256,256}-seed1`. Compare with 54's seed 1 (hidden 16, 64
 episodes): −10.2 at 0.8 m on 1024 arenas, touching 21.6 s.
 
