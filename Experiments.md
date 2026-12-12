@@ -3672,6 +3672,43 @@ pc1 (4 threads) seeds 1, 2 from 22:12; pc2 (12 threads) seeds 3, 4 from 22:50:
 **Expected.** Above the start in its own world by more than twice the error on 1024 arenas; in the films, rounds of
 the chargers and returns to a charger that has refilled.
 
+## 70. Depleting chargers out of each other's sight (2026-12-13, running)
+
+**Question.** If no charger can be seen from another's plate, does the brain learn to look round the arena and
+remember where the chargers are, instead of "turn to the nearest lit tag" when its charger goes dark?
+
+**Why.** [#35](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/35): in exp68's world a charger
+saw another in 58 % of cases, and in 94 % of arenas at least one pair saw each other. Exp69's world has one tag per
+episode, so it does not test this.
+
+**Setup.** Commit dddc5a8, exp68's flags with `--apart` (`forage2d.world`: the tags are drawn again until none is
+within `REACH` and `SLANT` of another's plate; on different walls if possible, else two on one wall: 111 of the 1024
+test arenas), `--reserve 0.5`, from `runs/exp68-init`, 600 generations, pc2 (12 threads) seeds 1–4 from 00:45:
+`runs/exp70-apart-reserve-0.5-seed{1..4}`. Control: exp68 (the same flags without `--apart`).
+
+**Before the run: exp68's brains in this world** (1024 arenas, nominal):
+
+| exp68 seed | own world | `--apart` | lived, own → apart | touched, own → apart |
+|---|---|---|---|---|
+| 1 | 24.00 | 23.56 | 1755 → 1752 s | 39 → 74 s |
+| 2 | 23.84 | 23.43 | 1760 → 1751 s | 51 → 77 s |
+| 3 | 24.02 | 23.63 | 1756 → 1752 s | 40 → 75 s |
+| 4 | 23.88 | 23.67 | 1763 → 1752 s | 46 → 71 s |
+
+Hiding the chargers costs them almost nothing in life (−3 to −11 s); the loss of 0.2–0.4 is mostly touching (the tags
+now nearer each other along walls and in corners). They find a hidden charger already, so the pressure toward memory
+is weak: with the battery's 600 s and the chargers going dark about 3 times an episode, a search finds one in time.
+
+**Expected.**
+- Score in the `--apart` world: above exp68's 23.6 by 0.2–0.5, mostly from less touching; lifetime unchanged within
+  10 s.
+- Memory (a reset of the remembered tags when a charger goes dark): costs exp70 not clearly more than exp68
+  (probability about 30 % that it does, by more than twice the error).
+- The way to the next charger: wall-following or a sweep rather than a straight path (about 60 %); the memoryless
+  round is enough while one search fits within the battery.
+- If so, the pressure has to come from the world: a shorter battery or a smaller reserve (the charger goes dark more
+  often, a search costs more), not from where the chargers are.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
