@@ -65,6 +65,9 @@ too old for it.
 - **Stop a run**: `pueue kill <id>`, then `pueue remove <id>`; otherwise the next start of the daemon resumes it. A run
   cut off by a reboot or `wsl --shutdown` shows as killed and is resumed in place when the task starts the daemon
   again (checked on pc2 on 12.12: `wsl --shutdown`, then the task, and both runs went on).
+- **Pause a machine** (to free its CPUs for a while): `pueue pause` stops the runs where they are (SIGSTOP: their memory
+  stays taken) and starts no new ones; `pueue start` lets them go on. On the PCs:
+  `ssh pc1 'wsl -d Ubuntu-22.04 --cd ~ -- .local/bin/pueue pause'`.
 - **Watch**: `pc/watch.sh [hosts]` on the Mac (hosts `mac pc1 pc2` by default) exits as soon as a queued run ends on any
   machine, done or failed, or a PC does not answer three polls; left running in the background, it tells at once
   that a run is to be fetched and scored and a slot is free. (Before the queue it counted processes against the count
@@ -74,5 +77,7 @@ too old for it.
   keep results under `runs/`, not `/tmp` (cleared at reboot).
 - Start brains and results are not in git: copy them with `scp` (a tar of `runs/<name>`, via
   `C:/Users/<user>/spider/`) and unpack in WSL's clone.
+- `%USERPROFILE%\spider` holds only `install.ps1` and `setup.sh`; the old runner's files (args.txt, run.sh, launch
+  scripts) were moved to its `old-runner` folder on 12.12.
 - To update the scripts: `git pull` in WSL's clone; runs already going keep the code they started with. After a
   change to `install.ps1` or `setup.sh`, copy them to `%USERPROFILE%\spider` and run them again.
