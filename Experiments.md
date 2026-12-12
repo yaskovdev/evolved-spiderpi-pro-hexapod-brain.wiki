@@ -3537,7 +3537,7 @@ Errors about ± 0.07. Seed 2 is above the start by about 2.5 errors, seed 1 belo
 copes with the measured physics nearly as well as with the old. Both seeds nap more often than the start. Seed 2 is
 the brain for the next real test (with printed tags).
 
-## 68. Depleting chargers: a reason to explore (2026-12-12, running)
+## 68. Depleting chargers: a reason to explore (2026-12-12)
 
 **Question.** If a charger empties as the robot charges, goes dark and refills slowly, does the brain learn to leave
 it, go to other chargers and come back later (revisits, a round of the chargers), as foragers do with flowers?
@@ -3566,6 +3566,49 @@ The start on 32 arenas: no reserve +22.9 nominal, +23.3 robust (survives the who
 **Expected.** With the reserve, above the start in its own world and close to the control in the control's world. In
 the films: leaving a charger before it goes dark or as it does, going to another, coming back after it has refilled.
 If the brain only waits by one charger, the reserve is too mild; if it dies, too hard.
+
+**Actual.** Yes: the brains learned to leave an emptied charger and go to another, and lost almost nothing where the
+chargers never empty. Robust score on 1024 arenas (± the error), in the brain's own world and in the world with no
+reserve (`--reserve 1000000`; the control scored so equals its no-reserve score exactly, 23.98):
+
+| Brain | Own world | No reserve | Survives the whole episode (own) | Meals (own) | Chargers dark (own) |
+|---|---|---|---|---|---|
+| Start (exp68-init), reserve 0.5 | 11.66 ± 0.14 | 17.23 ± 0.24 | 1 % | 2.4 | 0.8 |
+| Control seed 1, reserve 0.5 | 18.09 ± 0.19 | 23.98 ± 0.14 | 59 % | 4.1 | 2.3 |
+| Control seed 2, reserve 0.5 | 20.01 ± 0.18 | 24.05 ± 0.14 | 61 % | 5.0 | 2.4 |
+| Reserve 0.5 seed 1 | **23.77 ± 0.10** | **24.73 ± 0.07** | 90 % | 6.5 | 2.9 |
+| Reserve 0.5 seed 2 | 23.46 ± 0.11 | 24.07 ± 0.13 | 90 % | 6.6 | 3.0 |
+| Reserve 0.5 seed 3 | 23.63 ± 0.11 | 24.35 ± 0.10 | 87 % | 6.3 | 3.0 |
+| Reserve 0.5 seed 4 | 23.71 ± 0.10 | 24.55 ± 0.09 | 90 % | 6.7 | 3.0 |
+| Control seed 1, reserve 0.3 slow | 10.58 ± 0.12 | | 9 % | 2.5 | 2.3 |
+| Control seed 2, reserve 0.3 slow | 12.34 ± 0.13 | | 11 % | 3.2 | 2.9 |
+| Reserve 0.3 slow seed 1 | 19.19 ± 0.16 | 15.63 ± 0.22 | 27 % | 10.0 | 6.4 |
+| Reserve 0.3 slow seed 2 | 20.01 ± 0.14 | 22.51 ± 0.15 | 27 % | 8.3 | 6.7 |
+| Reserve 0.3 slow seed 3 | **20.69 ± 0.14** | 10.47 ± 0.30 | 36 % | 9.2 | 7.0 |
+| Reserve 0.3 slow seed 4 | 19.57 ± 0.13 | 9.19 ± 0.27 | 22 % | 7.5 | 6.5 |
+
+(The start and controls under reserve 0.3 slow were scored in that world; their "own" column is that world.)
+
+- **Reserve 0.5**: all four seeds gain 3.5 to 5.7 over the controls in the reserve world, survive the whole episode in
+  about 90 % of episodes against about 60 %, and are as good as the controls, seed 1 even a little better (+0.7, more
+  than 4 errors), where the chargers never empty. A control that never had to leave a charger stays at the dark one
+  and dies; these brains go on: twice as many dockings, half again as many meals.
+- **Reserve 0.3 slow**: the gain is larger (+7 to +10 over the controls), but two of four seeds (3, 4) overfit: where
+  the chargers never empty they sleep most of the episode (1130 s of 1800 for seed 3) and score 9 to 10, half the
+  controls'. The world is harsh enough that leaving early became a habit, not a response to the dark tag.
+- So reserve 0.5 is the setting to keep. Exp69 adds the roaming tags to it.
+
+In arena 2000002 the control seed 2 stands at the dark charger by the bottom tag until it dies at 414 s, never having
+docked; reserve 0.5 seed 1 docks at the left one, leaves it and at 900 s is at the top right one, alive to the end
+(score 25.05 against 6.90):
+
+![control seed 2 with reserve 0.5, arena 2000002](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp68-control-seed2-in-reserve-0.5-arena-2000002.gif)
+![reserve 0.5 seed 1, arena 2000002](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp68-reserve-0.5-seed1-arena-2000002.gif)
+
+Other films: `films/exp68-reserve-0.5-seed1-arena-2000003.gif`,
+`films/exp68-reserve-0.3-slow-seed3-arena-{2000002,2000003}.gif`,
+`films/exp68-control-seed2-in-reserve-0.5-arena-2000003.gif`. Scores: `runs/exp68-*/score-1024-in-*.txt` (not in
+git), commit f047616 (scoring in batches of 128 arenas).
 
 ## 69. Depleting chargers in the changing world (2026-12-12, running)
 
