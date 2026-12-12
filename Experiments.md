@@ -3621,6 +3621,24 @@ speeds and drift (which are the real robot's, `--real`; the gait answers in step
 while asleep, getting up or flat (`python -m spider.body3d --speeds gaits/omni5.npz` measures a gait's speeds and
 creep).
 
+How well the brains carry over to six legs, each in its own world (the controls without the reserve), on arenas
+2000000 to 2000063 (`python -m spider.body3d BRAIN gaits/omni5.npz 2000000 --arenas 64 --workers 4`, commit 3c327c2;
+`runs/exp68-*/carry-over-64.txt`, not in git). Means, six legs / flat; the difference with its standard error:
+
+| Brain | score | difference | lived (s) | charges | touching (s) | asleep (s) |
+|---|---|---|---|---|---|---|
+| reserve 0.5 seed 1 | 22.64 / 23.05 | −0.40 ± 0.40 | 1687 / 1714 | 6.39 / 6.39 | 46 / 54 | 291 / 297 |
+| reserve 0.5 seed 2 | 22.76 / 23.67 | −0.90 ± 0.65 | 1701 / 1761 | 6.39 / 6.78 | 49 / 48 | 279 / 309 |
+| reserve 0.5 seed 3 | 23.32 / 23.14 | +0.18 ± 0.42 | 1771 / 1751 | 6.70 / 6.53 | 53 / 47 | 320 / 333 |
+| reserve 0.5 seed 4 | 22.70 / 23.09 | −0.39 ± 0.51 | 1738 / 1711 | 6.64 / 6.33 | 64 / 43 | 318 / 297 |
+| control seed 1 | 23.30 / 24.01 | −0.72 ± 0.61 | 1705 / 1751 | 4.61 / 4.62 | 56 / 76 | 255 / 264 |
+| control seed 2 | 24.18 / 23.08 | +1.10 ± 0.74 | 1763 / 1645 | 5.08 / 4.42 | 38 / 30 | 267 / 242 |
+
+- The brains carry over: no difference is beyond two standard errors, the mean over the four reserve brains is −0.38
+  (under 2 % of the score), and none fell in 384 episodes. Charges, touching and sleep agree within the noise of 64
+  arenas; with the body's speeds and creep as the real robot's, touching is no longer higher on six legs.
+- The reserve brains carry over no worse than the controls, so leaving a dark charger is not a trick of the disc.
+
 Other films: `films/exp68-reserve-0.5-seed1-arena-2000003.gif`,
 `films/exp68-reserve-0.3-slow-seed3-arena-{2000002,2000003}.gif`,
 `films/exp68-control-seed2-in-reserve-0.5-arena-2000003.gif`. Scores: `runs/exp68-*/score-1024-in-*.txt` (not in
