@@ -2487,6 +2487,31 @@ scores better and both lose the docking.
   plate's place does not save its docking. A brain that has to dock should learn it with the plate clear from the
   start (46).
 
+## 48. A teacher for docking: tuned rules, distilled, then evolved (2026-12-12, running)
+
+**Question.** Can a hand-written docker, its 12 settings tuned by evolution, then copied into the reflex by gradient
+descent (DAgger, `spider.distil`, as 25), give a start that docks and keeps off the walls, from which evolution goes
+beyond 36?
+
+**Why.** Evolving the reflex itself stalls in a trade-off: with touching priced it gives up docking (40, 46, 47) or
+searching (39, 42), and a lost skill does not come back (43). Docking has a right answer (go to the plate's centre,
+face the tag, lie down), so a teacher can show it instead of evolution finding it. The untuned rules are a poor teacher
+in this world: −85.3 ± 3.3, 10.2 dockings, touching 94 s (113 s by a tag, 17 s elsewhere; 36's at once seed 1 at
+2400: −24.6 ± 2.7, 19.7, 34 s).
+
+**Setup.** 36's world (`--mixed --gap 1 --life 600 --pad 0.15 --rest 0.1 --charge 120`, budget 30).
+1. The rules: `planner2d evolve --agent hand`, sigma 0.3, population 64, 300 generations, seeds 1 and 2, Mac, 7 threads
+   each, from 02:50.
+2. The pupil: `spider.distil` from the better rules into a reflex with 16 hidden units (needs the dock's settings
+   added to distil).
+3. Evolution on from the pupil as 36's at once, 1200 generations.
+
+**Expected.** Scored on 1024 arenas, robust:
+1. The tuned rules: at least 20 dockings, touching under 30 s, score −20 or better.
+2. The pupil: within 10 of the rules' score.
+3. Evolved on: at 1200 better than 36's at once seed 1 at 2400 beyond twice the joint error (about −17 or better),
+   still at least 20 dockings.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
