@@ -2757,6 +2757,8 @@ plate far out. 128 arenas, robust: at 0.42 m it scores −27.3 with 26.9 meals a
 plate is far out. Its touching comes from going to the tag on the wall, not from lying on the plate. A far plate does
 not make docking easy for this brain. It takes docking away at once, and evolution then settles on standing still.
 
+Seed 2 of the slow ramp: the same, champion (generation 330) **+4.8 ± 0.4**, 0 meals, alive 439 s.
+
 **Lesson.** A curriculum must start where the brain can already do the easy version. Here that means a brain that docks
 at 0.8 m, such as a pupil of a teacher at 0.8 m (both oracles work for any distance). Without that, the knob only
 changes the problem.
@@ -2770,8 +2772,8 @@ while the plate comes in to 0.42 m?
 dock with the plate at 0.8 m. The fair teacher of 52 can dock at any distance. With the plate at 0.8 m it scores
 **+11.2 ± 0.8** (64 arenas, robust): alive 882 s, the whole time in 97 %, touching 3.5 s. At 0.42 m it scores +7.3.
 
-**Setup.** 1) DAgger from `oracle-seen` as in 52, but with `--dock-out 0.8`, 12 rounds, seed 1, Mac, 6 threads, from 07:20:
-`runs/exp54-pupil-of-seen-oracle-dock-out-0.8-seed1`. 2) Then evolve from its best round as in 53
+**Setup.** 1) DAgger from `oracle-seen` as in 52, but with `--dock-out 0.8`, 12 rounds, seeds 1 and 2, Mac, 6 threads each, from 07:20:
+`runs/exp54-pupil-of-seen-oracle-dock-out-0.8-seed{1,2}`. 2) Then evolve from its best round as in 53
 (`--dock-out-ramp 800 --dock-out-from 0.8`, sigma 0.03, since in 50 sigma 0.1 lost the teacher's docking).
 
 **Expected.** 1) The pupil at 0.8 m: above +8, with at least 20 meals. It should be better than 52's pupil at 0.42 m,
