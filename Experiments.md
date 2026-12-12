@@ -2749,6 +2749,18 @@ ramp, some of that is kept. Scored on 1024 arenas: better than 51's at once by 2
 on at least one seed. If docking is lost as the plate comes in, the ramp is too fast or the step from 0.5 m to 0.42 m
 is the hard part.
 
+**Actual, the slow ramp seed 1 (Mac, 07:10).** Not met, and for a reason the plan missed. Champion (generation 360,
+1024 arenas, robust) **+6.2 ± 0.2**, 0 meals, alive 431 s, touching 1 s: it gave up docking. Evolution's best stayed at
+about +7.4 from the start, which is the score for not docking. The starting brain (36's at once) cannot dock with the
+plate far out. 128 arenas, robust: at 0.42 m it scores −27.3 with 26.9 meals and 38 s of touching; at 0.8 m it scores
+−25.5 with 0.3 meals and still 33 s of touching. It goes to the tag, not to the plate, so it misses the plate when the
+plate is far out. Its touching comes from going to the tag on the wall, not from lying on the plate. A far plate does
+not make docking easy for this brain. It takes docking away at once, and evolution then settles on standing still.
+
+**Lesson.** A curriculum must start where the brain can already do the easy version. Here that means a brain that docks
+at 0.8 m, such as a pupil of a teacher at 0.8 m (both oracles work for any distance). Without that, the knob only
+changes the problem.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
