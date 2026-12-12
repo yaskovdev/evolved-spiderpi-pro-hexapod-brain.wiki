@@ -3245,7 +3245,7 @@ after how long (`--delay`, 2 s), how fast (`--charge`) and how surely (`--reliab
 as before, and the near-plate senses give it at centimetres. Only the time awake scores (a robot asleep forever: 0),
 so sleep is a cost paid to stay awake; blows and touching are priced as in 62.
 
-**Setup.** Commit d8a955a (the sleep, ea8562e, and the drift fixes), the Mac, `planner2d evolve --agent reflex --hidden 16 --mixed --gap 1 --frontier --path
+**Setup.** Commit 3b39517 (the sleep, ea8562e, and the drift fixes; first launched at d8a955a at 13:08 and relaunched at 13:25 in this world), the Mac, `planner2d evolve --agent reflex --hidden 16 --mixed --gap 1 --frontier --path
 --near-plate --sleep --life 600 --charge 120 --plate-clear 0.51 --collision 0.01 --hit 1`, from 60's pupil seed 1
 (grown with the sleep: zero weights, so it never sleeps at first), population 64, sigma 0.03, 8 episodes, 2 threads,
 seeds 1 and 2:
@@ -3272,16 +3272,24 @@ only off the other axes: turning while going sideways 0.08 to 0.44 °/s, sideway
 drift is not proportional to the command: half of it or more is there at s = 0, as on the robot (omni3 treading in
 place drifted 8 cm and 4° in 10 s, Robot sessions). MuJoCo's drift is a tenth of the flat world's, so it tells the
 shape, not the size: drift × (0.5 + 0.5 × stepping) fits it better; none standing holds only if the robot stops the
-gait (holds the stand) when it asks for nothing. Hence the world now (commit d8a955a): below STAND (0.1, as REST) of
-every command the robot stops the gait and stands, with no drift; stepping, drift × (0.5 + 0.5 × stepping). The robot
-has to do the same ([#30](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/30)). The start's
-scores below hardly change from the linear drift's (in the old dock world +11.93 ± 0.22).
+gait (holds the stand) when it asks for nothing. Hence first (commit d8a955a): below 0.1 of every command the robot
+stops the gait and stands, with no drift; stepping, drift × (0.5 + 0.5 × stepping), with the robot to do the same
+([#30](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/30)). The user rejected the special
+case: the gait treads at any command, so the drift is never zero. The world now (commit 3b39517): the drift is
+3 × omni5's in MuJoCo at any command (each arena its own direction and size, mean sizes forward 11 mm/s, sideways
+0.9 mm/s, turning 0.24 °/s), growing only off the other axes as measured (turning while going sideways up to 1.3 °/s,
+sideways while turning up to 7 mm/s); #30 closed. Against the old drift the turn and sideways drifts are far smaller,
+forward about the same, and a robot standing awake creeps into a wall again (about 1 cm/s; asleep it lies still).
 
-Baselines (256 arenas, robust, sleep anywhere, the new world): the start +7.13 ± 0.08 (never sleeps, dies at about
-442 s); standing awake +8 (score's "still"); a scripted robot that stands, sleeps below 5 % and wakes at 98 %
-+12.62 (awake 757 s); below 30 %, waking at 98 %: +12.09; below 5 %, waking at 50 %: +12.84. That is about the most
-there is (charging costs about a quarter of the time awake it buys): sleeping anywhere asks for nothing but the
-thresholds.
+Baselines (256 arenas, robust, sleep anywhere). In d8a955a's world (no drift standing): the start +7.13 ± 0.08
+(never sleeps, dies at about 442 s); a scripted robot that stands, sleeps below 5 % and wakes at 98 % +12.62 (awake
+757 s); below 30 %, waking at 98 %: +12.09; below 5 %, waking at 50 %: +12.84 (charging costs about a quarter of the
+time awake it buys). In 3b39517's world (the drift at any command): the start **+6.94 ± 0.07** (awake 438 s, touching
+24 s); standing awake +7.9 (score's "still", which ignores the drift); the same scripted sleepers **+6.43 ± 0.17,
++5.99 and +6.69**: standing awake they creep into a wall and stay pressed on it, touching about 615 s of 900 (−6.2 at
+0.01 a second; slow, so hardly a blow). So sleeping anywhere no longer asks for the thresholds alone: the brain has to
+keep off the walls while awake (step away, or hold its place against the drift), and the ceiling is again about
++12.6 only if it does so for free.
 
 **Expected.** Anywhere: above the scripted sleepers within 600 generations, sleeping when low (a threshold on the
 battery read off the films) and waking near full. Narrowing: at the end, on the plate, above the start and above the
