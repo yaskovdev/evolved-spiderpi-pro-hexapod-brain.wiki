@@ -3256,7 +3256,7 @@ to stop on the plate as well. Films not made (the world moved on to the sleep, 6
 senses (they cost nothing and the sleep's place at centimetres will need them), but do not count on them for the
 score.
 
-## 64. Sleep to charge: anywhere first, then the place narrowed by a knob (2026-12-12, running)
+## 64. Sleep to charge: anywhere first, then the place narrowed by a knob (2026-12-12, done: sleep learnt, the knob not needed)
 
 **Question.** Does a brain learn to sleep when its battery is low and wake when it is charged, if it can sleep
 anywhere? Then, narrowing where a sleep charges (a knob of the world) down to the plate, does it learn to go there
@@ -3389,7 +3389,26 @@ pc1's seeds 3, 4 and pc2's touching-free place controls still running. pc2's any
 
 Other films: `films/exp64-place-{at-once,narrowing}-seed1-arena-{2000002,2000003,2000005}.gif`.
 
-## 65. A sleeping teacher's pupil (2026-12-12, running)
+**Actual (all seeds, 1024 arenas, robust, each by its own price).**
+
+| Run | Seed 1 | Seed 2 | Seed 3 | Seed 4 | Mean |
+|---|---|---|---|---|---|
+| Place at once | +11.08 | +10.58 | +10.74 | +11.02 | **+10.86** |
+| Place narrowing | +10.91 | +10.10 | +11.19 | +10.73 | **+10.73** |
+| Anywhere | +11.18 | +10.36 | | | +10.77 |
+| Place at once, touching free | +11.01 | +10.98 | | | +11.00 |
+| Place narrowing, touching free | +10.94 | +11.11 | | | +11.03 |
+| Anywhere, touching free | +11.20 | +12.02 | | | +11.61 |
+
+Errors about ± 0.07. Against Expected:
+
+- Anywhere: met. Above the scripted sleepers (+9.4…+10.0), sleeping when low.
+- Narrowing: not met. On 4 seeds it is no better than at once (−0.13 on the mean, within the seeds' spread of about
+  0.4), so the knob was not needed: the start's habit of walking to the tag already put the sleep on the plate.
+- Touching free (scored at its own price 0): at the place no better than the priced runs, even though touching
+  costs these runs nothing in their score. So the price for touching is not what kept the brain from sleeping well.
+
+## 65. A sleeping teacher's pupil (2026-12-12, done: as good as exp64, not better)
 
 **Question.** Does distilling a sleeping oracle (it goes to a known plate and sleeps there when low) give a better
 start for the place world than evolving the sleep from scratch (exp64)?
@@ -3416,7 +3435,13 @@ exp64 at once seed 1 at generation 540 (+11.65): imitation lost about 1 point. E
 the Mac from 16:00 (exp64 at once's flags, `--init runs/exp65-sleeping-pupil-seed1/best.npz`, 1200 generations, 2
 threads), seeds 1 and 2: `runs/exp65-evolved-from-sleeping-pupil-seed{1,2}`.
 
-## 66. Harder charging: a delay after lying down, an unreliable charge (2026-12-12, running)
+**Actual (1200 generations, 1024 arenas, robust).** Seed 1 **+11.23 ± 0.08**, seed 2 **+11.04 ± 0.09** (nominal
++11.45, +11.37; lives 803 s, the whole time in 77 % of episodes, 1.4 sleeps an episode: few long sleeps, as the
+teacher). Above the pupil's start (+10.48) and about level with exp64 at once's best seeds (+11.08, +11.02; their mean
++10.86). So the teacher gave a start that sleeps like the teacher (one or two long sleeps, where exp64's seeds often
+nap 10 times), but not a higher end: Expected (above exp64 at once) met only against its mean, not its best seeds.
+
+## 66. Harder charging: a delay after lying down, an unreliable charge (2026-12-12, done: the unreliable charge learnt, the delay hardly)
 
 **Question.** Once a brain sleeps on the plate (exp64 at once seed 1, generation 859), does it keep homeostasis when
 the charging gets harder: it starts only 30 s after lying down (`--delay 30`, was 2 s), or works only 70 % of the
@@ -3461,6 +3486,86 @@ Baselines, the start (256 arenas, robust): in its own world +10.94 ± 0.15; dela
 **Expected.** Each above its start by more than twice the error on 1024 arenas, back to about the start's own-world
 score (+10.9): with the delay by sleeping longer or less often, with the unreliable charge by noticing the battery
 does not rise and lying down again.
+
+**Actual (600 generations, 1024 arenas, robust, each in its own world; errors about ± 0.08).**
+
+| Knob | Start | Seed 1 | Seed 2 | Seed 3 | Seed 4 |
+|---|---|---|---|---|---|
+| Delay 10 s | +10.45 | +10.67 | +10.68 | | |
+| Delay 30 s | +9.78 | +10.07 | +9.83 | +9.99 | +9.97 |
+| Reliability 0.7 | +9.74 | +10.61 | +10.62 | +10.89 | +11.04 |
+| Delay 30 s and reliability 0.7 | +8.43 | +8.43 | +8.84 | +8.30 | +8.19 |
+
+(Starts on 256 arenas, except delay 30 s on 1024.)
+
+- **Unreliable charge: met.** +0.9 to +1.3 over the start, back to about its own-world score (+10.9). The brain lies
+  down again when the battery does not rise.
+- **Delay: hardly.** +0.2 at 10 s, +0.05 to +0.3 at 30 s. The brain naps less often but does not win back the
+  waiting.
+- **Both at once: not met.** No seed is clearly above the start.
+
+So a cost the brain can see (the battery not rising) is learnt; a fixed cost per sleep (the wait) is barely learnt in
+600 generations.
+
+## 67. Fine-tuning in the real robot's measured physics (2026-12-12, done: no gain)
+
+**Question.** Does exp64's best brain get better in a flat world that walks, hears and sees as the real robot
+does?
+
+**Why.** The first real runs (Robot sessions, 12.12) showed that the flat world's walk, sonar and camera were too
+kind. `--real` (commit fc05e30, [#32](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/32))
+puts in the measured walk, the sonar and the camera's blinks. The next real test should use a brain that has lived in
+that world.
+
+**Setup.** Commit fc05e30, the Mac, 4 threads, seeds 1 and 2, 600 generations, from exp64 at once seed 1:
+`planner2d evolve --agent reflex --hidden 16 --mixed --gap 1 --frontier --path --near-plate --sleep --real --life 600
+--charge 120 --plate-clear 0.51 --collision 0.01 --hit 1 --model gaits/self-model1.npz --population 64 --episodes 8
+--sigma 0.03 --init runs/exp64-sleep-place-at-once-seed1/champion.npz --pad 0.15`:
+`runs/exp67-real-from-exp64-seed{1,2}`.
+
+**Expected.** Above the start in the `--real` world by more than twice the error.
+
+**Actual (1024 arenas, the `--real` world).**
+
+| Brain | Nominal | Robust | Sleeps an episode |
+|---|---|---|---|
+| Start (exp64 at once seed 1) | +11.02 | +10.77 | |
+| Seed 1 | +10.85 | +10.63 | 7.1 |
+| Seed 2 | **+11.19** | **+10.96** | 4.0 |
+
+Errors about ± 0.07. Seed 2 is above the start by about 2.5 errors, seed 1 below it: not met, about level. The start
+copes with the measured physics nearly as well as with the old. Both seeds nap more often than the start. Seed 2 is
+the brain for the next real test (with printed tags).
+
+## 68. Depleting chargers: a reason to explore (2026-12-12, running)
+
+**Question.** If a charger empties as the robot charges, goes dark and refills slowly, does the brain learn to leave
+it, go to other chargers and come back later (revisits, a round of the chargers), as foragers do with flowers?
+
+**Why.** [#35](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/35), option 1 after the
+literature review (Charnov's marginal value theorem; hummingbirds' revisit timing). Until now a charger never ran
+dry, so the brain had no reason to explore or remember: finding the tag again each time was enough (exp64 to 67).
+
+**Setup.** Commit 62591c2 (`--reserve R --refill A B`): each charger holds up to R of a full battery, starts with
+30–100 % of it, and refills from empty in A to B seconds (each charger its own). Empty, it goes dark (the camera does
+not see its tag) until it is back to half. The brain's memory marks a tag it does not find as gone, and
+`--forgetting` evolves how long it stays gone, so the timing of revisits can evolve. A still world (4 tags, no
+`--mixed`), 1800 s episodes, from exp64 at once seed 1 (`runs/exp68-init`):
+`planner2d evolve --agent reflex --hidden 16 --gap 1 --frontier --path --near-plate --forgetting --sleep --real
+--seconds 1800 --life 600 --charge 120 --plate-clear 0.51 --collision 0.01 --hit 1 --model gaits/self-model1.npz
+--population 64 --episodes 8 --sigma 0.03 --init runs/exp68-init/champion.npz --pad 0.15 --generations 600`, plus:
+
+- pc1 (4 threads): no reserve, the control, seeds 1, 2: `runs/exp68-control-seed{1,2}`;
+- pc2 (12 threads): `--reserve 0.5` (refill 600–1200 s), seeds 1–4: `runs/exp68-reserve-0.5-seed{1..4}`;
+- pc2: `--reserve 0.3 --refill 900 1800`, harder, seeds 1–4: `runs/exp68-reserve-0.3-slow-seed{1..4}`.
+
+The start on 32 arenas: no reserve +22.9 nominal, +23.3 robust (survives the whole episode in 91 %); reserve 0.5
++20.7, +22.4 (72 %, chargers going dark 2.6 times an episode). At one charger the robot could be awake at most about
+28 % of the time; with four, much more.
+
+**Expected.** With the reserve, above the start in its own world and close to the control in the control's world. In
+the films: leaving a charger before it goes dark or as it does, going to another, coming back after it has refilled.
+If the brain only waits by one charger, the reserve is too mild; if it dies, too hard.
 
 ## What the literature says
 
