@@ -2676,6 +2676,28 @@ in time. The test swings by 40–60 between rounds.
 standing still (+8.0) with at least 10 meals, or, if it gives up docking again, a sign that only a teacher limited to
 what the robot has seen can be copied.
 
+## 51. Knobs: the price of touching rising gradually (2026-12-12, running)
+
+**Question.** Does a brain that already docks (50's pupil, or 36's at once seed 1 at 2400) keep docking and learn to
+stop touching if the price of touching rises slowly from 0.1 to the score's 1, where at once it gives up docking?
+
+**Why.** Every docking brain gives up docking when the price is the score's at once (46, 48, 49), and a lost skill does
+not come back (43). 50: docking without touching is possible in this world (the oracle +9.65, standing still +8.0), so
+a gradual path may exist where an abrupt one does not. 45's ramp (of the dock itself) did worse than at once, but
+there the brains had to learn docking; here they have it and only must not lose it.
+
+**Setup.** `planner2d evolve --collision-ramp 400 --collision-from 0.1 --collision 1` (commit e1e6db7): the price
+rises geometrically over 400 generations, the test always at 1. 50's world (`--mixed --gap 1 --life 600 --pad 0.15
+--rest 0.1 --charge 120 --plate-clear 0.51`), reflex 16 hidden, frontier and path, population 64, 8 episodes, sigma
+0.1, 1200 generations, pc2, 12 threads each, from 06:50:
+1. Ramp from 50's pupil (seed 1, best round), seeds 1, 2.
+2. Ramp from 36's at once seed 1 at 2400, seeds 1, 2.
+3. At once (price 1 from the start) from 36's, seeds 1, 2: the control. The pupil at once is 50's "then" (Mac).
+
+**Expected.** Scored at 1 on 1024 arenas, robust, at 1200: the ramps above standing still (+8.0) with at least 10
+meals and touching under 10 s, better than their at once controls beyond twice the joint error. If the at once
+controls also keep docking, the knob is not needed.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
