@@ -2793,6 +2793,14 @@ seed 1 with the plate coming in (`--dock-out-ramp 800`), seed 1 with the plate k
 evolution fix the easy version?), seed 2 with the plate coming in. Runs `runs/exp54-evolved-*`. Early on, evolution's
 best reaches +12 at 0.8 m.
 
+**Actual, the plate kept at 0.8 m (seed 1, 09:10).** Evolution improves the pupil but does not master the easy version.
+Champion (generation 200), 1024 arenas, robust, at 0.8 m: **+0.2 ± 1.8**, 50.9 meals, alive 662 s (the whole time in
+41 %), touching 10.8 s (the pupil: −10.2 and 21.6 s; the teacher: +11.2 and 3.5 s). At 0.42 m it gives up docking:
+−32.9. The population mean at 1200: −4.2 at 0.8 m, touching 15.7 s. Evolution's own scores of +12 come from 8 arenas a
+generation and are noise. Where it touches (`where_touch`, its own world): 40 s an episode within 1 m of a tag, 1 s
+elsewhere; the pupil 46 s and 1 s. Even with the plate 0.8 m out, the reflex goes up to the tag on the wall rather than
+stopping on the plate. The touching is in the approach, not in the search.
+
 ## 55. Why the pupil copies poorly: a bigger brain, more examples (2026-12-12, running)
 
 **Question.** Is the pupil's poor copy (52, 54: it touches about six times as much as its teacher) for want of room in
