@@ -3101,6 +3101,27 @@ The plates by a wall seem to make it fidget: whatever it does about touching kee
 Arena 2000002 (+6.57): the only plate is behind the barrier; it turns on the spot far from it and starves at 400 s
 without a docking. No search around obstacles.
 
+The same in 3D, on six legs in MuJoCo (gait omni5; `python -m spider.forage BRAIN gaits/omni5.npz ARENA OUT.mp4
+--speed 20 --size 720 480 --distance 4.9 --elevation -70`, then a GIF by ffmpeg's palettegen; commit fecda21; yellow:
+the plates, grey: plates taken away, orange: dockings, the trail blue to red as the battery empties, the bar along the
+bottom the battery). MuJoCo's touching is real contact, the flat world's the 6 cm margin, so the two differ. The flat
+world's numbers here are its nominal episode (`spider.forage` prints both); the 2D films above are the robust one.
+
+![52's pupil in 3D, arena 2000005: docks on the plate and stays](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp62-start-pupil-arena-2000005-3d.gif)
+
+Arena 2000005 in 3D: the same as in 2D. It walks straight to the plate by the barrier, docks and stays there for the
+whole 900 s with the battery full; 12 dockings (14 in the flat nominal episode, 112 in the robust one), so on six
+legs it slides off the plate less, and never touches anything.
+
+![52's pupil in 3D, arena 2000003: no fidgeting, follows the roaming plate, just survives](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp62-start-pupil-arena-2000003-3d.gif)
+
+Arena 2000003 in 3D: not the 2D failure. It does not fidget at the wall: it docks on the bottom-right plate, then on
+the top one, 20 dockings, 0 s touching, and lives the whole 900 s (flat: dies at 396 s nominal, 478 s robust).
+When the plate moves to the right wall (about 650 s) it reaches it but zigzags beside it without docking, wanders off
+with the battery running down (the trail red) and gets back to the top plate, back again, only just in time, at a
+quarter of the battery. So in this arena the fidgeting by the wall is the disc's, not the brain's on legs; the weak
+spot left is finding a plate that has moved.
+
 So the start's two failures are visible in films and not in the numbers: no stillness on a plate near a wall, and no
 search for a plate it cannot see. Watch whether evolution fixes either.
 
