@@ -3355,6 +3355,39 @@ battery read off the films) and waking near full. Narrowing: at the end, on the 
 control by more than twice the error on 1024 arenas; if not, the films and the generation where the score falls
 (the radius then) say where the knob fails.
 
+**Actual so far (anywhere, the Mac, 600 generations, 1024 arenas, robust).** Seed 1 **+11.18 ± 0.08** (awake 703 s,
+4.3 sleeps an episode), seed 2 **+10.36 ± 0.07** (11.8 sleeps): both above the scripted sleepers (+9.4…+10.0), so
+sleeping when low is learnt. The films show the start's habit kept: the robot walks to the tag and sleeps on the
+plate, though anywhere would do; seed 1 wakes early (about 36 %) and then stands until it dies; seed 2 on arena 2000002
+(the plate behind the barrier) never sleeps and dies at 415 s.
+
+![seed 1, arena 2000002](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp64-anywhere-seed1-arena-2000002.gif)
+![seed 2, arena 2000002](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp64-anywhere-seed2-arena-2000002.gif)
+
+Films of arenas 2000003 and 2000005: `films/exp64-anywhere-seed{1,2}-arena-{2000003,2000005}.gif` (commit 178c83b).
+Mid-run (64 arenas, place pad 0.15, robust): at once seed 1 gen 540 **+11.65**, seed 2 gen 240 +10.88; narrowing
+seed 1 gen 120 +10.72, seed 2 gen 410 +10.40.
+
+## 65. A sleeping teacher's pupil (2026-12-12, running)
+
+**Question.** Does distilling a sleeping oracle (it goes to a known plate and sleeps there when low) give a better
+start for the place world than evolving the sleep from scratch (exp64)?
+
+**Why.** exp64's brains learn to sleep, but slowly and with the start's quirks (early waking, no sleep when the plate
+is out of reach). Where a right answer exists, a teacher is quicker than evolution.
+
+**Setup.** Commit 1cba306: the oracle sleeps on a present plate (within the pad) below 10 % and wakes at 95 %; an
+earlier version kept sleeping on a plate whose tag had roamed away, fixed. Baselines (64 arenas, pad 0.15, robust):
+oracle **+12.18 ± 0.21** (the ceiling), oracle-seen (plates it has seen only) **+11.55 ± 0.36**. DAgger from
+oracle-seen, starting from exp60's pupil, the Mac, seeds 1 and 2:
+`spider.distil --teacher oracle-seen --model gaits/self-model1.npz --mixed --gap 1 --life 600 --pad 0.15 --rest 0.1
+--charge 120 --plate-clear 0.51 --hidden 16 --near-plate --plate-weight 10 --sleep --heat measured --init
+runs/exp60-pupil-plate-weight-10-near-plate-no-posts-seed1/champion.npz --rounds 12 --episodes 64 --epochs 40
+--holdout 16 --threads 2 --seed N --run runs/exp65-sleeping-pupil-seedN`. distil's own test counts touching at 1.0
+a second, so the pupils are rescored with exp64's prices; then evolved from (exp64 at once's flags).
+
+**Expected.** The pupil near oracle-seen (≥ +11); evolved from it, above exp64's at-once runs.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
