@@ -3222,7 +3222,8 @@ same as the runs trained at 0.01. So a price of 0.01 a second cuts the time at a
 else: blows are the same 0.7–1.0 an episode either way.
 Touching 0.1, seeds 1, 2 (1200 generations): **+11.28 ± 0.23, +11.36 ± 0.18** by their own price (touch 18 and 17 s,
 0.4 blows, 64–72 meals): a high price halves the time at a wall and the blows, but the robot also eats less and
-lives less (790 s), so it pays far more in caution than it saves. The start from 36 is still running.
+lives less (790 s), so it pays far more in caution than it saves. The start from 36 (seeds 1, 2, 1200 generations): **+12.46 ± 0.11, +12.18 ± 0.11** (47 meals, live 770 s): about 1.2
+below the runs from 52's pupil, so 36's forager is the worse start.
 
 ## 63. Evolution from the pupil with the near senses, by the new score (2026-12-12, done)
 
@@ -3443,6 +3444,9 @@ sleeps against 4.3) and about as long (145 s), so it wastes fewer of the 30 s de
 took `exp66-delay-30-reliability-0.7-seed3`. Seed 2: **+9.83 ± 0.07**, no better than the start (2.8 sleeps too,
 159 s asleep); at 17:20 its slot took `exp66-delay-30-reliability-0.7-seed4`. So far the delay is adapted to only a
 little: the robot naps less often, but the time lost to the 30 s waits is mostly not won back.
+
+At 17:10 on pc2 (12 threads each, in the slots of 62's finished runs from 36) a gentler step, `--delay 10`, seeds 1,
+2: `runs/exp66-delay-10-seed{1,2}` (start there +10.45 on 256 arenas), to see if the delay is learnt in steps.
 
 `--changing` was also tried as a knob: the start scores higher there (+11.95 against +10.94; the changing world
 replaces the roaming tag), so it is no harder and was not launched.
