@@ -3573,7 +3573,7 @@ reserve (`--reserve 1000000`; the control scored so equals its no-reserve score 
 
 | Brain | Own world | No reserve | Survives the whole episode (own) | Meals (own) | Chargers dark (own) |
 |---|---|---|---|---|---|
-| Start (exp68-init), reserve 0.5 | 11.66 ± 0.14 | 17.23 ± 0.24 | 1 % | 2.4 | 0.8 |
+| Start (exp68-init), reserve 0.5 | 22.41 ± 0.13 | 23.58 ± 0.13 | 80 % | 8.8 | 2.9 |
 | Control seed 1, reserve 0.5 | 18.09 ± 0.19 | 23.98 ± 0.14 | 59 % | 4.1 | 2.3 |
 | Control seed 2, reserve 0.5 | 20.01 ± 0.18 | 24.05 ± 0.14 | 61 % | 5.0 | 2.4 |
 | Reserve 0.5 seed 1 | **23.77 ± 0.10** | **24.73 ± 0.07** | 90 % | 6.5 | 2.9 |
@@ -3597,6 +3597,11 @@ reserve (`--reserve 1000000`; the control scored so equals its no-reserve score 
   the chargers never empty they sleep most of the episode (1130 s of 1800 for seed 3) and score 9 to 10, half the
   controls'. The world is harsh enough that leaving early became a habit, not a response to the dark tag.
 - So reserve 0.5 is the setting to keep. Exp69 adds the roaming tags to it.
+- **Correction (2026-12-13).** The start's row first read 11.66 and 17.23: `score` takes the world from the brain's
+  own `args.json`, and exp68-init was evolved `--mixed`, so it was scored in exp69's world, not this one. Scored with
+  `--still` (`runs/exp68-init/score-1024-still-reserve-*.txt`) it is 22.41 and 23.58: the start, evolved where tags
+  vanish and roam, already left a dark charger. So the reserve brains gain +1.0 to +1.4 over the start, not +12;
+  the controls fell below it (they unlearned leaving where chargers never empty).
 
 In arena 2000002 the control seed 2 stands at the dark charger by the bottom tag until it dies at 414 s, never having
 docked; reserve 0.5 seed 1 docks at the left one, leaves it and at 900 s is at the top right one, alive to the end
@@ -3656,7 +3661,7 @@ Other films: `films/exp68-reserve-0.5-seed1-arena-2000003.gif`,
 `films/exp68-control-seed2-in-reserve-0.5-arena-2000003.gif`. Scores: `runs/exp68-*/score-1024-in-*.txt` (not in
 git), commit f047616 (scoring in batches of 128 arenas).
 
-## 69. Depleting chargers in the changing world (2026-12-12, running)
+## 69. Depleting chargers in the changing world (2026-12-12, done: above the start)
 
 **Question.** Does the reserve (68) together with a changing world (tags that roam, `--mixed`) give the brain a reason
 to explore and remember that neither gives alone?
@@ -3671,6 +3676,25 @@ pc1 (4 threads) seeds 1, 2 from 22:12; pc2 (12 threads) seeds 3, 4 from 22:50:
 
 **Expected.** Above the start in its own world by more than twice the error on 1024 arenas; in the films, rounds of
 the chargers and returns to a charger that has refilled.
+
+**Actual.** Above the start, but this world has one tag per episode (half roaming, half alone by a barrier), so there
+are no rounds of chargers to see, and the films were not made. Robust score on 1024 arenas in exp69's world
+(`--mixed --reserve 0.5`):
+
+| Brain | Score | Survives the whole episode | Meals | Chargers dark |
+|---|---|---|---|---|
+| Start (exp68-init) | 11.66 ± 0.14 | 1 % | 2.4 | 0.8 |
+| exp68 reserve 0.5 seed 1 | 11.07 ± 0.15 | 1 % | 1.7 | 0.7 |
+| Seed 1 | 14.20 ± 0.20 | 9 % | 5.6 | 1.3 |
+| Seed 2 | **14.74 ± 0.21** | 13 % | 5.6 | 1.3 |
+| Seed 3 | 13.93 ± 0.21 | 14 % | 6.4 | 1.2 |
+| Seed 4 | 14.41 ± 0.20 | 12 % | 6.4 | 1.3 |
+
+- All four seeds gain +2.3 to +3.1 over the start (more than ten errors) and live about 1050–1100 s instead of 825;
+  exp68's brain, evolved with fixed chargers, does worse than the start here.
+- One tag alone runs dry (it went dark 1.3 times), and the robot rarely lives the whole episode: with a single
+  depleting charger the world is close to unsurvivable, so the score mostly measures how long it stretches the
+  battery. It does not answer #35's question about remembering several chargers; exp70 does.
 
 ## 70. Depleting chargers out of each other's sight (2026-12-13, running)
 
