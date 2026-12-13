@@ -3831,6 +3831,13 @@ own world). Seed 1 on the Mac (12 threads), seed 2 on pc1 (4 threads):
 **Expected.** Above exp72's same seeds by about 1 in the first 200 generations; by generation 600 within 0.5 of them
 (the head start fades). In the square `--apart` world it keeps more of exp70's skill than exp72.
 
+**A bug in seed 1's run (found 2026-12-13).** On the Mac numba's cache for the flats was compiled when the flats' map
+was 10 m (before commit 6304b53 made it 15.2 m), and numba checks a cached function only against its own file: the
+compiled reflex kept the 10 m grid while its arrays were 15.2 m, so its map, the looked-at blocks and the way were
+garbage the whole run (pc1 and pc2 compiled later and were right: checked by where the map's free cells lie against
+the path). Fixed in commit d337852: the cache is kept apart for every map size and version of `spider/`'s sources.
+Seed 1's brain is still scored on pc2 (right map); seed 2 (pc1) and exp74 are the clean runs.
+
 ## 74. Evolution in real flats with a longer life (2026-12-13, running)
 
 **Question.** Is exploring the flats easier to learn when the brain can live 900 s without charging instead of 600?
@@ -3844,6 +3851,9 @@ real robot's battery.
 
 **Expected.** During evolution, higher than exp72 (an easier world). With `--life 600` in the home flat, within 0.5
 of exp72 (the longer life teaches more exploring but also more waiting): about 50 % that it is higher.
+
+Seed 1 ran its first 34 generations on the Mac with exp73 seed 1's broken map (see there); restarted from the
+start after the fix (the old run in `/tmp/flat/exp74-s1-broken-map`).
 
 ## 75. A pupil of oracle-seen in the flats (2026-12-13, running)
 
@@ -3865,6 +3875,27 @@ with exp72's command.
 
 **Expected.** The pupil's best round in the home flat above exp70's 16.5 by more than 2 (about 60 %), below
 `oracle-seen` (22.65) by more than 2. Evolved from it, exp72 ends higher than from exp68-init.
+
+## 76. The camera does not look through walls (2026-12-13, running)
+
+**Question.** If the reflex's looked-at map (its frontier) stops at walls its map knows, does evolution in the flats
+learn to go through doors to the rooms it has not seen?
+
+**Why.** exp73 seed 1 in home-flat arena 2000003 (12.3): the living room's charger goes dark at 540 s, it searches the
+living room in loops and dies at 900 s by the door, 1 m from the hall, never entering the bedroom or the hall where the
+other chargers are. Its looked-at map (the frontier's) is a 2 m disc round wherever it has been, through walls: the
+bedroom behind the wall and the bathroom count as looked at though it has never seen them, so the frontier never
+points there. `oracle-seen` (22.65) marks only what its camera can really see.
+
+**Setup.** Commit 3f18af8: `--occlude`, the camera's rays mark cells up to and with the first one its map holds as an
+obstacle (more than one echo) and stop; both reflexes (the compiled and torch's) give the same scores. exp73's command
+with `--occlude`, from exp70 seed 3's brain, pc2 (12 threads), seeds 1 and 2:
+`runs/exp76-flats-occlude-from-exp70-seed{1,2}`. Control: exp73's command again on pc2 (seed 3, the right map),
+`runs/exp73-flats-from-exp70-seed3`.
+
+**Expected.** exp73 seed 1's brain with occlusion switched on scores 16.4 against 17.8 without (128 arenas): it was
+evolved for the other meaning. Evolved with it, above the exp73 control by more than 0.5 in the home flat (about
+55 %), with fewer deaths at the doors. If not, the frontier's input is not what holds the brain back.
 
 ## What the literature says
 
