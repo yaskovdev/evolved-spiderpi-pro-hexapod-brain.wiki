@@ -191,6 +191,22 @@ Days on its own is the measure. The way there:
 
 Any method that works best is fair: evolution, classical algorithms or learning.
 
+**Oracles and teachers (2026-12-13).** Both are classical algorithms; they differ in what they may know.
+
+- An **oracle** knows more than the brain will (the full map, the exact position, every plate it has seen). It is for
+  diagnosis only: a ladder of oracles, each knowing one thing more than the one below, shows what each piece of
+  knowledge is worth (exp78). An oracle is not a teacher. A pupil cannot copy decisions made on what it does not see.
+  This is the imitation gap ([Weihs et al. 2021](https://arxiv.org/abs/2007.12173)), and our DAgger pupils
+  (exp52–60, exp65) met it.
+- A **teacher** decides on the same inputs as the pupil (the senses and the map's digests), plus a small state of its
+  own. Only a teacher is used to train brains.
+- Unfair information may still help in training through a critic. In an asymmetric actor-critic
+  ([Pinto et al. 2017](https://arxiv.org/abs/1710.06542)), the critic sees everything, only the policy is limited, and
+  only the policy is exported. In the literature an oracle used as a teacher is a privileged teacher
+  ([Learning by Cheating](https://arxiv.org/abs/1912.12294),
+  [Lee et al. 2020](https://arxiv.org/abs/2010.11251)): there the pupil can recover the privileged information from its
+  own history; our small brain mostly cannot.
+
 **Priorities after the survey of 2026-12-11** (2023–2026 work, checked against the papers; what fits our findings):
 
 1. **A collision budget instead of a fixed weight** (constrained optimisation, Lagrangian multiplier; benchmark
