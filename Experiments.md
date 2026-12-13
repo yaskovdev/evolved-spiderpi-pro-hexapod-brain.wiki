@@ -4018,6 +4018,10 @@ building into the brain.
 | 4. `oracle-sonar` (the reflex's senses) | 18.07 ± 0.60 |
 | The brains (exp73, exp76; 1024 arenas) | 17.5–18.7 |
 
+To make the steps' errors smaller than the gaps (±0.6 on 64 arenas), steps 3, 4 and 3 with `--camera-near` (exp80)
+are scored again on 1024 home arenas on pc2, in 16 parts of 64 run at once (`score --first`, commit 318a654):
+`runs/exp78-1024/{sonar,camera,camera-near}-home-{0..15}.txt`.
+
 With the reflex's senses even the classical robot scores as the brains do: the gap is mostly in the senses, not in
 the brain. A camera as a range finder is worth about 2.2, knowing all the walls about 2.4 more. So better eyes are
 the next step (exp77, exp80), with the real camera's limits.
