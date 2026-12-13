@@ -4155,7 +4155,8 @@ explores whenever it can; we must know whether our world makes that pay before t
 - **explorer**: the same, but above 60 % it explores, preferring unseen places and places not seen for 10 min. Its
   only difference from settled is exploring.
 
-exp78's flags, home flat, 256 arenas (4 parts of 64 with `--first`), pc2 pueue group `oracle` after exp78's parts:
+exp78's flags, home flat, 256 arenas (4 parts of 64 with `--first`); camera on pc2 (pueue group `oracle`, after
+exp78's parts), sonar on pc1 (group `oracle`, 8 at once):
 `runs/exp83/{camera,sonar}{,-settled,-explorer}-home-{0..3}.txt`.
 
 **Smoke test** (camera, 4 arenas, nominal): normal 18.50, settled 22.72, explorer 19.54; fresh 53, 61, 88 %. The
