@@ -3887,8 +3887,8 @@ arenas each (nominal / robust / the whole time):
 | exp74 s2 | 16.16 / 15.86 / 19 % | 14.69 / 14.15 / 14 % |
 | exp72 s1 / s2 | 16.80 / 17.08 | 14.62 / 14.79 |
 
-With the longer life the brains eat almost twice as often (9.7 meals against exp72's about 5) and live less of the
-time: they learnt to top up often, which a 600 s battery does not reward.
+With the longer life the brains charge more often (seed 2: 9.7 times an episode in the home flat, exp73 s2 6.1) and
+live less of the time: they learnt to top up often, which a 600 s battery does not reward.
 
 **Lessons.** A longer life during evolution does not teach exploring that carries over to the real battery: the
 world it is evolved in should be the real one (the life too).
