@@ -3947,13 +3947,14 @@ on pc2 with the right map, seeds 3 and 4: `runs/exp73-flats-from-exp70-seed{3,4}
 evolved for the other meaning. Evolved with it, above the exp73 control by more than 0.5 in the home flat (about
 55 %), with fewer deaths at the doors. If not, the frontier's input is not what holds the brain back.
 
-**Actual (seed 3 still running).** Not met: no gain over the controls. 1024 arenas each, scored with commit
+**Actual.** Not met: no gain over the controls. 1024 arenas each, scored with commit
 b91b414 or later (score keeps `--occlude`), nominal:
 
 | | Home flat | Training flats |
 |---|---|---|
 | exp76 s1 | 17.50 | 14.64 |
 | exp76 s2 | 17.96 | 15.27 |
+| exp76 s3 | 17.27 | 14.71 |
 | exp73 s3 (control) | 17.55 | 14.99 |
 | exp73 s4 (control) | 17.71 | 15.27 |
 
