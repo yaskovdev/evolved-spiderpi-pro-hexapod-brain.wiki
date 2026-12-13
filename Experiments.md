@@ -4101,6 +4101,38 @@ the most.
 
 Next: the oracles, and the explorer oracle (issue #40), by the same measure.
 
+## 82. Recurrent PPO against CMA-ES (2026-12-13, running)
+
+**Question.** Does a gradient method that values each decision (recurrent PPO) train the reflex better than CMA-ES?
+CMA-ES gets one number per candidate for 8 episodes of 30 min (issue #41).
+
+**Why.** CMA-ES is a noisy gradient estimate from random changes of all the weights at once. It stays near its start.
+PPO tries other actions in single situations and keeps those that pay, so it might also go beyond a teacher.
+
+**Setup.** Commit 39c4bd1, `spider.ppo`:
+
+- The same reflex brain (exported exactly: with learning rate 0 the score equals the start's).
+- The same world (exp73's flags, `worlds/train`) and the same reward. Each decision's reward is the score's growth,
+  and the rewards sum to the fitness.
+- A GRU critic, not exported. The forgetting parameters stay fixed.
+
+An equal budget: exp73's 600 generations are about 553 million decisions, as are PPO's 1200 iterations of 256 arenas.
+PPO is about 1.5× slower per decision. pc2, 12 threads each:
+
+- `runs/exp82-ppo-from-exp73-s2-seed1`: PPO from exp73 s2's brain (`--warmup 5`). Control: exp79, CMA-ES from the
+  same brain for 600 generations.
+- `runs/exp82-ppo-scratch-seed1`: PPO from scratch (small random weights).
+- `runs/exp82-cmaes-scratch-seed1`: CMA-ES from scratch (zero weights, sigma 0.5), exp73's command without `--init`.
+
+Judged by `score` on 1024 arenas, home and train flats, and by the score against decisions (`fitness.csv`).
+
+**Expected.** About 40 %: PPO from exp73 s2 beats exp79 by more than 0.5. From scratch, PPO is above CMA-ES at equal
+decisions.
+
+A note on the champions' stored tests: they are the best of about 60 noisy 16-seed tests, so they read about 2 too
+high. exp73 s1's stored test is 17.18; its tests in the last 400 generations average 15.4 ± 1.0. Only `score` on many
+arenas compares brains.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
