@@ -3813,7 +3813,7 @@ Controls: exp68's and exp70's brains, and the teachers, in the home flat and in 
 | exp72 seed 3 | 16.84 / 16.59 / 31 % | 14.49 / 14.06 / 22 % |
 | exp72 seed 4 | 17.26 / 16.92 / 37 % | 14.95 / 14.50 / 24 % |
 | oracle-seen (64 arenas) | 22.65 / 21.39 / 61 % | 19.48 / 19.63 / 34 % |
-| oracle (64 arenas) | 24.40 / – / 97 % | running |
+| oracle (64 arenas; training flats 256) | 24.40 / – / 97 % | 24.56 / 24.42 / 99 % |
 
 **Actual.** All four seeds, 600 generations. In the square `--apart` world: 22.73, 22.58, 22.85, 22.45 (exp70's own
 23.5–23.8). So:
