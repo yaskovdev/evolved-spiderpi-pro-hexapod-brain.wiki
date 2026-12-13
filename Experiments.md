@@ -4044,7 +4044,7 @@ this world has stopped.
 
 **Actual (home flat, 1024 arenas; pc1).** Not met: evolution in this world has stopped. 18.74 ± 0.20 nominal (robust
 18.00), against exp73 s2's 18.69: 600 more generations added nothing. It looks at 57 % of the floor, 38 % within
-10 min, as the other brains (81). The training flats' score is pending. The next gains must come from elsewhere: the
+10 min, as the other brains (81). In the training flats too: 15.96 ± 0.21 (robust 15.52) against 15.82. The next gains must come from elsewhere: the
 senses (77, 80) or the method (82).
 
 ## 80. The real camera's blind zone (2026-12-13, running)
