@@ -4058,7 +4058,7 @@ forage2d.WALL_NEAR), from exp70 seed 3's brain: seeds 1 and 2 on pc2 (12 threads
 **Expected.** Within 0.5 of exp77's same seeds in the home flat (the blind zone is mostly covered by the sonar and
 the map of what was seen before coming near); `oracle-camera --camera-near` within 0.5 of `oracle-camera`.
 
-## 81. How much of the flat the brains look at (2026-12-13, running)
+## 81. How much of the flat the brains look at (2026-12-13, brains done)
 
 **Question.** Do the evolved brains explore the flat, or only find a charger and stay by it? This is the starting
 point for issue #40: first exploration when needed, then exploration whenever there is charge.
@@ -4085,6 +4085,21 @@ computed only in `score`, not in evolution.
 
 **Expected.** Brains: seen 50–65 %, fresh 30–45 %, close to each other. The oracles explore only when they know no
 lit charger, so they are not much higher.
+
+**Actual, brains (pc2, 256 arenas, home flat, nominal).** As expected: all the brains are alike. They see about half
+the floor, a third of it within the last 10 min. Exploring does not follow the score: exp76 s3 scores lowest and sees
+the most.
+
+| Brain | Score | Seen | Fresh |
+|---|---|---|---|
+| exp73 s1 | 17.73 ± 0.41 | 56 % | 37 % |
+| exp73 s3 | 17.76 ± 0.38 | 53 % | 34 % |
+| exp73 s4 | 17.58 ± 0.37 | 55 % | 35 % |
+| exp76 s1 | 17.13 ± 0.39 | 50 % | 31 % |
+| exp76 s2 | 17.67 ± 0.41 | 57 % | 36 % |
+| exp76 s3 | 16.74 ± 0.42 | 58 % | 39 % |
+
+Next: the oracles, and the explorer oracle (issue #40), by the same measure.
 
 ## What the literature says
 
