@@ -3918,6 +3918,22 @@ on pc2 with the right map, seeds 3 and 4: `runs/exp73-flats-from-exp70-seed{3,4}
 evolved for the other meaning. Evolved with it, above the exp73 control by more than 0.5 in the home flat (about
 55 %), with fewer deaths at the doors. If not, the frontier's input is not what holds the brain back.
 
+## 77. The camera as a range finder (upper bound)
+
+**Question.** If the camera also told how far the walls are across its field (as a detector of where the floor meets
+the wall might), would the brain explore the flats better?
+
+**Why.** The reflex's map knows walls only from the sonar's narrow forward beam, so even with `--occlude` (exp76) its
+camera "looks" through walls it hasn't felt, and the next rooms never look unexplored. Before measuring whether the
+real camera can tell walls, find what knowing them would be worth at best.
+
+**Setup.** exp76's command (with `--occlude`) plus `--camera-walls` (commit f00c03f): 7 rays across the camera's field
+(±36.5°), each the distance to the nearest wall or obstacle up to 2 m, off by 5 % of it, put in the map as the
+sonar's echoes are. Seeds 1–2 on pc2 as places free up. Controls: exp76 (occlude only) and exp73.
+
+**Expected.** If knowing the walls matters, above exp76 by more than 1 in the home flat. If the gain is 2 or more,
+the next step is measuring floor–wall detection on the real robot.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
