@@ -3911,8 +3911,8 @@ points there. `oracle-seen` (22.65) marks only what its camera can really see.
 **Setup.** Commit 3f18af8: `--occlude`, the camera's rays mark cells up to and with the first one its map holds as an
 obstacle (more than one echo) and stop; both reflexes (the compiled and torch's) give the same scores. exp73's command
 with `--occlude`, from exp70 seed 3's brain, pc2 (12 threads), seeds 1 and 2:
-`runs/exp76-flats-occlude-from-exp70-seed{1,2}`. Control: exp73's command again on pc2 (seed 3, the right map),
-`runs/exp73-flats-from-exp70-seed3`.
+`runs/exp76-flats-occlude-from-exp70-seed{1,2,3}` (seed 3 added at about 11:00). Controls: exp73's command again
+on pc2 with the right map, seeds 3 and 4: `runs/exp73-flats-from-exp70-seed{3,4}`.
 
 **Expected.** exp73 seed 1's brain with occlusion switched on scores 16.4 against 17.8 without (128 arenas): it was
 evolved for the other meaning. Evolved with it, above the exp73 control by more than 0.5 in the home flat (about
