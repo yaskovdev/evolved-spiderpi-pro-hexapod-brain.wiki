@@ -64,13 +64,18 @@ too old for it.
   `--cd ~`).
 - **Stop a run**: `pueue kill <id>`, then `pueue remove <id>`; otherwise the next start of the daemon resumes it. A run
   cut off by a reboot or `wsl --shutdown` shows as killed and is resumed in place when the task starts the daemon
-  again (checked on pc2 on 12.12: `wsl --shutdown`, then the task, and both runs went on).
+  again (checked on pc2 on 12.12: `wsl --shutdown`, then the task, and both runs went on). A killed task whose label
+  a later task carries is not resumed: the run was queued again under a new id, and resuming the old task too would
+  run it twice into one directory (on 13.12 pc2 had 14 such tasks after exp72 was restarted on new code). To restart
+  a run on new code, `pueue kill <id> && pueue restart --in-place <id>` keeps one task.
 - **Pause a machine** (to free its CPUs for a while): `pueue pause` stops the runs where they are (SIGSTOP: their memory
   stays taken) and starts no new ones; `pueue start` lets them go on. On the PCs:
   `ssh pc1 'wsl -d Ubuntu-22.04 --cd ~ -- .local/bin/pueue pause'`.
 - **Watch**: `pc/watch.sh [hosts]` on the Mac (hosts `mac pc1 pc2` by default) exits as soon as a queued run ends on any
-  machine, done or failed, or a PC does not answer three polls; left running in the background, it tells at once
-  that a run is to be fetched and scored and a slot is free. (Before the queue it counted processes against the count
+  machine, done or failed, a machine has nothing running or queued (idle, from the start too), or a PC does not
+  answer three polls; left running in the background, it tells at once that a run is to be fetched and scored and a
+  machine is free. Leave out of the hosts a machine meant to stay idle. It sees only pueue tasks, so queue all work,
+  scores too, rather than starting it in a shell (on 13.12 the Mac sat idle unnoticed after scores run that way). (Before the queue it counted processes against the count
   at its start, so it missed runs started after it.)
 - **Memory**: the Mac has 36 GB. On 12.12 nine 1024-arena scores at once (12 to 27 GB each before `score` ran the arenas
   in batches) ran it out of memory and a watchdog panic rebooted it. Bound what runs at once by the queue's slots, and
