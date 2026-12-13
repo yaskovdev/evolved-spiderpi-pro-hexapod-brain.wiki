@@ -3949,7 +3949,9 @@ exploring of the walls it has not looked at, plus going where it has not been):
 1. `oracle`: knows everything, the tags too (24.40).
 2. `oracle-seen`: knows the walls and posts, not the tags (22.65).
 3. `oracle-camera`: knows a wall or post only once the camera as a range finder (exp77) or the sonar has hit it, or
-   it bumped into it; plans as if the unknown were free.
+   it bumped into it; plans as if the unknown were free, but its ways cost 3 times as much through cells its sensors
+   have not swept (else it walks along walls beside its way that the forward sonar never saw: 106 s of touching on 4
+   home arenas, 43 s with it) (commit ec5c7a5).
 4. `oracle-sonar`: as 3 without the camera's ranges: the senses the reflex has.
 5. If 4 is still high: 4 with the odometry's error (the robot's own pose drifting).
 
