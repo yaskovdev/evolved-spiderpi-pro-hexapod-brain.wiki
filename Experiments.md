@@ -3847,7 +3847,21 @@ garbage the whole run (pc1 and pc2 compiled later and were right: checked by whe
 the path). Fixed in commit d337852: the cache is kept apart for every map size and version of `spider/`'s sources.
 Seed 1's brain is still scored on pc2 (right map); seed 2 (pc1) and exp74 are the clean runs.
 
-## 74. Evolution in real flats with a longer life (2026-12-13, running)
+**Actual (seed 2; seeds 3 and 4 run on pc2 as exp76's controls).** Not met: the head start did not fade, seed 2
+ends the best brain so far. 1024 arenas each (nominal / robust / the whole time), against exp72's same seed:
+
+| | Home flat | Training flats |
+|---|---|---|
+| exp73 s2 | **18.69** / 17.73 / 41 % | **15.82** / 15.07 / 28 % |
+| exp72 s2 | 17.08 / 16.74 / 29 % | 14.79 / 14.23 / 20 % |
+| exp73 s1 (its evolution's map broken; 128 arenas) | 17.84 | – |
+
+Brain: `runs/exp73-flats-from-exp70-seed2/champion.npz` (pc1). Still far below oracle-seen (22.65 / 19.48).
+
+**Lessons.** A start that already knows the square world's skills is worth keeping through 600 generations in the
+flats; later flat runs start from exp70 (as exp76 and exp77 do).
+
+## 74. Evolution in real flats with a longer life (2026-12-13, done: no gain)
 
 **Question.** Is exploring the flats easier to learn when the brain can live 900 s without charging instead of 600?
 
@@ -3863,6 +3877,21 @@ of exp72 (the longer life teaches more exploring but also more waiting): about 5
 
 Seed 1 ran its first 34 generations on the Mac with exp73 seed 1's broken map (see there); restarted from the
 start after the fix (the old run in `/tmp/flat/exp74-s1-broken-map`).
+
+**Actual.** Partly: lower than exp72, by 0.5 and 0.9 in the home flat, not higher. Scored with `--life 600`, 1024
+arenas each (nominal / robust / the whole time):
+
+| | Home flat | Training flats |
+|---|---|---|
+| exp74 s1 | 16.26 / 15.88 / 23 % | 14.33 / 13.81 / 13 % |
+| exp74 s2 | 16.16 / 15.86 / 19 % | 14.69 / 14.15 / 14 % |
+| exp72 s1 / s2 | 16.80 / 17.08 | 14.62 / 14.79 |
+
+With the longer life the brains eat almost twice as often (9.7 meals against exp72's about 5) and live less of the
+time: they learnt to top up often, which a 600 s battery does not reward.
+
+**Lessons.** A longer life during evolution does not teach exploring that carries over to the real battery: the
+world it is evolved in should be the real one (the life too).
 
 ## 75. A pupil of oracle-seen in the flats (2026-12-13, done: no gain)
 
