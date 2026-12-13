@@ -263,9 +263,13 @@ does it shake after the screws were tightened on 2026-12-12? Evening, the living
 `robot/captures/camera-20261213/` with the floor-boundary prototype (it works on 640 × 480 frames, kept in
 `~/Movies/spiderpi/camera-20261213/` on the Mac).
 
-- **The camera hardly shakes now.** Treading in place with omni5 shifts the image 0.08° from frame to frame on average
-  (90 % within 0.2°), standing 0.00–0.01°, alike for every arm pose tried. Sharpness (variance of the Laplacian) falls
-  by 35 % treading: motion blur, not shaking, is what is left.
+- **Shaking, under the lamps:** treading in place with omni5 shifts the image 0.08° from frame to frame on average
+  (90 % within 0.2°), standing 0.00–0.01°, alike for every arm pose tried; sharpness (variance of the Laplacian) falls
+  by 35 %. But at 7–9 frames a second the long exposure averages the shaking out.
+- **Shaking, in bright light** (by the window, 22.6 frames a second): treading shifts the image 0.25–0.32° from frame
+  to frame (90 % within 0.6–0.8°), whatever the exposure; that is the real shaking, about 1.5 px of 640 per frame.
+  With 10 ms the frame is bright enough (mean 100 of 255) and treading costs only 7 % of the sharpness (20 ms: 16 %,
+  automatic: 10 %, 40 ms: 16 % at 14 frames a second).
 - **The camera has no aperture**, only the exposure time (V4L2 `exposure_time_absolute`, 0.1 ms units; the automatic
   mode is called "aperture priority"), brightness, contrast and gamma; no gain. Under the evening lamps the automatic
   exposure gives 6.8–9.4 frames a second (about 0.1 s each); 5, 10 and 20 ms give 22.6 frames a second but a nearly
