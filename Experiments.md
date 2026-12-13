@@ -3934,6 +3934,31 @@ sonar's echoes are. Seeds 1–2 on pc2 as places free up. Controls: exp76 (occlu
 **Expected.** If knowing the walls matters, above exp76 by more than 1 in the home flat. If the gain is 2 or more,
 the next step is measuring floor–wall detection on the real robot.
 
+## 78. The ladder of knowledge: where the brains lose
+
+**Question.** Between the teacher that knows the walls (oracle-seen, 22.65 in the home flat) and the best brains
+(about 17) more than 5 points are lost. On which step of taking knowledge away from a classical robot do they go?
+
+**Why.** Evolving a brain for every step takes days, and a pupil does not reach its teacher (exp72, exp75); a
+classical robot needs no training, so each step is one scoring. Where its score drops is what the robot lacks: a
+sensor (then: can the real robot have it?) or a way of using it (then: that is what evolution should get). If even
+the sonar-only robot scores high, the senses are enough and the gap is the brain's.
+
+**Setup.** The oracle (spider/oracle.py) with ever less knowledge, all else the same (its way planning, its
+exploring of the walls it has not looked at, plus going where it has not been):
+1. `oracle`: knows everything, the tags too (24.40).
+2. `oracle-seen`: knows the walls and posts, not the tags (22.65).
+3. `oracle-camera`: knows a wall or post only once the camera as a range finder (exp77) or the sonar has hit it, or
+   it bumped into it; plans as if the unknown were free.
+4. `oracle-sonar`: as 3 without the camera's ranges: the senses the reflex has.
+5. If 4 is still high: 4 with the odometry's error (the robot's own pose drifting).
+
+Each in the home flat and the training flats, with the exp73 world (`--life 600` brains' args), 64 arenas.
+
+**Expected.** A drop of 2 or more between two steps marks the missing knowledge. My guess: most of it between 2 and
+4 (walls known only where felt), which would make a map from the sensors (and the camera as a range finder) worth
+building into the brain.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
