@@ -4165,6 +4165,32 @@ explorer sleeps about 120 s more (walking drains the battery), and the score cou
 **Expected.** Explorer below settled by more than 1 (exploring costs charge and sleep; with `--reserve 0.5` a charger
 seldom goes dark while the robot is near it). Settled above normal by more than 1.
 
+## 84. Cheap probes: why the explorer loses (2026-12-13, running)
+
+**Question.** In exp83's smoke test the explorer lost to the settled oracle by 3. Is that real, and why: exploring
+itself, the explorer's naive rule, or a world where chargers seldom go dark?
+
+**Why.** Each answer points elsewhere:
+
+- exploring itself: the world does not reward it;
+- the rule: a better explorer is needed;
+- the world: make it nearer to reality.
+
+Each answer costs about half an hour on pc2.
+
+**Setup.** Commit f3552b7, exp83's flags, the camera, 64 home arenas in 8 parts of 8 (pc2 pueue group `probe`, 24 at
+once). Combined by `python -m spider.score_parts runs/exp84/*.txt` (commit 4f9ba01).
+
+- `settled` and `explorer`, `--reserve 0.5`: is the smoke test's gap real?
+- `explorer-80`: explores only above 80 % charge, not 60 %. Is the rule the problem?
+- `settled-r025` and `explorer-r025`, `--reserve 0.25`: the chargers go dark twice as often. Does exploring then pay?
+
+**Expected.**
+
+- Explorer below settled by more than 1: 60 %.
+- explorer-80 between them, within 1 of settled: 50 %.
+- At reserve 0.25 the gap shrinks below 1 or reverses: 40 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
