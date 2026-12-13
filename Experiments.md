@@ -4011,6 +4011,22 @@ on pc1: `runs/exp79-flats-from-exp73-s2`.
 **Expected.** About 50 %: above exp73 s2 by more than 0.5 in the home flat (1024 arenas). Below that, evolution in
 this world has stopped.
 
+## 80. The real camera's blind zone (2026-12-13, running)
+
+**Question.** The real camera cannot see the floor nearer than 0.43–0.63 m (Robot-sessions, "Wall camera session"):
+does the camera as a range finder (exp77) still help the brain with that blind zone?
+
+**Why.** exp77 asks what an ideal camera is worth; the robot's is not ideal, and a brain for the real robot must be
+evolved with the camera it will have.
+
+**Setup.** Commit b91b414. exp77's command plus `--camera-near` (a nearer wall reads as the blind zone's edge,
+forage2d.WALL_NEAR), from exp70 seed 3's brain: seeds 1 and 2 on pc2 (12 threads), seed 3 on the Mac (6 threads):
+`runs/exp80-flats-camera-near-seed{1,2,3}`. Alongside, exp78's ladder gets the same step for the oracle:
+`oracle-camera --camera-near` (Mac, `runs/exp78/oracle-camera-near-*-64.txt`).
+
+**Expected.** Within 0.5 of exp77's same seeds in the home flat (the blind zone is mostly covered by the sonar and
+the map of what was seen before coming near); `oracle-camera --camera-near` within 0.5 of `oracle-camera`.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
