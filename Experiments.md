@@ -3812,7 +3812,7 @@ Controls: exp68's and exp70's brains, and the teachers, in the home flat and in 
 | exp72 seed 2 | 17.08 / 16.74 / 29 % | 14.79 / 14.23 / 20 % |
 | exp72 seed 3 | 16.84 / 16.59 / 31 % | 14.49 / 14.06 / 22 % |
 | exp72 seed 4 | 17.26 / 16.92 / 37 % | 14.95 / 14.50 / 24 % |
-| oracle-seen (64 arenas) | 22.65 / 21.39 / 61 % | running |
+| oracle-seen (64 arenas) | 22.65 / 21.39 / 61 % | 19.48 / 19.63 / 34 % |
 | oracle (64 arenas) | 24.40 / – / 97 % | running |
 
 **Actual.** All four seeds, 600 generations. In the square `--apart` world: 22.73, 22.58, 22.85, 22.45 (exp70's own
@@ -3864,7 +3864,7 @@ of exp72 (the longer life teaches more exploring but also more waiting): about 5
 Seed 1 ran its first 34 generations on the Mac with exp73 seed 1's broken map (see there); restarted from the
 start after the fix (the old run in `/tmp/flat/exp74-s1-broken-map`).
 
-## 75. A pupil of oracle-seen in the flats (2026-12-13, running)
+## 75. A pupil of oracle-seen in the flats (2026-12-13, done: no gain)
 
 **Question.** Can gradient descent copy into the reflex the teacher that explores the flats well (`oracle-seen`,
 22.65 in the home flat against exp70's 16.5), giving a start that explores, from which evolution can go on?
@@ -3884,6 +3884,18 @@ with exp72's command.
 
 **Expected.** The pupil's best round in the home flat above exp70's 16.5 by more than 2 (about 60 %), below
 `oracle-seen` (22.65) by more than 2. Evolved from it, exp72 ends higher than from exp68-init.
+
+**Actual.** Every round from 2 on, 256 arenas of the training flats (nominal):
+
+| Round | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| seed 1 | 12.24 | 12.97 | 13.62 | **14.04** | 13.88 | 12.29 | 13.17 | 13.26 | 11.98 | 12.59 |
+| seed 2 | 12.43 | **13.53** | 12.93 | 12.90 | 12.68 | 12.73 | 12.55 | 11.10 | 11.32 | 10.43 |
+
+The best rounds are at the start's level (exp70 seed 3: 14.2 there) and the later ones fall as the teacher's share
+falls: the pupil does not copy the teacher's exploring, so it was not evolved from. A likely reason: `oracle-seen`
+knows the walls and plans over them, the reflex knows only what its sonar has hit and its frontier saw through walls
+(exp76): what the teacher does is often not learnable from what the pupil senses.
 
 ## 76. The camera does not look through walls (2026-12-13, running)
 
