@@ -304,6 +304,28 @@ does it shake after the screws were tightened on 2026-12-12? Evening, the living
   with the 73° field the camera covers about 150° without the body turning: a cheap way to look around.
 - The wrist (24) tilts the camera (260: towards the floor), the elbow (23) raises it (150: it sees the table top), the
   shoulder (22) at 650 lowers it a little.
+- **Arm pose sweep** (`camera_probe.py sweep SHOULDER:ELBOW:WRIST,...`; the tape still on the floor). Lowering the
+  shoulder (22) moves the arm forward and down but points the camera at the floor; raising the wrist (24) levels it
+  again. The geometry of each pose comes from the two lengthwise tape lines (`tape_geometry.py` in
+  `robot/captures/camera-20261213/`: their vanishing point gives the pitch, their spacing the depth and so the height;
+  F = 505 px fits the strips of the rest pose within 1–6 cm). Shake while treading in place under the bright lamp,
+  auto exposure (`camera_probe.py shake`, jitter = mean frame-to-frame turn, p90 its 90th percentile):
+
+  | shoulder:elbow:wrist | camera height | pitch | nearest floor seen, centre / sides | rows per 1 % at 2 m | jitter, p90 | sharpness lost |
+  |---|---|---|---|---|---|---|
+  | 709:91:327 (rest) | 0.43 m | 8° | 1.0 / 0.65 m | 1.0 | 0.13°, 0.29° | 25 % |
+  | 600:91:430 | 0.40 m | 10° | 0.88 / 0.57 m | 0.96 | 0.12°, 0.26° | 34 % |
+  | 550:91:450 | 0.39 m | 17° | 0.63 / 0.43 m | 0.95 | 0.10°, 0.24° | 34 % |
+  | 450:91:530 | 0.31 m | 21° | 0.44 / 0.30 m | 0.80 | 0.07°, 0.16° | 36 % |
+  | lying, rest arm | 0.34 m | 10° | 0.74 / 0.49 m | 0.84 | – | – |
+
+  A lower camera shakes less (the arm's lever is shorter) and sees closer, but a row then spans more distance far
+  away: 450:91:530 loses about 20 % of precision at 2–3 m against the rest pose and gains half the shake back.
+  550:91:450 is the compromise: near blind zone 0.63 m instead of 1.0 m, the same far precision, a little less shake.
+  None of these poses stalled a servo; after the shake run the arm read 39–45 °C, but the legs reached 61 °C
+  (treading in place). Treading in place is not quite in place: the robot crept 10–20 cm and turned, so give it room.
+  So the arm pose is a cheap knob, one more module for evolution: rest for far walls, 550:91:450 or 450:91:530 to
+  see near ones. Frames (halved) in `robot/captures/camera-20261213/sweep/`, full ones and `shake3.npz` on the Mac.
 
 ## Servo temperatures (both sessions)
 
