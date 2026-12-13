@@ -3963,6 +3963,12 @@ sonar's echoes are. Seeds 1–2 on pc2 as places free up. Controls: exp76 (occlu
 **Expected.** If knowing the walls matters, above exp76 by more than 1 in the home flat. If the gain is 2 or more,
 the next step is measuring floor–wall detection on the real robot.
 
+**Note (2026-12-13).** Until commit b91b414 `score` did not take `--camera-walls` (nor `--occlude`) from the run's
+args.json: score this experiment's champions (and exp76's) with that commit or later, else they are judged without
+their camera. The real camera has since been measured (Robot-sessions, "Wall camera session"): on open floor its
+walls are about as simulated here, but it cannot see the floor near the robot, so `--camera-near` (same commit) makes
+a nearer wall read as 0.43–0.63 m (forage2d.WALL_NEAR); a follow-up should evolve with it.
+
 ## 78. The ladder of knowledge: where the brains lose
 
 **Question.** Between the teacher that knows the walls (oracle-seen, 22.65 in the home flat) and the best brains
