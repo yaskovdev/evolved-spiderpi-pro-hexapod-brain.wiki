@@ -353,6 +353,13 @@ does it shake after the screws were tightened on 2026-12-12? Evening, the living
   So the simulation's camera walls are about right on open floor; they lack the near limit, the misses on
   floor-coloured things and shadows, and the blur while turning.
 
+  A third panel (`evolution_eyes_map.mp4` on the Mac) shows the map the reflex brain (`spider/fast_reflex.py`) would
+  make of these senses once a second: free cells, walls, what the camera has looked at, the nearest block it has not
+  (where it would explore) and the four dangers around the body. The pose is rough odometry: the gyro's turning
+  (bias taken as 0) and 0.15 m/s at the full command forward, from the sonar closing on the bin. Over the two turns
+  the walls close into a ring about 1.8 m around the robot; walking forward the nearest unexplored block is behind
+  it, where the camera never looked.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
