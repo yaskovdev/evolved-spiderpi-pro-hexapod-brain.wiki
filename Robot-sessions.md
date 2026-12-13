@@ -326,6 +326,32 @@ does it shake after the screws were tightened on 2026-12-12? Evening, the living
   (treading in place). Treading in place is not quite in place: the robot crept 10–20 cm and turned, so give it room.
   So the arm pose is a cheap knob, one more module for evolution: rest for far walls, 550:91:450 or 450:91:530 to
   see near ones. Frames (halved) in `robot/captures/camera-20261213/sweep/`, full ones and `shake3.npz` on the Mac.
+- **Looking around with the base, and the open claw** (sweep 3, `S:E:W:BASE:CLAW`). At 550:91:450 the base (21)
+  turns the camera over 340–660 as at rest, without stalling: about 150° of floor in five frames. Opened (25 at 250;
+  it stops at 276), the jaws go to the frame's lower corners and the floor in the middle shows down to the frame's
+  bottom, in every pose. Closing again it stopped at 585 instead of 613; held there it stayed at 33 °C.
+- **The shoulder heats at rest**: lying with the arm on the body, the shoulder (22), told to hold 706–709, pushes the
+  body and reached 60–62 °C in half an hour (lifting it to 690 did not help: it stopped at 694 and kept heating).
+  Released it stays where it is and cooled from 62 to 44 °C in a minute. The SDK's name is backwards:
+  `bus_servo_enable_torque(s, True)` releases the servo, `False` loads it (`read_torque_state` then reads 0 / 1).
+  `camera_probe.rest_arm` now puts the arm to rest and releases the shoulder; `arm` loads it again.
+- **The world through the brain's senses.** `camera_probe.py film` walks with the arm at 550:91:450, filming in colour
+  with the sonar and the IMU on one clock: a turn in place (25 s, omni5 turn=1: about 28°/s, two turns, 17 frames/s)
+  and a walk forward that stopped at 0.48 m from a plastic bin (15 s; 10 frames/s in the darker part).
+  `robot/eyes_video.py` turns a film into a video with, beside each frame, what an exp77 forager would sense: the 7
+  camera rays across ±36.5° (where the floor ends in each ray's column, through the tape calibration and the body's
+  pitch from the accelerometer, up to 2 m) and the sonar, drawn from above and as the input values
+  (`captures/camera-20261213/evolution_eyes_*.jpg`; the video, `evolution_eyes.mp4`, is on the Mac). What it shows:
+  - On open floor the rays land on the bases of the sofa, boxes and chairs, and agree with the sonar where both see
+    the same thing (0.45 against 0.48 m at the bin).
+  - Where the floor's end is below the frame or behind the claws (the sofa beside the robot) the camera says only
+    "nearer than the lowest floor in sight", about 0.4–0.6 m in this pose.
+  - It fails on what looks like floor: a translucent bin (the floor shows through), and stops short on a shadow on
+    the floor under the chairs. A single floor colour for the whole film was needed: the patches beside the claws,
+    taken per frame, sometimes held a shadow and then everything was floor.
+  - Turning at 28°/s blurs the frames a lot; the walls' bases still show, but tags would not.
+  So the simulation's camera walls are about right on open floor; they lack the near limit, the misses on
+  floor-coloured things and shadows, and the blur while turning.
 
 ## Servo temperatures (both sessions)
 
