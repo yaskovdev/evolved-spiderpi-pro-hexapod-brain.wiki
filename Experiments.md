@@ -3990,6 +3990,21 @@ Each in the home flat and the training flats, with the exp73 world (`--life 600`
 4 (walls known only where felt), which would make a map from the sensors (and the camera as a range finder) worth
 building into the brain.
 
+## 79. Evolving the best flat brain on (2026-12-13, running)
+
+**Question.** Has evolution in the flats stopped at exp73 seed 2 (18.69 in the home flat), or do 600 more
+generations take it further?
+
+**Why.** exp73 seed 2's tests still rose in its last generations (mean of the tests: 14.8 in generations 0–99, 16.2
+in 400–499, 16.1 in 500–599): if it has not stopped, the cheapest gain is more of the same; if it has, the next gains
+must come from what exp77 and exp78 find (the senses or the map).
+
+**Setup.** exp73's command with `--init runs/exp73-flats-from-exp70-seed2/champion.npz --seed 5 --generations 600`,
+on pc1: `runs/exp79-flats-from-exp73-s2`.
+
+**Expected.** About 50 %: above exp73 s2 by more than 0.5 in the home flat (1024 arenas). Below that, evolution in
+this world has stopped.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
