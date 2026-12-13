@@ -3768,7 +3768,7 @@ worlds: there they live almost the whole time (98–99 %) but sleep most of it, 
 reset of the remembered tags was not measured: `score --forget` works only for planners, the reflex has no such
 ablation yet.
 
-## 72. Evolution in real flats (2026-12-13, running)
+## 72. Evolution in real flats (2026-12-13, done: +1 over the controls, far below the teacher)
 
 **Question.** In flats of several rooms with doors, where a charger in another room cannot be found by turning round
 or by following the walls of one room, does the brain learn to go through doors, look round and remember where the
@@ -3808,13 +3808,22 @@ Controls: exp68's and exp70's brains, and the teachers, in the home flat and in 
 |---|---|---|
 | exp68 | 15.60 / 15.22 / 14 % | 13.43 / 13.15 / 10 % |
 | exp70 seeds 1–4 | 16.05–16.49 / 15.59–16.01 / 19–23 % | 13.97–14.42 / 13.40–13.98 / 12–15 % |
-| exp72 seed 3 (600 generations) | 16.84 / 16.59 / 31 % | 14.49 / 14.06 / 22 % |
+| exp72 seed 1 | 16.80 / 16.42 / 29 % | 14.62 / 14.37 / 18 % |
+| exp72 seed 2 | 17.08 / 16.74 / 29 % | 14.79 / 14.23 / 20 % |
+| exp72 seed 3 | 16.84 / 16.59 / 31 % | 14.49 / 14.06 / 22 % |
+| exp72 seed 4 | 17.26 / 16.92 / 37 % | 14.95 / 14.50 / 24 % |
 | oracle-seen (64 arenas) | 22.65 / 21.39 / 61 % | running |
 | oracle (64 arenas) | 24.40 / – / 97 % | running |
 
-exp72 seed 3 in the square `--apart` world: 22.85 / 22.41 (exp70's own 23.5–23.8). So 600 generations in the flats
-gained only 0.3–0.6 over exp70 in the flats and lost about 0.9 in the square world: evolution barely moves toward the
-teacher's 22.65.
+**Actual.** All four seeds, 600 generations. In the square `--apart` world: 22.73, 22.58, 22.85, 22.45 (exp70's own
+23.5–23.8). So:
+- home flat: 16.8–17.3, above exp68 by 1.2–1.7 (expected more than 2) and above exp70 by 0.3–1.2; far below
+  `oracle-seen`'s 22.65;
+- training flats: 14.5–15.0, *below* the home flat, not above it (the training flats are bigger, up to 121 m²);
+- square world: about 1 below exp70 (expected within 0.5).
+
+Evolution in the flats gains little: the brains still die in 63–71 % of the home flat's episodes. One reason found
+later (exp76): the frontier's looked-at map goes through walls, so the rooms behind a wall never look unexplored.
 
 ## 73. Evolution in real flats from exp70's brain (2026-12-13, running)
 
