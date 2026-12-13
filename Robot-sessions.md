@@ -255,6 +255,40 @@ the camera and lowers the tag in the frame.
 
 Logs in `robot/captures/drift-20261212/` (commit 6d5791c): drift1-5 (`drift_test.json`, `tread-*.json`, `return-*.json`), the speed and turn calibration scripts and logs.
 
+## Wall camera session: the claw camera as a range finder (2026-12-13)
+
+For experiment 77 (the camera as a range finder): can the real claw camera tell how far the walls are, and how much
+does it shake after the screws were tightened on 2026-12-12? Evening, the living room and the hall under lamps.
+`robot/camera_probe.py` (`pose`, `shake`, `analyse`) and `robot/range_scan.py`; the frames halved are in
+`robot/captures/camera-20261213/` with the floor-boundary prototype (it works on 640 × 480 frames, kept in
+`~/Movies/spiderpi/camera-20261213/` on the Mac).
+
+- **The camera hardly shakes now.** Treading in place with omni5 shifts the image 0.08° from frame to frame on average
+  (90 % within 0.2°), standing 0.00–0.01°, alike for every arm pose tried. Sharpness (variance of the Laplacian) falls
+  by 35 % treading: motion blur, not shaking, is what is left.
+- **The camera has no aperture**, only the exposure time (V4L2 `exposure_time_absolute`, 0.1 ms units; the automatic
+  mode is called "aperture priority"), brightness, contrast and gamma; no gain. Under the evening lamps the automatic
+  exposure gives 6.8–9.4 frames a second (about 0.1 s each); 5, 10 and 20 ms give 22.6 frames a second but a nearly
+  black frame (mean 1–13 of 255). Short exposures need several times more light.
+- **The floor is easy to tell from the rest by colour.** A prototype takes the floor's colour (Lab, mean and covariance)
+  from two patches beside the claws and, per column, climbs from the bottom while the pixels look like floor. On 30
+  frames of two rooms the boundary follows the bases of walls, boxes, the robot vacuum, cables and the sofa. It fails
+  on things the colour of the floor (a wooden door, cardboard) and in a dark frame where the patch is not floor.
+- **Distance from the boundary's row.** Stepping back from a flat box (sonar 0.85–1.30 m, the box's width in pixels
+  agreeing with 1/distance) the boundary row fits a pinhole camera above a flat floor within 1 px: about 200 px per
+  metre at 0.9 m and 120 at 1.25 m; ±5 px of detector noise would be about 3 % at 1 m and 5–6 % at 2 m, about the
+  simulation's `WALL_NOISE` 0.05 within its 2 m. The fit's height and pitch trade off (0.43 m and 8.5° fit as well as
+  others): a proper calibration needs targets at known distances over 0.5–3 m. The sonar is a poor truth for it: its
+  beam hits a sofa's front or a table while the camera sees their bases, and it is not on the camera's axis.
+- **The closed claw hides the floor in the middle** closer than about 0.75 m. Opened (servo 25 at 150–300) the jaws
+  move aside and the floor in front shows. But the claw does not reach what it is told (150 reads 168) and stalls: 57 °C
+  within a few minutes; `walk_brain.hold_arm` (command it where it is) cooled it to 46 °C in 20 s. Hold it where it
+  reads after every move.
+- **The base (servo 21) turns the camera** freely over 340–660 with the arm at rest (±38°, 1000 pulses for 240°), so
+  with the 73° field the camera covers about 150° without the body turning: a cheap way to look around.
+- The wrist (24) tilts the camera (260: towards the floor), the elbow (23) raises it (150: it sees the table top), the
+  shoulder (22) at 650 lowers it a little.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
