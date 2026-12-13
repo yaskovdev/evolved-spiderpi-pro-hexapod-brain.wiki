@@ -67,7 +67,8 @@ goes here once it has held beyond one experiment or would have saved time had it
     Score on 1024 arenas with the standard error, and count a difference only beyond twice the joint error. The same
     run on another device (mps) diverges too, since the episodes are chaotic: compare on the CPU.
     The seeds differ more still (33: one setting from −20 to −10 between seeds, each ±2): compare the mean over
-    several seeds, with the error over the seeds.
+    several seeds, with the error over the seeds. A champion's stored test is the best of about 60 noisy 16-seed tests
+    and reads about 2 too high (exp73 s1: 17.18 stored, 15.4 ± 1.0 typical, exp82): never compare by it.
 21. **A gradual world is not better by default.** A ramp spends half the run in worlds that then go away. In 33 (the
     mixed world) and 36 (the dock, seed 1) the change at once did as well or better, and in 33 the ramp searched worse,
     though the start lost 35 points at the change. A knob is for a jump the population cannot follow; turning it
@@ -86,3 +87,18 @@ goes here once it has held beyond one experiment or would have saved time had it
     instead by simplifications that are knobs to turn back later (charging asleep anywhere, then the place narrowed),
     and a hard world is checked against a scripted baseline, so a task with no solution but standing or sleeping is
     seen early.
+24. **Find the bottleneck before searching.** Check that a dimension is worth something before exploring it. A ladder
+    of oracles, each knowing one thing more than the one below, showed that the senses, not the brain, were the gap
+    (exp78): the brains matched the sonar oracle, the camera was worth about 2. A gain elsewhere is lost behind the
+    bottleneck.
+25. **Oracles diagnose, teachers train.** An oracle knows more than the brain (the map, the position, every plate
+    seen); a pupil cannot copy decisions made on what it does not see (the imitation gap; DAgger, 52–60, 65). Train only
+    from a teacher that decides on the pupil's own inputs (Goals and plan, "Oracles and teachers").
+26. **Mostly one change at a time, now and then a jump.** One change says what helped; a different method or approach
+    now and then (PPO against CMA-ES, 82; a fair teacher, issue #42) keeps the search from sticking in a local optimum
+    of our own choices.
+27. **The real robot is the final fitness.** Check on it early: the camera's blind zone (0.43–0.63 m) was found only on
+    the robot (Robot sessions), and changed what the simulated camera must be (80).
+28. **Measure the way to the goal, not only the score.** Intermediate measures show whether we come nearer: minutes
+    lived, the share of the floor looked at (81), later the rat's recorded statistics. A score can rise while the
+    behaviour moves away from the goal.
