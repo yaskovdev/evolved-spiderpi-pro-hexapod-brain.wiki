@@ -3926,7 +3926,7 @@ falls: the pupil does not copy the teacher's exploring, so it was not evolved fr
 knows the walls and plans over them, the reflex knows only what its sonar has hit and its frontier saw through walls
 (exp76): what the teacher does is often not learnable from what the pupil senses.
 
-## 76. The camera does not look through walls (2026-12-13, running)
+## 76. The camera does not look through walls (2026-12-13, done: no gain)
 
 **Question.** If the reflex's looked-at map (its frontier) stops at walls its map knows, does evolution in the flats
 learn to go through doors to the rooms it has not seen?
@@ -3946,6 +3946,19 @@ on pc2 with the right map, seeds 3 and 4: `runs/exp73-flats-from-exp70-seed{3,4}
 **Expected.** exp73 seed 1's brain with occlusion switched on scores 16.4 against 17.8 without (128 arenas): it was
 evolved for the other meaning. Evolved with it, above the exp73 control by more than 0.5 in the home flat (about
 55 %), with fewer deaths at the doors. If not, the frontier's input is not what holds the brain back.
+
+**Actual (seed 3 still running).** Not met: no gain over the controls. 1024 arenas each, scored with commit
+b91b414 or later (score keeps `--occlude`), nominal:
+
+| | Home flat | Training flats |
+|---|---|---|
+| exp76 s1 | 17.50 | 14.64 |
+| exp76 s2 | 17.96 | 15.27 |
+| exp73 s3 (control) | 17.55 | 14.99 |
+| exp73 s4 (control) | 17.71 | 15.27 |
+
+**Lessons.** The frontier that looks through walls is not what holds the brains back. exp78 since found why: with
+only the sonar's walls, even the classical robot scores about as the brains do.
 
 ## 77. The camera as a range finder (upper bound)
 
@@ -3995,6 +4008,19 @@ Each in the home flat and the training flats, with the exp73 world (`--life 600`
 **Expected.** A drop of 2 or more between two steps marks the missing knowledge. My guess: most of it between 2 and
 4 (walls known only where felt), which would make a map from the sensors (and the camera as a range finder) worth
 building into the brain.
+
+**Actual so far (64 arenas, nominal, home flat; the training flats still running).**
+
+| Step | Home flat |
+|---|---|
+| 2. `oracle-seen` (knows the walls) | 22.65 |
+| 3. `oracle-camera` (camera as a range finder + sonar) | 20.25 ± 0.58 |
+| 4. `oracle-sonar` (the reflex's senses) | 18.07 ± 0.60 |
+| The brains (exp73, exp76; 1024 arenas) | 17.5–18.7 |
+
+With the reflex's senses even the classical robot scores as the brains do: the gap is mostly in the senses, not in
+the brain. A camera as a range finder is worth about 2.2, knowing all the walls about 2.4 more. So better eyes are
+the next step (exp77, exp80), with the real camera's limits.
 
 ## 79. Evolving the best flat brain on (2026-12-13, running)
 
