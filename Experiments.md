@@ -3752,6 +3752,39 @@ exp70's and exp68's brains scored in this world (with the world's flags given ex
 - A reset of the remembered tags when a charger goes dark costs it more than it costs the controls (about 40 %).
 - Risk, as in exp68's reserve 0.3: leaving early becomes a habit; scored also with `--reserve 1000000`.
 
+## 72. Evolution in real flats (2026-12-13, running)
+
+**Question.** In flats of several rooms with doors, where a charger in another room cannot be found by turning round
+or by following the walls of one room, does the brain learn to go through doors, look round and remember where the
+chargers are?
+
+**Why.** [#35](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/35),
+[#38](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/38): in the home flat
+([Home arena](Home-arena)) exp68's brain lives on the living room's chargers and, when they go dark, never goes
+through the door to the bedroom's (the film; 2D: 25.7, 25.5, 12.1, 10.8 in arenas 2000000–2000003, against 24.5–25.7
+in the square ones).
+
+**Is it possible?** The teachers in the home flat (64 arenas, exp70's flags):
+- `oracle` (knows the world): 24.40 ± 0.27, the whole time in 97 % of episodes;
+- `oracle-seen` (knows the walls but goes only to tags it has seen and explores for the rest; in a flat it looks at
+  the flat's walls, commit c85ca34): to come; in arena 2000000 it scored 24.4 where exp68's scored 25.7 and
+  oracle-seen before the fix (looking only at the square's walls) 14.1.
+
+**Setup.** Commit c85ca34. The nine other layouts of the building (`worlds/train`, 33–121 m², 1–5 rooms, each
+mirrored at random), the map 15.2 m from the start, exp70's flags (`--apart`: in a flat, no tag in sight from
+another's plate where possible), `--reserve 0.5`, from `runs/exp68-init`, 600 generations, pc2 (12 threads), seeds
+1–4: `runs/exp72-flats-apart-reserve-0.5-seed{1..4}`. The home flat is never trained on: it is the test.
+Controls: exp68's and exp70's brains, and the teachers, in the home flat and in the training flats.
+
+**Expected.**
+- In the home flat (1024 arenas): above exp68's brain by more than 2 (it dies in about half the arenas there);
+  below `oracle-seen`.
+- In the training flats: the same, a little higher (it has seen them).
+- In the square `--apart` world: within 0.5 of exp70 (about 60 %); the flats' skills cost little in one room.
+- A reset of the remembered tags (`--forget`) costs exp72's brain more in the home flat than it costs exp68's (about
+  50 %).
+- Risk: a generation takes about twice exp70's (flats' episodes, about 20 s), so 600 take about 3.5 hours.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
