@@ -3824,6 +3824,27 @@ real robot's battery.
 **Expected.** During evolution, higher than exp72 (an easier world). With `--life 600` in the home flat, within 0.5
 of exp72 (the longer life teaches more exploring but also more waiting): about 50 % that it is higher.
 
+## 75. A pupil of oracle-seen in the flats (2026-12-13, running)
+
+**Question.** Can gradient descent copy into the reflex the teacher that explores the flats well (`oracle-seen`,
+22.65 in the home flat against exp70's 16.5), giving a start that explores, from which evolution can go on?
+
+**Why.** Evolution is slow to find exploring by itself: what it is rewarded for (charging) comes long after the
+exploring that made it possible. A teacher shows the exploring directly. Where a right answer exists, a teacher is
+quicker (the rules since exp27). In 65 the pupil lost about 1 point to its teacher in one room; in the flats the gap
+between the teacher and our brains is about 6, so even a lossy copy could be ahead.
+
+**Setup.** `spider.distil` (commit 4e21b15): `--like RUN` takes the world, senses and hidden units from an evolve
+run's args.json (exp72's), so the pupil learns in exactly exp72's world through `planner2d.run`; it keeps the
+forgetting params; `--processes` splits a round's episodes (the oracle takes 30–75 s an episode in one process).
+DAgger from `oracle-seen`, from exp70 seed 3's brain, 16 hidden units, `--plate-weight 10`, 12 rounds of 64 episodes,
+40 epochs, pc2 (32 processes each), seeds 1 and 2: `runs/exp75-pupil-of-oracle-seen-in-flats-seed{1,2}`. distil's own
+test (16 arenas) is noisy, so every round is then scored on 256 arenas of the training flats and the best evolved from
+with exp72's command.
+
+**Expected.** The pupil's best round in the home flat above exp70's 16.5 by more than 2 (about 60 %), below
+`oracle-seen` (22.65) by more than 2. Evolved from it, exp72 ends higher than from exp68-init.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
