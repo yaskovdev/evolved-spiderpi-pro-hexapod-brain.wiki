@@ -278,12 +278,24 @@ does it shake after the screws were tightened on 2026-12-12? Evening, the living
   from two patches beside the claws and, per column, climbs from the bottom while the pixels look like floor. On 30
   frames of two rooms the boundary follows the bases of walls, boxes, the robot vacuum, cables and the sofa. It fails
   on things the colour of the floor (a wooden door, cardboard) and in a dark frame where the patch is not floor.
-- **Distance from the boundary's row.** Stepping back from a flat box (sonar 0.85–1.30 m, the box's width in pixels
-  agreeing with 1/distance) the boundary row fits a pinhole camera above a flat floor within 1 px: about 200 px per
-  metre at 0.9 m and 120 at 1.25 m; ±5 px of detector noise would be about 3 % at 1 m and 5–6 % at 2 m, about the
-  simulation's `WALL_NOISE` 0.05 within its 2 m. The fit's height and pitch trade off (0.43 m and 8.5° fit as well as
-  others): a proper calibration needs targets at known distances over 0.5–3 m. The sonar is a poor truth for it: its
-  beam hits a sofa's front or a table while the camera sees their bases, and it is not on the camera's axis.
+- **Distance from the boundary's row, calibrated.** Tape strips across the floor at 0.5–3.0 m from the lens (the
+  far edge of each strip), and two along it 0.3 m either side of the axis (`robot/captures/camera-20261213/calibration_*.jpg`,
+  arm at rest 709/91/327, wrist 327). A pinhole camera above a flat floor fits the strips' rows within 1 px:
+
+  | | 0.5 m | 1.0 | 1.5 | 2.0 | 2.5 | 3.0 | horizon |
+  |---|---|---|---|---|---|---|---|
+  | standing, row of 480 | below the frame | 379 | 316 | 283 | 262 | (about 249) | about 180 |
+  | lying | about 455 (behind the claws) | 323 | 269 | 240 | 222 | 210 | about 151 |
+
+  The two side strips meet at row 176 standing, which agrees with the fit's horizon; their spacing gives a focal
+  length of about 500 px across (a field of about 65° in the middle of the frame; the lens bends the edges). The camera
+  sits about 0.4–0.45 m above the floor when standing (the arm is folded on top of the body), pitched about 8° down.
+  One pixel of row is about 0.5 % of the distance at 1 m, 1 % at 2 m and 1.5 % at 3 m; the shaking while treading
+  (90 % within 0.6–0.8°, 5–7 px) is then 5–7 % at 2 m and 8–10 % at 3 m for a single frame, less averaged over
+  frames or corrected by the IMU's pitch. So the simulation's `WALL_NOISE` 0.05 up to `WALL_REACH` 2 m is about right
+  where the floor stands out; beyond 3 m the camera says little. Standing, the floor closer than about 0.8 m is below
+  the frame or behind the claws: near walls are the sonar's and the bumps' job, or the wrist must tilt down.
+  The sonar is a poor truth for this: its beam hits a sofa's front or a table while the camera sees their bases.
 - **The closed claw hides the floor in the middle** closer than about 0.75 m. Opened (servo 25 at 150–300) the jaws
   move aside and the floor in front shows. But the claw does not reach what it is told (150 reads 168) and stalls: 57 °C
   within a few minutes; `walk_brain.hold_arm` (command it where it is) cooled it to 46 °C in 20 s. Hold it where it
