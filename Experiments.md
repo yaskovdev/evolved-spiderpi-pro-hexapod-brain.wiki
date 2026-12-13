@@ -3733,7 +3733,7 @@ is weak: with the battery's 600 s and the chargers going dark about 3 times an e
 - If so, the pressure has to come from the world: a shorter battery or a smaller reserve (the charger goes dark more
   often, a search costs more), not from where the chargers are.
 
-## 71. Frequent trips between chargers: a smaller reserve and longer episodes (2026-12-13, running)
+## 71. Frequent trips between chargers: a smaller reserve and longer episodes (2026-12-13, done: far above the controls)
 
 **Question.** If the chargers empty twice as fast and the episode lasts an hour, so that the robot must go from charger
 to charger many times, does remembering where they are start to pay?
@@ -3751,6 +3751,22 @@ exp70's and exp68's brains scored in this world (with the world's flags given ex
   heat of [#36](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/36), more dark chargers).
 - A reset of the remembered tags when a charger goes dark costs it more than it costs the controls (about 40 %).
 - Risk, as in exp68's reserve 0.3: leaving early becomes a habit; scored also with `--reserve 1000000`.
+
+**Actual** (600 generations, 1024 arenas, nominal / robust; the score counts awake minutes, so of 60 here):
+
+| Brain | exp71's world (3600 s, reserve 0.25) | exp70's world (1800 s, reserve 0.5) | home flat | training flats |
+|---|---|---|---|---|
+| exp71 seed 1 | **27.56** / 25.98 | 11.91 / 12.31 | 12.66 / 12.75 | 11.58 / 11.30 |
+| exp71 seed 2 | **27.14** / – | 9.68 / 9.12 | 11.07 / 10.56 | 10.20 / – |
+| exp70 seed 3 | 18.66 / 17.48 | 23.78 / 23.71 | 16.49 / 16.01 | 14.42 / 13.98 |
+| exp68 seed 1 | 16.00 / 15.48 | 23.56 | 15.60 / 15.22 | 13.43 / 13.15 |
+
+The first expectation is met: about 9 above both controls, who live 1250–1400 s of the hour (exp71's brains about
+2200 s). How: exp71's brains sleep far more (in exp70's world asleep about 1150 s of 1800 in 32 naps, against exp70's
+300 s): in a world of small chargers they charge little and often. The same habit costs them in the bigger chargers'
+worlds: there they live almost the whole time (98–99 %) but sleep most of it, so they score below the controls. The
+reset of the remembered tags was not measured: `score --forget` works only for planners, the reflex has no such
+ablation yet.
 
 ## 72. Evolution in real flats (2026-12-13, running)
 
@@ -3786,14 +3802,19 @@ Controls: exp68's and exp70's brains, and the teachers, in the home flat and in 
   50 %).
 - Risk: a generation takes about twice exp70's (flats' episodes, about 20 s), so 600 take about 3.5 hours.
 
-**Controls so far** (1024 arenas, nominal / robust / the whole time):
+**So far** (1024 arenas, nominal / robust / the whole time):
 
 | Brain | Home flat | Training flats |
 |---|---|---|
 | exp68 | 15.60 / 15.22 / 14 % | 13.43 / 13.15 / 10 % |
 | exp70 seeds 1–4 | 16.05–16.49 / 15.59–16.01 / 19–23 % | 13.97–14.42 / 13.40–13.98 / 12–15 % |
+| exp72 seed 3 (600 generations) | 16.84 / 16.59 / 31 % | 14.49 / 14.06 / 22 % |
 | oracle-seen (64 arenas) | 22.65 / 21.39 / 61 % | running |
 | oracle (64 arenas) | 24.40 / – / 97 % | running |
+
+exp72 seed 3 in the square `--apart` world: 22.85 / 22.41 (exp70's own 23.5–23.8). So 600 generations in the flats
+gained only 0.3–0.6 over exp70 in the flats and lost about 0.9 in the square world: evolution barely moves toward the
+teacher's 22.65.
 
 ## 73. Evolution in real flats from exp70's brain (2026-12-13, running)
 
