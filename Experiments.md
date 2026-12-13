@@ -3767,7 +3767,8 @@ in the square ones).
 **Is it possible?** The teachers in the home flat (64 arenas, exp70's flags):
 - `oracle` (knows the world): 24.40 ± 0.27, the whole time in 97 % of episodes;
 - `oracle-seen` (knows the walls but goes only to tags it has seen and explores for the rest; in a flat it looks at
-  the flat's walls, commit c85ca34): to come; in arena 2000000 it scored 24.4 where exp68's scored 25.7 and
+  the flat's walls, commit c85ca34): 22.65 ± 0.31 nominal, 21.39 ± 0.49 robust, the whole time in 61 % of
+  episodes. So the task can be solved by looking and remembering, without knowing the world; in arena 2000000 it scored 24.4 where exp68's scored 25.7 and
   oracle-seen before the fix (looking only at the square's walls) 14.1.
 
 **Setup.** Commit c85ca34. The nine other layouts of the building (`worlds/train`, 33–121 m², 1–5 rooms, each
@@ -3784,6 +3785,44 @@ Controls: exp68's and exp70's brains, and the teachers, in the home flat and in 
 - A reset of the remembered tags (`--forget`) costs exp72's brain more in the home flat than it costs exp68's (about
   50 %).
 - Risk: a generation takes about twice exp70's (flats' episodes, about 20 s), so 600 take about 3.5 hours.
+
+**Controls so far** (1024 arenas, nominal / robust / the whole time):
+
+| Brain | Home flat | Training flats |
+|---|---|---|
+| exp68 | 15.60 / 15.22 / 14 % | 13.43 / 13.15 / 10 % |
+| exp70 seeds 1–4 | 16.05–16.49 / 15.59–16.01 / 19–23 % | 13.97–14.42 / 13.40–13.98 / 12–15 % |
+| oracle-seen (64 arenas) | 22.65 / 21.39 / 61 % | running |
+| oracle (64 arenas) | 24.40 / – / 97 % | running |
+
+## 73. Evolution in real flats from exp70's brain (2026-12-13, running)
+
+**Question.** Does starting from exp70's brain (trained in the square `--apart` world) instead of exp68-init get
+exp72 further in the same 600 generations?
+
+**Why.** exp70's brain is the best of the controls in the flats (16.5 in the home flat against exp68's 15.6), and the
+square world's skills (turning to a lit tag when a charger goes dark) are needed in the flats too.
+
+**Setup.** Commit 9cfb810. exp72's command but `--init runs/exp70-apart-reserve-0.5-seed3/champion.npz` (23.78 in its
+own world). Seed 1 on the Mac (12 threads), seed 2 on pc1 (4 threads):
+`runs/exp73-flats-from-exp70-seed{1,2}`.
+
+**Expected.** Above exp72's same seeds by about 1 in the first 200 generations; by generation 600 within 0.5 of them
+(the head start fades). In the square `--apart` world it keeps more of exp70's skill than exp72.
+
+## 74. Evolution in real flats with a longer life (2026-12-13, running)
+
+**Question.** Is exploring the flats easier to learn when the brain can live 900 s without charging instead of 600?
+
+**Why.** The biggest training flats (flat 5, 14 m across) take a long walk to search; with 600 s a brain that has lost
+its chargers may die before exploring pays off, so evolution sees little reward for exploring.
+
+**Setup.** Commit 9cfb810. exp72's command but `--life 900`. Seed 1 on the Mac after exp73 (12 threads), seed 2 on
+pc1 (4 threads): `runs/exp74-flats-life-900-seed{1,2}`. The scores to compare with exp72 are with `--life 600`, the
+real robot's battery.
+
+**Expected.** During evolution, higher than exp72 (an easier world). With `--life 600` in the home flat, within 0.5
+of exp72 (the longer life teaches more exploring but also more waiting): about 50 % that it is higher.
 
 ## What the literature says
 
