@@ -4027,7 +4027,7 @@ With the reflex's senses even the classical robot scores as the brains do: the g
 the brain. A camera as a range finder is worth about 2.2, knowing all the walls about 2.4 more. So better eyes are
 the next step (exp77, exp80), with the real camera's limits.
 
-## 79. Evolving the best flat brain on (2026-12-13, running)
+## 79. Evolving the best flat brain on (2026-12-13, done: stopped)
 
 **Question.** Has evolution in the flats stopped at exp73 seed 2 (18.69 in the home flat), or do 600 more
 generations take it further?
@@ -4041,6 +4041,11 @@ on pc1: `runs/exp79-flats-from-exp73-s2`.
 
 **Expected.** About 50 %: above exp73 s2 by more than 0.5 in the home flat (1024 arenas). Below that, evolution in
 this world has stopped.
+
+**Actual (home flat, 1024 arenas; pc1).** Not met: evolution in this world has stopped. 18.74 ± 0.20 nominal (robust
+18.00), against exp73 s2's 18.69: 600 more generations added nothing. It looks at 57 % of the floor, 38 % within
+10 min, as the other brains (81). The training flats' score is pending. The next gains must come from elsewhere: the
+senses (77, 80) or the method (82).
 
 ## 80. The real camera's blind zone (2026-12-13, running)
 
