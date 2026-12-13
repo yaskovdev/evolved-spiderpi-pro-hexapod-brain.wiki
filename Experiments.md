@@ -4058,6 +4058,34 @@ forage2d.WALL_NEAR), from exp70 seed 3's brain: seeds 1 and 2 on pc2 (12 threads
 **Expected.** Within 0.5 of exp77's same seeds in the home flat (the blind zone is mostly covered by the sonar and
 the map of what was seen before coming near); `oracle-camera --camera-near` within 0.5 of `oracle-camera`.
 
+## 81. How much of the flat the brains look at (2026-12-13, running)
+
+**Question.** Do the evolved brains explore the flat, or only find a charger and stay by it? This is the starting
+point for issue #40: first exploration when needed, then exploration whenever there is charge.
+
+**Why.** The score (minutes lived minus touching) does not reward curiosity. Before we add an exploration term to the
+fitness, we need to know where the brains are now on a measure of it.
+
+**Measure.** Commit b109ea0: `score` now also prints:
+
+- **seen**: the share of the floor the camera has ever seen;
+- **fresh**: the share seen within the last 10 min.
+
+Both are taken at the end of the episode and averaged over the episodes. The floor is what the robot's centre can
+reach from its start. The camera's view is 15 rays across its field, up to 2 m, stopped by walls. The measure is
+computed only in `score`, not in evolution.
+
+**Setup.**
+
+- pc2: `score runs/<run>/champion.npz --life 600 --episodes 256` in the home flat. This covers exp73 seeds 1, 3, 4 and
+  exp76 seeds 1–3 (pueue 154–159).
+- The oracles later: exp78's 1024-arena parts started before the measure existed.
+
+**First number.** exp73 s1, 16 episodes: 56 % seen, 39 % fresh.
+
+**Expected.** Brains: seen 50–65 %, fresh 30–45 %, close to each other. The oracles explore only when they know no
+lit charger, so they are not much higher.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
