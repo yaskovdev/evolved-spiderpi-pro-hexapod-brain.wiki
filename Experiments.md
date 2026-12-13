@@ -4133,6 +4133,32 @@ A note on the champions' stored tests: they are the best of about 60 noisy 16-se
 high. exp73 s1's stored test is 17.18; its tests in the last 400 generations average 15.4 ± 1.0. Only `score` on many
 arenas compares brains.
 
+## 83. Does exploring pay when charged? The explorer oracle (2026-12-13, queued)
+
+**Question.** Does the world already reward exploring whenever the robot has charge, not only when it knows no lit
+charger (issue #40)? If yes, evolution just does not find it, and a fitness bonus is only scaffolding. If no, a bonus
+would be invented: make the world nearer to reality instead.
+
+**Why.** The brains look at about half the floor (81), and the score does not follow how much they look. A rat
+explores whenever it can; we must know whether our world makes that pay before training for it.
+
+**Setup.** Commit f3552b7 (`spider/oracle.py`), three arms per sense (camera, sonar):
+
+- **normal**: the oracle of exp78.
+- **settled**: the control. It lies down on a plate at once below 60 % charge, and forgets a known charger whose tag it
+  should see but does not. It explores only when it knows no reachable plate, as the normal oracle.
+- **explorer**: the same, but above 60 % it explores, preferring unseen places and places not seen for 10 min. Its
+  only difference from settled is exploring.
+
+exp78's flags, home flat, 256 arenas (4 parts of 64 with `--first`), pc2 pueue group `oracle` after exp78's parts:
+`runs/exp83/{camera,sonar}{,-settled,-explorer}-home-{0..3}.txt`.
+
+**Smoke test** (camera, 4 arenas, nominal): normal 18.50, settled 22.72, explorer 19.54; fresh 53, 61, 88 %. The
+explorer sleeps about 120 s more (walking drains the battery), and the score counts only awake time.
+
+**Expected.** Explorer below settled by more than 1 (exploring costs charge and sleep; with `--reserve 0.5` a charger
+seldom goes dark while the robot is near it). Settled above normal by more than 1.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
