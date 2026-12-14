@@ -24,7 +24,7 @@ The score is in the first column
 
 All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas (exp78, exp84; `oracle-sonar-map` 16,
 exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86), still 256. Energy: 16 arenas each
-(exp88). * only 8 so far.
+(exp88).
 
 | Score | Who | Walls known | Chargers known | Home (52 m²) | Flat 2 (44 m²) | Flat 4 (97 m²) | Flat 5 (144 m²) |
 |---|---|---|---|---|---|---|---|
@@ -33,8 +33,8 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | awake | `oracle-camera` | camera (blind near) and sonar hits | seen | 20.25 | 22.64 | 8.97 ± 0.88 | 11.51 ± 1.05 |
 | awake | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | 21.17 | 22.03 | 11.98 ± 1.72 | 10.74 ± 1.25 |
 | awake | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | 19.44 | 17.95 | 10.35 ± 1.59 | 9.38 ± 0.78 |
-| awake | `oracle-sonar` | sonar hits | seen | 18.07 | 18.04 ± 1.47 | 8.30 ± 1.33* | 9.16 ± 1.09 |
-| awake | `oracle-sonar-map` | the brain's map | seen | 11.56 ± 1.15 | 12.68 ± 1.40 | running | running |
+| awake | `oracle-sonar` | sonar hits | seen | 18.07 | 18.04 ± 1.47 | 10.01 ± 1.15 | 9.16 ± 1.09 |
+| awake | `oracle-sonar-map` | the brain's map | seen | 11.56 ± 1.15 | 12.68 ± 1.40 | 6.78 ± 0.96 | running |
 | awake | the brain (exp79) | its own map | its own map | 18.34 | 19.69 | 11.89 | 11.34 |
 | awake | still | – | – | 7.92 | 7.92 | 7.92 | 7.92 |
 | awake | lie | – | – | 0 | 0 | 0 | 0 |
@@ -112,13 +112,13 @@ cost.
 - In flat 5 it costs 12.7 (`oracle-seen` lives 14 of 30 min): knowing every wall, it is barely above the brain
   (11.91 ± 0.94 against 11.34), so there the chargers, not the walls, are what is unknown.
 - In big flats the camera oracle is no better than the brain, and the sonar oracle, with the brain's senses, is below
-  it (8.3 and 9.2 against 11.9 and 11.3 in flats 4 and 5).
+  it (10.0 and 9.2 against 11.9 and 11.3 in flats 4 and 5).
 - Under the awake score exploring when charged pays in no flat: settled is above explorer everywhere, in flats 4 and 5
   within the noise (exp84, exp85, exp87).
 - Planning on the brain's own map, the sonar oracle drops 5–6 below planning on its own (12.68 against 18.04 in flat 2,
-  11.56 against 18.07 at home), and below the brain itself (19.69, 18.34). So the brain's map is much poorer than the
-  oracle's, and the brain copes with it better than the oracle does. Part of that is that the oracle takes the map's
-  false posts as solid, while the brain's ways may cross them.
+  11.56 against 18.07 at home; 3.2 in flat 4, 6.78 against 10.01), and below the brain itself (19.69, 18.34; 11.89).
+  So the brain's map is much poorer than the oracle's, and the brain copes with it better than the oracle does. Part
+  of that is that the oracle takes the map's false posts as solid, while the brain's ways may cross them.
 
 Under the energy score (exp88, first numbers):
 
