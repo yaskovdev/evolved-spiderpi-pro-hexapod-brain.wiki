@@ -4115,8 +4115,11 @@ stop note).
 **Actual (seeds 1 and 2 as stopped, home, 1024 arenas; pc2).** 16.91 ± 0.19 (robust 16.27) and 16.50 ± 0.19 (robust
 16.44), about 2 below exp73 s2 (18.69). exp77's champions (generations 345 and 317) scored blind near the robot as
 these, by the bug (the same as `--camera-near` gives: the camera's rays only build the map): 17.41 ± 0.19 and
-16.75 ± 0.19 (`runs/<run>/score-1024-home-gen<N>-blind-near.txt`); with their own ideal camera: running (582907f).
-The Expected's comparison cannot be made fairly: exp77 had twice the generations.
+16.75 ± 0.19 (`runs/<run>/score-1024-home-gen<N>-blind-near.txt`); with their own ideal camera (582907f) 17.67 ± 0.18
+and 16.61 ± 0.19 (robust 17.23 and 16.30): +0.26 and −0.14, within the noise (± 0.27 on a difference). So not seeing
+the floor near the robot costs these brains nothing measurable, as it cost the oracle nothing. The Expected's
+comparison cannot be made fairly: exp77 had twice the generations. As they stand, exp80's seeds are 0.76 and 0.11
+below exp77's.
 
 ## 81. How much of the flat the brains look at (2026-12-13, brains done)
 
@@ -4457,7 +4460,7 @@ this step of the ladder measures `oracle-seen`'s policy more than its knowledge.
 −0.37 ± 0.03 in flat 4 and −0.24 ± 0.03 in flat 5, below 0 in every flat as #45 predicted; weak `oracle` +0.71 ± 0.09
 and +0.61 ± 0.07 there, above camp by 1.08 in flat 4 but only 0.85 in flat 5.
 
-## 89. Evolving under the net-energy score (2026-12-14, running)
+## 89. Evolving under the net-energy score (2026-12-14, running: camps so far)
 
 **Question.** Evolved from exp79's brain under the net-energy score, does the brain learn to harvest (sleep on a
 charger till it goes dark, then go to another lit one), or does it only stop dying, or settle on camping? (E2 of #45.)
@@ -4487,6 +4490,40 @@ all does (bound +2.48).
 
 - The champion above weak camp in flat 2 and home: 35 %.
 - Above still in every flat: 50 %.
+
+**First results (2026-12-14, 20:10).** Both runs have learnt to camp. Their population's means
+(`spider/population_mean.py`: `runs/exp89-mean-gen39`, `runs/exp89b-mean-gen120`), scored as exp88's arms (16 arenas
+a flat, `runs/exp89/`; all four flats are on [Ladder of knowledge](Ladder-of-knowledge)):
+
+- exp89 at generation 39: +0.17 ± 0.15 in flat 2 and +0.30 ± 0.05 at home, from exp79's −0.59 and −0.67 (camp +0.40
+  and +0.37). It walks to a charger and sleeps on it: awake 47–51 s of 1800, 1.1–1.2 sleeps, 4.1–4.4 meals (camp:
+  awake 11–17 s, 4.5–4.6 meals), 0.24–0.26 batteries to offspring; it lives the whole episode in 94 % and 100 % of
+  them. In flats 4 and 5 it scores −0.32 and −0.18 (camp +0.19, +0.30): there it finds no charger in 31 % and 19 % of
+  the episodes, while camp knows where the nearest is. In training it still climbs: the generation's best +0.24 and
+  +0.26 at generations 40–41, from +0.04 to +0.16 before.
+- exp89b at generation 120: −0.37 ± 0.17 in flat 2 and −0.24 ± 0.04 at home (weak camp −0.16 and −0.21, exp79's
+  brain −0.82 and −0.83), −0.63 and −0.46 in flats 4 and 5 (weak camp −0.37 and −0.24). The same camping: awake
+  44–46 s, 2.5–2.8 meals in flat 2 and home. In training the population's mean has stood at about −0.5 since
+  generation 40, and sigma has fallen from 0.04 to 0.015.
+
+Against the Expected (the means standing in for the champion): above camp in flat 2 and home: not yet (exp89), no
+(exp89b); harvests: no (0.26 to offspring in flat 2); camps: yes (asleep 29 of 30 min); stops dying in flat 2: yes
+(94 %); exp89b above still in every flat: yes.
+
+**What it says so far.** The chargers' setting did not decide what was learnt: under both, the nearest way to stop
+dying, camping, came first. Under nominal chargers camping gains for good, and every policy measured so far that
+knows only the chargers it has seen does worse in flat 2 (`oracle-seen` +0.16, `oracle-camera` +0.04, settled +0.12):
+camping may well be the best a newcomer can do there, and the score rightly does not push the brain off it. With weak
+chargers camping loses, yet evolution stands at it too: probably no single small step away from it (getting up when
+the charger goes dark, finding another, remembering it) pays by itself. So the weak setting states the goal better
+(one charger alone does not keep the robot going), but neither setting gets the brain past camping by itself. exp89
+goes on (passing camp's +0.4 would take harvesting); exp89b goes on to generation 600, as pc1 has nothing else to run.
+
+**Possible next step (not agreed yet).** A robot that has lived in a flat for days knows where its chargers are
+(walls and chargers do not move), though not which are lit; a 30-min episode in an unknown flat is only its first
+day. Start the episodes with the chargers in the brain's map, under weak chargers: if the brain then learns to go to
+another charger when its own goes dark, the missing piece is the knowledge, and the starting map can be taken away
+step by step (a removable knob, as sleeping anywhere was).
 
 ## What the literature says
 

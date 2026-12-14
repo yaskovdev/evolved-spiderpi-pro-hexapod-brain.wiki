@@ -22,8 +22,9 @@ The score is in the first column
 - **energy, weak**: the same with chargers that relight after 20–40 min, not 10–20 (`--refill 1200 2400`): no charger
   alone keeps the robot going, all of them together can.
 
-All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas (exp78, exp84), flats 2, 4, 5 of
-`worlds/train` 16 arenas (exp87), the brain 256 (exp86), still 256. Energy: 16 arenas each (exp88). * only 8 so far.
+All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas (exp78, exp84; `oracle-sonar-map` 16,
+exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86), still 256. Energy: 16 arenas each
+(exp88). * only 8 so far.
 
 | Score | Who | Walls known | Chargers known | Home (52 m²) | Flat 2 (44 m²) | Flat 4 (97 m²) | Flat 5 (144 m²) |
 |---|---|---|---|---|---|---|---|
@@ -33,7 +34,7 @@ All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas 
 | awake | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | 21.17 | 22.03 | 11.98 ± 1.72 | 10.74 ± 1.25 |
 | awake | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | 19.44 | 17.95 | 10.35 ± 1.59 | 9.38 ± 0.78 |
 | awake | `oracle-sonar` | sonar hits | seen | 18.07 | 18.04 ± 1.47 | 8.30 ± 1.33* | 9.16 ± 1.09 |
-| awake | `oracle-sonar-map` | the brain's map | seen | running | 12.68 ± 1.40 | running | running |
+| awake | `oracle-sonar-map` | the brain's map | seen | 11.56 ± 1.15 | 12.68 ± 1.40 | running | running |
 | awake | the brain (exp79) | its own map | its own map | 18.34 | 19.69 | 11.89 | 11.34 |
 | awake | still | – | – | 7.92 | 7.92 | 7.92 | 7.92 |
 | awake | lie | – | – | 0 | 0 | 0 | 0 |
@@ -45,13 +46,13 @@ All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas 
 | energy | `oracle-sonar` | sonar hits | seen | running | running | running | running |
 | energy | `oracle-sonar-map` | the brain's map | seen | running | −0.90 ± 0.05* | running | running |
 | energy | the brain (exp79) | its own map | its own map | −0.67 ± 0.07 | −0.59 ± 0.06 | −0.85 ± 0.05 | −0.88 ± 0.07 |
-| energy | the brain (exp89) | its own map | its own map | evolving | evolving | evolving | evolving |
+| energy | the brain (exp89) | its own map | its own map | +0.30 ± 0.05† | +0.17 ± 0.15† | −0.32 ± 0.14† | −0.18 ± 0.16† |
 | energy | camp | all | all | +0.37 ± 0.06 | +0.40 ± 0.05 | +0.19 ± 0.05 | +0.30 ± 0.06 |
 | energy | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
 | energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | +0.61 ± 0.07 |
 | energy, weak | the brain (exp79) | its own map | its own map | −0.83 ± 0.03 | −0.82 ± 0.05 | −0.87 ± 0.04 | −0.88 ± 0.05 |
-| energy, weak | the brain (exp89b) | its own map | its own map | evolving | evolving | evolving | evolving |
+| energy, weak | the brain (exp89b) | its own map | its own map | −0.24 ± 0.04† | −0.37 ± 0.17† | −0.63 ± 0.10† | −0.46 ± 0.09† |
 | energy, weak | camp | all | all | −0.21 ± 0.04 | −0.16 ± 0.04 | −0.37 ± 0.03 | −0.24 ± 0.03 |
 | energy, weak | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy, weak | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
@@ -60,7 +61,8 @@ The camera rows' camera is blind near the robot, as the real one (it was meant t
 except `oracle-camera` at home under the awake score: its 20.25 is with the ideal camera. Blind near the robot it
 scores 20.51 ± 0.55 there (64 arenas, exp80) and 19.97 ± 0.19 (640 arenas, exp78's stopped rescoring). still and
 lie depend only on the arenas' starting batteries (± 0.03 under energy). Under the awake score camp would score under
-0.3: it is awake only on its walk to the charger (11–17 s in flat 2 and home).
+0.3: it is awake only on its walk to the charger (11–17 s in flat 2 and home). † The population's mean at generation
+39 (exp89) and 120 (exp89b), still evolving.
 
 ## What each step knows
 
@@ -109,6 +111,10 @@ cost.
   it (8.3 and 9.2 against 11.9 and 11.3 in flats 4 and 5).
 - Under the awake score exploring when charged pays in no flat: settled is above explorer everywhere, in flats 4 and 5
   within the noise (exp84, exp85, exp87).
+- Planning on the brain's own map, the sonar oracle drops 5–6 below planning on its own (12.68 against 18.04 in flat 2,
+  11.56 against 18.07 at home), and below the brain itself (19.69, 18.34). So the brain's map is much poorer than the
+  oracle's, and the brain copes with it better than the oracle does. Part of that is that the oracle takes the map's
+  false posts as solid, while the brain's ways may cross them.
 
 Under the energy score (exp88, first numbers):
 
@@ -122,3 +128,8 @@ Under the energy score (exp88, first numbers):
 - With weak chargers camp loses in every flat (−0.16 to −0.37; #45 predicted −0.19) while `oracle` still gains (+1.1
   in flat 2 and home, +0.7 and +0.6 in flats 4 and 5): one charger alone no longer keeps a robot going, harvesting
   several still does. The brain does no better than standing still (−0.82 to −0.88).
+- Evolved under this score from exp79's brain (exp89; exp89b with weak chargers), the brain learns within about 40
+  generations to walk to a charger and sleep on it till the end: it camps, and so stops dying in flat 2 and at home.
+  It stays below camp in every flat, most in flats 4 and 5, where it finds no charger in a fifth to a third of the
+  episodes (camp knows where the nearest is). With weak chargers it camps too, and has stood there for 80
+  generations.
