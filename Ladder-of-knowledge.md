@@ -43,12 +43,12 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | awake | still | – | – | 7.92 | 7.92 | 7.92 | 7.92 |
 | awake | lie | – | – | 0 | 0 | 0 | 0 |
 | energy | `oracle` | all | all | +2.59 ± 0.11 | +2.56 ± 0.15 | +1.99 ± 0.10 | +1.72 ± 0.11 |
-| energy | `oracle-seen` | all | seen | +0.28 ± 0.07 | +0.39 ± 0.05 | +0.11 ± 0.06 | running |
+| energy | `oracle-seen` | all | seen | +0.28 ± 0.07 | +0.39 ± 0.05 | +0.11 ± 0.06 | +0.04 ± 0.11 |
 | energy | `oracle-camera` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | −0.01 ± 0.09 | −0.02 ± 0.11 |
 | energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | −0.01 ± 0.09 | −0.02 ± 0.11 |
 | energy | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | −0.10 ± 0.06 | −0.17 ± 0.05 | running | running |
 | energy | `oracle-sonar` | sonar hits | seen | +0.18 ± 0.06 | +0.29 ± 0.10 | −0.19 ± 0.09 | −0.17 ± 0.12 |
-| energy | `oracle-sonar-map` | the brain's map | seen | −0.11 ± 0.14 | +0.09 ± 0.13 | running | running |
+| energy | `oracle-sonar-map` | the brain's map | seen | −0.11 ± 0.14 | +0.09 ± 0.13 | −0.42 ± 0.13 | running |
 | energy | the brain (exp79) | its own map | its own map | −0.67 ± 0.07 | −0.59 ± 0.06 | −0.85 ± 0.05 | −0.88 ± 0.07 |
 | energy | the brain (exp89) | its own map | its own map | +0.29 ± 0.05† | +0.31 ± 0.09† | −0.54 ± 0.15† | −0.23 ± 0.17† |
 | energy | camp | all | all | +0.37 ± 0.06 | +0.40 ± 0.05 | +0.19 ± 0.05 | +0.30 ± 0.06 |
@@ -151,9 +151,10 @@ Under the energy score (exp88, first numbers):
   died in every episode and fell to −0.53 and −0.71 (flats 4 and 5), below exp89's brain at generation 39
   (−0.32, −0.18). Waiting for a charger to relight instead, it lives every episode in flat 4 and scores +0.11 ± 0.06
   there (exp91), below camp (+0.19): it hardly leaves the first charger it finds (1.0 sleeps, awake 78 s).
-- Waiting too, none of the seen-only oracles scored so far beats camp in any flat (exp91): −0.17 to +0.39 at home and
-  in flat 2 (camp +0.37, +0.40), −0.19 to +0.11 in flats 4 and 5 (camp +0.19, +0.30); `oracle-sonar` dies there in a
-  quarter of the episodes. Camp starts knowing where the nearest charger is; they first have to find one.
+- Waiting too, none of the seen-only oracles scored so far beats camp in any flat (exp91): −0.17 to +0.39 at home and in
+  flat 2 (camp +0.37, +0.40), −0.42 to +0.11 in flats 4 and 5 (camp +0.19, +0.30). In the big flats they still die in
+  some episodes: `oracle-seen` in 2 of 16 in flat 5, `oracle-sonar` in 4 of 16 in either, `oracle-sonar-map` in 9 of 16
+  in flat 4. Camp starts knowing where the nearest charger is; they first have to find one.
 - The brain was evolved for the awake score: it never fills its battery (nothing to the offspring), and in the big
   flats (4, 5) it does no better than standing still.
 - With weak chargers camp loses in every flat (−0.16 to −0.37; #45 predicted −0.19) while `oracle` still gains (+1.1

@@ -4706,6 +4706,20 @@ of its numba cache as if it were a world setting; the mark is renamed in commit 
 hand. Expected: exp89b leaves its charger (1.4 or more different chargers an episode at home and in flat 2) by
 generation 320: 20 %.
 
+**s6 at generation 326 (2026-12-15, 00:45),** for the control's comparison at about 320 (`runs/exp90-mean-gen326`,
+`runs/exp90/chargers-s6-gen326-*.txt`; without the knob is `--know-chargers 0`, as the brain's args.json sets it):
+
+| exp90, generation 326 | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| with the knob | −0.07 ± 0.08 | −0.39 ± 0.13 | −0.32 ± 0.06 | −0.65 ± 0.20 |
+| without it | −0.39 ± 0.09 | −0.52 ± 0.15 | −0.71 ± 0.11 | −0.93 ± 0.14 |
+
+With the knob its harvest is about as at 233: it eats from 2.1, 2.0, 1.6 and 1.9 different chargers (home, flats 2, 4,
+5; at 233 1.9, 1.9, 1.6, 1.6) and takes 1.13, 1.01, 0.94 and 1.06 batteries (1.14, 1.01, 0.91, 0.92). Its scores moved
+mostly with its touching, 0.001 a second: it rubbed along walls for 229 and 378 s an episode in flats 2 and 5 (117 and
+29 s at 233), 0.11 and 0.35 off its score, and for only 45 s in flat 4 (230 s), 0.19 back. In training the 20-generation
+mean still climbs a little: −0.28 at generations 274–293, −0.26 at 307–326.
+
 ## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, running)
 
 **Question.** Under the net-energy score, what do the seen-only oracles score once they wait for a dark charger to
