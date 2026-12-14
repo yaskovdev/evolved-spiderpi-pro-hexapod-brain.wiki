@@ -4243,6 +4243,33 @@ parts of 8, pc2 pueue group `probe`, after exp84: `runs/exp85/{settled,explorer}
 - Explorer lives at least 30 s longer than settled: 35 %.
 - Explorer's score still below settled by more than 1: 60 %.
 
+## 86. Why the training flats score lower than home (2026-12-14, done)
+
+**Question.** The oracles and the brains score 3–4 lower in the training flats than at home, though the flats look
+alike. Why?
+
+**Setup.** exp79's brain, 256 arenas in each flat alone (Mac): `runs/exp86/brain-{flat,train-1..9}.txt`.
+
+**Actual.**
+
+| Flat | Area | Rooms | Score | Lived |
+|---|---|---|---|---|
+| train 2 | 43.5 m² | 4 | 19.69 | 1480 s |
+| home | 51.7 m² | 5 | 18.34 | 1334 s |
+| train 9 | 53.7 m² | 4 | 18.23 | 1335 s |
+| train 8 | 56.2 m² | 4 | 17.35 | 1271 s |
+| train 1 | 61.0 m² | 5 | 17.37 | 1268 s |
+| train 6 | 61.8 m² | 5 | 17.49 | 1265 s |
+| train 7 | 69.7 m² | 7 | 14.15 | 1008 s |
+| train 3 | 78.0 m² | 7 | 14.32 | 1049 s |
+| train 4 | 97.1 m² | 10 | 11.89 | 847 s |
+| train 5 | 143.8 m² | 13 | 11.34 | 808 s |
+
+(± 0.4 each.) The score falls with the flat's size and its rooms. Likely because every flat has the same 2 chargers
+(forage2d.FOODS): in a big flat they are farther and behind more doors. Home scores as the training flats of its
+size. The training flats' mean (15.76) is lower because 4 of the 9 are much larger (70–144 m²). Nothing is wrong; but the mean over the training
+flats mixes worlds of very different difficulty, so compare brains in the same flats only.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
