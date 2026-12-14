@@ -4679,23 +4679,32 @@ In flats 4 and 5, at 1.6–1.8 chargers, the brains are level with weak camp or 
 
 The knob, not the generations alone, got the brain up: exp89b, the same seed without the knob, still lay on one
 charger at generation 120 (1.0–1.2 chargers, 1.1–1.3 sleeps an episode), while exp90 at 118 lay down 3.7 times and
-ate from 1.4–1.5. Whether exp89b would have left its charger later is not known: it was stopped at 160.
+ate from 1.4–1.5. Whether exp89b would have left its charger later is not known yet: it was stopped at 160 and now
+goes on as the control (below).
 
 Without the knob the brains now score −0.48 to −0.79 and live the whole episode in only 25–75 % of the episodes; s6
 is lower at home and in flat 2 than at generation 118 (−0.61 and −0.66 against −0.36 and −0.36): trained knowing
 the chargers, it relies on that more. In training the generation's mean, averaged over 20 generations, still climbs
 slowly: s6 −0.35 at generations 120–139, −0.31 at 200–219, −0.28 at 274–293; s7 −0.39, −0.37, −0.31 at 381–400.
 
-Against the Expected: above weak camp at home and in flat 2 by generation 150: no (above); at 233 and 319 above it at
-home, by 1.7 and 1.2 standard errors, and level in flat 2. It harvests (1.1 batteries or more from the chargers in
-flat 2): not yet (1.01 both; 1.07–1.14 at home). Both seeds the same way: yes so far, both harvest a little, at the
-same pace. Without the knob no better than exp89b in flat 2: yes (−0.66 and −0.64 against −0.37).
+Against the Expected: above weak camp at home and in flat 2 by generation 150: no (the check above); at 233 and 319
+above it at home, by 1.7 and 1.2 standard errors, and level in flat 2. It harvests (1.1 batteries or more from the
+chargers in flat 2): not yet (1.01 both; 1.07–1.14 at home). Both seeds the same way: yes so far, both harvest a little,
+at the same pace. Without the knob no better than exp89b in flat 2: yes (−0.66 and −0.64 against −0.37).
 
 **What it says so far.** Knowing where the chargers are, the brain leaves camping: it gets up when its charger goes
 dark and walks to another it knows. But it walks to one more charger, not three, and its walks cost about half of
 what they bring, so it gains little over camp and climbs slowly. The resident shows the knowledge is worth far more
 (+1.35 against about −0.1). The brain is not yet clearly above weak camp, so the knob is not lowered; both runs go
 on.
+
+**Control (2026-12-15): exp89b resumed.** To tell the knob from the generations, exp89b goes on from generation 160
+with its own command, now on the Mac (pueue 193; pc1's copy stays at 160). Its population's mean will be scored at
+generations 233 and about 320 as exp90's above, with the chargers count, at home and in flats 2, 4 and 5 (the score
+files `runs/exp89/chargers-exp89b-gen<N>-<flat>.txt`). Its launches.txt line of the resumption carried spider's mark
+of its numba cache as if it were a world setting; the mark is renamed in commit a63cc3c, and the line was cleaned by
+hand. Expected: exp89b leaves its charger (1.4 or more different chargers an episode at home and in flat 2) by
+generation 320: 20 %.
 
 ## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, running)
 
