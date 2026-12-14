@@ -4021,7 +4021,8 @@ building into the brain.
 
 (Training flats added 2026-12-14 from the Mac; `oracle-camera`'s robust half was still running.) In the training
 flats the best brains already score as the camera oracle and 1.7 above the sonar oracle with the same senses: there
-the brains beat the classical robot.
+the brains beat the classical robot. But the camera and sonar oracles are no ceilings; the whole ladder per flat,
+with `oracle` and `oracle-seen`, is in exp87.
 
 To make the steps' errors smaller than the gaps (±0.6 on 64 arenas), steps 3, 4 and 3 with `--camera-near` (exp80)
 are scored again on 1024 home arenas on pc2, in 16 parts of 64 run at once (`score --first`, commit 318a654):
@@ -4281,12 +4282,28 @@ the brain does not. Does exploring pay in small flats and not in big ones, and w
 user's remark that an oracle must be a ceiling: `oracle` (knows everything) and `oracle-seen` (knows the walls) in the
 same flats, `runs/exp87/{oracle,oracle-seen}-{2,4,5}-{0,1}.txt`. If even `oracle` scores below the brain in a flat,
 the oracles' planning, not their knowledge, is weak there, and the ladder (exp78) must be read with that in mind.
+Later `oracle-sonar` too, to have the whole ladder per flat: `runs/exp87/sonar-{2,4,5}-{0,1}.txt`.
 
 **Expected.**
 
 - The oracle above the brain by 2 or more in flat 2, within 1 in flats 4 and 5: 50 %.
 - Settled above explorer in every flat (exploring when charged pays nowhere): 60 %.
 - `oracle` above the brain by 3 or more in every flat: 70 %.
+
+**Actual so far (2026-12-14 16:10; nominal, 16 arenas, * only 8).** The ladder of exp78 per flat:
+
+| Who | Knows the walls | Knows the chargers | Flat 2 (44 m²) | Flat 4 (97 m²) | Flat 5 (144 m²) |
+|---|---|---|---|---|---|
+| `oracle` | all | all | 24.84 | 24.57 | 24.58 |
+| `oracle-seen` | all | those seen | 22.94 | 16.07 | running |
+| `oracle-camera` | those the camera or sonar hit | those seen | 22.64 | 8.90 ± 1.28* | 14.17 ± 1.77* |
+| `oracle-sonar` | those the sonar hit | those seen | queued | queued | queued |
+| The brain (exp79, exp86) | — | — | 19.69 | 11.89 | 11.34 |
+
+`oracle` lives all 30 min in every flat: the world is not too harsh, and with full knowledge a flat's size costs
+nothing. Not knowing where the chargers are costs 8.5 in flat 4 (`oracle-seen`), and there the camera oracle is no
+better than the brain. In flat 2 the camera oracle's arms: settled 22.03, explorer 17.95 (it sleeps 441 s, not 312
+s): exploring when charged does not pay in a small flat either.
 
 ## What the literature says
 
