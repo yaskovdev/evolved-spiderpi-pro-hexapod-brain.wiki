@@ -4727,6 +4727,7 @@ the knob): it still camps.
 |---|---|---|---|---|
 | generation 120 | −0.24 ± 0.04 | −0.37 ± 0.17 | −0.63 ± 0.10 | −0.46 ± 0.09 |
 | generation 233 | −0.28 ± 0.04 | −0.21 ± 0.04 | −0.73 ± 0.14 | −0.61 ± 0.14 |
+| generation 320 | −0.24 ± 0.04 | −0.31 ± 0.12 | −0.77 ± 0.14 | −0.64 ± 0.13 |
 
 It eats from 1.1, 1.1, 0.7 and 0.9 different chargers an episode (home, flats 2, 4, 5; exp90 at 233: 1.9, 1.9, 1.6,
 1.6), lies down 1.5, 1.4, 0.7 and 1.1 times (camp 1.0) and takes 0.73, 0.77, 0.48 and 0.60 batteries (camp 0.73 and
@@ -4735,6 +4736,12 @@ weak camp at home and in flat 2 and below it in flats 4 and 5, and its 20-genera
 since generation 140: −0.51 at 141–160, −0.45 at 181–200, −0.49 at 214–233. At the same generation, the run with the
 knob eats from about two chargers and the one without it from one: so far the knob, not the generations, got the
 brain up. Against the Expected (1.4 chargers or more at home and in flat 2 by generation 320): not at 233 (1.1, 1.1).
+
+At generation 320 (01:33, `runs/exp89b-mean-gen320`) it still camps: it eats from 1.0, 1.1, 0.8 and 0.8 different
+chargers an episode and lies down 1.3, 1.2, 0.9 and 0.9 times; its training mean is −0.50 at 301–320. Against the
+Expected: no (1.0 and 1.1 chargers). The control is answered: without the knob the same brain camps for 320
+generations, with it it eats from about two chargers by generation 233 (s6 at 326: 2.1, 2.0, 1.6, 1.9). exp89b was
+stopped at generation 324 (its es.pkl kept).
 
 **A probe of forgetting (2026-12-15, 01:30).** Does the brain keep its harvest when it knows only some of the
 chargers, as the plan's next step would have it? s6 at generation 326 is scored at home and in flat 2 with each
