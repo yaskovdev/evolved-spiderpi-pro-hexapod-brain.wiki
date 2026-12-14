@@ -3696,7 +3696,7 @@ are no rounds of chargers to see, and the films were not made. Robust score on 1
   depleting charger the world is close to unsurvivable, so the score mostly measures how long it stretches the
   battery. It does not answer #35's question about remembering several chargers; exp70 does.
 
-## 70. Depleting chargers out of each other's sight (2026-12-13, running)
+## 70. Depleting chargers out of each other's sight (2026-12-13, done, not written up)
 
 **Question.** If no charger can be seen from another's plate, does the brain learn to look round the arena and
 remember where the chargers are, instead of "turn to the nearest lit tag" when its charger goes dark?
@@ -3732,6 +3732,10 @@ is weak: with the battery's 600 s and the chargers going dark about 3 times an e
   round is enough while one search fits within the battery.
 - If so, the pressure has to come from the world: a shorter battery or a smaller reserve (the charger goes dark more
   often, a search costs more), not from where the chargers are.
+
+**Status (2026-12-14).** All four seeds ran their 600 generations on pc2, but their results were never written up
+here. Seed 3's brain (23.78 in its own world) started exp73, and the real flats replaced the square world, so they are
+not scored again.
 
 ## 71. Frequent trips between chargers: a smaller reserve and longer episodes (2026-12-13, done: far above the controls)
 
@@ -3825,7 +3829,7 @@ Controls: exp68's and exp70's brains, and the teachers, in the home flat and in 
 Evolution in the flats gains little: the brains still die in 63–71 % of the home flat's episodes. One reason found
 later (exp76): the frontier's looked-at map goes through walls, so the rooms behind a wall never look unexplored.
 
-## 73. Evolution in real flats from exp70's brain (2026-12-13, running)
+## 73. Evolution in real flats from exp70's brain (2026-12-13, done: the head start kept)
 
 **Question.** Does starting from exp70's brain (trained in the square `--apart` world) instead of exp68-init get
 exp72 further in the same 600 generations?
@@ -3961,7 +3965,7 @@ b91b414 or later (score keeps `--occlude`), nominal:
 **Lessons.** The frontier that looks through walls is not what holds the brains back. exp78 since found why: with
 only the sonar's walls, even the classical robot scores about as the brains do.
 
-## 77. The camera as a range finder (upper bound)
+## 77. The camera as a range finder (upper bound) (2026-12-13, stopped: no gain so far)
 
 **Question.** If the camera also told how far the walls are across its field (as a detector of where the floor meets
 the wall might), would the brain explore the flats better?
@@ -3983,7 +3987,25 @@ their camera. The real camera has since been measured (Robot-sessions, "Wall cam
 walls are about as simulated here, but it cannot see the floor near the robot, so `--camera-near` (same commit) makes
 a nearer wall read as 0.43–0.63 m (forage2d.WALL_NEAR); a follow-up should evolve with it.
 
-## 78. The ladder of knowledge: where the brains lose
+**Stopped (2026-12-14)** at generation 345 (seed 1) and 317 (seed 2) of 600, with exp80, to free pc2 for the
+net-energy score ([#45](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/45), exp88–89). They
+were trained under the awake score, so their brains will not be used. The population's mean in training, against the
+same start's run without the camera (exp73 s2, from exp70 seed 3 as these):
+
+| Run | Generations 0–49 | 100–149 | Its last 50 |
+|---|---|---|---|
+| exp73 s2 (no camera) | 13.03 | 14.11 | 15.08 (550–599) |
+| exp79 (exp73 s2 continued) | 14.50 | 14.28 | 15.04 (550–599) |
+| exp77 s1 (camera) | 11.81 | 14.19 | 14.30 (295–344) |
+| exp77 s2 (camera) | 11.70 | 13.45 | 13.47 (267–316) |
+| exp80 s1 (camera, blind zone) | 11.87 | 13.24 | 13.50 (110–159) |
+| exp80 s2 (camera, blind zone) | 11.02 | 13.76 | 13.86 (107–156) |
+
+At equal generations (100–149) the camera runs are not above the run without it. Their champions are scored as they
+stand on 1024 home arenas (pc2: `runs/<run>/score-1024-home-gen<N>.txt`). A run continues from its last generation
+if queued again with the same command (`pc/job.sh`).
+
+## 78. The ladder of knowledge: where the brains lose (2026-12-13, done; the 1024-arena scoring stopped)
 
 **Question.** Between the teacher that knows the walls (oracle-seen, 22.65 in the home flat) and the best brains
 (about 17) more than 5 points are lost. On which step of taking knowledge away from a classical robot do they go?
@@ -4028,6 +4050,13 @@ To make the steps' errors smaller than the gaps (±0.6 on 64 arenas), steps 3, 4
 are scored again on 1024 home arenas on pc2, in 16 parts of 64 run at once (`score --first`, commit 318a654):
 `runs/exp78-1024/{sonar,camera,camera-near}-home-{0..15}.txt`.
 
+**Stopped (2026-12-14)** after 22 h: the ladder is scored again under the net-energy score (exp88). Done by then:
+`camera` 10 parts of 16 (640 arenas), 19.97 ± 0.19 (on 64 arenas 20.25 ± 0.58); `sonar` 1 part, 17.16 ± 0.72.
+`camera-near` gave the very same files as `camera`, part for part: the oracle skips every camera ray at the near
+limit (`forage2d.wall_bound`), with `--camera-near` or without it. So every `oracle-camera` here has the real camera's
+blind zone, and exp80's comparison of the oracle with and without it compared the same robot twice (its 0.26 is
+noise). An oracle with the ideal camera was never scored.
+
 With the reflex's senses even the classical robot scores as the brains do: the gap is mostly in the senses, not in
 the brain. A camera as a range finder is worth about 2.2, knowing all the walls about 2.4 more. So better eyes are
 the next step (exp77, exp80), with the real camera's limits.
@@ -4052,7 +4081,7 @@ this world has stopped.
 10 min, as the other brains (81). In the training flats too: 15.96 ± 0.21 (robust 15.52) against 15.82. The next gains must come from elsewhere: the
 senses (77, 80) or the method (82).
 
-## 80. The real camera's blind zone (2026-12-13, running)
+## 80. The real camera's blind zone (2026-12-13, stopped)
 
 **Question.** The real camera cannot see the floor nearer than 0.43–0.63 m (Robot-sessions, "Wall camera session"):
 does the camera as a range finder (exp77) still help the brain with that blind zone?
@@ -4070,10 +4099,15 @@ the map of what was seen before coming near); `oracle-camera --camera-near` with
 
 **Actual (oracle, 64 arenas).** `oracle-camera --camera-near` 20.51 ± 0.55 (robust 18.77) against
 `oracle-camera` 20.25 ± 0.58 (robust 19.20) at home, and 15.92 ± 0.79 (robust 14.56) against 15.99 ± 0.81 in the
-training flats: within 0.5 in both, as expected. For the oracle the blind zone costs nothing it can measure. The brains are still evolving.
+training flats: within 0.5 in both, as expected. But both arms were the same robot (see the stop note below), so
+this measured nothing.
 
 **Actual (seed 3, Mac, gen 600, 1024 arenas).** Home 16.92 ± 0.19 (robust 16.81), training flats 14.41 ± 0.19
-(robust 14.20): about 1.8 and 1.4 below exp73 s2 (18.69, 15.82). Seeds 1 and 2 and exp77 (the camera without the blind zone) are still evolving on pc2.
+(robust 14.20): about 1.8 and 1.4 below exp73 s2 (18.69, 15.82).
+
+**Stopped (2026-12-14)**: seeds 1 and 2 at generations 160 and 157, with exp77 (their training means are in exp77's
+stop note). The oracle's arm compared the same robot twice: `oracle-camera` has the blind zone with or without
+`--camera-near` (exp78's stop note).
 
 ## 81. How much of the flat the brains look at (2026-12-13, brains done)
 
@@ -4118,7 +4152,7 @@ the most.
 
 Next: the oracles, and the explorer oracle (issue #40), by the same measure.
 
-## 82. Recurrent PPO against CMA-ES (2026-12-13, running)
+## 82. Recurrent PPO against CMA-ES (2026-12-13, stopped early: PPO ahead from scratch)
 
 **Question.** Does a gradient method that values each decision (recurrent PPO) train the reflex better than CMA-ES?
 CMA-ES gets one number per candidate for 8 episodes of 30 min (issue #41).
@@ -4150,7 +4184,22 @@ A note on the champions' stored tests: they are the best of about 60 noisy 16-se
 high. exp73 s1's stored test is 17.18; its tests in the last 400 generations average 15.4 ± 1.0. Only `score` on many
 arenas compares brains.
 
-## 83. Does exploring pay when charged? The explorer oracle (2026-12-13, queued)
+**Stopped early (2026-12-14).** At their pace (PPO 660–1024 s an iteration on the shared pc2) the runs needed 8–13 more
+days, under the awake score that exp89 replaces. Interim, on the training episodes (not `score`):
+
+| Run | Start | When stopped | Decisions |
+|---|---|---|---|
+| PPO from scratch | 3.1 (iterations 0–4) | 7.1 (iterations 75–84) | 39 M |
+| CMA-ES from scratch (the population's mean) | 0.2 (generations 0–9) | 5.3 (generations 133–142) | about 132 M |
+| PPO from exp73 s2 | 14.1 (iterations 0–4) | 14.5 (iterations 48–57); tests 14.7–15.0 | 27 M |
+
+From scratch PPO is ahead with less than a third of the decisions (and in less time). The two numbers are not quite the
+same measure: PPO's return is one stochastic policy's, CMA-ES's mean is over candidates spread by sigma 0.5. From
+exp73 s2's brain PPO has not risen in its first 5 % (CMA-ES from that brain, exp79, did not rise in 600 generations).
+If CMA-ES stalls under the net-energy score, PPO is the method to try there. The runs continue where they stopped if
+queued again (PPO from its `ppo.pt`, CMA-ES from its last generation).
+
+## 83. Does exploring pay when charged? The explorer oracle (2026-12-13, stopped: answered by exp84 and exp87)
 
 **Question.** Does the world already reward exploring whenever the robot has charge, not only when it knows no lit
 charger (issue #40)? If yes, evolution just does not find it, and a fitness bonus is only scaffolding. If no, a bonus
@@ -4177,7 +4226,12 @@ explorer sleeps about 120 s more (walking drains the battery), and the score cou
 **Expected.** Explorer below settled by more than 1 (exploring costs charge and sleep; with `--reserve 0.5` a charger
 seldom goes dark while the robot is near it). Settled above normal by more than 1.
 
-## 84. Cheap probes: why the explorer loses (2026-12-13, running)
+**Stopped (2026-12-14).** Answered under the awake score by exp84 (camera, home) and exp87 (flats 2, 4, 5): exploring
+when charged does not pay. Under the net-energy score it is asked again in exp88. The camera arms (pc2) never
+started. The sonar arms (pc1) got this far, 256 home arenas, nominal: normal 17.13 ± 0.33 (robust 14.50 on 64),
+settled 19.59 ± 0.31; the explorer had not finished a part. Settled above normal by 2.5, as expected.
+
+## 84. Cheap probes: why the explorer loses (2026-12-13, done: exploring when charged does not pay)
 
 **Question.** In exp83's smoke test the explorer lost to the settled oracle by 3. Is that real, and why: exploring
 itself, the explorer's naive rule, or a world where chargers seldom go dark?
@@ -4203,21 +4257,21 @@ once). Combined by `python -m spider.score_parts runs/exp84/*.txt` (commit 4f9ba
 - explorer-80 between them, within 1 of settled: 50 %.
 - At reserve 0.25 the gap shrinks below 1 or reverses: 40 %.
 
-**Actual (explorer-80 6 of 8 parts, reserve 0.25 2–4 of 8; the rest pending).**
+**Actual (all 8 parts).**
 
 | Arm | Score | Robust | Lived | Awake | Asleep | Fresh |
 |---|---|---|---|---|---|---|
 | settled | 21.17 ± 0.40 | 20.73 | 1678 s | 1314 s | 364 s | 58 % |
 | explorer | 19.44 ± 0.34 | 16.84 | 1688 s | 1252 s | 436 s | 88 % |
-| explorer-80 | 18.60 ± 0.40 | 17.21 | 1655 s | 1210 s | 445 s | 83 % |
-| settled-r025 | 8.81 ± 0.34 | 8.27 | 682 s | 560 s | 122 s | 73 % |
-| explorer-r025 | 7.99 ± 0.33 | 6.73 | 628 s | 512 s | 116 s | 77 % |
+| explorer-80 | 18.89 ± 0.32 | 17.00 | 1680 s | 1226 s | 454 s | 83 % |
+| settled-r025 | 8.96 ± 0.24 | 8.27 | 702 s | 580 s | 122 s | 72 % |
+| explorer-r025 | 8.33 ± 0.16 | 7.49 | 659 s | 539 s | 120 s | 79 % |
 
 - Explorer below settled by 1.7: as expected (60 %). In the nominal world it lives as long as settled and loses
   only by sleeping 70 s more, which the score does not count. In the robust world (the body moves with errors) it lives 180 s
   less: exploring there costs lives.
 - explorer-80 is not nearer settled but lower still: the 60 % threshold is not the problem (50 % missed).
-- At reserve 0.25 both oracles die after about 11 min: the world, not exploring, decides. The gap (0.8) is below 1,
+- At reserve 0.25 both oracles die after about 11 min: the world, not exploring, decides. The gap (0.6) is below 1,
   but only because both fail (40 %, met in form, not in sense).
 
 **Lessons.**
@@ -4228,7 +4282,7 @@ once). Combined by `python -m spider.score_parts runs/exp84/*.txt` (commit 4f9ba
   this experiment answers.
 - Reserve 0.25 is too harsh even for the oracle; the world for later experiments stays at 0.5.
 
-## 85. Does exploring pay in other flats? (2026-12-14, queued)
+## 85. Does exploring pay in other flats? (2026-12-14, stopped at 7 of 8 parts: it does not pay there either)
 
 **Question.** In exp84's home flat the explorer lives as long as the settled oracle and loses only by sleeping more.
 Do the training flats, which differ from home, change this?
@@ -4243,6 +4297,19 @@ parts of 8, pc2 pueue group `probe`, after exp84: `runs/exp85/{settled,explorer}
 
 - Explorer lives at least 30 s longer than settled: 35 %.
 - Explorer's score still below settled by more than 1: 60 %.
+
+**Actual (stopped 2026-12-14 at 7 of 8 parts, 56 arenas; robust 3–4 parts).**
+
+| Arm | Score | Robust | Lived | Awake | Asleep | Fresh |
+|---|---|---|---|---|---|---|
+| settled | 17.09 ± 0.84 | 15.74 | 1352 s | 1065 s | 287 s | 54 % |
+| explorer | 15.22 ± 0.78 | 13.95 | 1314 s | 998 s | 316 s | 73 % |
+
+- Explorer lives 38 s less, not 30 s more: not met (35 %).
+- Its score is 1.9 below settled: met (60 %).
+
+In the training flats, as at home, exploring when charged does not pay under the awake score. The last part was not
+needed for that; the question is asked again under the net-energy score (exp88).
 
 ## 86. Why the training flats score lower than home (2026-12-14, done)
 
@@ -4303,6 +4370,11 @@ chargers are costs 8.5 in flat 4, and there the camera oracle is no better than 
 oracle's arms: settled 22.03, explorer 17.95 (it sleeps 441 s, not 312 s): exploring when charged does not pay in a
 small flat either.
 
+The camera oracle's arms in flats 4 and 5 were stopped on 2026-12-14 with their nominal halves done (16 arenas;
+exploring is asked again under the net-energy score, exp88): settled 11.98 ± 1.72 and 10.74 ± 1.25, explorer
+10.35 ± 1.59 and 9.38 ± 0.78. Settled is above explorer in both, within the noise. The plain camera oracle finished:
+8.97 ± 0.88 in flat 4, 11.51 ± 1.05 in flat 5.
+
 How the brain's map and `oracle-sonar`'s differ, and the step between them (`oracle-sonar-map`): see [Ladder of knowledge](Ladder-of-knowledge).
 
 ## 88. The net-energy score: does it rank the robots as it should? (2026-12-14, running)
@@ -4348,6 +4420,19 @@ for bit.
 - The explorer above settled in flat 2 and home: 55 %.
 - E1b: camp below 0 in every flat (#45: −0.19), and `oracle` above camp by 1 or more: 70 %.
 
+**Moved and widened (2026-12-14, 18:40).** pc2 was freed (exp77, 78, 80, 82, 83 and 85 stopped), so every arm but the
+brain and camp runs there in 2 parts of 8 (pueue groups `oracle` and `probe`). The whole ladder is now scored under
+this score in all four flats: `oracle-camera` (plain), `oracle-sonar` and `oracle-sonar-map` are added, and the
+camera's settled and explorer arms run in flats 4 and 5 too: `runs/exp88/{camera,sonar,sonar-map}-…`. The results go
+to [Ladder of knowledge](Ladder-of-knowledge).
+
+**First results (16 arenas, nominal; the table is on [Ladder of knowledge](Ladder-of-knowledge)).** The brain:
+−0.59 ± 0.06 in flat 2, −0.67 ± 0.07 at home, −0.85 ± 0.05 in flat 4, −0.88 ± 0.07 in flat 5. Still −0.81 and lie
+−0.80 (± 0.03) everywhere: they depend only on the arenas' starting batteries. Camp +0.40 ± 0.05 in flat 2 and
++0.37 ± 0.06 at home, above 0 as #45 predicted (+0.34). The brain never fills its battery (0.00 to offspring): it was
+evolved to stay awake. It is above still in flat 2 and home, but not in the big flats, where it lives 13–15 of 30 min.
+With weak chargers it scores as still (home, 8 arenas: −0.81 ± 0.04).
+
 ## 89. Evolving under the net-energy score (2026-12-14, running)
 
 **Question.** Evolved from exp79's brain under the net-energy score, does the brain learn to harvest (sleep on a
@@ -4368,6 +4453,16 @@ with weak chargers (`--refill 1200 2400`), where camping loses.
 - It harvests: at least 1 battery to offspring per episode in flat 2: 35 %.
 - It camps: asleep more than 25 of 30 min, under 0.5 to offspring: 30 %.
 - It stops dying: lives the whole episode in 90 % of them in flat 2: 60 %.
+
+**exp89b started at once (2026-12-14).** With pc1 free, the weak-charger run does not wait for exp89's outcome:
+exp89's command with `--refill 1200 2400`, seed 6, on pc1 (8 threads): `runs/exp89b-energy-weak-from-exp79`. This is
+the harder case: no charger alone keeps the robot going (camping: −0.19 by #45's Monte Carlo), but harvesting them
+all does (bound +2.48).
+
+**Expected (exp89b).**
+
+- The champion above weak camp in flat 2 and home: 35 %.
+- Above still in every flat: 50 %.
 
 ## What the literature says
 
