@@ -4068,9 +4068,9 @@ forage2d.WALL_NEAR), from exp70 seed 3's brain: seeds 1 and 2 on pc2 (12 threads
 **Expected.** Within 0.5 of exp77's same seeds in the home flat (the blind zone is mostly covered by the sonar and
 the map of what was seen before coming near); `oracle-camera --camera-near` within 0.5 of `oracle-camera`.
 
-**Actual (oracle, home, 64 arenas).** `oracle-camera --camera-near` 20.51 ± 0.55 (robust 18.77) against
-`oracle-camera` 20.25 ± 0.58 (robust 19.20): within 0.5, as expected. For the oracle the blind zone costs nothing it
-can measure. The brains are still evolving.
+**Actual (oracle, 64 arenas).** `oracle-camera --camera-near` 20.51 ± 0.55 (robust 18.77) against
+`oracle-camera` 20.25 ± 0.58 (robust 19.20) at home, and 15.92 ± 0.79 (robust 14.56) against 15.99 ± 0.81 in the
+training flats: within 0.5 in both, as expected. For the oracle the blind zone costs nothing it can measure. The brains are still evolving.
 
 **Actual (seed 3, Mac, gen 600, 1024 arenas).** Home 16.92 ± 0.19 (robust 16.81), training flats 14.41 ± 0.19
 (robust 14.20): about 1.8 and 1.4 below exp73 s2 (18.69, 15.82). Seeds 1 and 2 and exp77 (the camera without the blind zone) are still evolving on pc2.
