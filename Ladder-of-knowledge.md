@@ -44,7 +44,7 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | running | +0.12 ± 0.14* | running | running |
 | energy | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | running | running | running | running |
 | energy | `oracle-sonar` | sonar hits | seen | running | running | running | running |
-| energy | `oracle-sonar-map` | the brain's map | seen | running | −0.90 ± 0.05* | running | running |
+| energy | `oracle-sonar-map` | the brain's map | seen | running | −0.81 ± 0.07 | running | running |
 | energy | the brain (exp79) | its own map | its own map | −0.67 ± 0.07 | −0.59 ± 0.06 | −0.85 ± 0.05 | −0.88 ± 0.07 |
 | energy | the brain (exp89) | its own map | its own map | +0.30 ± 0.05† | +0.17 ± 0.15† | −0.32 ± 0.14† | −0.18 ± 0.16† |
 | energy | camp | all | all | +0.37 ± 0.06 | +0.40 ± 0.05 | +0.19 ± 0.05 | +0.30 ± 0.06 |
