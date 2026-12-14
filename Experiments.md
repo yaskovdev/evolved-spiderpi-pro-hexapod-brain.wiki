@@ -4549,7 +4549,15 @@ step by step (a removable knob, as sleeping anywhere was).
 **exp89b stopped (2026-12-14, 20:20)** at generation 160, to free pc1 for exp90: in training the best −0.26, the
 mean −0.48, sigma 0.012 (about 40 s a generation). Its `es.pkl` is kept, so it can go on.
 
-## 90. The resident: the chargers known from the start (2026-12-14, running)
+**exp89 at generation 284 (2026-12-14, 23:50).** The population's mean (`runs/exp89-mean-gen284`), scored as before:
++0.29 ± 0.05 at home, +0.31 ± 0.09 in flat 2, −0.54 ± 0.15 and −0.23 ± 0.17 in flats 4 and 5 (at generation 39:
++0.30, +0.17, −0.32, −0.18; camp +0.37, +0.40, +0.19, +0.30). It still camps: at home and in flat 2 it eats 4.2–4.3
+times an episode at 0.9–1.0 different chargers (counted since commit 7ece436; camp 1.0), sleeps 1.0–1.2 times and is
+awake 34–46 s. In flats 4 and 5 it touches walls for 228–249 s and lives the whole episode in 62 % and 88 % of them.
+In training the generation's mean, averaged over 20 generations, has stood at about −0.05 since generation 40
+(−0.04 at 40–59, −0.06 at 298–317).
+
+## 90. The resident: the chargers known from the start (2026-12-14, running: begins to harvest)
 
 **Question.** Knowing from the start where every charger is (not which are lit), under weak chargers, does the brain
 learn to harvest (get up when its charger goes dark and walk to another) instead of camping?
@@ -4620,17 +4628,74 @@ If it camps all the same, the knowledge was not the missing piece; next would be
 | weak camp (exp88) | −0.21 ± 0.04 | −0.16 ± 0.04 | −0.37 ± 0.03 | −0.24 ± 0.03 |
 | exp89b, generation 120 (no knob) | −0.24 ± 0.04 | −0.37 ± 0.17 | −0.63 ± 0.10 | −0.46 ± 0.09 |
 
-Both seeds still camp. With the knob, at home and in flat 2 they are awake 43–68 s of 1800, sleep 3.3–3.7 times and
-take 0.83–0.88 batteries from the chargers (weak camp 0.77), and they live every episode. The knob helps them find a
-charger: in flats 4 and 5 they take 0.69–0.92 with it and 0.37–0.44 without it. Without it they score as exp89b or
-lower: trained knowing the chargers, they rely on it. In training at generations 117 and 159: best −0.17 and −0.23,
-the mean −0.48 and −0.41 (exp89b at 160: −0.26 and −0.48).
+Both seeds still camp (too strong, as a count added later showed: see generations 233 and 319 below). With the knob,
+at home and in flat 2 they are awake 43–68 s of 1800, sleep 3.3–3.7 times and take 0.83–0.88 batteries from the
+chargers (weak camp 0.77), and they live every episode. The knob helps them find a charger: in flats 4 and 5 they
+take 0.69–0.92 with it and 0.37–0.44 without it. Without it they score as exp89b or lower: trained knowing the
+chargers, they rely on it. In training at generations 117 and 159: best −0.17 and −0.23, the mean −0.48 and −0.41
+(exp89b at 160: −0.26 and −0.48).
 
 Against the Expected: above weak camp at home and in flat 2: no (s7 at 161: −0.22 and −0.28; the other seed at 118:
 −0.14 and −0.24, against −0.21 and −0.16). It harvests (1.1 batteries or more from the chargers in flat 2): no (0.88,
 0.84). Without the knob no better than exp89b in flat 2: yes (−0.36, −0.47, against −0.37). Both seeds the same way:
 so far yes, both camp. The references are rescored in exp91; its pre-check has the waiting resident at +1.24 at home,
 so knowing the chargers is worth much, and the brain does not use it. Both runs go on.
+
+**The brain at generations 233 and 319 (2026-12-15, 00:30).** The population's means (`runs/exp90-mean-gen233`,
+`runs/exp90-s7-mean-gen319`), scored as before, 16 arenas each (`runs/exp90/`):
+
+| | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| exp90, generation 233, with the knob | −0.06 ± 0.08 | −0.19 ± 0.17 | −0.51 ± 0.11 | −0.26 ± 0.07 |
+| exp90, generation 233, without it | −0.61 ± 0.13 | −0.66 ± 0.13 | −0.78 ± 0.09 | −0.71 ± 0.10 |
+| exp90 s7, generation 319, with the knob | −0.12 ± 0.07 | −0.10 ± 0.08 | −0.40 ± 0.08 | −0.45 ± 0.13 |
+| exp90 s7, generation 319, without it | −0.48 ± 0.07 | −0.64 ± 0.15 | −0.59 ± 0.07 | −0.79 ± 0.10 |
+| weak camp (exp88) | −0.21 ± 0.04 | −0.16 ± 0.04 | −0.37 ± 0.03 | −0.24 ± 0.03 |
+| the resident `oracle-seen` (exp91) | +1.36 ± 0.06 | +1.35 ± 0.08 | +1.09 ± 0.08 | +0.98 ± 0.06 |
+
+Since commit 7ece436 the score also counts the different chargers a robot ate from (a charger relighting under it is
+another meal at the same charger). Rescored so, at home and in flat 2 (each cell: home, flat 2; exp90 with the knob):
+
+| | Meals | Chargers | Sleeps | Awake, s | Taken | Spent | To offspring |
+|---|---|---|---|---|---|---|---|
+| exp90, generation 118 | 3.6, 3.0 | 1.4, 1.5 | 3.7, 3.7 | 47, 43 | 0.88, 0.88 | 1.01, 1.00 | 0.17, 0.26 |
+| exp90 s7, generation 161 | 3.3, 3.2 | 1.3, 1.4 | 3.3, 3.5 | 68, 45 | 0.83, 0.84 | 1.03, 1.00 | 0.14, 0.18 |
+| exp90, generation 233 | 4.0, 3.7 | 1.9, 1.9 | 4.0, 3.6 | 113, 83 | 1.14, 1.01 | 1.14, 1.07 | 0.27, 0.28 |
+| exp90 s7, generation 319 | 4.1, 3.9 | 2.0, 1.8 | 4.1, 3.8 | 108, 80 | 1.07, 1.01 | 1.13, 1.08 | 0.26, 0.26 |
+| exp89b, generation 120 (no knob) | 2.5, 2.8 | 1.0, 1.2 | 1.1, 1.3 | 44, 46 | 0.75, 0.84 | 0.98, 0.98 | 0.09, 0.16 |
+| weak camp | 2.5, 2.6 | 1.0, 1.0 | 1.0, 1.0 | 17, 11 | 0.73, 0.77 | 0.94, 0.93 | 0.11, 0.13 |
+| the resident `oracle-seen` | 8.0, 8.0 | 4.0, 4.0 | 7.3, 7.4 | 223, 216 | 2.89, 2.90 | 1.51, 1.49 | 1.32, 1.35 |
+
+Both seeds harvest a little, and already did at generations 118 and 161: "both seeds still camp" above was too
+strong. They lie down on a charger, get up when it goes dark (3.3–4.1 sleeps an episode, camp 1.0) and in some
+episodes walk to another one: they ate from 1.3–1.5 different chargers an episode then and from 1.8–2.0 now (camp
+1.0, the resident 4.0), and the charge they take grew from 0.83–0.88 batteries to 1.01–1.14 (camp 0.73–0.77). Their
+walks eat about half of what they bring: taking 0.24–0.41 more than camp, they spend 0.14–0.19 more (awake 80–113 s
+against 11–17 s), and s6 also rubs along walls (117 s in flat 2, 230 s in flat 4: 0.14 and 0.26 with its blows). So
+they are above weak camp at home (by 0.16 and 0.10) and level with it in flat 2 (−0.03, +0.07). The resident, knowing
+the same places, eats twice from each of the four chargers and takes 2.9 batteries: the brain gets a third of that.
+In flats 4 and 5, at 1.6–1.8 chargers, the brains are level with weak camp or below it (−0.26 to −0.51, against
+−0.37 and −0.24).
+
+The knob, not the generations alone, got the brain up: exp89b, the same seed without the knob, still lay on one
+charger at generation 120 (1.0–1.2 chargers, 1.1–1.3 sleeps an episode), while exp90 at 118 lay down 3.7 times and
+ate from 1.4–1.5. Whether exp89b would have left its charger later is not known: it was stopped at 160.
+
+Without the knob the brains now score −0.48 to −0.79 and live the whole episode in only 25–75 % of the episodes; s6
+is lower at home and in flat 2 than at generation 118 (−0.61 and −0.66 against −0.36 and −0.36): trained knowing
+the chargers, it relies on that more. In training the generation's mean, averaged over 20 generations, still climbs
+slowly: s6 −0.35 at generations 120–139, −0.31 at 200–219, −0.28 at 274–293; s7 −0.39, −0.37, −0.31 at 381–400.
+
+Against the Expected: above weak camp at home and in flat 2 by generation 150: no (above); at 233 and 319 above it at
+home, by 1.7 and 1.2 standard errors, and level in flat 2. It harvests (1.1 batteries or more from the chargers in
+flat 2): not yet (1.01 both; 1.07–1.14 at home). Both seeds the same way: yes so far, both harvest a little, at the
+same pace. Without the knob no better than exp89b in flat 2: yes (−0.66 and −0.64 against −0.37).
+
+**What it says so far.** Knowing where the chargers are, the brain leaves camping: it gets up when its charger goes
+dark and walks to another it knows. But it walks to one more charger, not three, and its walks cost about half of
+what they bring, so it gains little over camp and climbs slowly. The resident shows the knowledge is worth far more
+(+1.35 against about −0.1). The brain is not yet clearly above weak camp, so the knob is not lowered; both runs go
+on.
 
 ## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, running)
 
