@@ -4305,6 +4305,69 @@ small flat either.
 
 How the brain's map and `oracle-sonar`'s differ, and the step between them (`oracle-sonar-map`): see [Ladder of knowledge](Ladder-of-knowledge).
 
+## 88. The net-energy score: does it rank the robots as it should? (2026-12-14, running)
+
+**Question.** Under the net-energy score of
+[#45](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/45) (energy taken from the chargers minus
+energy spent, in batteries), do the robots rank as #45 predicts: oracle > explorer > settled > camp > still ≈ lie, with
+the exp79 brain between still and settled? Does lying on one charger for good (camping) pay, and do weak chargers stop
+it paying? (E1 and E1b of #45.)
+
+**Why.** Before evolving under the new score (exp89), check that it pays for what we want: harvesting several chargers
+more than camping on one, and camping more than doing nothing. If camping were near the best, evolution would settle on
+it.
+
+**Setup.** `--fitness energy` (commit 86514be):
+
+- Charging goes on when the battery is full; what the battery cannot hold goes to an unbounded store, the energy given
+  to offspring. Score = offspring + the battery's gain over the episode, less 0.001 battery a second touching and 0.1 a
+  blow at full speed (the old prices at 1 point = 1 min awake = 0.1 battery).
+- The oracles harvest: they sleep on a charger till it goes dark, then walk to the nearest lit charger they know.
+  Knowing none lit, `oracle` sleeps where it is, the settled ones lie down, the explorer explores.
+- `oracle-camp` walks to the nearest charger and lies there for good; it charges again whenever the charger relights.
+- `still` (stands awake till its battery is empty) and `lie` (lies down at once anywhere) are computed: −B₀ and
+  −min(B₀, 0.9), B₀ the battery at the start.
+
+Arms: still, lie, camp, `oracle`, `oracle-seen` and the exp79 brain in flats train 2, 4, 5 and home; `oracle-camera-settled`
+and `-explorer` in flat 2 and home first (1–7 h a part). 16 arenas each (the brain and camp in one part, the others in
+2 parts of 8), the flags of exp87 plus `--fitness energy`. E1b: camp, `oracle` and the brain again with weak chargers,
+`--refill 1200 2400` (600–1200 s now). Mac, pueue group `energy`:
+`runs/exp88/{brain,camp,oracle,oracle-seen,camera-settled,camera-explorer}-{2,4,5,home}-{0,1}.txt`, and `weak-…` for
+E1b; combined with `python -m spider.score_parts`.
+
+**Pre-check** (flat 2, 2–4 arenas): `oracle` +2.30, camp +0.29, the brain −0.66, still −0.79. The brain dies in 3
+episodes of 4: it was evolved to stay awake, and dying late cost it little. The old score's numbers are unchanged, bit
+for bit.
+
+**Expected.**
+
+- `oracle` > camp > the brain in every flat: 80 %.
+- Camp above 0 in every flat (camping pays today; #45's Monte Carlo: +0.34, 5–95 % −0.06…+0.75, without the walk): 65 %.
+- The brain above still in every flat: 50 %.
+- The explorer above settled in flat 2 and home: 55 %.
+- E1b: camp below 0 in every flat (#45: −0.19), and `oracle` above camp by 1 or more: 70 %.
+
+## 89. Evolving under the net-energy score (2026-12-14, running)
+
+**Question.** Evolved from exp79's brain under the net-energy score, does the brain learn to harvest (sleep on a
+charger till it goes dark, then go to another lit one), or does it only stop dying, or settle on camping? (E2 of #45.)
+
+**Why.** Under the awake score more generations added nothing (exp79): that score has a ceiling of about 25 of 30 min,
+and exploring lost (exp84, exp87). The energy score has no ceiling below the world's supply, and a charger found is
+worth its energy. Trained and judged by the same score.
+
+**Setup.** exp79's command (training flats, 1800 s, life 600, reserve 0.5, population 64, 8 episodes, sigma 0.03, 600
+generations, 8 threads) with `--init runs/exp79-flats-from-exp73-s2/champion.npz --fitness energy --seed 6`; pc2,
+`runs/exp89-energy-from-exp79`. The champion is then scored as exp88's arms. If it settles on camping, exp89b: the same
+with weak chargers (`--refill 1200 2400`), where camping loses.
+
+**Expected.**
+
+- The champion above camp in flat 2 and home: 55 %.
+- It harvests: at least 1 battery to offspring per episode in flat 2: 35 %.
+- It camps: asleep more than 25 of 30 min, under 0.5 to offspring: 30 %.
+- It stops dying: lives the whole episode in 90 % of them in flat 2: 60 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
