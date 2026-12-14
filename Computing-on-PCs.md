@@ -77,6 +77,12 @@ too old for it.
   machine is free. Leave out of the hosts a machine meant to stay idle. It sees only pueue tasks, so queue all work,
   scores too, rather than starting it in a shell (on 13.12 the Mac sat idle unnoticed after scores run that way). (Before the queue it counted processes against the count
   at its start, so it missed runs started after it.)
+- **Cores**: on pc2 keep the busy threads (each run's `--threads`, one for each score) at most 64, its physical cores,
+  while an evolution runs there. Beyond that the evolution slows several times, though it still gets all its CPU time:
+  on 14.12 exp90's generations took 27 s with only the two evolutions (8 threads each) going, about the same beside
+  32 one-thread scores, 100 s beside 64 and 270 s beside exp88's and exp90's 65 scores. The scores lose less: 64 at
+  once finished 36 a minute (89 s each), 32 at once 27 (58 s each), one alone 1.7 (36 s). The groups' slots
+  (`pueue parallel N -g GROUP`) bound it: on pc2 `default` 12 (the evolutions), `oracle` 32 and `probe` 16 scores.
 - **Memory**: the Mac has 36 GB. On 12.12 nine 1024-arena scores at once (12 to 27 GB each before `score` ran the arenas
   in batches) ran it out of memory and a watchdog panic rebooted it. Bound what runs at once by the queue's slots, and
   keep results under `runs/`, not `/tmp` (cleared at reboot).

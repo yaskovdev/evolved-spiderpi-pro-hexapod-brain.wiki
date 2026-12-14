@@ -4571,6 +4571,18 @@ A risk for the references, noticed after the launch: a seen-only oracle that kno
 `oracle-seen` dies so in every episode in flats 4 and 5 (−0.53 and −0.71 under nominal chargers, exp88). Once all
 their chargers are dark the residents may do the same, and then say more about that policy than about the knowledge.
 
+**First references** (2026-12-14: `oracle-seen` at home and in flat 2; the rest running). The risk came true: the
+resident `oracle-seen` dies in every episode, at about 10 of 30 min, and scores +0.03 ± 0.04 at home and
+−0.04 ± 0.06 in flat 2. It eats from each of the four chargers once (4 meals; 1.5 batteries taken, 0.9 of them to the
+offspring), then, all of them dark, explores (it looks at the whole floor) till its battery is empty. That is above
+weak camp (−0.21, −0.16) but far below `oracle` (+1.11, +1.12), which sleeps till a charger relights. So the
+residents measure the seen-only oracles' policy (explore when no charger it knows is lit), not what knowing the
+chargers is worth. [#46](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/46) proposes an
+oracle that waits for a dark charger instead, and rescoring the energy rows with it. The other 24 reference tasks
+(the resident in flats 4 and 5, `oracle-sonar` everywhere) are paused till #46 is decided: beside them and exp88's
+scores, 65 in all, exp90 on pc2 took 270 s a generation instead of 27 s ([Computing on PCs](Computing-on-PCs),
+"Cores").
+
 If it camps all the same, the knowledge was not the missing piece; next would be a fair teacher to imitate
 ([#42](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/42)).
 

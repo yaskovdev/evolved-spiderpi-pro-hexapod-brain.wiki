@@ -51,7 +51,7 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
 | energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | +0.61 ± 0.07 |
-| energy, weak | `oracle-seen`, a resident (exp90) | all | all, not which are lit | running | running | running | running |
+| energy, weak | `oracle-seen`, a resident (exp90) | all | all, not which are lit | +0.03 ± 0.04 | −0.04 ± 0.06 | running | running |
 | energy, weak | `oracle-sonar`, a resident (exp90) | sonar hits | all, not which are lit | running | running | running | running |
 | energy, weak | the brain (exp79) | its own map | its own map | −0.83 ± 0.03 | −0.82 ± 0.05 | −0.87 ± 0.04 | −0.88 ± 0.05 |
 | energy, weak | the brain (exp89b) | its own map | its own map | −0.24 ± 0.04† | −0.37 ± 0.17† | −0.63 ± 0.10† | −0.46 ± 0.09† |
@@ -134,6 +134,11 @@ Under the energy score (exp88, first numbers):
 - With weak chargers camp loses in every flat (−0.16 to −0.37; #45 predicted −0.19) while `oracle` still gains (+1.1
   in flat 2 and home, +0.7 and +0.6 in flats 4 and 5): one charger alone no longer keeps a robot going, harvesting
   several still does. The brain does no better than standing still (−0.82 to −0.88).
+- Knowing every charger from the start (a resident, exp90), `oracle-seen` under weak chargers still dies in every
+  episode, at about 10 of 30 min: it eats from each charger once (1.5 batteries, 0.9 of them to the offspring),
+  then, all of them dark, explores till its battery is empty. At home and in flat 2 it scores +0.03 and −0.04: above
+  weak camp, far below `oracle` (+1.1), which sleeps till one relights. Again its policy, not its knowledge, is what
+  limits it ([#46](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/46)).
 - Evolved under this score from exp79's brain (exp89; exp89b with weak chargers), the brain learns within about 40
   generations to walk to a charger and sleep on it till the end: it camps, and so stops dying in flat 2 and at home.
   It stays below camp in every flat, most in flats 4 and 5, where it finds no charger in a fifth to a third of the
