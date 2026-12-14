@@ -4736,6 +4736,12 @@ since generation 140: −0.51 at 141–160, −0.45 at 181–200, −0.49 at 214
 knob eats from about two chargers and the one without it from one: so far the knob, not the generations, got the
 brain up. Against the Expected (1.4 chargers or more at home and in flat 2 by generation 320): not at 233 (1.1, 1.1).
 
+**A probe of forgetting (2026-12-15, 01:30).** Does the brain keep its harvest when it knows only some of the
+chargers, as the plan's next step would have it? s6 at generation 326 is scored at home and in flat 2 with each
+charger known by a chance of 0.75 and of 0.5, drawn for each arena (`--know-chargers`; the files
+`runs/exp90/chargers-s6-gen326-know<chance>-<flat>.txt`). Expected: at 0.75 within 0.1 of its score knowing them all
+(−0.07, −0.39): 50 %; at 0.5 above its score knowing none (−0.39, −0.52) in both: 70 %.
+
 ## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, running)
 
 **Question.** Under the net-energy score, what do the seen-only oracles score once they wait for a dark charger to
