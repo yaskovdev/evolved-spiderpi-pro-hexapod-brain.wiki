@@ -4298,7 +4298,7 @@ Later `oracle-sonar` too, to have the whole ladder per flat: `runs/exp87/sonar-{
 | `oracle-seen` | all | those seen | 22.94 | 16.07 | running |
 | `oracle-camera` | those the camera or sonar hit | those seen | 22.64 | 8.90 ± 1.28* | 14.17 ± 1.77* |
 | `oracle-sonar` | those the sonar hit | those seen | queued | queued | queued |
-| The brain (exp79, exp86) | those the sonar hit (its built-in map) | those seen (its map) | 19.69 | 11.89 | 11.34 |
+| The brain (exp79, exp86) | those the sonar hit (its built-in map) | those seen (the same map) | 19.69 | 11.89 | 11.34 |
 
 `oracle` lives all 30 min in every flat: for one that knows where the chargers are, a flat's size costs nothing. That
 does not show the world is not too harsh: no robot knows the chargers on its first day. The brain, starting every
