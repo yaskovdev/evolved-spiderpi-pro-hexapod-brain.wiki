@@ -4300,10 +4300,13 @@ Later `oracle-sonar` too, to have the whole ladder per flat: `runs/exp87/sonar-{
 | `oracle-sonar` | those the sonar hit | those seen | queued | queued | queued |
 | The brain (exp79, exp86) | none given | none given | 19.69 | 11.89 | 11.34 |
 
-`oracle` lives all 30 min in every flat: the world is not too harsh, and with full knowledge a flat's size costs
-nothing. Not knowing where the chargers are costs 8.5 in flat 4 (`oracle-seen`), and there the camera oracle is no
-better than the brain. In flat 2 the camera oracle's arms: settled 22.03, explorer 17.95 (it sleeps 441 s, not 312
-s): exploring when charged does not pay in a small flat either.
+`oracle` lives all 30 min in every flat: for one that knows where the chargers are, a flat's size costs nothing. That
+does not show the world is not too harsh: no robot knows the chargers on its first day, and `oracle-seen`, which
+knows the walls but must find the chargers, lives only 20 of 30 min in flat 4. Whether a better explorer would
+survive there, or a big flat with two chargers is too harsh for a newcomer, is still open. Not knowing where the
+chargers are costs 8.5 in flat 4, and there the camera oracle is no better than the brain. In flat 2 the camera
+oracle's arms: settled 22.03, explorer 17.95 (it sleeps 441 s, not 312 s): exploring when charged does not pay in a
+small flat either.
 
 ## What the literature says
 
