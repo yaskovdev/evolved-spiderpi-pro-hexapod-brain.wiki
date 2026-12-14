@@ -4270,6 +4270,20 @@ alike. Why?
 size. The training flats' mean (15.76) is lower because 4 of the 9 are much larger (70–144 m²). Nothing is wrong; but the mean over the training
 flats mixes worlds of very different difficulty, so compare brains in the same flats only.
 
+## 87. The oracle in small and big flats (2026-12-14, running)
+
+**Question.** In the training flats the camera oracle scores no more than the brain (exp78), though it explores and
+the brain does not. Does exploring pay in small flats and not in big ones, and why does the oracle lose its lead?
+
+**Setup.** As exp84's arms (`oracle-camera`, `-settled`, `-explorer`, camera, reserve 0.5) in one flat each: train 2
+(44 m²), 4 (97 m²) and 5 (144 m²), 16 arenas each (2 parts of 8; Mac, pueue group `flats`):
+`runs/exp87/camera{,-settled,-explorer}-{2,4,5}-{0,1}.txt`. The brain's scores there are exp86's.
+
+**Expected.**
+
+- The oracle above the brain by 2 or more in flat 2, within 1 in flats 4 and 5: 50 %.
+- Settled above explorer in every flat (exploring when charged pays nowhere): 60 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
