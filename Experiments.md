@@ -4022,7 +4022,7 @@ building into the brain.
 (Training flats added 2026-12-14 from the Mac; `oracle-camera`'s robust half was still running.) In the training
 flats the best brains already score as the camera oracle and 1.7 above the sonar oracle with the same senses: there
 the brains beat the classical robot. But the camera and sonar oracles are no ceilings; the whole ladder per flat,
-with `oracle` and `oracle-seen`, is in exp87.
+with `oracle` and `oracle-seen`, is in exp87 and on [Ladder of knowledge](Ladder-of-knowledge).
 
 To make the steps' errors smaller than the gaps (±0.6 on 64 arenas), steps 3, 4 and 3 with `--camera-near` (exp80)
 are scored again on 1024 home arenas on pc2, in 16 parts of 64 run at once (`score --first`, commit 318a654):
@@ -4290,15 +4290,7 @@ Later `oracle-sonar` too, to have the whole ladder per flat: `runs/exp87/sonar-{
 - Settled above explorer in every flat (exploring when charged pays nowhere): 60 %.
 - `oracle` above the brain by 3 or more in every flat: 70 %.
 
-**Actual so far (2026-12-14 16:10; nominal, 16 arenas, * only 8).** The ladder of exp78 per flat:
-
-| Who | Knows the walls | Knows the chargers | Flat 2 (44 m²) | Flat 4 (97 m²) | Flat 5 (144 m²) |
-|---|---|---|---|---|---|
-| `oracle` | all | all | 24.84 | 24.57 | 24.58 |
-| `oracle-seen` | all | those seen | 22.94 | 16.07 | running |
-| `oracle-camera` | those the camera or sonar hit | those seen | 22.64 | 8.90 ± 1.28* | 14.17 ± 1.77* |
-| `oracle-sonar` | those the sonar hit | those seen | queued | queued | queued |
-| The brain (exp79, exp86) | those the sonar hit (its built-in map) | those seen (the same map) | 19.69 | 11.89 | 11.34 |
+**Actual so far.** The ladder per flat, with every oracle, is now on its own page: [Ladder of knowledge](Ladder-of-knowledge).
 
 `oracle` lives all 30 min in every flat: for one that knows where the chargers are, a flat's size costs nothing. That
 does not show the world is not too harsh: no robot knows the chargers on its first day. The brain, starting every
@@ -4310,11 +4302,7 @@ chargers are costs 8.5 in flat 4, and there the camera oracle is no better than 
 oracle's arms: settled 22.03, explorer 17.95 (it sleeps 441 s, not 312 s): exploring when charged does not pay in a
 small flat either.
 
-The brain and `oracle-sonar` sense the same, but store it differently. An echo ending at a post gives the oracle that
-real post exactly (where and how big), on a 5 cm grid, and its ways cost 3 times as much through cells not yet in its
-sensors' sight. The brain's built-in map only marks the 10 cm cell where the echo ended, grows it by 2 cells, lets
-ways cross it at 20 times the cost (the map is often wrong) and takes the unknown as free. So the oracle's map is
-cleaner, and part of a gap between them may be the map's, not the brain's use of it.
+How the brain's map and `oracle-sonar`'s differ, and the step between them (`oracle-sonar-map`): see [Ladder of knowledge](Ladder-of-knowledge).
 
 ## What the literature says
 
