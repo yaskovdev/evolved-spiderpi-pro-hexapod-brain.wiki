@@ -55,13 +55,18 @@ too old for it.
 
 ## Running
 
-- **Queue a run** from the Mac: `pc/submit.sh HOST spider.planner2d evolve ... --run runs/<name>`, HOST `mac`, `pc1` or
-  `pc2`. It goes into that machine's queue, labelled with the run's name, and starts when a slot is free; runs already
-  going are not touched. The machine's clone must be at the commit the run needs (`git pull` there first). Args with
-  spaces or shell characters are not supported. A run queued again resumes from its `es.pkl`.
-- **Status**: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` (on the Mac `bash pc/status.sh`): the slots, each
-  queued run's id, state and last generation. A run's log: `pueue log <id>` (in WSL: `.local/bin/pueue`, with
-  `--cd ~`).
+- **Queue a run** from the Mac: `pc/submit.sh HOST [-g GROUP] [-l LABEL] [-o FILE] [-t THREADS] spider.planner2d evolve
+  ... --run runs/<name>`, HOST `mac`, `pc1` or `pc2`. It goes into that machine's queue, in the group GROUP (default
+  `default`), labelled LABEL or the run's name, and starts when a slot is free and its threads fit the machine (see
+  Cores); runs already going are not touched. It prints the threads the run takes. Queue scores this way too, their
+  output into FILE (from the repo; else the log) and the parts of a score split into parts labelled `<job>-<number>`
+  (see Watch), e.g. `pc/submit.sh pc2 -g oracle -l exp92-seen-2-0 -o runs/exp92/seen-2-0.txt
+  SPIDER_FLAT=worlds/train/2.json spider.planner2d score oracle-seen ... --threads 1 --first 0`. The machine's clone
+  must be at the commit the run needs (`git pull` there first). Args with spaces or shell characters are not
+  supported. A run queued again resumes from its `es.pkl`.
+- **Status**: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` (on the Mac `bash pc/status.sh`): the threads
+  busy, the slots, each queued run's id, state (`Waiting`: started by the queue, waiting for threads) and last
+  generation. A run's log: `pueue log <id>` (in WSL: `.local/bin/pueue`, with `--cd ~`).
 - **Stop a run**: `pueue kill <id>`, then `pueue remove <id>`; otherwise the next start of the daemon resumes it. A run
   cut off by a reboot or `wsl --shutdown` shows as killed and is resumed in place when the task starts the daemon
   again (checked on pc2 on 12.12: `wsl --shutdown`, then the task, and both runs went on). A killed task whose label
@@ -80,14 +85,21 @@ too old for it.
   labelled `<job>-<number>` are the parts of one job (a score split into parts) and end together: it reports
   `<highest id>:<job>-*` once all of them have ended, but a failed part at once. So a run's name must not end in a
   bare number. (Until 14.12 each part ended the watch: 128 times for exp91.)
-- **Cores**: on pc2 keep the busy threads (each run's `--threads`, one for each score) at most 64, its physical cores,
-  while an evolution runs there, and fewer when its speed matters most. Beyond 64 the evolution slows several times,
-  though it still gets all its CPU time:
+- **Cores**: a queued run starts only when its threads fit the machine's budget (`pc/gate.py`, since 14.12,
+  [#47](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/47)): its physical cores (pc2 64, pc1 8,
+  the Mac 14) or the number in `~/.spider-threads` (a lower one where an evolution's speed matters most). A run takes
+  `-t THREADS` if given, else its `--threads` (times its `--processes`), its `--workers` or its module's default
+  (`planner2d evolve` 4, `planner2d score` every core: give scores `--threads 1`). Busy are the threads of the runs let
+  in and of every other `python -m spider.*` process: those queued with a plain `pueue add` or started in a shell
+  count too, but do not wait. Runs are let in in the order they came, so small ones do not starve a big one, and one
+  bigger than the budget runs alone. The groups' slots
+  (`pueue parallel N -g GROUP`) now bound only how many runs start, and so the memory: on pc2 `default` 12 (the
+  evolutions), `oracle` 32 and `probe` 16 scores. Before the gate the slots alone bounded the threads, up to 144 on
+  pc2's 64 cores, and beyond 64 an evolution slows several times, though it still gets all its CPU time:
   on 14.12 exp90's generations took 27 s with only the two evolutions (8 threads each) going, about the same beside
   32 one-thread scores of `oracle-seen`, 74 s beside 39 of exp88's heavier ones (camera and sonar oracles), 100 s
   beside 64 of `oracle-seen` and 270 s beside exp88's and exp90's 65 scores. The scores lose less: 64 at
-  once finished 36 a minute (89 s each), 32 at once 27 (58 s each), one alone 1.7 (36 s). The groups' slots
-  (`pueue parallel N -g GROUP`) bound it: on pc2 `default` 12 (the evolutions), `oracle` 32 and `probe` 16 scores.
+  once finished 36 a minute (89 s each), 32 at once 27 (58 s each), one alone 1.7 (36 s).
 - **Memory**: the Mac has 36 GB. On 12.12 nine 1024-arena scores at once (12 to 27 GB each before `score` ran the arenas
   in batches) ran it out of memory and a watchdog panic rebooted it. Bound what runs at once by the queue's slots, and
   keep results under `runs/`, not `/tmp` (cleared at reboot).
