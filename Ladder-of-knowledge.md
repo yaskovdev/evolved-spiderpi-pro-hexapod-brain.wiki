@@ -41,7 +41,7 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | awake | lie | – | – | 0 | 0 | 0 | 0 |
 | energy | `oracle` | all | all | +2.59 ± 0.11 | +2.56 ± 0.15 | +1.99 ± 0.10 | +1.72 ± 0.11 |
 | energy | `oracle-seen` | all | seen | running | running | running | running |
-| energy | `oracle-camera` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | running | running |
+| energy | `oracle-camera` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | −0.01 ± 0.09 | running |
 | energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | running | running |
 | energy | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | running | running | running | running |
 | energy | `oracle-sonar` | sonar hits | seen | running | running | running | running |
@@ -52,7 +52,7 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
 | energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | +0.61 ± 0.07 |
-| energy, weak | `oracle-seen`, a resident (exp90) | all | all, not which are lit | +1.36 ± 0.06 | +1.35 ± 0.08 | running | running |
+| energy, weak | `oracle-seen`, a resident (exp90) | all | all, not which are lit | +1.36 ± 0.06 | +1.35 ± 0.08 | +1.09 ± 0.08 | running |
 | energy, weak | `oracle-sonar`, a resident (exp90) | sonar hits | all, not which are lit | running | running | running | running |
 | energy, weak | the brain (exp79) | its own map | its own map | −0.83 ± 0.03 | −0.82 ± 0.05 | −0.87 ± 0.04 | −0.88 ± 0.05 |
 | energy, weak | the brain (exp89b) | its own map | its own map | −0.24 ± 0.04† | −0.37 ± 0.17† | −0.63 ± 0.10† | −0.46 ± 0.09† |
