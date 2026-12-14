@@ -4195,6 +4195,31 @@ once). Combined by `python -m spider.score_parts runs/exp84/*.txt` (commit 4f9ba
 - explorer-80 between them, within 1 of settled: 50 %.
 - At reserve 0.25 the gap shrinks below 1 or reverses: 40 %.
 
+**Actual (explorer-80 6 of 8 parts, reserve 0.25 2–4 of 8; the rest pending).**
+
+| Arm | Score | Robust | Lived | Awake | Asleep | Fresh |
+|---|---|---|---|---|---|---|
+| settled | 21.17 ± 0.40 | 20.73 | 1678 s | 1314 s | 364 s | 58 % |
+| explorer | 19.44 ± 0.34 | 16.84 | 1688 s | 1252 s | 436 s | 88 % |
+| explorer-80 | 18.60 ± 0.40 | 17.21 | 1655 s | 1210 s | 445 s | 83 % |
+| settled-r025 | 8.81 ± 0.34 | 8.27 | 682 s | 560 s | 122 s | 73 % |
+| explorer-r025 | 7.99 ± 0.33 | 6.73 | 628 s | 512 s | 116 s | 77 % |
+
+- Explorer below settled by 1.7: as expected (60 %). In the nominal world it lives as long as settled and loses
+  only by sleeping 70 s more, which the score does not count. In the robust world (the body moves with errors) it lives 180 s
+  less: exploring there costs lives.
+- explorer-80 is not nearer settled but lower still: the 60 % threshold is not the problem (50 % missed).
+- At reserve 0.25 both oracles die after about 11 min: the world, not exploring, decides. The gap (0.8) is below 1,
+  but only because both fail (40 %, met in form, not in sense).
+
+**Lessons.**
+
+- In this world, exploring when charged neither saves lives nor pays in the score; it only sleeps more. A brain that
+  stays near known chargers is right for the score we give it.
+- The cost is the extra sleep. Whether sleep should count as lived time is a question about the goal (#40), not one
+  this experiment answers.
+- Reserve 0.25 is too harsh even for the oracle; the world for later experiments stays at 0.5.
+
 ## 85. Does exploring pay in other flats? (2026-12-14, queued)
 
 **Question.** In exp84's home flat the explorer lives as long as the settled oracle and loses only by sleeping more.
