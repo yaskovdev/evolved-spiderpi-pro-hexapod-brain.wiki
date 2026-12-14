@@ -4298,7 +4298,7 @@ Later `oracle-sonar` too, to have the whole ladder per flat: `runs/exp87/sonar-{
 | `oracle-seen` | all | those seen | 22.94 | 16.07 | running |
 | `oracle-camera` | those the camera or sonar hit | those seen | 22.64 | 8.90 ± 1.28* | 14.17 ± 1.77* |
 | `oracle-sonar` | those the sonar hit | those seen | queued | queued | queued |
-| The brain (exp79, exp86) | — | — | 19.69 | 11.89 | 11.34 |
+| The brain (exp79, exp86) | none given | none given | 19.69 | 11.89 | 11.34 |
 
 `oracle` lives all 30 min in every flat: the world is not too harsh, and with full knowledge a flat's size costs
 nothing. Not knowing where the chargers are costs 8.5 in flat 4 (`oracle-seen`), and there the camera oracle is no
