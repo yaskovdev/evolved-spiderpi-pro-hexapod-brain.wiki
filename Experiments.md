@@ -4819,7 +4819,7 @@ much of that survives planning on it? The same arm on the brain's map (`oracle-s
 `runs/exp91/resident-sonar-map-…`. Expected: above +0.5 at home and in flat 2: 60 %; within 0.3 of the resident
 `oracle-sonar` there: 35 %.
 
-## 92. Forgetting the chargers: the resident at 0.75 (2026-12-15, running)
+## 92. Forgetting the chargers: the resident at 0.75 and 0.5 (2026-12-15, running)
 
 **Question.** The plan of exp90: the brain starts knowing where the chargers are, as a robot that has lived in the
 flat, and once it walks between them, that knowledge is taken away step by step. Trained knowing each charger by a
@@ -4850,6 +4850,34 @@ generations at 0.75 and 0.5. A run takes the next step, to 0.5, once its score a
   the same time: 40 %.
 - At least one run ready for 0.5 by generation 200: 35 %.
 - Both seeds the same way: 60 %.
+
+**Start.** The starts scored knowing each charger by a chance of 1 down to 0 (16 arenas; in brackets the chargers
+eaten from; standard errors 0.05–0.18):
+
+| Knows each charger by | s6 at home | s6 in flat 2 | s7 at home | s7 in flat 2 |
+|---|---|---|---|---|
+| 1 | −0.06 (2.6) | −0.13 (2.6) | −0.10 (2.1) | −0.06 (2.1) |
+| 0.75 | −0.20 (2.5) | −0.17 (2.5) | −0.16 (1.8) | −0.13 (1.8) |
+| 0.5 | −0.37 (2.1) | −0.23 (2.3) | −0.15 (1.8) | −0.17 (1.8) |
+| 0.25 | | | −0.38 (1.2) | −0.41 (1.2) |
+| 0 | −0.53 (1.1) | −0.50 (1.6) | −0.66 (0.9) | −0.78 (0.8) |
+
+s6 loses at each step, at home more. s7 loses little down to 0.5 and then falls: it lives on the one or two chargers
+it knows and seldom finds others (it looks at 28–42 % of the floor, s6 at 46–59 %), and at 0.5 most arenas still
+leave it one. By the rule s7 was ready for 0.5 at the start (at most 0.04 below its score at 0.75), s6 was not (0.17
+at home). So the Expected "at least one run ready for 0.5 by generation 200" was met at generation 0: it was guessed
+from s6's probe alone, and s7's start was not scored before.
+
+**Added: s7 at 0.5.** s7 takes the step at once, in a third run on pc2 from the same start with
+`--know-chargers 0.5`: `runs/exp92-s7-know05-from-exp90-s7-gen569`. s7 at 0.75 goes on, so the Expected above can
+still be checked on both seeds. The new run is scored at 0.5 and 0.25, and takes the next step, to 0.25, once its
+score at 0.25 is within 0.1 of its score at 0.5 at home and in flat 2 (at the start 0.23 and 0.24 below).
+
+**Expected** (s7 at 0.5):
+
+- At generation 100, scored at 0.5, within 0.1 of its start or above it at home and in flat 2: 65 %.
+- At generation 100 its score at 0.25 nearer its score at 0.5 than at the start, at home and in flat 2: 45 %.
+- Ready for 0.25 by generation 200: 25 %.
 
 ## What the literature says
 
