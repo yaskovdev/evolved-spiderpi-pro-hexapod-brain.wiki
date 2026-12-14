@@ -4067,6 +4067,9 @@ the map of what was seen before coming near); `oracle-camera --camera-near` with
 `oracle-camera` 20.25 ± 0.58 (robust 19.20): within 0.5, as expected. For the oracle the blind zone costs nothing it
 can measure. The brains are still evolving.
 
+**Actual (seed 3, Mac, gen 600, 1024 arenas).** Home 16.92 ± 0.19 (robust 16.81), training flats 14.41 ± 0.19
+(robust 14.20): about 1.8 and 1.4 below exp73 s2 (18.69, 15.82). Seeds 1 and 2 and exp77 (the camera without the blind zone) are still evolving on pc2.
+
 ## 81. How much of the flat the brains look at (2026-12-13, brains done)
 
 **Question.** Do the evolved brains explore the flat, or only find a charger and stay by it? This is the starting
