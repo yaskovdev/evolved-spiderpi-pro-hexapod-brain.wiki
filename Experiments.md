@@ -4195,6 +4195,22 @@ once). Combined by `python -m spider.score_parts runs/exp84/*.txt` (commit 4f9ba
 - explorer-80 between them, within 1 of settled: 50 %.
 - At reserve 0.25 the gap shrinks below 1 or reverses: 40 %.
 
+## 85. Does exploring pay in other flats? (2026-12-14, queued)
+
+**Question.** In exp84's home flat the explorer lives as long as the settled oracle and loses only by sleeping more.
+Do the training flats, which differ from home, change this?
+
+**Why.** In the home flat a settled oracle may already know enough chargers. In other flats, knowing more of the flat
+may decide whether the robot reaches a lit charger in time.
+
+**Setup.** As exp84's `settled` and `explorer` arms, but `SPIDER_FLAT=worlds/train` (9 flats). 64 arenas in 8
+parts of 8, pc2 pueue group `probe`, after exp84: `runs/exp85/{settled,explorer}-{0..7}.txt`.
+
+**Expected.**
+
+- Explorer lives at least 30 s longer than settled: 35 %.
+- Explorer's score still below settled by more than 1: 60 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
