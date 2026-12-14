@@ -39,9 +39,9 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | awake | still | – | – | 7.92 | 7.92 | 7.92 | 7.92 |
 | awake | lie | – | – | 0 | 0 | 0 | 0 |
 | energy | `oracle` | all | all | +2.59 ± 0.11 | +2.56 ± 0.15 | +1.99 ± 0.10 | +1.72 ± 0.11 |
-| energy | `oracle-seen` | all | seen | +0.13 ± 0.11 | +0.16 ± 0.15 | running | running |
-| energy | `oracle-camera` | camera (blind near) and sonar hits | seen | running | +0.04 ± 0.18* | running | running |
-| energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | running | +0.12 ± 0.14* | running | running |
+| energy | `oracle-seen` | all | seen | +0.13 ± 0.11 | +0.16 ± 0.15 | −0.53 ± 0.06 | −0.71 ± 0.05 |
+| energy | `oracle-camera` | camera (blind near) and sonar hits | seen | running | +0.03 ± 0.12 | running | running |
+| energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | running | +0.07 ± 0.14 | running | running |
 | energy | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | running | running | running | running |
 | energy | `oracle-sonar` | sonar hits | seen | running | running | running | running |
 | energy | `oracle-sonar-map` | the brain's map | seen | running | −0.81 ± 0.07 | running | running |
@@ -126,7 +126,9 @@ Under the energy score (exp88, first numbers):
   brain (−0.6 to −0.9), as #45 predicted; still and lie lose their starting battery (−0.8).
 - `oracle-seen` (+0.16 in flat 2, +0.13 at home) is below camp: knowing no lit charger, it explores and dies (10 of 16
   episodes in flat 2, 13 of 16 at home), while camp waits on its charger till it relights. So under this score the
-  step from `oracle` to `oracle-seen` measures `oracle-seen`'s policy more than its knowledge.
+  step from `oracle` to `oracle-seen` measures `oracle-seen`'s policy more than its knowledge. In the big flats it
+  dies in every episode and falls to −0.53 and −0.71 (flats 4 and 5), below exp89's brain at generation 39
+  (−0.32, −0.18).
 - The brain was evolved for the awake score: it never fills its battery (nothing to the offspring), and in the big
   flats (4, 5) it does no better than standing still.
 - With weak chargers camp loses in every flat (−0.16 to −0.37; #45 predicted −0.19) while `oracle` still gains (+1.1

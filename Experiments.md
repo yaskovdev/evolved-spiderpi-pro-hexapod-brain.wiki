@@ -4567,6 +4567,10 @@ knows which chargers are lit, +1.1, +1.1, +0.7 and +0.6.
 - Both seeds end the same way (both harvest or both camp): 70 %.
 - Without the knob it does no better than exp89b in flat 2 (within 0.15): 60 %.
 
+A risk for the references, noticed after the launch: a seen-only oracle that knows no lit charger explores, and
+`oracle-seen` dies so in every episode in flats 4 and 5 (−0.53 and −0.71 under nominal chargers, exp88). Once all
+their chargers are dark the residents may do the same, and then say more about that policy than about the knowledge.
+
 If it camps all the same, the knowledge was not the missing piece; next would be a fair teacher to imitate
 ([#42](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/42)).
 
