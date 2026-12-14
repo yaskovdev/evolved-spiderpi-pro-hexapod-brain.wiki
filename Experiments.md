@@ -4742,6 +4742,26 @@ charger known by a chance of 0.75 and of 0.5, drawn for each arena (`--know-char
 `runs/exp90/chargers-s6-gen326-know<chance>-<flat>.txt`). Expected: at 0.75 within 0.1 of its score knowing them all
 (−0.07, −0.39): 50 %; at 0.5 above its score knowing none (−0.39, −0.52) in both: 70 %.
 
+Result (01:35):
+
+| s6 at generation 326, knowing | Home | Flat 2 |
+|---|---|---|
+| every charger | −0.07 ± 0.08 | −0.39 ± 0.13 |
+| each by a chance of 0.75 | −0.03 ± 0.08 | −0.42 ± 0.14 |
+| each by a chance of 0.5 | −0.31 ± 0.11 | −0.53 ± 0.22 |
+| none | −0.39 ± 0.09 | −0.52 ± 0.15 |
+| weak camp (exp88) | −0.21 ± 0.04 | −0.16 ± 0.04 |
+
+Knowing three quarters of the chargers, it scores and harvests as knowing them all: it eats from 2.1 and 1.9 different
+chargers an episode (home, flat 2), takes 1.18 and 1.04 batteries and lives every episode. Knowing half, it still
+harvests as much (2.1 and 1.9 chargers, 1.14 and 1.01 batteries) but searches for the others: it lives the whole
+episode in only 88 % and 94 % of the episodes, and its touching costs it 0.19 and 0.39 (knowing all, 0.06 and 0.25),
+0.14 of its drop of 0.24 at home and all of its drop of 0.14 in flat 2; at home it is also awake longer (188 s against
+122 s). So it scores as knowing none, which eats from 1.3–1.4 chargers and lives the whole episode in 62 %. Against
+the Expected: at 0.75 within 0.1: yes (+0.04, −0.03); at 0.5 above knowing none: no (+0.08 at home, within the noise,
+−0.01 in flat 2). So the plan's first step, to 0.75, costs this brain nothing now; at 0.5 it loses on searching for
+the chargers it does not know (mostly walls), not on its harvest.
+
 ## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, running)
 
 **Question.** Under the net-energy score, what do the seen-only oracles score once they wait for a dark charger to
