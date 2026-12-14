@@ -4767,7 +4767,7 @@ episode in only 88 % and 94 % of the episodes, and its touching costs it 0.19 an
 122 s). So it scores as knowing none, which eats from 1.3–1.4 chargers and lives the whole episode in 62 %. Against
 the Expected: at 0.75 within 0.1: yes (+0.04, −0.03); at 0.5 above knowing none: no (+0.08 at home, within the noise,
 −0.01 in flat 2). So the plan's first step, to 0.75, costs this brain nothing now; at 0.5 it loses on searching for
-the chargers it does not know (mostly walls), not on its harvest.
+the chargers it does not know (mostly walls), not on its harvest. The step is taken on both seeds in exp92.
 
 ## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, running)
 
@@ -4818,6 +4818,38 @@ much of that survives planning on it? The same arm on the brain's map (`oracle-s
 `--refill 1200 2400 --know-chargers 1`), 16 arenas a flat in 4 parts, on pc2 (pueue 473–488):
 `runs/exp91/resident-sonar-map-…`. Expected: above +0.5 at home and in flat 2: 60 %; within 0.3 of the resident
 `oracle-sonar` there: 35 %.
+
+## 92. Forgetting the chargers: the resident at 0.75 (2026-12-15, running)
+
+**Question.** The plan of exp90: the brain starts knowing where the chargers are, as a robot that has lived in the
+flat, and once it walks between them, that knowledge is taken away step by step. Trained knowing each charger by a
+chance of 0.75, does it keep its harvest and learn to find the chargers it does not know, so that the next step, 0.5,
+costs it little?
+
+**Why.** exp90's brain walks between the chargers it knows (about two an episode, the control exp89b one), and its
+probe of forgetting found the first step free: knowing each charger by a chance of 0.75 it scores as knowing them all,
+by 0.5 as knowing none, for its search for the others. The user chose to take the step on both seeds.
+
+**Setup.** Two runs on pc2 from exp90's population means, with exp90's command but `--know-chargers 0.75`, `--init`
+the mean and `--sigma 0.02` (the runs' own step is 0.017 and 0.018 now; exp90 began at 0.03), 600 generations:
+
+- s6 from generation 443 (`runs/exp90-mean-gen443`, seed 6): `runs/exp92-know075-from-exp90-gen443`;
+- s7 from generation 569 (`runs/exp90-s7-mean-gen569`, seed 7): `runs/exp92-s7-know075-from-exp90-s7-gen569`.
+
+exp90 and exp90 s7 go on knowing every charger as the control, resumed to 1000 generations when they reach 600. In
+training their 40-generation means still climb slowly: s6 −0.29 at 280–319 and −0.23 at 400–439, s7 −0.31 at 320–359
+and −0.29 at 520–559. The starts are scored at home and in flat 2 knowing each charger by a chance of 1, 0.75 and 0.5
+(16 arenas, `runs/exp92/start-<seed>-know<chance>-<flat>.txt`), and the runs and their controls about every 100
+generations at 0.75 and 0.5. A run takes the next step, to 0.5, once its score at 0.5 is within 0.1 of its score at
+0.75 at home and in flat 2.
+
+**Expected.**
+
+- At generation 100, scored at 0.75, each run within 0.1 of its start or above it at home and in flat 2: 65 %.
+- At generation 100 its score at 0.5 nearer its score at 0.75 than at the start: 50 %; nearer than its control's at
+  the same time: 40 %.
+- At least one run ready for 0.5 by generation 200: 35 %.
+- Both seeds the same way: 60 %.
 
 ## What the literature says
 
