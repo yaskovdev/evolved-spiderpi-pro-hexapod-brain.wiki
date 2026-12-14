@@ -2,7 +2,8 @@ The ladder of knowledge: hand-written robots (`spider/oracle.py`) that each know
 all else the same, and the evolved brain beside them. Where the score drops between two steps is what that knowledge
 is worth; a brain below the step that knows what it knows loses by its use of it. Started in
 [exp78](Experiments#78-the-ladder-of-knowledge-where-the-brains-lose-2026-12-13-done-the-1024-arena-scoring-stopped),
-per flat in [exp87](Experiments#87-the-oracle-in-small-and-big-flats-2026-12-14-running), under the net-energy score in
+per flat in [exp87](Experiments#87-the-oracle-in-small-and-big-flats-2026-12-14-done-exploring-pays-in-no-flat),
+under the net-energy score in
 [exp88](Experiments#88-the-net-energy-score-does-it-rank-the-robots-as-it-should-2026-12-14-running). Updated as the
 runs finish.
 
@@ -35,7 +36,7 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | awake | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | 21.17 | 22.03 | 11.98 ± 1.72 | 10.74 ± 1.25 |
 | awake | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | 19.44 | 17.95 | 10.35 ± 1.59 | 9.38 ± 0.78 |
 | awake | `oracle-sonar` | sonar hits | seen | 18.07 | 18.04 ± 1.47 | 10.01 ± 1.15 | 9.16 ± 1.09 |
-| awake | `oracle-sonar-map` | the brain's map | seen | 11.56 ± 1.15 | 12.68 ± 1.40 | 6.78 ± 0.96 | running |
+| awake | `oracle-sonar-map` | the brain's map | seen | 11.56 ± 1.15 | 12.68 ± 1.40 | 6.78 ± 0.96 | 7.54 ± 0.86 |
 | awake | the brain (exp79) | its own map | its own map | 18.34 | 19.69 | 11.89 | 11.34 |
 | awake | still | – | – | 7.92 | 7.92 | 7.92 | 7.92 |
 | awake | lie | – | – | 0 | 0 | 0 | 0 |
@@ -131,8 +132,9 @@ cost.
   it (10.0 and 9.2 against 11.9 and 11.3 in flats 4 and 5).
 - Under the awake score exploring when charged pays in no flat: settled is above explorer everywhere, in flats 4 and 5
   within the noise (exp84, exp85, exp87).
-- Planning on the brain's own map, the sonar oracle drops 5–6 below planning on its own (12.68 against 18.04 in flat 2,
-  11.56 against 18.07 at home; 3.2 in flat 4, 6.78 against 10.01), and below the brain itself (19.69, 18.34; 11.89).
+- Planning on the brain's own map, the sonar oracle drops below planning on its own: by 5–6 in the small flats (12.68
+  against 18.04 in flat 2, 11.56 against 18.07 at home), 3.2 in flat 4 (6.78 against 10.01) and 1.6 in flat 5 (7.54
+  against 9.16), and it is below the brain itself everywhere (19.69, 18.34; 11.89, 11.34).
   So the brain's map is much poorer than the oracle's, and the brain copes with it better than the oracle does. Part
   of that is that the oracle takes the map's false posts as solid, while the brain's ways may cross them.
 

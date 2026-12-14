@@ -4351,7 +4351,7 @@ alike. Why?
 size. The training flats' mean (15.76) is lower because 4 of the 9 are much larger (70–144 m²). Nothing is wrong; but the mean over the training
 flats mixes worlds of very different difficulty, so compare brains in the same flats only.
 
-## 87. The oracle in small and big flats (2026-12-14, running)
+## 87. The oracle in small and big flats (2026-12-14, done: exploring pays in no flat)
 
 **Question.** In the training flats the camera oracle scores no more than the brain (exp78), though it explores and
 the brain does not. Does exploring pay in small flats and not in big ones, and why does the oracle lose its lead?
@@ -4390,6 +4390,18 @@ exploring is asked again under the net-energy score, exp88): settled 11.98 ± 1.
 8.97 ± 0.88 in flat 4, 11.51 ± 1.05 in flat 5.
 
 How the brain's map and `oracle-sonar`'s differ, and the step between them (`oracle-sonar-map`): see [Ladder of knowledge](Ladder-of-knowledge).
+
+**Result.** The last cell, `oracle-sonar-map` in flat 5: 7.54 ± 0.86, 1.6 below `oracle-sonar` (9.16 ± 1.09) and 3.8
+below the brain (11.34). Against the Expected:
+
+- The camera oracle above the brain by 2 or more in flat 2, within 1 in flats 4 and 5: settled yes (+2.3; +0.1 and
+  −0.6), the plain one not in flat 4 (8.97, 2.9 below).
+- Settled above explorer in every flat: yes, in flats 4 and 5 within the noise.
+- `oracle` above the brain by 3 or more in every flat: yes, by 5.2 in flat 2 and by 12.7 and 13.2 in flats 4 and 5.
+
+So exploring when charged pays in no flat, and in the big flats the camera oracle loses its lead because there the
+chargers are what it must find: `oracle`, knowing them, lives all 30 min in every flat, `oracle-seen` 20 and 14 min
+in flats 4 and 5.
 
 ## 88. The net-energy score: does it rank the robots as it should? (2026-12-14, running)
 
