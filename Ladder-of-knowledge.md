@@ -41,7 +41,7 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | awake | lie | – | – | 0 | 0 | 0 | 0 |
 | energy | `oracle` | all | all | +2.59 ± 0.11 | +2.56 ± 0.15 | +1.99 ± 0.10 | +1.72 ± 0.11 |
 | energy | `oracle-seen` | all | seen | running | running | running | running |
-| energy | `oracle-camera` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | −0.01 ± 0.09 | running |
+| energy | `oracle-camera` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | −0.01 ± 0.09 | −0.02 ± 0.11 |
 | energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | running | running |
 | energy | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | running | running | running | running |
 | energy | `oracle-sonar` | sonar hits | seen | running | running | running | running |
