@@ -4282,7 +4282,8 @@ the brain does not. Does exploring pay in small flats and not in big ones, and w
 user's remark that an oracle must be a ceiling: `oracle` (knows everything) and `oracle-seen` (knows the walls) in the
 same flats, `runs/exp87/{oracle,oracle-seen}-{2,4,5}-{0,1}.txt`. If even `oracle` scores below the brain in a flat,
 the oracles' planning, not their knowledge, is weak there, and the ladder (exp78) must be read with that in mind.
-Later `oracle-sonar` too, to have the whole ladder per flat: `runs/exp87/sonar-{2,4,5}-{0,1}.txt`.
+Later `oracle-sonar` too, to have the whole ladder per flat: `runs/exp87/sonar-{2,4,5}-{0,1}.txt`. Then `oracle-sonar-map` (`oracle-sonar` planning on the brain's own map, built by the brain's code; commit
+aeb0cc0) in flats 2, 4, 5 and the home flat (`worlds/flat.json`): `runs/exp87/sonar-map-{2,4,5,home}-{0,1}.txt`.
 
 **Expected.**
 

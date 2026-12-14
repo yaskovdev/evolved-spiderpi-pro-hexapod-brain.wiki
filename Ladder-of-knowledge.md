@@ -17,8 +17,8 @@ Score (nominal; the exp73 world, `--life 600`, reserve 0.5). Home: 64 arenas (ex
 | `oracle` | all | all | 24.40 | 24.84 | 24.57 | 24.58 |
 | `oracle-seen` | all | those seen | 22.65 | 22.94 | 16.07 | running |
 | `oracle-camera` | those the camera or sonar hit (true posts) | those seen | 20.25 | 22.64 | 8.90 ± 1.28* | 14.17 ± 1.77* |
-| `oracle-sonar` | those the sonar hit (true posts) | those seen | 18.07 | queued | queued | queued |
-| `oracle-sonar-map` | the brain's map | those seen | being written | | | |
+| `oracle-sonar` | those the sonar hit (true posts) | those seen | 18.07 | running | running | queued |
+| `oracle-sonar-map` | the brain's map | those seen | queued (16 arenas) | queued | queued | queued |
 | The brain (exp79, scored in exp86) | those the sonar hit (its built-in map) | those seen (the same map) | 18.34 | 19.69 | 11.89 | 11.34 |
 
 ## What each step knows
@@ -38,6 +38,13 @@ The brain and `oracle-sonar` sense the same but store it differently. An echo en
 real post exactly (where and how big), on a 5 cm grid. The brain's built-in map only marks the 10 cm cell where the
 echo ended, grows it by 2 cells, lets ways cross it at 20 times the cost (the map is often wrong) and takes the
 unknown as free. `oracle-sonar-map` splits the gap between them into the map's part and the brain's part.
+
+How `oracle-sonar-map` gets the brain's map: a copy of the brain's compiled step (`spider/fast_reflex.py`) runs
+beside it as a pupil that obeys the oracle's commands, so it updates its map from the same senses and expects the
+move the body's model gives for the command actually sent (its "blocked" marks come from the same surprise). Each
+cell above the brain's obstacle level becomes a 10 cm post for the oracle, one decision late. One difference stays:
+the oracle takes these posts as solid (with its usual pad), while the brain's ways may cross them at 20 times the
+cost.
 
 ## What it shows so far
 
