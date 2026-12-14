@@ -4519,11 +4519,56 @@ the charger goes dark, finding another, remembering it) pays by itself. So the w
 (one charger alone does not keep the robot going), but neither setting gets the brain past camping by itself. exp89
 goes on (passing camp's +0.4 would take harvesting); exp89b goes on to generation 600, as pc1 has nothing else to run.
 
-**Possible next step (not agreed yet).** A robot that has lived in a flat for days knows where its chargers are
+**Next step (agreed 2026-12-14: exp90).** A robot that has lived in a flat for days knows where its chargers are
 (walls and chargers do not move), though not which are lit; a 30-min episode in an unknown flat is only its first
 day. Start the episodes with the chargers in the brain's map, under weak chargers: if the brain then learns to go to
 another charger when its own goes dark, the missing piece is the knowledge, and the starting map can be taken away
 step by step (a removable knob, as sleeping anywhere was).
+
+**exp89b stopped (2026-12-14, 20:20)** at generation 160, to free pc1 for exp90: in training the best −0.26, the
+mean −0.48, sigma 0.012 (about 40 s a generation). Its `es.pkl` is kept, so it can go on.
+
+## 90. The resident: the chargers known from the start (2026-12-14, running)
+
+**Question.** Knowing from the start where every charger is (not which are lit), under weak chargers, does the brain
+learn to harvest (get up when its charger goes dark and walk to another) instead of camping?
+
+**Why.** exp89 and exp89b camp. With weak chargers camping loses, yet evolution stands at it: finding another charger
+first takes exploring, which has not paid in any experiment (exp84, exp85, exp87), so no small step away from camping
+pays by itself. A robot that has lived in a flat for days knows where its chargers are, so the knowledge is real for a
+resident, and it is a removable knob ([Lessons](Lessons) 23): if the brain harvests with it, the knob is lowered as
+the population allows (Lessons 21,
+[#20](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/20)), towards the newcomer. Starting
+near the goal and moving the start away step by step is Reverse Curriculum Generation
+([Florensa et al. 2017](https://arxiv.org/abs/1707.05300)). The brain's memory already does the rest: a charger it is
+charging from, or finds dark, is gone for a while, and its target input then points to the nearest other one it
+knows.
+
+**Setup.** `--know-chargers P` (commit 2a7a7b4): each arena draws which chargers the robot knows from the start, each
+with chance P. The brain's memory holds their plates (where, and which way they face) from its first decision, as if
+it had seen them; the seen-only oracles start knowing them. Neither knows which are lit.
+
+- exp90: exp89b's command (weak chargers, `--refill 1200 2400`, from exp79's champion, seed 6) with
+  `--know-chargers 1`; pc2, `runs/exp90-known-chargers-weak-from-exp79`. It differs from exp89b only by the knob.
+- exp90 s7: the same with seed 7 on pc1, `runs/exp90-s7-known-chargers-weak-from-exp79`.
+- References, under weak chargers with `--know-chargers 1`, 16 arenas in each of the four flats (`runs/exp90/`):
+  `oracle-seen` (the resident: it knows every wall too) and `oracle-sonar` (only the walls its sonar has felt: the
+  brain's senses). Both are on [Ladder of knowledge](Ladder-of-knowledge).
+- The brain (its population's mean, as in exp89) is scored as exp88's arms, with the knob (as trained) and without
+  it.
+
+**Expected.** Weak camp scores −0.21, −0.16, −0.37 and −0.24 at home and in flats 2, 4 and 5; `oracle`, which also
+knows which chargers are lit, +1.1, +1.1, +0.7 and +0.6.
+
+- The resident `oracle-seen` above weak camp in every flat: 80 %.
+- `oracle-sonar` with the chargers known above weak camp at home and in flat 2: 65 %.
+- By generation 150, exp90 with the knob above weak camp at home and in flat 2: 40 %.
+- It harvests: takes at least 1.1 batteries an episode from the chargers in flat 2 (weak camp 0.77): 45 %.
+- Both seeds end the same way (both harvest or both camp): 70 %.
+- Without the knob it does no better than exp89b in flat 2 (within 0.15): 60 %.
+
+If it camps all the same, the knowledge was not the missing piece; next would be a fair teacher to imitate
+([#42](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/42)).
 
 ## What the literature says
 

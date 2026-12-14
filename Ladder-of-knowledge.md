@@ -51,6 +51,8 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
 | energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | +0.61 ± 0.07 |
+| energy, weak | `oracle-seen`, a resident (exp90) | all | all, not which are lit | running | running | running | running |
+| energy, weak | `oracle-sonar`, a resident (exp90) | sonar hits | all, not which are lit | running | running | running | running |
 | energy, weak | the brain (exp79) | its own map | its own map | −0.83 ± 0.03 | −0.82 ± 0.05 | −0.87 ± 0.04 | −0.88 ± 0.05 |
 | energy, weak | the brain (exp89b) | its own map | its own map | −0.24 ± 0.04† | −0.37 ± 0.17† | −0.63 ± 0.10† | −0.46 ± 0.09† |
 | energy, weak | camp | all | all | −0.21 ± 0.04 | −0.16 ± 0.04 | −0.37 ± 0.03 | −0.24 ± 0.03 |
@@ -81,6 +83,8 @@ lie depend only on the arenas' starting batteries (± 0.03 under energy). Under 
   has more than 60 %. That is their only difference.
 - The brain: starts every episode afresh with the same senses as `oracle-sonar`.
 - camp (`oracle-camp`): walks to the nearest charger and lies on it for good, charging whenever it is lit.
+- A resident (`--know-chargers 1`, exp90): a seen-only oracle that starts knowing every charger's place, as a robot
+  that has lived in the flat would, though not which are lit.
 - still: stands awake till its battery is empty; lie: lies down at once anywhere. Both are computed, not run.
 
 Under the energy score the oracles harvest: they sleep on a lit charger till it goes dark, then walk to the nearest
