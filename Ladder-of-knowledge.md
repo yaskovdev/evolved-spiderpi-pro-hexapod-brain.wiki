@@ -33,7 +33,7 @@ All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas 
 | awake | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | 21.17 | 22.03 | 11.98 ± 1.72 | 10.74 ± 1.25 |
 | awake | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | 19.44 | 17.95 | 10.35 ± 1.59 | 9.38 ± 0.78 |
 | awake | `oracle-sonar` | sonar hits | seen | 18.07 | 18.04 ± 1.47 | 8.30 ± 1.33* | running |
-| awake | `oracle-sonar-map` | the brain's map | seen | running | 12.36 ± 1.98* | running | running |
+| awake | `oracle-sonar-map` | the brain's map | seen | running | 12.68 ± 1.40 | running | running |
 | awake | the brain (exp79) | its own map | its own map | 18.34 | 19.69 | 11.89 | 11.34 |
 | awake | still | – | – | 7.92 | 7.92 | 7.92 | 7.92 |
 | awake | lie | – | – | 0 | 0 | 0 | 0 |
@@ -111,10 +111,13 @@ cost.
 
 Under the energy score (exp88, first numbers):
 
-- In flat 2 and home what is in so far ranks as #45 predicted: `oracle` (+2.6) > camp (+0.4) > the brain (−0.6, −0.7)
-  > still and lie (−0.8). In flat 4 so far too: `oracle` +1.9 > camp +0.2.
+- In every flat `oracle` (+2.6, +2.6, +2.0, +1.7 in flat 2, home, flats 4, 5) > camp (+0.4, +0.4, +0.2, +0.3) > the
+  brain (−0.6 to −0.9), as #45 predicted; still and lie lose their starting battery (−0.8).
+- `oracle-seen` (+0.16 in flat 2, +0.13 at home) is below camp: knowing no lit charger, it explores and dies (10 of 16
+  episodes in flat 2, 13 of 16 at home), while camp waits on its charger till it relights. So under this score the
+  step from `oracle` to `oracle-seen` measures `oracle-seen`'s policy more than its knowledge.
 - The brain was evolved for the awake score: it never fills its battery (nothing to the offspring), and in the big
   flats (4, 5) it does no better than standing still.
-- With weak chargers camp loses (−0.16, −0.21; #45 predicted −0.19) while `oracle` still gains (+1.1, +0.7 in flat 4):
-  one charger alone no longer keeps a robot going, harvesting several still does. The brain does no better than
-  standing still (−0.82 to −0.88).
+- With weak chargers camp loses in every flat (−0.16 to −0.37; #45 predicted −0.19) while `oracle` still gains (+1.1
+  in flat 2 and home, +0.7 and +0.6 in flats 4 and 5): one charger alone no longer keeps a robot going, harvesting
+  several still does. The brain does no better than standing still (−0.82 to −0.88).
