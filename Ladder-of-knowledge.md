@@ -16,7 +16,7 @@ Score (nominal; the exp73 world, `--life 600`, reserve 0.5). Home: 64 arenas (ex
 |---|---|---|---|---|---|---|
 | `oracle` | all | all | 24.40 | 24.84 | 24.57 | 24.58 |
 | `oracle-seen` | all | those seen | 22.65 | 22.94 | 16.07 | running |
-| `oracle-camera` | those the camera or sonar hit (true posts) | those seen | 20.25 | 22.64 | 8.90 ± 1.28* | 14.17 ± 1.77* |
+| `oracle-camera` | those the camera or sonar hit (true posts) | those seen | 20.25 | 22.64 | 8.97 ± 0.88 | 14.17 ± 1.77* |
 | `oracle-sonar` | those the sonar hit (true posts) | those seen | 18.07 | running | running | queued |
 | `oracle-sonar-map` | the brain's map | those seen | queued (16 arenas) | queued | queued | queued |
 | The brain (exp79, scored in exp86) | those the sonar hit (its built-in map) | those seen (the same map) | 18.34 | 19.69 | 11.89 | 11.34 |
