@@ -4426,12 +4426,17 @@ this score in all four flats: `oracle-camera` (plain), `oracle-sonar` and `oracl
 camera's settled and explorer arms run in flats 4 and 5 too: `runs/exp88/{camera,sonar,sonar-map}-…`. The results go
 to [Ladder of knowledge](Ladder-of-knowledge).
 
-**First results (16 arenas, nominal; the table is on [Ladder of knowledge](Ladder-of-knowledge)).** The brain:
-−0.59 ± 0.06 in flat 2, −0.67 ± 0.07 at home, −0.85 ± 0.05 in flat 4, −0.88 ± 0.07 in flat 5. Still −0.81 and lie
-−0.80 (± 0.03) everywhere: they depend only on the arenas' starting batteries. Camp +0.40 ± 0.05 in flat 2 and
-+0.37 ± 0.06 at home, above 0 as #45 predicted (+0.34). The brain never fills its battery (0.00 to offspring): it was
-evolved to stay awake. It is above still in flat 2 and home, but not in the big flats, where it lives 13–15 of 30 min.
-With weak chargers it scores as still (home, 8 arenas: −0.81 ± 0.04).
+**First results (16 arenas, nominal; the table is on [Ladder of knowledge](Ladder-of-knowledge)).** `oracle`
++2.56 ± 0.15 in flat 2, +2.59 ± 0.11 at home (it took 4.8 batteries from the chargers and gave 2.5 to offspring) and
++1.91 ± 0.14 in flat 4 (8 arenas so far). Camp +0.40 ± 0.05 in flat 2, +0.37 ± 0.06 at home and +0.19 ± 0.05 in flat 4,
+above 0 as #45 predicted (+0.34). The brain: −0.59 ± 0.06 in flat 2, −0.67 ± 0.07 at home, −0.85 ± 0.05 in flat 4,
+−0.88 ± 0.07 in flat 5. Still −0.81 and lie −0.80 (± 0.03) everywhere: they depend only on the arenas' starting
+batteries. The brain never fills its battery (0.00 to offspring): it was evolved to stay awake. It is above still in
+flat 2 and home, but not in the big flats, where it lives 13–15 of 30 min.
+
+E1b, weak chargers: camp −0.16 ± 0.04 in flat 2 and −0.21 ± 0.04 at home, below 0 as #45 predicted (−0.19); `oracle`
++1.12 ± 0.10 in flat 2, +1.11 ± 0.06 at home, +0.71 ± 0.09 in flat 4, so far above camp by 1.3. The brain scores as
+still: −0.82 ± 0.05, −0.83 ± 0.03, −0.87 ± 0.04, −0.88 ± 0.05 in flats 2, home, 4, 5.
 
 ## 89. Evolving under the net-energy score (2026-12-14, running)
 

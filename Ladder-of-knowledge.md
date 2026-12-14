@@ -14,11 +14,11 @@ None of the oracles is optimal: they are a lower bound on what each piece of kno
 The score is in the first column
 ([#45](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/45)):
 
-- **awake**: minutes awake of the 30, less 0.01 a second touching and 1 a blow at full speed. Evolution used it until
-  exp88. Sleep, even on a charger, scores nothing.
+- **awake**: minutes awake of the 30, less 0.01 a second touching and 1 a blow at full speed. Evolution used it before
+  exp89. Sleep, even on a charger, scores nothing.
 - **energy**: the net energy, in batteries: what went to the offspring (the charge a full battery cannot hold) plus
-  the battery's gain over the episode, less 0.001 a second touching and 0.1 a blow. 0 is breaking even; doing nothing
-  loses the starting battery (still, lie).
+  the battery's gain over the episode, less 0.001 a second touching and 0.1 a blow at full speed. 0 is breaking even;
+  doing nothing loses the starting battery (still −0.81, lie −0.80).
 - **energy, weak**: the same with chargers that relight after 20–40 min, not 10–20 (`--refill 1200 2400`): no charger
   alone keeps the robot going, all of them together can.
 
@@ -37,7 +37,7 @@ All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas 
 | awake | the brain (exp79) | its own map | its own map | 18.34 | 19.69 | 11.89 | 11.34 |
 | awake | still | – | – | 7.92 | 7.92 | 7.92 | 7.92 |
 | awake | lie | – | – | 0 | 0 | 0 | 0 |
-| energy | `oracle` | all | all | +2.59 ± 0.11 | +2.56 ± 0.15 | running | running |
+| energy | `oracle` | all | all | +2.59 ± 0.11 | +2.56 ± 0.15 | +1.91 ± 0.14* | running |
 | energy | `oracle-seen` | all | seen | running | running | running | running |
 | energy | `oracle-camera` | camera and sonar hits | seen | running | running | running | running |
 | energy | `oracle-camera-settled` | camera and sonar hits | seen | running | running | running | running |
@@ -46,19 +46,19 @@ All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas 
 | energy | `oracle-sonar-map` | the brain's map | seen | running | running | running | running |
 | energy | the brain (exp79) | its own map | its own map | −0.67 ± 0.07 | −0.59 ± 0.06 | −0.85 ± 0.05 | −0.88 ± 0.07 |
 | energy | the brain (exp89) | its own map | its own map | evolving | evolving | evolving | evolving |
-| energy | camp | all | all | +0.37 ± 0.06 | +0.40 ± 0.05 | running | running |
+| energy | camp | all | all | +0.37 ± 0.06 | +0.40 ± 0.05 | +0.19 ± 0.05 | running |
 | energy | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
-| energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | running | running |
+| energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | running |
 | energy, weak | the brain (exp79) | its own map | its own map | −0.83 ± 0.03 | −0.82 ± 0.05 | −0.87 ± 0.04 | −0.88 ± 0.05 |
 | energy, weak | the brain (exp89b) | its own map | its own map | evolving | evolving | evolving | evolving |
-| energy, weak | camp | all | all | running | running | running | running |
+| energy, weak | camp | all | all | −0.21 ± 0.04 | −0.16 ± 0.04 | running | running |
 | energy, weak | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy, weak | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
 
 Under the awake score `oracle-camera` at home is 19.97 ± 0.19 on 640 arenas (exp78's stopped rescoring). still and
-lie depend only on the arenas' starting batteries (± 0.03 under energy). Camp scores about 0 under the awake score:
-it is awake only on its walk to the charger (11–17 s in flat 2 and home).
+lie depend only on the arenas' starting batteries (± 0.03 under energy). Under the awake score camp would score under
+0.3: it is awake only on its walk to the charger (11–17 s in flat 2 and home).
 
 ## What each step knows
 
@@ -79,7 +79,8 @@ it is awake only on its walk to the charger (11–17 s in flat 2 and home).
 - still: stands awake till its battery is empty; lie: lies down at once anywhere. Both are computed, not run.
 
 Under the energy score the oracles harvest: they sleep on a lit charger till it goes dark, then walk to the nearest
-lit one they know. Knowing none, `oracle` sleeps where it is; the others explore. The explorer also explores whenever
+lit one they know. Knowing no lit one, `oracle` sleeps where it is; the others (which know only the chargers they have
+seen) explore. The explorer also explores whenever
 its battery is above 0.6, and sleeps on the lit chargers it passes.
 
 The brain and `oracle-sonar` sense the same but store it differently. An echo ending at a post gives the oracle that
@@ -107,8 +108,10 @@ cost.
 
 Under the energy score (exp88, first numbers):
 
-- In flat 2 and home the ranking is as #45 predicted: `oracle` (+2.6) > camp (+0.4) > the brain (−0.6, −0.7) > still
-  and lie (−0.8).
+- In flat 2 and home what is in so far ranks as #45 predicted: `oracle` (+2.6) > camp (+0.4) > the brain (−0.6, −0.7)
+  > still and lie (−0.8). In flat 4 so far too: `oracle` +1.9 > camp +0.2.
 - The brain was evolved for the awake score: it never fills its battery (nothing to the offspring), and in the big
   flats (4, 5) it does no better than standing still.
-- With weak chargers `oracle` still gains (+1.1), while the brain loses its whole battery, as still does.
+- With weak chargers camp loses (−0.16, −0.21; #45 predicted −0.19) while `oracle` still gains (+1.1, +0.7 in flat 4):
+  one charger alone no longer keeps a robot going, harvesting several still does. The brain does no better than
+  standing still (−0.82 to −0.88).
