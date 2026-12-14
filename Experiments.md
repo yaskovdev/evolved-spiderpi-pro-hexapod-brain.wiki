@@ -4720,6 +4720,22 @@ mostly with its touching, 0.001 a second: it rubbed along walls for 229 and 378 
 29 s at 233), 0.11 and 0.35 off its score, and for only 45 s in flat 4 (230 s), 0.19 back. In training the 20-generation
 mean still climbs a little: −0.28 at generations 274–293, −0.26 at 307–326.
 
+**exp89b at generation 233 (2026-12-15, 01:00)** (`runs/exp89b-mean-gen233`; the same start and seed as s6, without
+the knob): it still camps.
+
+| exp89b, no knob | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| generation 120 | −0.24 ± 0.04 | −0.37 ± 0.17 | −0.63 ± 0.10 | −0.46 ± 0.09 |
+| generation 233 | −0.28 ± 0.04 | −0.21 ± 0.04 | −0.73 ± 0.14 | −0.61 ± 0.14 |
+
+It eats from 1.1, 1.1, 0.7 and 0.9 different chargers an episode (home, flats 2, 4, 5; exp90 at 233: 1.9, 1.9, 1.6,
+1.6), lies down 1.5, 1.4, 0.7 and 1.1 times (camp 1.0) and takes 0.73, 0.77, 0.48 and 0.60 batteries (camp 0.73 and
+0.77 at home and in flat 2). In flats 4 and 5 it lives the whole episode in 69 % of the episodes. So it is level with
+weak camp at home and in flat 2 and below it in flats 4 and 5, and its 20-generation training mean has not moved
+since generation 140: −0.51 at 141–160, −0.45 at 181–200, −0.49 at 214–233. At the same generation, the run with the
+knob eats from about two chargers and the one without it from one: so far the knob, not the generations, got the
+brain up. Against the Expected (1.4 chargers or more at home and in flat 2 by generation 320): not at 233 (1.1, 1.1).
+
 ## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, running)
 
 **Question.** Under the net-energy score, what do the seen-only oracles score once they wait for a dark charger to
