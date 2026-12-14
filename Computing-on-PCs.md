@@ -75,8 +75,11 @@ too old for it.
   machine, done or failed, a machine has nothing running or queued (idle, from the start too), or a PC does not
   answer three polls; left running in the background, it tells at once that a run is to be fetched and scored and a
   machine is free. Leave out of the hosts a machine meant to stay idle. It sees only pueue tasks, so queue all work,
-  scores too, rather than starting it in a shell (on 13.12 the Mac sat idle unnoticed after scores run that way). (Before the queue it counted processes against the count
-  at its start, so it missed runs started after it.)
+  scores too, rather than starting it in a shell (on 13.12 the Mac sat idle unnoticed after scores run that way).
+  (Before the queue it counted processes against the count at its start, so it missed runs started after it.) Tasks
+  labelled `<job>-<number>` are the parts of one job (a score split into parts) and end together: it reports
+  `<highest id>:<job>-*` once all of them have ended, but a failed part at once. So a run's name must not end in a
+  bare number. (Until 14.12 each part ended the watch: 128 times for exp91.)
 - **Cores**: on pc2 keep the busy threads (each run's `--threads`, one for each score) at most 64, its physical cores,
   while an evolution runs there, and fewer when its speed matters most. Beyond 64 the evolution slows several times,
   though it still gets all its CPU time:
