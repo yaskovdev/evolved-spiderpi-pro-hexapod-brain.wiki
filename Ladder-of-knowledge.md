@@ -42,9 +42,9 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy | `oracle` | all | all | +2.59 ± 0.11 | +2.56 ± 0.15 | +1.99 ± 0.10 | +1.72 ± 0.11 |
 | energy | `oracle-seen` | all | seen | running | running | running | running |
 | energy | `oracle-camera` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | −0.01 ± 0.09 | −0.02 ± 0.11 |
-| energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | running | running |
+| energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | −0.01 ± 0.09 | −0.02 ± 0.11 |
 | energy | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | running | running | running | running |
-| energy | `oracle-sonar` | sonar hits | seen | running | running | running | running |
+| energy | `oracle-sonar` | sonar hits | seen | +0.18 ± 0.06 | +0.29 ± 0.10 | running | running |
 | energy | `oracle-sonar-map` | the brain's map | seen | −0.11 ± 0.14 | +0.09 ± 0.13 | running | running |
 | energy | the brain (exp79) | its own map | its own map | −0.67 ± 0.07 | −0.59 ± 0.06 | −0.85 ± 0.05 | −0.88 ± 0.07 |
 | energy | the brain (exp89) | its own map | its own map | +0.30 ± 0.05† | +0.17 ± 0.15† | −0.32 ± 0.14† | −0.18 ± 0.16† |
@@ -52,8 +52,8 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
 | energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | +0.61 ± 0.07 |
-| energy, weak | `oracle-seen`, a resident (exp90) | all | all, not which are lit | +1.36 ± 0.06 | +1.35 ± 0.08 | +1.09 ± 0.08 | running |
-| energy, weak | `oracle-sonar`, a resident (exp90) | sonar hits | all, not which are lit | running | running | running | running |
+| energy, weak | `oracle-seen`, a resident (exp90) | all | all, not which are lit | +1.36 ± 0.06 | +1.35 ± 0.08 | +1.09 ± 0.08 | +0.98 ± 0.06 |
+| energy, weak | `oracle-sonar`, a resident (exp90) | sonar hits | all, not which are lit | +1.27 ± 0.07 | +1.21 ± 0.09 | running | running |
 | energy, weak | the brain (exp79) | its own map | its own map | −0.83 ± 0.03 | −0.82 ± 0.05 | −0.87 ± 0.04 | −0.88 ± 0.05 |
 | energy, weak | the brain (exp89b) | its own map | its own map | −0.24 ± 0.04† | −0.37 ± 0.17† | −0.63 ± 0.10† | −0.46 ± 0.09† |
 | energy, weak | the brain (exp90), a resident | its own map | all, not which are lit | −0.14 ± 0.06† | −0.24 ± 0.14† | −0.34 ± 0.07† | −0.42 ± 0.12† |
@@ -74,6 +74,12 @@ The seen-only energy rows are being scored again with oracles that wait for a da
 they explored and mostly died. Their scores then: `oracle-seen` +0.13, +0.16, −0.53 and −0.71 (home, flats 2, 4, 5);
 `oracle-camera` −0.01 at home and +0.03 in flat 2; in flat 2 settled +0.07, explorer −0.56, `oracle-sonar` −0.40 and
 `oracle-sonar-map` −0.81; the weak resident `oracle-seen` +0.03 at home and −0.04 in flat 2.
+
+Under the energy score `oracle-camera-settled` scored exactly as `oracle-camera`, arena by arena, in all four flats
+(exp91). Harvesting, every oracle lies down on a lit plate at once, so settled's own rule (below 60 %) is no
+different, and its other habit, counting dark a known charger whose tag it should see but does not, changed no
+decision: a charger goes dark only when the robot empties it, and the robot knows when. So the explorer's control
+under this score is `oracle-camera` itself.
 
 ## What each step knows
 
