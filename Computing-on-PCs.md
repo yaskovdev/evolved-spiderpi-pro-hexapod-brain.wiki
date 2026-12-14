@@ -55,10 +55,12 @@ too old for it.
 
 ## Running
 
-- **Queue a run** from the Mac: `pc/submit.sh HOST [-g GROUP] [-l LABEL] [-o FILE] [-t THREADS] spider.planner2d evolve
-  ... --run runs/<name>`, HOST `mac`, `pc1` or `pc2`. It goes into that machine's queue, in the group GROUP (default
-  `default`), labelled LABEL or the run's name, and starts when a slot is free and its threads fit the machine (see
-  Cores); runs already going are not touched. It prints the threads the run takes. Queue scores this way too, their
+- **Queue a run** from the Mac: `pc/submit.sh HOST [-g GROUP] [-l LABEL] [-o FILE] [-t THREADS] [-a ID]
+  spider.planner2d evolve ... --run runs/<name>`, HOST `mac`, `pc1` or `pc2`. It goes into that machine's queue, in the
+  group GROUP (default `default`), labelled LABEL or the run's name, and starts when a slot is free and its threads fit
+  the machine (see Cores), and with `-a` once the task ID there has ended well (pueue's `--after`); runs already going
+  are not touched. To go on with a run that will reach its `--generations`, queue the same command with more after it
+  (`-a`), so it resumes by itself. It prints the threads the run takes. Queue scores this way too, their
   output into FILE (from the repo; else the log) and the parts of a score split into parts labelled `<job>-<number>`
   (see Watch), e.g. `pc/submit.sh pc2 -g oracle -l exp92-seen-2-0 -o runs/exp92/seen-2-0.txt
   SPIDER_FLAT=worlds/train/2.json spider.planner2d score oracle-seen ... --threads 1 --first 0`. The machine's clone
@@ -67,12 +69,15 @@ too old for it.
 - **Status**: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` (on the Mac `bash pc/status.sh`): the threads
   busy, the slots, each queued run's id, state (`Waiting`: started by the queue, waiting for threads) and last
   generation. A run's log: `pueue log <id>` (in WSL: `.local/bin/pueue`, with `--cd ~`).
-- **Stop a run**: `pueue kill <id>`, then `pueue remove <id>`; otherwise the next start of the daemon resumes it. A run
-  cut off by a reboot or `wsl --shutdown` shows as killed and is resumed in place when the task starts the daemon
-  again (checked on pc2 on 12.12: `wsl --shutdown`, then the task, and both runs went on). A killed task whose label
-  a later task carries is not resumed: the run was queued again under a new id, and resuming the old task too would
-  run it twice into one directory (on 13.12 pc2 had 14 such tasks after exp72 was restarted on new code). To restart
-  a run on new code, `pueue kill <id> && pueue restart --in-place <id>` keeps one task.
+- **Stop a run**: `pueue kill <id>`; `pueue remove <id>` drops it from the list. A run cut off by a reboot, a crash or
+  `wsl --shutdown` shows as killed and is resumed in place when the task starts the daemon again (checked on pc2 on
+  12.12: `wsl --shutdown`, then the task, and both runs went on): `pc/daemon.sh` reads from pueue's saved state which
+  tasks were running before the daemon starts, restarts them, and starts again the groups that were going, which
+  pueue pauses on starting if they have queued tasks. A task queued after one (`-a`) waits on it again; tasks killed
+  by hand stay killed. Till 15.12 the daemon restarted every killed task unless a later task carried its label, and
+  left the groups paused: pc2 had 64 tasks of the experiments stopped on 14.12 waiting to start at its next reboot,
+  pc1 9 (checked on the Mac on 15.12 with a second daemon killed under its tasks). To restart a run on new code,
+  `pueue kill <id> && pueue restart --in-place <id>` keeps one task.
 - **Pause a machine** (to free its CPUs for a while): `pueue pause` stops the runs where they are (SIGSTOP: their memory
   stays taken) and starts no new ones; `pueue start` lets them go on. On the PCs:
   `ssh pc1 'wsl -d Ubuntu-22.04 --cd ~ -- .local/bin/pueue pause'`.
