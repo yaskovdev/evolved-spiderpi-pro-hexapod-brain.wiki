@@ -4460,6 +4460,15 @@ this step of the ladder measures `oracle-seen`'s policy more than its knowledge.
 −0.37 ± 0.03 in flat 4 and −0.24 ± 0.03 in flat 5, below 0 in every flat as #45 predicted; weak `oracle` +0.71 ± 0.09
 and +0.61 ± 0.07 there, above camp by 1.08 in flat 4 but only 0.85 in flat 5.
 
+**Seen-only arms cancelled (2026-12-14).** Knowing no lit charger, the seen-only oracles explored and mostly died, so
+their scores measured that policy (exp90's first references,
+[#46](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/46)). Their 39 unfinished tasks
+(`oracle-camera`, `-settled`, `-explorer`, `oracle-sonar` and `oracle-sonar-map` at home and in flats 4 and 5; 25
+of them part-done) were cancelled, and all the seen-only arms are rescored with an oracle that waits (exp91). The
+finished cells under the old policy, 16 arenas each: `oracle-seen` as above; `oracle-camera` −0.01 ± 0.15 at home and
++0.03 ± 0.12 in flat 2; in flat 2 settled +0.07 ± 0.14, explorer −0.56 ± 0.10, `oracle-sonar` −0.40 ± 0.10,
+`oracle-sonar-map` −0.81 ± 0.07.
+
 ## 89. Evolving under the net-energy score (2026-12-14, running: camps so far)
 
 **Question.** Evolved from exp79's brain under the net-energy score, does the brain learn to harvest (sleep on a
@@ -4579,12 +4588,53 @@ weak camp (−0.21, −0.16) but far below `oracle` (+1.11, +1.12), which sleeps
 residents measure the seen-only oracles' policy (explore when no charger it knows is lit), not what knowing the
 chargers is worth. [#46](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/46) proposes an
 oracle that waits for a dark charger instead, and rescoring the energy rows with it. The other 24 reference tasks
-(the resident in flats 4 and 5, `oracle-sonar` everywhere) are paused till #46 is decided: beside them and exp88's
-scores, 65 in all, exp90 on pc2 took 270 s a generation instead of 27 s ([Computing on PCs](Computing-on-PCs),
-"Cores").
+(the resident in flats 4 and 5, `oracle-sonar` everywhere) were paused: beside them and exp88's scores, 65 in all,
+exp90 on pc2 took 270 s a generation instead of 27 s ([Computing on PCs](Computing-on-PCs), "Cores"). Then they were
+cancelled: both references are rescored with #46's waiting oracle in exp91.
 
 If it camps all the same, the knowledge was not the missing piece; next would be a fair teacher to imitate
 ([#42](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/42)).
+
+## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, running)
+
+**Question.** Under the net-energy score, what do the seen-only oracles score once they wait for a dark charger to
+relight instead of exploring till they die? Is the resident under weak chargers then well above weak camp, and how
+near `oracle`?
+
+**Why.** In exp88 and exp90 a seen-only oracle that knew no lit charger explored, and died in most episodes (in every
+one in flats 4 and 5, and as a weak resident everywhere). So the ladder's seen-only energy rows measured that policy,
+not what each piece of knowledge is worth, and the resident, the reference for exp90's brain, was barely above weak
+camp. [#46](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/46) proposed waiting.
+
+**Setup.** Commit 3390100. Harvesting, a seen-only oracle remembers since when a charger it found dark (getting there,
+or the explorer not seeing its tag) has been dark. It counts it lit again once it sees it lit, or once it has been dark
+so long that it must have relit: half the slowest refill (600 s, weak 1200 s). A charger relights half full, after
+half its refill. Only the robot empties a charger, so it knows when one went dark, and by that time every charger has
+relit and none is full yet: no trip finds one still dark, and waiting loses no charge. Waiting only till it may have
+relit could send the robot back and forth between dark chargers. With every charger it knows dark, it sleeps on the
+nearest and charges when that one relights; knowing none, it explores as before. A test checks that it waits for its
+charger (`test_harvester_waits_for_its_dark_charger`). On pc2 (pueue groups `oracle` and `probe`), exp88's arenas
+(16 a flat, in 4 parts of 4) and flags, the camera arms with `--camera-near` (blind near the robot, as in exp88; since
+582907f that takes the flag):
+
+- nominal chargers: `oracle-seen`, `oracle-camera`, `-settled`, `-explorer`, `oracle-sonar` and `oracle-sonar-map` at
+  home and in flats 2, 4 and 5: `runs/exp91/{seen,camera,camera-settled,camera-explorer,sonar,sonar-map}-…`;
+- the residents of exp90 (`--refill 1200 2400 --know-chargers 1`), `oracle-seen` and `oracle-sonar`:
+  `runs/exp91/resident-{seen,sonar}-…`.
+
+**Pre-check** (Mac, 4 arenas). The weak resident `oracle-seen` at home: +1.24 ± 0.10, from +0.03 (exp90); `oracle`
+scores +1.11 ± 0.06 there (16 arenas). It lives every episode, eats 8 times, takes 2.81 batteries from the chargers and
+gives 1.18 to the offspring. `oracle-seen` in flat 4 (nominal): +0.06 ± 0.14, from −0.53 (camp +0.19); it lives every
+episode too, but once it finds a charger it hardly leaves it (awake 68 s, 1 sleep): it knows no other.
+
+**Expected.**
+
+- The weak resident `oracle-seen` above weak camp by 0.5 or more in every flat: 80 %.
+- It scores within 0.2 of `oracle` (weak) at home and in flat 2: 55 %.
+- `oracle-seen` (nominal) above camp at home and in flat 2: 70 %; in flats 4 and 5: 25 %.
+- Every seen-only arm but `oracle-sonar-map` lives the whole episode in 90 % of them or more: 65 %.
+- The nominal rows fall step by step (`oracle-seen` ≥ `oracle-camera` ≥ `oracle-sonar` ≥ `oracle-sonar-map`, within
+  the noise) in every flat: 50 %.
 
 ## What the literature says
 

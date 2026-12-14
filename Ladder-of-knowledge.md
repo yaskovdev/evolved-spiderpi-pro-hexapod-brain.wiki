@@ -7,7 +7,8 @@ per flat in [exp87](Experiments#87-the-oracle-in-small-and-big-flats-2026-12-14-
 runs finish.
 
 None of the oracles is optimal: they are a lower bound on what each piece of knowledge allows, not a ceiling. Only
-`oracle` is near one.
+`oracle` is near one, perhaps not under weak chargers: there it walks to a charger as soon as it relights, and a
+resident that waits longer scored as high in exp91's pre-check.
 
 ## The table
 
@@ -24,7 +25,7 @@ The score is in the first column
 
 All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas (exp78, exp84; `oracle-sonar-map` 16,
 exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86), still 256. Energy: 16 arenas each
-(exp88).
+(exp88; the seen-only rows exp91).
 
 | Score | Who | Walls known | Chargers known | Home (52 m²) | Flat 2 (44 m²) | Flat 4 (97 m²) | Flat 5 (144 m²) |
 |---|---|---|---|---|---|---|---|
@@ -39,19 +40,19 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | awake | still | – | – | 7.92 | 7.92 | 7.92 | 7.92 |
 | awake | lie | – | – | 0 | 0 | 0 | 0 |
 | energy | `oracle` | all | all | +2.59 ± 0.11 | +2.56 ± 0.15 | +1.99 ± 0.10 | +1.72 ± 0.11 |
-| energy | `oracle-seen` | all | seen | +0.13 ± 0.11 | +0.16 ± 0.15 | −0.53 ± 0.06 | −0.71 ± 0.05 |
-| energy | `oracle-camera` | camera (blind near) and sonar hits | seen | running | +0.03 ± 0.12 | running | running |
-| energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | running | +0.07 ± 0.14 | running | running |
+| energy | `oracle-seen` | all | seen | running | running | running | running |
+| energy | `oracle-camera` | camera (blind near) and sonar hits | seen | running | running | running | running |
+| energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | running | running | running | running |
 | energy | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | running | running | running | running |
 | energy | `oracle-sonar` | sonar hits | seen | running | running | running | running |
-| energy | `oracle-sonar-map` | the brain's map | seen | running | −0.81 ± 0.07 | running | running |
+| energy | `oracle-sonar-map` | the brain's map | seen | running | running | running | running |
 | energy | the brain (exp79) | its own map | its own map | −0.67 ± 0.07 | −0.59 ± 0.06 | −0.85 ± 0.05 | −0.88 ± 0.07 |
 | energy | the brain (exp89) | its own map | its own map | +0.30 ± 0.05† | +0.17 ± 0.15† | −0.32 ± 0.14† | −0.18 ± 0.16† |
 | energy | camp | all | all | +0.37 ± 0.06 | +0.40 ± 0.05 | +0.19 ± 0.05 | +0.30 ± 0.06 |
 | energy | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
 | energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | +0.61 ± 0.07 |
-| energy, weak | `oracle-seen`, a resident (exp90) | all | all, not which are lit | +0.03 ± 0.04 | −0.04 ± 0.06 | running | running |
+| energy, weak | `oracle-seen`, a resident (exp90) | all | all, not which are lit | running | running | running | running |
 | energy, weak | `oracle-sonar`, a resident (exp90) | sonar hits | all, not which are lit | running | running | running | running |
 | energy, weak | the brain (exp79) | its own map | its own map | −0.83 ± 0.03 | −0.82 ± 0.05 | −0.87 ± 0.04 | −0.88 ± 0.05 |
 | energy, weak | the brain (exp89b) | its own map | its own map | −0.24 ± 0.04† | −0.37 ± 0.17† | −0.63 ± 0.10† | −0.46 ± 0.09† |
@@ -65,6 +66,12 @@ scores 20.51 ± 0.55 there (64 arenas, exp80) and 19.97 ± 0.19 (640 arenas, exp
 lie depend only on the arenas' starting batteries (± 0.03 under energy). Under the awake score camp would score under
 0.3: it is awake only on its walk to the charger (11–17 s in flat 2 and home). † The population's mean at generation
 39 (exp89) and 120 (exp89b), still evolving.
+
+The seen-only energy rows are being scored again with oracles that wait for a dark charger to relight (exp91,
+[#46](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/46)). Before, knowing no lit charger,
+they explored and mostly died. Their scores then: `oracle-seen` +0.13, +0.16, −0.53 and −0.71 (home, flats 2, 4, 5);
+`oracle-camera` −0.01 at home and +0.03 in flat 2; in flat 2 settled +0.07, explorer −0.56, `oracle-sonar` −0.40 and
+`oracle-sonar-map` −0.81; the weak resident `oracle-seen` +0.03 at home and −0.04 in flat 2.
 
 ## What each step knows
 
@@ -88,9 +95,10 @@ lie depend only on the arenas' starting batteries (± 0.03 under energy). Under 
 - still: stands awake till its battery is empty; lie: lies down at once anywhere. Both are computed, not run.
 
 Under the energy score the oracles harvest: they sleep on a lit charger till it goes dark, then walk to the nearest
-lit one they know. Knowing no lit one, `oracle` sleeps where it is; the others (which know only the chargers they have
-seen) explore. The explorer also explores whenever
-its battery is above 0.6, and sleeps on the lit chargers it passes.
+lit one they know. Knowing no lit one, `oracle` sleeps where it is. The others know only the chargers they have seen
+(a resident: all of them), and they count one they found dark as lit again once it must have relit (half the slowest
+refill). With every one they know dark, they sleep on the nearest till it relights (#46, exp91); knowing none, they
+explore. The explorer also explores whenever its battery is above 0.6, and sleeps on the lit chargers it passes.
 
 The brain and `oracle-sonar` sense the same but store it differently. An echo ending at a post gives the oracle that
 real post exactly (where and how big), on a 5 cm grid. The brain's built-in map only marks the 10 cm cell where the
@@ -124,21 +132,23 @@ Under the energy score (exp88, first numbers):
 
 - In every flat `oracle` (+2.6, +2.6, +2.0, +1.7 in flat 2, home, flats 4, 5) > camp (+0.4, +0.4, +0.2, +0.3) > the
   brain (−0.6 to −0.9), as #45 predicted; still and lie lose their starting battery (−0.8).
-- `oracle-seen` (+0.16 in flat 2, +0.13 at home) is below camp: knowing no lit charger, it explores and dies (10 of 16
-  episodes in flat 2, 13 of 16 at home), while camp waits on its charger till it relights. So under this score the
-  step from `oracle` to `oracle-seen` measures `oracle-seen`'s policy more than its knowledge. In the big flats it
-  dies in every episode and falls to −0.53 and −0.71 (flats 4 and 5), below exp89's brain at generation 39
-  (−0.32, −0.18).
+- Before exp91, `oracle-seen` (+0.16 in flat 2, +0.13 at home) was below camp: knowing no lit charger, it explored
+  and died (10 of 16 episodes in flat 2, 13 of 16 at home), while camp waits on its charger till it relights. So the
+  step from `oracle` to `oracle-seen` measured `oracle-seen`'s policy more than its knowledge. In the big flats it
+  died in every episode and fell to −0.53 and −0.71 (flats 4 and 5), below exp89's brain at generation 39
+  (−0.32, −0.18). Waiting for a charger to relight instead, it lives every episode in flat 4 and scores +0.06 there
+  (exp91's pre-check, 4 arenas), below camp: it hardly leaves the first charger it finds.
 - The brain was evolved for the awake score: it never fills its battery (nothing to the offspring), and in the big
   flats (4, 5) it does no better than standing still.
 - With weak chargers camp loses in every flat (−0.16 to −0.37; #45 predicted −0.19) while `oracle` still gains (+1.1
   in flat 2 and home, +0.7 and +0.6 in flats 4 and 5): one charger alone no longer keeps a robot going, harvesting
   several still does. The brain does no better than standing still (−0.82 to −0.88).
-- Knowing every charger from the start (a resident, exp90), `oracle-seen` under weak chargers still dies in every
-  episode, at about 10 of 30 min: it eats from each charger once (1.5 batteries, 0.9 of them to the offspring),
-  then, all of them dark, explores till its battery is empty. At home and in flat 2 it scores +0.03 and −0.04: above
-  weak camp, far below `oracle` (+1.1), which sleeps till one relights. Again its policy, not its knowledge, is what
-  limits it ([#46](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/46)).
+- Knowing every charger from the start (a resident, exp90), `oracle-seen` under weak chargers still died in every
+  episode before exp91, at about 10 of 30 min: it ate from each charger once (1.5 batteries, 0.9 of them to the
+  offspring), then, all of them dark, explored till its battery was empty. At home and in flat 2 it scored +0.03 and
+  −0.04: above weak camp, far below `oracle` (+1.1), which sleeps till one relights. Again its policy, not its
+  knowledge, was what limited it (#46). Waiting instead, it lives every episode and scores +1.24 ± 0.10 at home
+  (exp91's pre-check, 4 arenas): as high as `oracle`.
 - Evolved under this score from exp79's brain (exp89; exp89b with weak chargers), the brain learns within about 40
   generations to walk to a charger and sleep on it till the end: it camps, and so stops dying in flat 2 and at home.
   It stays below camp in every flat, most in flats 4 and 5, where it finds no charger in a fifth to a third of the
