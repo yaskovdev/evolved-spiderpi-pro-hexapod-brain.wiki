@@ -4002,8 +4002,10 @@ same start's run without the camera (exp73 s2, from exp70 seed 3 as these):
 | exp80 s2 (camera, blind zone) | 11.02 | 13.76 | 13.86 (107–156) |
 
 At equal generations (100–149) the camera runs are not above the run without it. Their champions are scored as they
-stand on 1024 home arenas (pc2: `runs/<run>/score-1024-home-gen<N>.txt`). A run continues from its last generation
-if queued again with the same command (`pc/job.sh`).
+stand on 1024 home arenas (pc2: `runs/<run>/score-1024-home-gen<N>.txt`). exp77's scoring, first started at 86514be,
+left the camera's near walls out of the brain's map, though the brains evolved with them (the bug in exp78's stop
+note): restarted at 582907f; results in exp80, whose Expected compares the two. A run continues from its last
+generation if queued again with the same command (`pc/job.sh`).
 
 ## 78. The ladder of knowledge: where the brains lose (2026-12-13, done; the 1024-arena scoring stopped)
 
@@ -4052,10 +4054,12 @@ are scored again on 1024 home arenas on pc2, in 16 parts of 64 run at once (`sco
 
 **Stopped (2026-12-14)** after 22 h: the ladder is scored again under the net-energy score (exp88). Done by then:
 `camera` 10 parts of 16 (640 arenas), 19.97 ± 0.19 (on 64 arenas 20.25 ± 0.58); `sonar` 1 part, 17.16 ± 0.72.
-`camera-near` gave the very same files as `camera`, part for part: the oracle skips every camera ray at the near
-limit (`forage2d.wall_bound`), with `--camera-near` or without it. So every `oracle-camera` here has the real camera's
-blind zone, and exp80's comparison of the oracle with and without it compared the same robot twice (its 0.26 is
-noise). An oracle with the ideal camera was never scored.
+`camera-near` gave the very same files as `camera`, part for part: from commit b91b414 the oracle and the reflex left
+every camera ray at the near limit out of their maps (`forage2d.wall_bound`), with `--camera-near` or without it.
+Fixed in 582907f, with a test that `--camera-near` changes what their maps hold. So this rescoring's `camera` has the
+real camera's blind zone, as have the camera oracles of exp83–85, 87 and 88 (every arm alike, so their comparisons
+stand) and the first scoring of exp77's champions (restarted). The 64-arena `oracle-camera` runs started before
+b91b414 and had the ideal camera (their files differ from `--camera-near`'s), so exp80's comparison stands.
 
 With the reflex's senses even the classical robot scores as the brains do: the gap is mostly in the senses, not in
 the brain. A camera as a range finder is worth about 2.2, knowing all the walls about 2.4 more. So better eyes are
@@ -4099,15 +4103,20 @@ the map of what was seen before coming near); `oracle-camera --camera-near` with
 
 **Actual (oracle, 64 arenas).** `oracle-camera --camera-near` 20.51 ± 0.55 (robust 18.77) against
 `oracle-camera` 20.25 ± 0.58 (robust 19.20) at home, and 15.92 ± 0.79 (robust 14.56) against 15.99 ± 0.81 in the
-training flats: within 0.5 in both, as expected. But both arms were the same robot (see the stop note below), so
-this measured nothing.
+training flats: within 0.5 in both, as expected: the blind zone costs the oracle nothing measurable. (A bug later
+made every camera blind near the robot; these runs were before it: exp78's stop note.)
 
 **Actual (seed 3, Mac, gen 600, 1024 arenas).** Home 16.92 ± 0.19 (robust 16.81), training flats 14.41 ± 0.19
 (robust 14.20): about 1.8 and 1.4 below exp73 s2 (18.69, 15.82).
 
 **Stopped (2026-12-14)**: seeds 1 and 2 at generations 160 and 157, with exp77 (their training means are in exp77's
-stop note). The oracle's arm compared the same robot twice: `oracle-camera` has the blind zone with or without
-`--camera-near` (exp78's stop note).
+stop note).
+
+**Actual (seeds 1 and 2 as stopped, home, 1024 arenas; pc2).** 16.91 ± 0.19 (robust 16.27) and 16.50 ± 0.19 (robust
+16.44), about 2 below exp73 s2 (18.69). exp77's champions (generations 345 and 317) scored blind near the robot as
+these, by the bug (the same as `--camera-near` gives: the camera's rays only build the map): 17.41 ± 0.19 and
+16.75 ± 0.19 (`runs/<run>/score-1024-home-gen<N>-blind-near.txt`); with their own ideal camera: running (582907f).
+The Expected's comparison cannot be made fairly: exp77 had twice the generations.
 
 ## 81. How much of the flat the brains look at (2026-12-13, brains done)
 
@@ -4208,7 +4217,8 @@ would be invented: make the world nearer to reality instead.
 **Why.** The brains look at about half the floor (81), and the score does not follow how much they look. A rat
 explores whenever it can; we must know whether our world makes that pay before training for it.
 
-**Setup.** Commit f3552b7 (`spider/oracle.py`), three arms per sense (camera, sonar):
+**Setup.** Commit f3552b7 (`spider/oracle.py`), three arms per sense (camera, sonar; the camera blind near the robot
+as the real one, by a bug: exp78's stop note):
 
 - **normal**: the oracle of exp78.
 - **settled**: the control. It lies down on a plate at once below 60 % charge, and forgets a known charger whose tag it
@@ -4244,8 +4254,8 @@ itself, the explorer's naive rule, or a world where chargers seldom go dark?
 
 Each answer costs about half an hour on pc2.
 
-**Setup.** Commit f3552b7, exp83's flags, the camera, 64 home arenas in 8 parts of 8 (pc2 pueue group `probe`, 24 at
-once). Combined by `python -m spider.score_parts runs/exp84/*.txt` (commit 4f9ba01).
+**Setup.** Commit f3552b7, exp83's flags, the camera (blind near the robot, as in exp83), 64 home arenas in 8 parts
+of 8 (pc2 pueue group `probe`, 24 at once). Combined by `python -m spider.score_parts runs/exp84/*.txt` (commit 4f9ba01).
 
 - `settled` and `explorer`, `--reserve 0.5`: is the smoke test's gap real?
 - `explorer-80`: explores only above 80 % charge, not 60 %. Is the rule the problem?
@@ -4290,8 +4300,8 @@ Do the training flats, which differ from home, change this?
 **Why.** In the home flat a settled oracle may already know enough chargers. In other flats, knowing more of the flat
 may decide whether the robot reaches a lit charger in time.
 
-**Setup.** As exp84's `settled` and `explorer` arms, but `SPIDER_FLAT=worlds/train` (9 flats). 64 arenas in 8
-parts of 8, pc2 pueue group `probe`, after exp84: `runs/exp85/{settled,explorer}-{0..7}.txt`.
+**Setup.** As exp84's `settled` and `explorer` arms (the camera blind near the robot), but `SPIDER_FLAT=worlds/train`
+(9 flats). 64 arenas in 8 parts of 8, pc2 pueue group `probe`, after exp84: `runs/exp85/{settled,explorer}-{0..7}.txt`.
 
 **Expected.**
 
@@ -4343,12 +4353,13 @@ flats mixes worlds of very different difficulty, so compare brains in the same f
 **Question.** In the training flats the camera oracle scores no more than the brain (exp78), though it explores and
 the brain does not. Does exploring pay in small flats and not in big ones, and why does the oracle lose its lead?
 
-**Setup.** As exp84's arms (`oracle-camera`, `-settled`, `-explorer`, camera, reserve 0.5) in one flat each: train 2
-(44 m²), 4 (97 m²) and 5 (144 m²), 16 arenas each (2 parts of 8; Mac, pueue group `flats`):
-`runs/exp87/camera{,-settled,-explorer}-{2,4,5}-{0,1}.txt`. The brain's scores there are exp86's. Added after the
-user's remark that an oracle must be a ceiling: `oracle` (knows everything) and `oracle-seen` (knows the walls) in the
-same flats, `runs/exp87/{oracle,oracle-seen}-{2,4,5}-{0,1}.txt`. If even `oracle` scores below the brain in a flat,
-the oracles' planning, not their knowledge, is weak there, and the ladder (exp78) must be read with that in mind.
+**Setup.** As exp84's arms (`oracle-camera`, `-settled`, `-explorer`, camera blind near the robot as there, reserve
+0.5) in one flat each: train 2 (44 m²), 4 (97 m²) and 5 (144 m²), 16 arenas each (2 parts of 8; Mac, pueue group
+`flats`): `runs/exp87/camera{,-settled,-explorer}-{2,4,5}-{0,1}.txt`. The brain's scores there are exp86's. Added
+after the user's remark that an oracle must be a ceiling: `oracle` (knows everything) and `oracle-seen` (knows the
+walls) in the same flats, `runs/exp87/{oracle,oracle-seen}-{2,4,5}-{0,1}.txt`. If even `oracle` scores below the brain
+in a flat, the oracles' planning, not their knowledge, is weak there, and the ladder (exp78) must be read with that in
+mind.
 Later `oracle-sonar` too, to have the whole ladder per flat: `runs/exp87/sonar-{2,4,5}-{0,1}.txt`. Then `oracle-sonar-map` (`oracle-sonar` planning on the brain's own map, built by the brain's code; commit
 aeb0cc0) in flats 2, 4, 5 and the home flat (`worlds/flat.json`): `runs/exp87/sonar-map-{2,4,5,home}-{0,1}.txt`.
 
@@ -4403,8 +4414,8 @@ it.
 
 Arms: still, lie, camp, `oracle`, `oracle-seen` and the exp79 brain in flats train 2, 4, 5 and home; `oracle-camera-settled`
 and `-explorer` in flat 2 and home first (1–7 h a part). 16 arenas each (the brain and camp in one part, the others in
-2 parts of 8), the flags of exp87 plus `--fitness energy`. E1b: camp, `oracle` and the brain again with weak chargers,
-`--refill 1200 2400` (600–1200 s now). Mac, pueue group `energy`:
+2 parts of 8), the flags of exp87 plus `--fitness energy` (the camera arms blind near the robot, as there). E1b:
+camp, `oracle` and the brain again with weak chargers, `--refill 1200 2400` (600–1200 s now). Mac, pueue group `energy`:
 `runs/exp88/{brain,camp,oracle,oracle-seen,camera-settled,camera-explorer}-{2,4,5,home}-{0,1}.txt`, and `weak-…` for
 E1b; combined with `python -m spider.score_parts`.
 
@@ -4437,6 +4448,14 @@ flat 2 and home, but not in the big flats, where it lives 13–15 of 30 min.
 E1b, weak chargers: camp −0.16 ± 0.04 in flat 2 and −0.21 ± 0.04 at home, below 0 as #45 predicted (−0.19); `oracle`
 +1.12 ± 0.10 in flat 2, +1.11 ± 0.06 at home, +0.71 ± 0.09 in flat 4, so far above camp by 1.3. The brain scores as
 still: −0.82 ± 0.05, −0.83 ± 0.03, −0.87 ± 0.04, −0.88 ± 0.05 in flats 2, home, 4, 5.
+
+**More results (19:40).** `oracle` +1.99 ± 0.10 in flat 4 and +1.72 ± 0.11 in flat 5, camp +0.30 ± 0.06 in flat 5:
+`oracle` > camp > the brain in every flat. `oracle-seen` (every wall, only the chargers it has seen) +0.16 ± 0.15 in
+flat 2 and +0.13 ± 0.11 at home, below camp: knowing no lit charger, it explores (awake 945 s, `oracle` 470) and dies
+in 10 of 16 episodes in flat 2 and 13 of 16 at home. Camp, which waits on its charger till it relights, never dies; so
+this step of the ladder measures `oracle-seen`'s policy more than its knowledge. E1b: weak camp
+−0.37 ± 0.03 in flat 4 and −0.24 ± 0.03 in flat 5, below 0 in every flat as #45 predicted; weak `oracle` +0.71 ± 0.09
+and +0.61 ± 0.07 there, above camp by 1.08 in flat 4 but only 0.85 in flat 5.
 
 ## 89. Evolving under the net-energy score (2026-12-14, running)
 

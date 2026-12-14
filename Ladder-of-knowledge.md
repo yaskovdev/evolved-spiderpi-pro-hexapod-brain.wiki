@@ -29,34 +29,36 @@ All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas 
 |---|---|---|---|---|---|---|---|
 | awake | `oracle` | all | all | 24.40 | 24.84 | 24.57 | 24.58 |
 | awake | `oracle-seen` | all | seen | 22.65 | 22.94 | 16.07 | 11.91 ± 0.94 |
-| awake | `oracle-camera` | camera and sonar hits | seen | 20.25 | 22.64 | 8.97 ± 0.88 | 11.51 ± 1.05 |
-| awake | `oracle-camera-settled` | camera and sonar hits | seen | 21.17 | 22.03 | 11.98 ± 1.72 | 10.74 ± 1.25 |
-| awake | `oracle-camera-explorer` | camera and sonar hits | seen | 19.44 | 17.95 | 10.35 ± 1.59 | 9.38 ± 0.78 |
+| awake | `oracle-camera` | camera (blind near) and sonar hits | seen | 20.25 | 22.64 | 8.97 ± 0.88 | 11.51 ± 1.05 |
+| awake | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | 21.17 | 22.03 | 11.98 ± 1.72 | 10.74 ± 1.25 |
+| awake | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | 19.44 | 17.95 | 10.35 ± 1.59 | 9.38 ± 0.78 |
 | awake | `oracle-sonar` | sonar hits | seen | 18.07 | 18.04 ± 1.47 | 8.30 ± 1.33* | running |
 | awake | `oracle-sonar-map` | the brain's map | seen | running | 12.36 ± 1.98* | running | running |
 | awake | the brain (exp79) | its own map | its own map | 18.34 | 19.69 | 11.89 | 11.34 |
 | awake | still | – | – | 7.92 | 7.92 | 7.92 | 7.92 |
 | awake | lie | – | – | 0 | 0 | 0 | 0 |
-| energy | `oracle` | all | all | +2.59 ± 0.11 | +2.56 ± 0.15 | +1.91 ± 0.14* | running |
-| energy | `oracle-seen` | all | seen | running | running | running | running |
-| energy | `oracle-camera` | camera and sonar hits | seen | running | running | running | running |
-| energy | `oracle-camera-settled` | camera and sonar hits | seen | running | running | running | running |
-| energy | `oracle-camera-explorer` | camera and sonar hits | seen | running | running | running | running |
+| energy | `oracle` | all | all | +2.59 ± 0.11 | +2.56 ± 0.15 | +1.99 ± 0.10 | +1.72 ± 0.11 |
+| energy | `oracle-seen` | all | seen | +0.13 ± 0.11 | +0.16 ± 0.15 | running | running |
+| energy | `oracle-camera` | camera (blind near) and sonar hits | seen | running | +0.04 ± 0.18* | running | running |
+| energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | running | +0.12 ± 0.14* | running | running |
+| energy | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | running | running | running | running |
 | energy | `oracle-sonar` | sonar hits | seen | running | running | running | running |
-| energy | `oracle-sonar-map` | the brain's map | seen | running | running | running | running |
+| energy | `oracle-sonar-map` | the brain's map | seen | running | −0.90 ± 0.05* | running | running |
 | energy | the brain (exp79) | its own map | its own map | −0.67 ± 0.07 | −0.59 ± 0.06 | −0.85 ± 0.05 | −0.88 ± 0.07 |
 | energy | the brain (exp89) | its own map | its own map | evolving | evolving | evolving | evolving |
-| energy | camp | all | all | +0.37 ± 0.06 | +0.40 ± 0.05 | +0.19 ± 0.05 | running |
+| energy | camp | all | all | +0.37 ± 0.06 | +0.40 ± 0.05 | +0.19 ± 0.05 | +0.30 ± 0.06 |
 | energy | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
-| energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | running |
+| energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | +0.61 ± 0.07 |
 | energy, weak | the brain (exp79) | its own map | its own map | −0.83 ± 0.03 | −0.82 ± 0.05 | −0.87 ± 0.04 | −0.88 ± 0.05 |
 | energy, weak | the brain (exp89b) | its own map | its own map | evolving | evolving | evolving | evolving |
-| energy, weak | camp | all | all | −0.21 ± 0.04 | −0.16 ± 0.04 | running | running |
+| energy, weak | camp | all | all | −0.21 ± 0.04 | −0.16 ± 0.04 | −0.37 ± 0.03 | −0.24 ± 0.03 |
 | energy, weak | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy, weak | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
 
-Under the awake score `oracle-camera` at home is 19.97 ± 0.19 on 640 arenas (exp78's stopped rescoring). still and
+The camera rows' camera is blind near the robot, as the real one (it was meant to be ideal; a bug, exp78's stop note),
+except `oracle-camera` at home under the awake score: its 20.25 is with the ideal camera. Blind near the robot it
+scores 20.51 ± 0.55 there (64 arenas, exp80) and 19.97 ± 0.19 (640 arenas, exp78's stopped rescoring). still and
 lie depend only on the arenas' starting batteries (± 0.03 under energy). Under the awake score camp would score under
 0.3: it is awake only on its walk to the charger (11–17 s in flat 2 and home).
 
@@ -67,7 +69,8 @@ lie depend only on the arenas' starting batteries (± 0.03 under energy). Under 
   by getting there. Like a resident who knows the flat.
 - `oracle-camera`: only the posts the camera (as a range finder) or the sonar has hit, or it bumped into; it plans as
   if the unknown were free, but its ways cost 3 times as much through cells its sensors have not swept. Like a
-  newcomer.
+  newcomer. Its camera is blind near the robot, as the real one: a wall nearer than 0.43–0.63 m reads only as "this
+  near or nearer".
 - `oracle-sonar`: as `oracle-camera` without the camera's ranges: the senses the brain has.
 - `oracle-sonar-map`: as `oracle-sonar`, but its walls are the brain's own map, built by the brain's code from the
   same senses: so the difference between it and the brain is only the use of the map.
