@@ -56,6 +56,8 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy, weak | `oracle-sonar`, a resident (exp90) | sonar hits | all, not which are lit | running | running | running | running |
 | energy, weak | the brain (exp79) | its own map | its own map | −0.83 ± 0.03 | −0.82 ± 0.05 | −0.87 ± 0.04 | −0.88 ± 0.05 |
 | energy, weak | the brain (exp89b) | its own map | its own map | −0.24 ± 0.04† | −0.37 ± 0.17† | −0.63 ± 0.10† | −0.46 ± 0.09† |
+| energy, weak | the brain (exp90), a resident | its own map | all, not which are lit | −0.14 ± 0.06† | −0.24 ± 0.14† | −0.34 ± 0.07† | −0.42 ± 0.12† |
+| energy, weak | the brain (exp90 s7), a resident | its own map | all, not which are lit | −0.22 ± 0.06† | −0.28 ± 0.13† | −0.65 ± 0.17† | −0.62 ± 0.14† |
 | energy, weak | camp | all | all | −0.21 ± 0.04 | −0.16 ± 0.04 | −0.37 ± 0.03 | −0.24 ± 0.03 |
 | energy, weak | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy, weak | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
@@ -65,7 +67,7 @@ except `oracle-camera` at home under the awake score: its 20.25 is with the idea
 scores 20.51 ± 0.55 there (64 arenas, exp80) and 19.97 ± 0.19 (640 arenas, exp78's stopped rescoring). still and
 lie depend only on the arenas' starting batteries (± 0.03 under energy). Under the awake score camp would score under
 0.3: it is awake only on its walk to the charger (11–17 s in flat 2 and home). † The population's mean at generation
-39 (exp89) and 120 (exp89b), still evolving.
+39 (exp89), 120 (exp89b), 118 (exp90) and 161 (exp90 s7), still evolving.
 
 The seen-only energy rows are being scored again with oracles that wait for a dark charger to relight (exp91,
 [#46](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/46)). Before, knowing no lit charger,
@@ -154,3 +156,6 @@ Under the energy score (exp88, first numbers):
   It stays below camp in every flat, most in flats 4 and 5, where it finds no charger in a fifth to a third of the
   episodes (camp knows where the nearest is). With weak chargers it camps too, and has stood there for 80
   generations.
+- Knowing every charger from the start (exp90, as a resident), the brain camps all the same at generations 118 and
+  161: −0.14 and −0.22 at home, about weak camp (−0.21), against +1.24 for the waiting resident `oracle-seen` (exp91's
+  pre-check; it knows the walls too). The knob helps it find a charger in the big flats, but not leave one.

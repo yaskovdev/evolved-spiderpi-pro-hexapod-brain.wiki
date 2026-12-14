@@ -4595,6 +4595,31 @@ cancelled: both references are rescored with #46's waiting oracle in exp91.
 If it camps all the same, the knowledge was not the missing piece; next would be a fair teacher to imitate
 ([#42](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/42)).
 
+**The brain at generations 118 and 161 (2026-12-14, 22:15).** The population's means (`runs/exp90-mean-gen118`,
+`runs/exp90-s7-mean-gen161`) scored as exp89's, under weak chargers, with the knob (as trained) and without it
+(`--know-chargers 0`); Mac, `runs/exp90/`, 16 arenas each:
+
+| | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| exp90, generation 118, with the knob | −0.14 ± 0.06 | −0.24 ± 0.14 | −0.34 ± 0.07 | −0.42 ± 0.12 |
+| exp90, generation 118, without it | −0.36 ± 0.08 | −0.36 ± 0.15 | −0.82 ± 0.09 | −0.83 ± 0.12 |
+| exp90 s7, generation 161, with the knob | −0.22 ± 0.06 | −0.28 ± 0.13 | −0.65 ± 0.17 | −0.62 ± 0.14 |
+| exp90 s7, generation 161, without it | −0.50 ± 0.13 | −0.47 ± 0.13 | −0.67 ± 0.11 | −0.70 ± 0.12 |
+| weak camp (exp88) | −0.21 ± 0.04 | −0.16 ± 0.04 | −0.37 ± 0.03 | −0.24 ± 0.03 |
+| exp89b, generation 120 (no knob) | −0.24 ± 0.04 | −0.37 ± 0.17 | −0.63 ± 0.10 | −0.46 ± 0.09 |
+
+Both seeds still camp. With the knob, at home and in flat 2 they are awake 43–68 s of 1800, sleep 3.3–3.7 times and
+take 0.83–0.88 batteries from the chargers (weak camp 0.77), and they live every episode. The knob helps them find a
+charger: in flats 4 and 5 they take 0.69–0.92 with it and 0.37–0.44 without it. Without it they score as exp89b or
+lower: trained knowing the chargers, they rely on it. In training at generations 117 and 159: best −0.17 and −0.23,
+the mean −0.48 and −0.41 (exp89b at 160: −0.26 and −0.48).
+
+Against the Expected: above weak camp at home and in flat 2: no (s7 at 161: −0.22 and −0.28; the other seed at 118:
+−0.14 and −0.24, against −0.21 and −0.16). It harvests (1.1 batteries or more from the chargers in flat 2): no (0.88,
+0.84). Without the knob no better than exp89b in flat 2: yes (−0.36, −0.47, against −0.37). Both seeds the same way:
+so far yes, both camp. The references are rescored in exp91; its pre-check has the waiting resident at +1.24 at home,
+so knowing the chargers is worth much, and the brain does not use it. Both runs go on.
+
 ## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, running)
 
 **Question.** Under the net-energy score, what do the seen-only oracles score once they wait for a dark charger to
