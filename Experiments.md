@@ -4323,7 +4323,8 @@ it.
   to offspring. Score = offspring + the battery's gain over the episode, less 0.001 battery a second touching and 0.1 a
   blow at full speed (the old prices at 1 point = 1 min awake = 0.1 battery).
 - The oracles harvest: they sleep on a charger till it goes dark, then walk to the nearest lit charger they know.
-  Knowing none lit, `oracle` sleeps where it is, the settled ones lie down, the explorer explores.
+  Knowing none lit, `oracle` sleeps where it is; the others, which know only the chargers they have seen, explore. The
+  explorer also explores whenever its battery is above 0.6, and sleeps on the lit chargers it passes.
 - `oracle-camp` walks to the nearest charger and lies there for good; it charges again whenever the charger relights.
 - `still` (stands awake till its battery is empty) and `lie` (lies down at once anywhere) are computed: −B₀ and
   −min(B₀, 0.9), B₀ the battery at the start.
