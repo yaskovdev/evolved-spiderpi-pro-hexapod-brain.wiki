@@ -4277,12 +4277,16 @@ the brain does not. Does exploring pay in small flats and not in big ones, and w
 
 **Setup.** As exp84's arms (`oracle-camera`, `-settled`, `-explorer`, camera, reserve 0.5) in one flat each: train 2
 (44 m²), 4 (97 m²) and 5 (144 m²), 16 arenas each (2 parts of 8; Mac, pueue group `flats`):
-`runs/exp87/camera{,-settled,-explorer}-{2,4,5}-{0,1}.txt`. The brain's scores there are exp86's.
+`runs/exp87/camera{,-settled,-explorer}-{2,4,5}-{0,1}.txt`. The brain's scores there are exp86's. Added after the
+user's remark that an oracle must be a ceiling: `oracle` (knows everything) and `oracle-seen` (knows the walls) in the
+same flats, `runs/exp87/{oracle,oracle-seen}-{2,4,5}-{0,1}.txt`. If even `oracle` scores below the brain in a flat,
+the oracles' planning, not their knowledge, is weak there, and the ladder (exp78) must be read with that in mind.
 
 **Expected.**
 
 - The oracle above the brain by 2 or more in flat 2, within 1 in flats 4 and 5: 50 %.
 - Settled above explorer in every flat (exploring when charged pays nowhere): 60 %.
+- `oracle` above the brain by 3 or more in every flat: 70 %.
 
 ## What the literature says
 
