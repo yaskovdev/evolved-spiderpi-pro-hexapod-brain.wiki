@@ -32,7 +32,7 @@ All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas 
 | awake | `oracle-camera` | camera (blind near) and sonar hits | seen | 20.25 | 22.64 | 8.97 ± 0.88 | 11.51 ± 1.05 |
 | awake | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | 21.17 | 22.03 | 11.98 ± 1.72 | 10.74 ± 1.25 |
 | awake | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | 19.44 | 17.95 | 10.35 ± 1.59 | 9.38 ± 0.78 |
-| awake | `oracle-sonar` | sonar hits | seen | 18.07 | 18.04 ± 1.47 | 8.30 ± 1.33* | running |
+| awake | `oracle-sonar` | sonar hits | seen | 18.07 | 18.04 ± 1.47 | 8.30 ± 1.33* | 9.16 ± 1.09 |
 | awake | `oracle-sonar-map` | the brain's map | seen | running | 12.68 ± 1.40 | running | running |
 | awake | the brain (exp79) | its own map | its own map | 18.34 | 19.69 | 11.89 | 11.34 |
 | awake | still | – | – | 7.92 | 7.92 | 7.92 | 7.92 |
@@ -105,7 +105,8 @@ cost.
 - Not knowing where the chargers are costs 8.5 in flat 4 (`oracle-seen`, which lives only 20 of 30 min there).
 - In flat 5 it costs 12.7 (`oracle-seen` lives 14 of 30 min): knowing every wall, it is barely above the brain
   (11.91 ± 0.94 against 11.34), so there the chargers, not the walls, are what is unknown.
-- In big flats the camera oracle is no better than the brain.
+- In big flats the camera oracle is no better than the brain, and the sonar oracle, with the brain's senses, is below
+  it (8.3 and 9.2 against 11.9 and 11.3 in flats 4 and 5).
 - Under the awake score exploring when charged pays in no flat: settled is above explorer everywhere, in flats 4 and 5
   within the noise (exp84, exp85, exp87).
 
