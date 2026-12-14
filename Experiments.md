@@ -4761,6 +4761,15 @@ episode too, but once it finds a charger it hardly leaves it (awake 68 s, 1 slee
 - The nominal rows fall step by step (`oracle-seen` ≥ `oracle-camera` ≥ `oracle-sonar` ≥ `oracle-sonar-map`, within
   the noise) in every flat: 50 %.
 
+**Added (2026-12-15, 00:50): the resident `oracle-sonar-map`.** With the brain's senses and every charger known, the
+weak resident `oracle-sonar` scores +1.27 and +1.21 at home and in flat 2, while exp90's brain, sensing the same and
+knowing the same, scores about −0.1. A teacher for the brain
+([#42](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/42)) may use only the brain's own map: how
+much of that survives planning on it? The same arm on the brain's map (`oracle-sonar-map`,
+`--refill 1200 2400 --know-chargers 1`), 16 arenas a flat in 4 parts, on pc2 (pueue 473–488):
+`runs/exp91/resident-sonar-map-…`. Expected: above +0.5 at home and in flat 2: 60 %; within 0.3 of the resident
+`oracle-sonar` there: 35 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
