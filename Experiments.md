@@ -4310,6 +4310,12 @@ chargers are costs 8.5 in flat 4, and there the camera oracle is no better than 
 oracle's arms: settled 22.03, explorer 17.95 (it sleeps 441 s, not 312 s): exploring when charged does not pay in a
 small flat either.
 
+The brain and `oracle-sonar` sense the same, but store it differently. An echo ending at a post gives the oracle that
+real post exactly (where and how big), on a 5 cm grid, and its ways cost 3 times as much through cells not yet in its
+sensors' sight. The brain's built-in map only marks the 10 cm cell where the echo ended, grows it by 2 cells, lets
+ways cross it at 20 times the cost (the map is often wrong) and takes the unknown as free. So the oracle's map is
+cleaner, and part of a gap between them may be the map's, not the brain's use of it.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
