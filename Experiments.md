@@ -4063,6 +4063,10 @@ forage2d.WALL_NEAR), from exp70 seed 3's brain: seeds 1 and 2 on pc2 (12 threads
 **Expected.** Within 0.5 of exp77's same seeds in the home flat (the blind zone is mostly covered by the sonar and
 the map of what was seen before coming near); `oracle-camera --camera-near` within 0.5 of `oracle-camera`.
 
+**Actual (oracle, home, 64 arenas).** `oracle-camera --camera-near` 20.51 ± 0.55 (robust 18.77) against
+`oracle-camera` 20.25 ± 0.58 (robust 19.20): within 0.5, as expected. For the oracle the blind zone costs nothing it
+can measure. The brains are still evolving.
+
 ## 81. How much of the flat the brains look at (2026-12-13, brains done)
 
 **Question.** Do the evolved brains explore the flat, or only find a charger and stay by it? This is the starting
