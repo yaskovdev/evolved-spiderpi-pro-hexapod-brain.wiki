@@ -4012,12 +4012,16 @@ building into the brain.
 
 **Actual so far (64 arenas, nominal, home flat; the training flats still running).**
 
-| Step | Home flat |
-|---|---|
-| 2. `oracle-seen` (knows the walls) | 22.65 |
-| 3. `oracle-camera` (camera as a range finder + sonar) | 20.25 ± 0.58 |
-| 4. `oracle-sonar` (the reflex's senses) | 18.07 ± 0.60 |
-| The brains (exp73, exp76; 1024 arenas) | 17.5–18.7 |
+| Step | Home flat | Training flats |
+|---|---|---|
+| 2. `oracle-seen` (knows the walls) | 22.65 | |
+| 3. `oracle-camera` (camera as a range finder + sonar) | 20.25 ± 0.58 | 15.99 ± 0.81 |
+| 4. `oracle-sonar` (the reflex's senses) | 18.07 ± 0.60 | 14.18 ± 0.68 |
+| The brains (exp73 s2, exp79; 1024 arenas) | 18.7 | 15.8–16.0 |
+
+(Training flats added 2026-12-14 from the Mac; `oracle-camera`'s robust half was still running.) In the training
+flats the best brains already score as the camera oracle and 1.7 above the sonar oracle with the same senses: there
+the brains beat the classical robot.
 
 To make the steps' errors smaller than the gaps (±0.6 on 64 arenas), steps 3, 4 and 3 with `--camera-near` (exp80)
 are scored again on 1024 home arenas on pc2, in 16 parts of 64 run at once (`score --first`, commit 318a654):
