@@ -4819,6 +4819,23 @@ much of that survives planning on it? The same arm on the brain's map (`oracle-s
 `runs/exp91/resident-sonar-map-…`. Expected: above +0.5 at home and in flat 2: 60 %; within 0.3 of the resident
 `oracle-sonar` there: 35 %.
 
+**Result so far (home and flat 2).** The resident `oracle-sonar-map` scores −0.52 ± 0.15 at home and −0.47 ± 0.19 in
+flat 2 (nominal; robust −0.80 and −0.79). Both Expected failed: it is 1.7 below the resident `oracle-sonar`, below
+exp90's brain (−0.06 and −0.19) and even below weak camp (−0.21 and −0.16). It lives 759 and 938 s of 1800 (the
+resident `oracle-sonar` lives them all), eats 2.7 and 3.2 times (8) and touches walls 67–170 s an episode (10–15 s).
+
+Why: three home arenas (2000000–2000002) filmed with the brain's map drawn over the true walls. In all three the
+oracle got stuck in one room while the lit chargers were in another, walked there till its battery ran out and died
+(at 549, 540 and 1770 s); twice it set off with its battery at 0.96–0.97. The map had closed the doorway: of its
+occupied cells 62–64 % lie on a true wall (within 0.1 m), 31–33 % 0.1–0.3 m out from one, into the floor, and 2–7 %
+further, and the oracle keeps 0.39 m from every occupied cell. The stray cells come from how the brain builds its map:
+it marks the sonar's echo on the centre ray, while the sonar reads the nearest of three rays (±8°), and a step much
+shorter than the body model expects marks the cells ahead. The oracle still counted the chargers behind the doorway
+lit, so its waiting rule (every known charger dark: sleep on the nearest) never fired. So this bound measures the
+oracle's planner on a thickened map more than what the map knows; the brain's own path input never forbids a cell, it
+only makes occupied ones dear. The map's fix:
+[#48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48).
+
 ## 92. Forgetting the chargers: the resident at 0.75 and 0.5 (2026-12-15, running)
 
 **Question.** The plan of exp90: the brain starts knowing where the chargers are, as a robot that has lived in the
