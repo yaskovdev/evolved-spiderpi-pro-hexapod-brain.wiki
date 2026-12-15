@@ -6772,7 +6772,7 @@ Against the Expected:
 So it is the map and the way. The teacher dies neither asleep nor short of battery nor stuck, but making for a plate
 through a wall; exp107 asks why its way leads there.
 
-## 106. Exp104's way on fresh arenas (2026-12-15)
+## 106. Exp104's way on fresh arenas (2026-12-15, done: it holds, at under half its test gain)
 
 **Question.** The candidate way of exp102 and exp104 (the old map's margin 2 + W200 + U = 3) was picked on the same 16
 test arenas a flat that measured it: with its own map the teacher's mean over the four flats rose from 0.039 (robust
@@ -6797,6 +6797,54 @@ exp93's), nominal and robust, exp104's flags otherwise. The arms, each with its 
 
 If the teacher's C keeps at least half its test gain both ways, the candidate stands (the defaults stay the user's
 call); if not, the test arenas flattered it, and ways should be picked on development arenas.
+
+**Actual.** 20 runs at 629a50c on pc2. The teacher's mean by flat, nominal (robust), and its deaths of 64 a flat
+(home/2/4/5):
+
+| Arm | Home | Flat 2 | Flat 4 | Flat 5 | Four flats | Deaths, nominal; robust |
+|---|---|---|---|---|---|---|
+| A | +0.580 (+0.221) | +0.700 (+0.522) | −0.526 (−0.733) | −0.735 (−0.794) | +0.005 (−0.196) | 9/4/32/47; 20/8/44/52 |
+| B | +0.630 (+0.266) | +0.667 (+0.519) | −0.455 (−0.733) | −0.729 (−0.757) | +0.028 (−0.176) | 7/5/31/47; 18/10/45/52 |
+| C | +0.744 (+0.436) | +0.965 (+0.767) | −0.415 (−0.601) | −0.690 (−0.766) | +0.151 (−0.041) | 1/0/28/42; 11/1/37/42 |
+
+Paired arena by arena, ± SE:
+
+| Pair | Home | Flat 2 | Flat 4 | Flat 5 | Four flats |
+|---|---|---|---|---|---|
+| C − A | +0.164 ± 0.094 (+0.214 ± 0.132) | +0.265 ± 0.066 (+0.245 ± 0.085) | +0.111 ± 0.124 (+0.132 ± 0.092) | +0.044 ± 0.096 (+0.028 ± 0.091) | +0.146 ± 0.049 (+0.155 ± 0.051) |
+| C − B | +0.114 ± 0.089 (+0.169 ± 0.123) | +0.297 ± 0.072 (+0.248 ± 0.085) | +0.041 ± 0.114 (+0.132 ± 0.092) | +0.039 ± 0.097 (−0.009 ± 0.091) | +0.123 ± 0.047 (+0.135 ± 0.049) |
+| B − A | +0.049 ± 0.026 (+0.045 ± 0.038) | −0.032 ± 0.019 (−0.003 ± 0.020) | +0.071 ± 0.040 (+0.000 ± 0.038) | +0.006 ± 0.015 (+0.037 ± 0.017) | +0.023 ± 0.013 (+0.020 ± 0.015) |
+
+Generation 599 of exp93's s1:
+
+| Arm | Home | Flat 2 | Flat 4 | Flat 5 | Four flats | Deaths, nominal; robust |
+|---|---|---|---|---|---|---|
+| A | +1.036 (+0.770) | +1.173 (+1.008) | +0.233 (−0.197) | −0.228 (−0.427) | +0.554 (+0.289) | 1/1/11/31; 6/5/26/41 |
+| C | +1.042 (+0.789) | +1.309 (+1.138) | +0.195 (−0.120) | −0.042 (−0.369) | +0.626 (+0.360) | 1/0/14/24; 6/0/28/39 |
+| C − A | +0.005 ± 0.058 (+0.018 ± 0.088) | +0.136 ± 0.051 (+0.130 ± 0.072) | −0.038 ± 0.074 (+0.077 ± 0.100) | +0.186 ± 0.088 (+0.058 ± 0.075) | +0.072 ± 0.035 (+0.071 ± 0.042) | |
+
+The films: home's arena 2000111 (nominal), where the two ways part most. With A the teacher makes for the plate at the
+end of the wall between the two rooms, hits the wall and wanders the left room till its battery is empty at 206 s,
+never docking (−0.747); with C it docks there and at the top plate, and lives the 1800 s with 7 dockings (+1.453).
+
+![exp106: the teacher with its own map and the defaults (A), home's arena 2000111 (nominal): never docks, its battery empty at 206 s](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp106-teacher-own-map-defaults-home-arena-2000111.gif)
+
+![exp106: the teacher with its own map, margin 2 + W200 + U3 (C), home's arena 2000111 (nominal): 7 dockings, lives the 1800 s](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp106-teacher-own-map-margin-2-wall-cost-200-unknown-cost-3-home-arena-2000111.gif)
+
+Against the Expected:
+
+- the teacher's C − A at least half its test gain (+0.167, robust +0.186) both ways (60 %): no, +0.146 ± 0.049
+  (+0.155 ± 0.051), 44 % (42 %) of it;
+- C − B at least half its test gain (+0.145, robust +0.166) both ways (50 %): no, +0.123 ± 0.047 (+0.135 ± 0.049);
+- no flat's mean with C below A's by more than 0.1 (70 %): yes, C − A is above 0 in every flat both ways, flat 5's
+  +0.044 (robust +0.028) the least;
+- the teacher's deaths with C at most two thirds of A's (60 %): no, 162 against 216, three quarters;
+- generation 599's C − A above 0 both ways (55 %): yes, +0.072 ± 0.035 (+0.071 ± 0.042).
+
+So, by the plan's rule, the test arenas flattered the candidate: on fresh arenas it keeps under half its gain there, and
+ways should be picked on development arenas from now on. What it keeps is real: three SE both ways, above 0 in every
+flat. It is U3's: W200 alone gives +0.023 ± 0.013 (+0.020 ± 0.015). Flat 5 gains least; exp107 asks what the teacher
+makes for as it dies. Exp93's CMA-ES brain, evolved with A's way, takes +0.07 from C without retraining.
 
 ## 107. What the teacher makes for when it dies (2026-12-15)
 
