@@ -6204,6 +6204,188 @@ in exp94 (the robust sonar's beam is 3 to 20° wide): the next step to propose i
 48). If it does not win even nominal, the cone does not clear enough for margin 3: trace a death and look to how the way
 treats the cells the map is unsure of (issue 49).
 
+**Actual.** The mean over the four flats' 64 arenas, nominal (robust); the old map's runs are exp102's (margin 2 + W200
+on pc2, margin 3 + W200 on pc1), the cone's exp103's (pc1), all at db1d3b3:
+
+| Brain | Map | Margin 2 + W200 | Margin 3 + W200 | Cone, margin 2 + W200 | Cone, margin 3 + W200 |
+|---|---|---|---|---|---|
+| Teacher | Own | 0.083 (−0.251) | −0.346 (−0.556) | 0.016 (−0.258) | −0.245 (−0.469) |
+|  | Walls known | 1.001 (0.874) | 0.906 (0.663) | 1.027 (0.977) | 0.937 (0.833) |
+| Gen 113 | Own | 0.562 (0.385) | 0.380 (0.097) | 0.493 (0.378) | 0.589 (0.208) |
+|  | Walls known | 1.144 (1.036) | 1.122 (1.012) | 1.208 (1.116) | 1.171 (1.070) |
+
+The cone's margin 3 + W200 − the old map's margin 2 + W200, paired arena by arena (nominal ± its standard error over the
+16 arenas; robust ± its own in brackets):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | −0.399 ± 0.249 (−0.468 ± 0.239) | −0.514 ± 0.169 (−0.487 ± 0.243) | −0.203 ± 0.199 (+0.124 ± 0.140) | −0.198 ± 0.200 (−0.044 ± 0.110) |
+|  | Walls known | −0.044 ± 0.028 (−0.021 ± 0.040) | −0.015 ± 0.045 (−0.127 ± 0.055) | −0.064 ± 0.049 (−0.019 ± 0.071) | −0.132 ± 0.083 (+0.003 ± 0.090) |
+| Gen 113 | Own | +0.079 ± 0.228 (−0.111 ± 0.147) | −0.021 ± 0.119 (−0.402 ± 0.157) | +0.087 ± 0.167 (−0.083 ± 0.198) | −0.037 ± 0.164 (−0.109 ± 0.126) |
+|  | Walls known | +0.087 ± 0.104 (−0.066 ± 0.074) | −0.029 ± 0.037 (+0.021 ± 0.130) | +0.042 ± 0.032 (+0.140 ± 0.126) | +0.004 ± 0.018 (+0.039 ± 0.019) |
+
+The cone's margin 3 + W200 − the cone's margin 2 + W200:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | −0.410 ± 0.279 (−0.473 ± 0.182) | −0.350 ± 0.120 (−0.471 ± 0.192) | −0.281 ± 0.222 (−0.022 ± 0.186) | −0.001 ± 0.204 (+0.122 ± 0.088) |
+|  | Walls known | −0.015 ± 0.045 (−0.050 ± 0.080) | −0.011 ± 0.045 (−0.123 ± 0.050) | −0.080 ± 0.040 (−0.223 ± 0.079) | −0.254 ± 0.095 (−0.179 ± 0.057) |
+| Gen 113 | Own | +0.018 ± 0.180 (−0.174 ± 0.203) | +0.039 ± 0.079 (−0.239 ± 0.157) | +0.105 ± 0.130 (−0.124 ± 0.236) | +0.221 ± 0.097 (−0.142 ± 0.149) |
+|  | Walls known | −0.113 ± 0.115 (−0.048 ± 0.080) | −0.057 ± 0.044 (−0.113 ± 0.095) | +0.089 ± 0.070 (−0.003 ± 0.107) | −0.071 ± 0.065 (−0.019 ± 0.056) |
+
+Blows an hour awake (all 16 arenas' blows over their hours awake) with margin 2 + W200, the old map → the cone, nominal
+(robust):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | 85 → 101 (80 → 110) | 90 → 117 (97 → 104) | 95 → 140 (109 → 126) | 111 → 148 (110 → 144) |
+|  | Walls known | 21 → 36 (33 → 33) | 35 → 43 (40 → 49) | 22 → 47 (29 → 40) | 19 → 34 (28 → 34) |
+| Gen 113 | Own | 48 → 72 (46 → 58) | 61 → 74 (61 → 79) | 58 → 84 (70 → 89) | 69 → 87 (60 → 106) |
+|  | Walls known | 3 → 11 (4 → 10) | 14 → 11 (25 → 24) | 8 → 12 (13 → 12) | 5 → 9 (10 → 15) |
+
+Blows an hour awake with the cone, margin 2 + W200 → margin 3 + W200, nominal (robust):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | 101 → 56 (110 → 60) | 117 → 62 (104 → 65) | 140 → 57 (126 → 57) | 148 → 57 (144 → 83) |
+|  | Walls known | 36 → 11 (33 → 19) | 43 → 22 (49 → 26) | 47 → 7 (40 → 18) | 34 → 19 (34 → 12) |
+| Gen 113 | Own | 72 → 34 (58 → 35) | 74 → 52 (79 → 59) | 84 → 39 (89 → 43) | 87 → 42 (106 → 49) |
+|  | Walls known | 11 → 9 (10 → 2) | 11 → 8 (24 → 7) | 12 → 1 (12 → 4) | 9 → 0 (15 → 5) |
+
+Deaths in each flat's 32 episodes (nominal and robust), the old map's margin 2 + W200 → the cone's margin 3 + W200:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 | All |
+|---|---|---|---|---|---|---|
+| Teacher | Own | 4 → 13 | 4 → 11 | 24 → 29 | 22 → 31 | 54 → 84 |
+|  | Walls known | 0 → 0 | 0 → 0 | 0 → 1 | 1 → 1 | 1 → 2 |
+| Gen 113 | Own | 2 → 2 | 1 → 5 | 9 → 10 | 15 → 14 | 27 → 31 |
+|  | Walls known | 0 → 1 | 0 → 1 | 1 → 0 | 2 → 2 | 3 → 4 |
+
+- With its own map the teacher loses with the cone's margin 3 + W200: −0.328 against the old map's margin 2 + W200 over
+  the four flats (robust −0.219), lower by more than 0.1 in all four flats nominal (two robust), with 84 deaths of 128
+  against 54. Against the cone's margin 2 + W200 it loses too: −0.261 (robust −0.211), 84 deaths against 49. The cone
+  lifts margin 3 + W200 a little: +0.101 (robust +0.087), deaths 92 → 84.
+- With margin 2 + W200 the cone changes the own map's mean little (the teacher −0.068, robust −0.008; generation 113
+  −0.069, robust −0.007) and raises the teacher's blows an hour awake in all 8 cells (in flat 4 nominal from 95 to 140),
+  as in exp94. Margin 3 cuts them again in all 8 (to 56–83).
+- With the walls known the cone's margin 3 + W200 falls short of the old map's margin 2 + W200: −0.064 (robust −0.041),
+  2 deaths against 1. The cone helps margin 2 + W200 there: the teacher +0.026 (robust +0.103, deaths 1 → 0), generation
+  113 +0.064 (robust +0.080, deaths 3 → 1); and margin 3 + W200: the teacher +0.031 (robust +0.170, deaths 7 → 2).
+- Generation 113 with its own map gains a little nominal with the cone's margin 3 + W200 (+0.027 against the old map's
+  margin 2 + W200, +0.096 against the cone's margin 2 + W200) but loses robust (−0.176 and −0.170), with 31 deaths
+  against 27 and 22.
+- The death traced in exp102 (flat 5's arena 2000009, robust, the walls known, margin 3 + W200) lives with the cone:
+  +0.588 against −0.686, 8 meals against 4, and at the end 98 % of its map's occupied cells lie within 0.1 m of a true
+  surface, against 94 % without the cone (`spider.map_diag`; its score matches exp103's run to the digit).
+
+Against the expectations: with the cone and margin 3 + W200 the teacher beats the old map's margin 2 + W200 (40 %: no,
+−0.245 against 0.083) and the cone's margin 2 + W200 (45 %: no, against 0.016); the cone's gain with margin 3 + W200 is
+smaller robust than nominal (75 %: yes, barely: +0.087 against +0.101); with the walls known it is within 0.05 of 1.001
+or above (40 %: no, 0.937); with margin 2 + W200 the cone raises the blows an hour awake in at least 6 of the 8 cells
+(70 %: yes, all 8); with the cone margin 3 + W200 cuts them in at least 6 of the 8 (80 %: yes, all 8); it dies no more
+often than in 54 of the 128 episodes (40 %: no, 84); generation 113 is more than 0.1 below 0.562 (55 %: no, 0.589;
+robust 0.208 against 0.385, though); the death traced lives (45 %: yes), with at least 97 % of its map within 0.1 m of a
+true surface (50 %: yes, 98 %).
+
+By the plan's rule: it does not win even nominal, so a death with its own map is traced, with an eye on how the way
+treats the cells the map is unsure of.
+
+**A death with its own map, traced.** The teacher at home, arena 2000013, nominal, its own map, the cone and margin
+3 + W200: −0.828, its battery empty at 410 s after 1 meal; with margin 2 + W200 it lives (+1.407, 8 meals). Its map
+dumped each second, and the way worked out again on the dumps (fast_reflex.path):
+
+- It charges on plate 3 (−1.99, 2.63) till about 60 s, and the plate empties. At 150 s it heads for plate 1 (−4.65,
+  2.50), 2.5 m to the west-north-west through a doorway about 0.8 m wide. At 152 s, at (−2.28, 1.76), its way is the
+  straight line through the doorway, 2.48 m.
+- At 153 s, on the same spot, the map gains three occupied cells at the doorway's east post, one of them a stray (no
+  true wall within a cell), 0.4 m from the robot. Grown by 3 cells, they make the cells round the robot and the
+  doorway's east side near an obstacle (each 21 times a free cell's cost), and the way jumps to 5.06 m, its first steps
+  at −49°: south-east, away from the plate, through cells the map has never seen, which the way prices as free floor. 15
+  of its cells lie inside true walls the map lacks. The robot turns round and walks away from the doorway.
+- On the same map margin 2's way does the same (4.78 m at −57°, 13 cells inside true walls); margin 2's own run had
+  another map by then and passed the doorway at about 184 s, docking on plate 1 at 200 s. Without the stray cells
+  (occupied, not within a cell of a true wall) margin 3's way goes through the doorway (2.94 m).
+- From 200 to 330 s, away in the east, its ways run 9.0–9.8 m and cross 7–26 cells of true walls, their first steps
+  swinging about (90°, −153°, −90°, −120° and 69° at 200, 240, 270, 300 and 330 s). Without the stray cells they would
+  run 6.3–8.1 m and cross none (200–400 s).
+- At 390 s it is 1.0 m from plate 2 (−2.94, 4.63), a wall between them, with 6 % of its battery, its way 1.61 m. At
+  400 s the way jumps again, to 4.76 m at −74°, and its battery runs out at 410 s at (−2.00, 2.49).
+- When it matters the stray cells are as sure as the cells by the walls: at 152 and 153 s their median log-odds is 2.0,
+  as theirs; later they fade (at 400 s 1.27 against 2.18). So a price scaled by how sure the map is (as the wall cost)
+  could not tell them apart then.
+- Priced at U free steps a cell (margin 3, the map as it was): at 153 s U = 5 keeps the way through the doorway (2.91 m,
+  4 cells inside true walls), U = 2 and 3 do not (5.06 and 5.18 m, 15 cells); at 155 and 156 s even U = 5 takes the long
+  way (5.24 m, 15), at 160 s it is back at the doorway (3.26 m, 4). From 200 to 330 s U = 3 cuts the cells inside true
+  walls to 2–6 and U = 5 to 2 (U = 1: 7–26); at 400 s U = 2 already keeps the way at 2.25 m. With margin 2 on the 153 s
+  map U = 2 already keeps it through the doorway (3.21 m, 2 cells). These are the ways at those moments only: with
+  another price the robot walks elsewhere.
+
+The arena traced, filmed (nominal; made on the Mac, its scores match exp103's runs on pc1 to the digit). At 153 s, by
+the doorway, margin 3's robot turns round:
+
+![exp103: the teacher with its own map, the cone, margin 3 + W200, home's arena 2000013: −0.828, its battery empty at 410 s, 1 meal](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp103-teacher-own-map-cone-margin-3-wall-cost-200-home-arena-2000013.gif)
+![exp103: the same with margin 2 + W200: +1.407, lives, 8 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp103-teacher-own-map-cone-margin-2-wall-cost-200-home-arena-2000013.gif)
+
+**Conclusions.**
+
+- The cone does not make margin 3 pay with its own map: the teacher's cone with margin 3 + W200 is 0.328 below the old
+  map's margin 2 + W200 (robust 0.219), with 84 deaths of 128 against 54.
+- With margin 2 the cone is about neutral with its own map (the teacher −0.068, robust −0.008) and helps a little with
+  the walls known (+0.026, robust +0.103). It still raises the blows, as in exp94.
+- The death traced shows a second way the stray cells kill, next to the swinging of exp102: the way prices a cell it has
+  never seen as free floor, so when a few new cells make the known way through a doorway costly, it cuts through the
+  unseen, where walls stand that the map lacks, and the robot walks away from the plate. Margin 2 would have done the
+  same on that map; margin 3 makes more cells near, so it should happen more often with it. One death traced: how common
+  it is, is exp104's question.
+- A price on the unseen (`--unknown-cost`, 24c54e1, issue 49) keeps the way on the known floor at most of the moments
+  traced; exp104 tries it.
+
+## 104. A price on the unseen (2026-12-15)
+
+**Question.** In exp103's death traced the way priced the cells the map had never seen as free floor, and when a few new
+cells (one a stray) made the cells round a doorway near an obstacle, it jumped to a detour through the unseen, where
+walls stood that the map lacked; later its ways ran 9–10 m through the unseen, swinging about, and the robot starved.
+Worked out again on its maps, a price on the unseen (U free steps a cell, 3 or 5) keeps the way on the floor it knows at
+most of those moments. With `--unknown-cost U` (24c54e1, issue 49; the default 1 is the old way), does the teacher with
+its own map die less and score more?
+
+**Setup.** The teacher with its own map and W200, with `--unknown-cost` 3 and 5, in each of the four arms of exp102 and
+exp103: the old map's margins 2 and 3 and the cone's margins 2 and 3, in the four flats (32 runs). Each is paired arena
+by arena with its arm at U = 1 (exp102's and exp103's runs). Also:
+
+- the teacher with the walls known, the old map's margin 2 + W200, U = 5 (4 runs): with the walls known the unseen floor
+  is free, so the price should change little;
+- generation 113 with its own map, the old map's margin 2 + W200 and the cone's margin 3 + W200, U = 3 and 5 (16 runs):
+  a network evolved with U = 1's ways;
+- exp103's teacher with its own map, the cone and margin 3 + W200 at home again, without the flag: the same numbers to
+  the digit (the default keeps the old way).
+
+53 runs on pc1 at 24c54e1, otherwise as exp102's and exp103's (16 test arenas a flat, nominal and robust).
+
+**Expected** (the teacher, its own map, nominal, unless said).
+
+- With U = 5 it beats U = 1 over the four flats in at least 3 of the 4 arms: 50 %.
+- With the cone's margin 3 + W200 (the arm traced) U = 5 beats U = 1 (−0.245) by more than 0.1: 50 %.
+- With the old map's margin 2 + W200 (0.083, the best with its own map so far) U = 3 or 5 beats U = 1 by more than 0.05:
+  40 %.
+- Some arm with U = 3 or 5 beats the old map's margin 2 + W200 at U = 1 (0.083) by more than 0.1, nominal and robust:
+  25 %.
+- With U = 5 the four arms' deaths fall by at least a fifth (from 279 of their 512 episodes, nominal and robust): 40 %.
+- U = 5 beats U = 3 in at least 3 of the 4 arms: 50 %.
+- With the cone's margin 3 + W200 U = 5 raises the blows an hour awake in at least 6 of the 8 cells (four flats, nominal
+  and robust), as the way crosses near cells more readily: 50 %.
+- With the walls known U = 5 is within 0.05 of U = 1 (1.001): 60 %.
+- Generation 113 gains less from U = 5 than the teacher in both its arms: 60 %.
+- The death traced (home's arena 2000013, nominal, the cone's margin 3 + W200) lives with U = 5: 40 %.
+- The rerun matches exp103's run to the digit: 95 %.
+
+If U = 3 or 5 beats U = 1 over the four flats, nominal and robust, in at least 3 of the 4 arms, lowering no flat's mean
+by more than 0.1 in them, and costs less than 0.05 with the walls known, it is a candidate for the default (the user's
+call; the brains that take the way as an input would need training again). If with it an arm beats the old map's margin
+2 + W200 at U = 1, nominal and robust, that arm's flags are the candidate. If it helps only with margin 3, it is an
+option for margin 3. If it does not help, the detours through the unseen are not what kills the teacher with its own map
+in most arenas: next, sort a sample of its deaths by what happened, before trying another fix.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
