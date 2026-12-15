@@ -6458,6 +6458,127 @@ in most arenas: next, sort a sample of its deaths by what happened, before tryin
 and there only U = 5 ran. So the teacher with the walls known, the old map's margin 2 + W200, U = 3, in the four flats:
 4 runs on pc2 (a second clone there at 24c54e1). Expected: within 0.05 of U = 1 (1.001): 80 %.
 
+**Actual.** 53 runs at 24c54e1, 40 on pc1 and generation 113's 13 on pc2 (moved there to end sooner; pc1 and pc2 match,
+exp101), and the addition's 4 on pc2; U = 1 is exp102's and exp103's runs. The mean over the four flats' 64 arenas,
+nominal (robust):
+
+| Brain | Map | U = 1 | U = 3 | U = 5 |
+|---|---|---|---|---|
+| Teacher | Own: margin 2 + W200 | 0.083 (−0.251) | 0.373 (0.081) | 0.304 (−0.002) |
+|  | Own: margin 3 + W200 | −0.346 (−0.556) | −0.115 (−0.347) | −0.054 (−0.373) |
+|  | Own: cone, margin 2 + W200 | 0.016 (−0.258) | 0.314 (−0.033) | 0.301 (0.038) |
+|  | Own: cone, margin 3 + W200 | −0.245 (−0.469) | 0.119 (−0.277) | 0.178 (−0.051) |
+|  | Walls known: margin 2 + W200 | 1.001 (0.874) | 1.021 (0.929) | 1.017 (0.891) |
+| Gen 113 | Own: margin 2 + W200 | 0.562 (0.385) | 0.702 (0.597) | 0.614 (0.483) |
+|  | Own: cone, margin 3 + W200 | 0.589 (0.208) | 0.777 (0.548) | 0.770 (0.499) |
+
+U − U = 1, paired arena by arena (nominal ± its standard error over the 16 arenas; robust ± its own in brackets):
+
+| Brain | Map | U | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|---|
+| Teacher | Own: margin 2 + W200 | 3 | +0.362 ± 0.117 (+0.434 ± 0.193) | +0.190 ± 0.085 (+0.345 ± 0.197) | +0.443 ± 0.198 (+0.436 ± 0.226) | +0.164 ± 0.196 (+0.111 ± 0.173) |
+|  | Own: margin 2 + W200 | 5 | +0.229 ± 0.200 (+0.176 ± 0.176) | +0.243 ± 0.100 (+0.241 ± 0.231) | +0.325 ± 0.201 (+0.631 ± 0.293) | +0.085 ± 0.252 (−0.054 ± 0.154) |
+|  | Own: margin 3 + W200 | 3 | +0.631 ± 0.207 (+0.569 ± 0.262) | +0.228 ± 0.278 (+0.255 ± 0.191) | +0.080 ± 0.114 (+0.020 ± 0.131) | −0.015 ± 0.062 (−0.004 ± 0.093) |
+|  | Own: margin 3 + W200 | 5 | +0.548 ± 0.222 (+0.264 ± 0.233) | +0.365 ± 0.183 (+0.396 ± 0.263) | +0.131 ± 0.145 (+0.044 ± 0.211) | +0.124 ± 0.150 (+0.031 ± 0.191) |
+|  | Own: cone, margin 2 + W200 | 3 | +0.181 ± 0.185 (+0.313 ± 0.124) | +0.236 ± 0.132 (+0.180 ± 0.189) | +0.386 ± 0.192 (+0.257 ± 0.241) | +0.391 ± 0.192 (+0.149 ± 0.127) |
+|  | Own: cone, margin 2 + W200 | 5 | +0.106 ± 0.162 (+0.268 ± 0.204) | +0.278 ± 0.152 (+0.286 ± 0.171) | +0.327 ± 0.136 (+0.622 ± 0.182) | +0.430 ± 0.155 (+0.008 ± 0.119) |
+|  | Own: cone, margin 3 + W200 | 3 | +0.508 ± 0.182 (+0.386 ± 0.214) | +0.346 ± 0.141 (+0.308 ± 0.221) | +0.514 ± 0.180 (+0.036 ± 0.155) | +0.089 ± 0.128 (+0.038 ± 0.169) |
+|  | Own: cone, margin 3 + W200 | 5 | +0.483 ± 0.247 (+0.594 ± 0.191) | +0.489 ± 0.188 (+0.650 ± 0.196) | +0.316 ± 0.125 (+0.349 ± 0.184) | +0.405 ± 0.188 (+0.082 ± 0.157) |
+|  | Walls known: margin 2 + W200 | 3 | −0.001 ± 0.018 (+0.073 ± 0.023) | +0.045 ± 0.031 (−0.079 ± 0.048) | −0.025 ± 0.036 (+0.067 ± 0.077) | +0.060 ± 0.027 (+0.160 ± 0.080) |
+|  | Walls known: margin 2 + W200 | 5 | −0.000 ± 0.028 (+0.077 ± 0.021) | +0.038 ± 0.035 (−0.042 ± 0.043) | −0.035 ± 0.038 (+0.142 ± 0.059) | +0.060 ± 0.034 (−0.110 ± 0.118) |
+| Gen 113 | Own: margin 2 + W200 | 3 | +0.208 ± 0.147 (+0.200 ± 0.154) | +0.137 ± 0.085 (+0.102 ± 0.063) | +0.311 ± 0.161 (+0.337 ± 0.149) | −0.094 ± 0.219 (+0.211 ± 0.127) |
+|  | Own: margin 2 + W200 | 5 | +0.085 ± 0.176 (+0.190 ± 0.133) | +0.159 ± 0.098 (+0.071 ± 0.067) | +0.214 ± 0.174 (+0.144 ± 0.167) | −0.250 ± 0.192 (−0.013 ± 0.169) |
+|  | Own: cone, margin 3 + W200 | 3 | +0.035 ± 0.202 (+0.319 ± 0.194) | +0.159 ± 0.120 (+0.323 ± 0.136) | +0.304 ± 0.116 (+0.438 ± 0.251) | +0.256 ± 0.140 (+0.279 ± 0.158) |
+|  | Own: cone, margin 3 + W200 | 5 | +0.072 ± 0.195 (+0.168 ± 0.120) | +0.242 ± 0.131 (+0.446 ± 0.140) | +0.432 ± 0.127 (+0.342 ± 0.230) | −0.021 ± 0.150 (+0.206 ± 0.148) |
+
+Deaths in each flat's 32 episodes (nominal and robust), U = 1 → 3 → 5:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 | All |
+|---|---|---|---|---|---|---|
+| Teacher | Own: margin 2 + W200 | 4 → 0 → 1 | 4 → 0 → 0 | 24 → 13 → 11 | 22 → 20 → 20 | 54 → 33 → 32 |
+|  | Own: margin 3 + W200 | 17 → 5 → 9 | 11 → 6 → 3 | 32 → 25 → 25 | 32 → 30 → 27 | 92 → 66 → 64 |
+|  | Own: cone, margin 2 + W200 | 4 → 1 → 1 | 4 → 0 → 0 | 16 → 10 → 5 | 25 → 18 → 20 | 49 → 29 → 26 |
+|  | Own: cone, margin 3 + W200 | 13 → 4 → 4 | 11 → 6 → 2 | 29 → 20 → 17 | 31 → 29 → 24 | 84 → 59 → 47 |
+|  | Walls known: margin 2 + W200 | 0 → 0 → 0 | 0 → 0 → 0 | 0 → 0 → 0 | 1 → 1 → 2 | 1 → 1 → 2 |
+| Gen 113 | Own: margin 2 + W200 | 2 → 0 → 0 | 1 → 0 → 0 | 9 → 6 → 8 | 15 → 16 → 18 | 27 → 22 → 26 |
+|  | Own: cone, margin 3 + W200 | 2 → 1 → 1 | 5 → 0 → 0 | 10 → 5 → 5 | 14 → 11 → 15 | 31 → 17 → 21 |
+
+Blows an hour awake, U = 1 → 3 → 5, nominal (robust):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own: margin 2 + W200 | 85 → 67 → 83 (80 → 82 → 114) | 90 → 77 → 79 (97 → 67 → 86) | 95 → 102 → 102 (109 → 120 → 111) | 111 → 102 → 132 (110 → 112 → 135) |
+|  | Own: margin 3 + W200 | 39 → 33 → 59 (55 → 54 → 89) | 52 → 70 → 70 (60 → 76 → 101) | 56 → 71 → 91 (70 → 93 → 103) | 52 → 82 → 72 (68 → 81 → 111) |
+|  | Own: cone, margin 2 + W200 | 101 → 92 → 91 (110 → 88 → 93) | 117 → 107 → 95 (104 → 106 → 102) | 140 → 110 → 129 (126 → 138 → 123) | 148 → 126 → 125 (144 → 144 → 148) |
+|  | Own: cone, margin 3 + W200 | 56 → 41 → 52 (60 → 57 → 59) | 62 → 54 → 61 (65 → 75 → 53) | 57 → 47 → 50 (57 → 75 → 71) | 57 → 59 → 50 (83 → 76 → 95) |
+|  | Walls known: margin 2 + W200 | 21 → 20 → 26 (33 → 24 → 23) | 35 → 32 → 24 (40 → 36 → 36) | 22 → 26 → 20 (29 → 34 → 29) | 19 → 16 → 20 (28 → 27 → 48) |
+| Gen 113 | Own: margin 2 + W200 | 48 → 46 → 56 (46 → 40 → 53) | 61 → 51 → 53 (61 → 56 → 50) | 58 → 58 → 64 (70 → 51 → 64) | 69 → 68 → 83 (60 → 69 → 70) |
+|  | Own: cone, margin 3 + W200 | 34 → 32 → 35 (35 → 27 → 25) | 52 → 38 → 35 (59 → 51 → 40) | 39 → 40 → 37 (43 → 38 → 54) | 42 → 40 → 42 (49 → 53 → 70) |
+
+- The price lifts every arm of the teacher with its own map over the four flats: U = 3 by 0.231–0.364 (robust
+  0.192–0.332), U = 5 by 0.220–0.423 (robust 0.184–0.419), and lowers no flat's mean by more than 0.1 (the most: U = 5
+  with the old map's margin 2 + W200 in flat 5, robust, −0.054 ± 0.154).
+- The four arms' deaths of their 512 episodes: 279 → 187 with U = 3 and 169 with U = 5. With the old map's margin 2 +
+  W200 and U = 3 it dies in none of the 64 episodes at home and in flat 2 (U = 1: 8), in 13 of 32 in flat 4 (24), but
+  still in 20 of 32 in flat 5 (22).
+- The best with its own map is the old map's margin 2 + W200 with U = 3: 0.373 (robust 0.081), 0.290 above U = 1 (robust
+  0.332). The map now costs the teacher 0.648 (robust 0.848; the walls known − its own map, both with U = 3), against
+  0.918 (1.125) with U = 1.
+- U = 5 − U = 3 in the four arms: −0.069, +0.061, −0.013 and +0.059 (robust −0.083, −0.026, +0.071 and +0.227), so
+  neither is better on the whole. In the best arm U = 3 is better both ways, and so it is for generation 113 in both its
+  arms (U = 5 − U = 3: −0.088 and −0.007, robust −0.115 and −0.049). The oracle's way too makes the cells its sensors
+  have not swept 3 times as costly (`UNSEEN_COST`, spider/oracle.py).
+- With the walls known the price changes little: U = 3 +0.020 (robust +0.055), U = 5 +0.016 (+0.017); the deaths, 1 with
+  U = 1, are 1 and 2.
+- Generation 113 gains less: U = 3 +0.140 and +0.188 (robust +0.213 and +0.340), U = 5 +0.052 and +0.181 (+0.098 and
+  +0.290), deaths 27 → 22 and 31 → 17 with U = 3. With the old map's margin 2 + W200 and U = 3 it scores 0.702 (0.597),
+  0.329 above the teacher there (robust 0.516), though it was evolved with U = 1's ways.
+- With the old map's margin 3 + W200 the price raises the blows an hour awake (U = 5 in all 8 cells, at home nominal
+  from 39 to 59), with the cone it mostly cuts them (U = 5 raises 1 and 2 of the 8).
+- The arena traced (home's 2000013, nominal, the cone's margin 3 + W200) lives with U = 3 and 5: +0.703 (7 meals) and
+  +1.369 (8 meals), against −0.828 with U = 1 (its battery empty at 410 s, 1 meal).
+- The rerun of exp103's arm without the flag gives its 32 rows to the digit: the default keeps the old way, and the
+  runs' `--threads 2` changes nothing.
+
+Against the expectations: with U = 5 the teacher beats U = 1 in at least 3 of the 4 arms (50 %: yes, all 4); with the
+cone's margin 3 + W200 by more than 0.1 (50 %: yes, +0.423); with the old map's margin 2 + W200 U = 3 or 5 beats U = 1
+by more than 0.05 (40 %: yes, +0.290 and +0.220); some arm beats the old map's margin 2 + W200 at U = 1 by more than 0.1
+nominal and robust (25 %: yes, four: the old map's and the cone's margin 2 + W200 with U = 3 and 5; the most, the old
+map's with U = 3, by 0.290, robust 0.332); with U = 5 the deaths fall by at least a fifth (40 %: yes, 279 → 169); U = 5
+beats U = 3 in at least 3 of the 4 arms (50 %: no, 2); with the cone's margin 3 + W200 U = 5 raises the blows an hour
+awake in at least 6 of the 8 cells (50 %: no, 2); with the walls known U = 5 is within 0.05 of 1.001 (60 %: yes, 1.017),
+and so is U = 3 (the addition, 80 %: yes, 1.021); generation 113 gains less from U = 5 than the teacher in both its arms
+(60 %: yes, +0.052 against +0.220 and +0.181 against +0.423); the death traced lives with U = 5 (40 %: yes); the rerun
+matches to the digit (95 %: yes).
+
+By the plan's rule: U = 3 and U = 5 both beat U = 1 nominal and robust in all 4 arms, lowering no flat by more than 0.1,
+and with the walls known they cost nothing (+0.020 and +0.016): both are candidates for the default. With them five arms
+beat the old map's margin 2 + W200 at U = 1 nominal and robust (the four above and the cone's margin 3 + W200 with U =
+5, by 0.095 and robust 0.200); the best both ways is the old map's margin 2 + W200 with U = 3, so the candidate is
+`--way-margin 2 --wall-cost 200 --unknown-cost 3` without the cone: the user's call, and the brains that take the way as
+an input (the pupils, generation 113) would need training again.
+
+Filmed (nominal; made on the Mac, the scores match pc1's runs to the digit): the arena traced with U = 5, and a death
+the price leaves. In flat 5's arena 2000012 the old map's margin 2 + W200 with U = 3 has 2 meals by 210 s, then stays
+about the middle rooms, hitting the walls 16 times more by the passages there (19 blows and 100 s touching in all), and
+never docks again: its battery runs out at 561 s (U = 1: at 588 s).
+
+![exp104: the teacher with its own map, the cone, margin 3 + W200 + U5, home's arena 2000013: +1.369, lives, 8 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp104-teacher-own-map-cone-margin-3-wall-cost-200-unknown-cost-5-home-arena-2000013.gif)
+![exp104: the teacher with its own map, margin 2 + W200 + U3, flat 5's arena 2000012: −1.079, its battery empty at 561 s, 2 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp104-teacher-own-map-margin-2-wall-cost-200-unknown-cost-3-flat-5-arena-2000012.gif)
+
+**Conclusions.**
+
+- The detours through the unseen were a common killer of the teacher with its own map: a price on the unseen lifts every
+  arm by 0.22–0.42 over the four flats, cuts its deaths by a third (279 → 187 with U = 3, 169 with U = 5) and costs
+  nothing with the walls known. exp103 traced one such death; this is how common they were.
+- U = 3 is as good as U = 5 for the teacher, and better in the best arm and for generation 113, as the oracle prices the
+  unseen. The candidate default: the old map's margin 2 + W200 + U = 3 (0.373, robust 0.081), the user's call.
+- The map still costs the teacher 0.65 (robust 0.85), most of it now in flats 4 and 5, where it still dies in 13 and 20
+  of 32 episodes. Next in this line: sort flat 5's deaths with U = 3 by what happened (the film's: hitting walls by the
+  passages, never docking again), before another fix.
+- Generation 113 gains from U = 3 too (+0.14 and +0.19), though evolved with U = 1's ways: a teacher, pupil and
+  evolution with U = 3 may gain more (issue 42's ladder, once the default is chosen).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
