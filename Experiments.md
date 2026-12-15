@@ -4941,6 +4941,36 @@ Expected:
 By the step rule s7 at 0.75 is ready for 0.5 (0.09 and 0.03), s6 is not (0.14 at home); s7 at 0.5 is not ready for
 0.25 (0.11 and 0.38). The runs go on.
 
+**Actual at generations 272–284** (population means taken at 05:05; 16 test arenas, nominal; standard errors
+0.06–0.16; the controls: exp90 at generation 734, exp90 s7 at its last, 999):
+
+| Brain | 0.75, home | 0.75, flat 2 | 0.5, home | 0.5, flat 2 | 0.25, home | 0.25, flat 2 |
+|---|---|---|---|---|---|---|
+| s6 start | −0.204 | −0.168 | −0.370 | −0.226 | | |
+| s6 at 0.75, generation 284 | −0.130 | −0.296 | −0.192 | −0.436 | | |
+| s6 control, generation 734 | −0.015 | −0.073 | −0.302 | −0.284 | | |
+| s7 start | −0.163 | −0.131 | −0.150 | −0.169 | −0.375 | −0.405 |
+| s7 at 0.75, generation 282 | −0.266 | −0.251 | −0.299 | −0.374 | | |
+| s7 at 0.5, generation 272 | | | −0.356 | −0.371 | −0.410 | −0.284 |
+| s7 control, generation 999 | −0.152 | −0.081 | −0.163 | −0.247 | | |
+
+- Each run − its control at the same chance, paired arena by arena: nominal 9 of the 10 below, by 0.11 to 0.22, each
+  within 2 standard errors; above only s6 at 0.75 scored at 0.5 at home (+0.110 ± 0.098). Robust 6 of 10 below, the
+  ten's mean +0.01.
+- The runs stay passive: awake 55–121 s against the controls' 94–202 s, 2.6–4.7 meals at 1.3–1.8 chargers against
+  3.8–6.2 at 1.7–2.4. s7 at 0.5, scored at 0.5, eats at 1.3–1.4 chargers (its start: 1.8) and scores 0.21 and 0.20
+  below its start. s6 at 0.75 touches far less than at generation 100 at home (18–33 s against 141–156 s) and gains
+  there (−0.130 against −0.217), not in flat 2.
+- By the step rule s6 at 0.75 is not ready for 0.5 (0.06 at home, 0.14 in flat 2), and s7 at 0.75 no longer is (0.03
+  and 0.12). s7 at 0.5 is ready for 0.25 (0.05 at home; in flat 2 it scores 0.09 better at 0.25), but only because
+  its score at 0.5 fell, not because it finds the chargers it does not know. It was not scored at generation 200, so
+  the Expected "ready for 0.25 by generation 200" stays open.
+
+In about 280 generations the training with chargers forgotten has not taught the brains to find them: scored at the
+chance they train at, they do no better than the controls, which train knowing every charger, and they are more
+passive. So the step to 0.25 is not taken; whether to go on with this curriculum is the user's call. The runs go on
+for now.
+
 ## 93. A fair teacher on the brain's own inputs (2026-12-15, running)
 
 **Question.** Can a teacher that decides only on what the brain's network gets (the senses and the map's digests:
