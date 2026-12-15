@@ -4569,7 +4569,7 @@ to offspring in flat 2); it camps: yes (asleep 27–29 of 30 min at home and in 
 %). Lesson: 600 generations under nominal chargers settled on camping and never left it, as exp89's first results
 foresaw; the later runs (exp90, exp93) give the brain the chargers' places instead.
 
-## 90. The resident: the chargers known from the start (2026-12-14, running: begins to harvest)
+## 90. The resident: the chargers known from the start (2026-12-14, done: begins to harvest)
 
 **Question.** Knowing from the start where every charger is (not which are lit), under weak chargers, does the brain
 learn to harvest (get up when its charger goes dark and walk to another) instead of camping?
@@ -4781,6 +4781,13 @@ the Expected: at 0.75 within 0.1: yes (+0.04, −0.03); at 0.5 above knowing non
 −0.01 in flat 2). So the plan's first step, to 0.75, costs this brain nothing now; at 0.5 it loses on searching for
 the chargers it does not know (mostly walls), not on its harvest. The step is taken on both seeds in exp92.
 
+**The end.** exp90 ended at generation 999 (2026-12-15, 07:54), exp90 s7 at 999 before. Their last population means
+(`runs/exp90-mean-gen999`, `runs/exp90-s7-mean-gen999`) were scored as exp92's controls, knowing each charger by a
+chance of 0.75 and 0.5
+([exp92](Experiments#92-forgetting-the-chargers-the-resident-at-075-and-05-2026-12-15-done-no-gain-over-the-controls)'s
+end); at 0.75, home and flat 2: s6 −0.042 and −0.209, s7 −0.152 and −0.101 (nominal). They were not scored knowing every
+charger.
+
 ## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, done: the rows fall with the knowledge)
 
 **Question.** Under the net-energy score, what do the seen-only oracles score once they wait for a dark charger to
@@ -4893,7 +4900,7 @@ flat 4 still runs (pc2, task 392). `runs/exp91/*` on pc2.
   below the resident `oracle-sonar`. Its stray cells close doorways (above); the cone (exp94) and the way's prices
   (exp97–104) work on that.
 
-## 92. Forgetting the chargers: the resident at 0.75 and 0.5 (2026-12-15, running)
+## 92. Forgetting the chargers: the resident at 0.75 and 0.5 (2026-12-15, done: no gain over the controls)
 
 **Question.** The plan of exp90: the brain starts knowing where the chargers are, as a robot that has lived in the
 flat, and once it walks between them, that knowledge is taken away step by step. Trained knowing each charger by a
@@ -5030,6 +5037,60 @@ by arena with its control at the same chance.
 - Each run, at the chance it trains at, below its control by more than 0.05 at home and in flat 2: 50 %.
 - Each run above its start at the chance it trains at, at home and in flat 2: 30 %.
 - s7 at 0.5 ready for 0.25 by the step rule: 40 %.
+
+**Actual at the end** (the population means at generation 599, the controls' at 999; 16 test arenas, nominal (robust);
+the 32 runs went to pc2 instead of pc1, which match, exp101):
+
+| Brain | 0.75, home | 0.75, flat 2 | 0.5, home | 0.5, flat 2 | 0.25, home | 0.25, flat 2 |
+|---|---|---|---|---|---|---|
+| s6 start | −0.211 (−0.233) | −0.176 (−0.165) | −0.376 (−0.294) | −0.198 (−0.340) |  |  |
+| s6 at 0.75, generation 599 | −0.135 (−0.224) | −0.246 (−0.151) | −0.141 (−0.271) | −0.168 (−0.241) |  |  |
+| s6 control, generation 999 | −0.042 (−0.174) | −0.209 (−0.216) | −0.186 (−0.237) | −0.223 (−0.443) |  |  |
+| s7 start | −0.163 (−0.149) | −0.126 (−0.267) | −0.150 (−0.218) | −0.168 (−0.509) | −0.375 (−0.386) | −0.405 (−0.433) |
+| s7 at 0.75, generation 599 | −0.154 (−0.150) | −0.234 (−0.398) | −0.307 (−0.196) | −0.258 (−0.314) |  |  |
+| s7 at 0.5, generation 599 |  |  | −0.211 (−0.327) | −0.346 (−0.281) | −0.479 (−0.583) | −0.108 (−0.208) |
+| s7 control, generation 999 | −0.152 (−0.123) | −0.101 (−0.141) | −0.163 (−0.243) | −0.239 (−0.409) | −0.355 (−0.428) | −0.527 (−0.372) |
+
+Each run − its control and − its start at the same chance, paired arena by arena (nominal ± its standard error; robust ±
+its own):
+
+| Run | Scored at | Home − control | Flat 2 − control | Home − start | Flat 2 − start |
+|---|---|---|---|---|---|
+| s6 at 0.75 | 0.75 | −0.093 ± 0.089 (−0.051 ± 0.124) | −0.038 ± 0.125 (+0.065 ± 0.133) | +0.076 ± 0.134 (+0.009 ± 0.162) | −0.070 ± 0.137 (+0.013 ± 0.109) |
+| s6 at 0.75 | 0.5 | +0.045 ± 0.102 (−0.035 ± 0.164) | +0.054 ± 0.085 (+0.203 ± 0.160) | +0.235 ± 0.132 (+0.023 ± 0.136) | +0.030 ± 0.075 (+0.099 ± 0.142) |
+| s7 at 0.75 | 0.75 | −0.001 ± 0.077 (−0.027 ± 0.102) | −0.133 ± 0.129 (−0.257 ± 0.202) | +0.009 ± 0.083 (−0.001 ± 0.068) | −0.108 ± 0.139 (−0.130 ± 0.129) |
+| s7 at 0.75 | 0.5 | −0.144 ± 0.085 (+0.047 ± 0.119) | −0.019 ± 0.168 (+0.096 ± 0.189) | −0.158 ± 0.090 (+0.022 ± 0.096) | −0.089 ± 0.128 (+0.195 ± 0.123) |
+| s7 at 0.5 | 0.5 | −0.049 ± 0.089 (−0.083 ± 0.134) | −0.107 ± 0.208 (+0.128 ± 0.195) | −0.062 ± 0.064 (−0.109 ± 0.119) | −0.177 ± 0.190 (+0.228 ± 0.149) |
+| s7 at 0.5 | 0.25 | −0.124 ± 0.129 (−0.155 ± 0.147) | +0.420 ± 0.158 (+0.164 ± 0.085) | −0.103 ± 0.095 (−0.197 ± 0.148) | +0.297 ± 0.133 (+0.225 ± 0.122) |
+
+- The starts, scored again in the fixed world, move by at most 0.03 from their earlier scores (above; s7's at home not
+  at all).
+- At the chance each trains at, every run ends below its control in both flats, by 0.001 to 0.133, none by more than 1.1
+  standard errors; robust 4 of the 6 below. Against its start there it is above only at home: s6 by 0.076, s7 at 0.75 by
+  0.009.
+- s6 at 0.75 now scores as well at 0.5 as at 0.75 (0.006 lower at home, 0.078 higher in flat 2), so by the step rule it
+  is ready for 0.5; at 0.5 it is a little above its control (+0.045 and +0.054) and at home above its start (+0.235 ±
+  0.132). Its control is not ready (0.144 lower at home), nor is s7 at 0.75 (0.154).
+- s7 at 0.5 is not ready for 0.25: at home it scores 0.267 lower at 0.25. In flat 2 at 0.25 it has the one clear gain of
+  the 24 pairings: −0.108 against its control's −0.527 (+0.420 ± 0.158, robust +0.164 ± 0.085) and its start's −0.405;
+  at home at 0.25 it is below both.
+- s7's runs stay passive: awake 61 and 28 s at 0.75 and 48 and 44 s at 0.5 (home and flat 2) against its control's 177
+  and 150 s and 173 and 87 s, with 2.9–3.1 meals at 1.2–1.6 chargers against 3.4–4.6 at 1.8–2.4. s6 at 0.75 no longer
+  is: awake 165 and 102 s against its control's 133 and 106 s, with 4.4 and 3.9 meals against 4.7 and 5.0.
+
+Against the expectations: each run below its control by more than 0.05 at its chance, at home and in flat 2 (50 %): no;
+each is below in both, but by more than 0.05 only in one flat (s6 at home, both s7 runs in flat 2); each above its start
+at its chance in both flats (30 %): no, none; s7 at 0.5 ready for 0.25 (40 %): no, 0.267 lower at home.
+
+**Conclusions.**
+
+- In 600 generations forgetting the chargers taught exp90's brains no search for the chargers they do not know: at the
+  chance they train at they end below their controls, which train knowing every charger (within the noise), and below
+  their starts in flat 2; s7's runs stay passive. s6 at 0.75 meets the step rule, but mostly by scoring lower at 0.75;
+  its gain at 0.5 is within the noise.
+- So the step to 0.25 is not taken, and the line ends here. The brains of issue 42's line (the digest teacher, its pupil
+  and the CMA-ES from it) are far above exp90's ([Ladder](Ladder-of-knowledge)): forgetting the chargers may be tried
+  again on them, the user's call.
 
 ## 93. A fair teacher on the brain's own inputs (2026-12-15, running)
 
