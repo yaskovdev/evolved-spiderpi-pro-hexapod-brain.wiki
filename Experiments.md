@@ -5369,6 +5369,14 @@ and 3.6, the pupil 4.7 and 3.9).
   `oracle-sonar`'s +1.21 (scored before the fix, [Ladder of knowledge](Ladder-of-knowledge)). It evolves in the
   old world: its run began before the fix.
 
+**Added (09:25): the resident `oracle-sonar` in the fixed world.** The Ladder's reference for the brains that know
+the chargers from the start was scored only in the old world (exp91; exp94 with the oracle fixed, at home and in flat
+2). The same 16 test arenas in exp91's four parts of 4, with exp91's command and `--each`, at 24c54e1: home and flats
+2 and 5 on the Mac, flat 4 on pc1 (`runs/exp95/oracle-sonar-{home,2,4,5}-{0..3}`).
+
+Expected: within 0.1 of the old world's in every flat (exp94's +1.277 and +1.224 at home and in flat 2, exp91's
++0.86 and +0.58 in flats 4 and 5): 60 %; up by more than 0.05 in flat 4 or 5, where most tags hid: 35 %.
+
 ## 96. What the map costs: the walls known from the start (2026-12-15)
 
 **Question.** In the big flats exp93's teacher lives the whole 30 minutes in only 31 % (flat 4) and 38 % (flat 5) of the
