@@ -4999,6 +4999,60 @@ Every round is scored on the 64 development arenas at home and in flat 2 (the te
 best by their mean is scored on the 16 test arenas, for the Expected above (within 0.3 of the teacher's +0.555 and
 +0.752: 35 %) and one more: it beats exp90's brain at home and in flat 2: 55 %.
 
+**Actual: DAgger** (commit bf9470d; 4–5 minutes a seed on the Mac). Every round on the 64 development arenas,
+nominal (the teacher there: +0.44 at home, +0.61 in flat 2):
+
+| Round | Teacher's share | s1 home | s1 flat 2 | s2 home | s2 flat 2 |
+|---|---|---|---|---|---|
+| 0 | 1 | −0.51 | −0.45 | −0.62 | −0.52 |
+| 1 | 0.5 | −0.40 | −0.31 | −0.56 | −0.48 |
+| 2 | 0.25 | −0.19 | −0.19 | −0.50 | −0.44 |
+| 3 | 0.13 | +0.34 | +0.15 | −0.04 | −0.01 |
+| 4 | 0.06 | **+0.71** | **+0.80** | +0.24 | +0.47 |
+| 5 | 0.03 | +0.60 | +0.77 | +0.42 | +0.50 |
+| 6 | 0.016 | +0.74 | +0.75 | +0.55 | +0.59 |
+| 7 | 0.008 | +0.73 | +0.77 | +0.54 | +0.70 |
+
+On the 16 held-out episodes (the teacher leading) the share of decisions with every command within 0.1 of the
+teacher's grows from 0.62 and 0.57 (round 0) to 0.82 and 0.83 (round 7; 0.87 at best). The best round by the mean,
+s1's round 4, and for comparison s2's best, round 7, on the 16 test arenas, nominal (robust):
+
+| Brain | Home | Flat 2 |
+|---|---|---|
+| pupil s1, round 4 (chosen) | **+0.707 ± 0.098** (+0.297) | **+0.402 ± 0.244** (+0.438) |
+| pupil s2, round 7 | +0.713 ± 0.156 (−0.049) | +0.849 ± 0.170 (+0.604) |
+| teacher v2 | +0.555 ± 0.166 (+0.043) | +0.752 ± 0.195 (+0.673) |
+| exp90's brain | −0.06 | −0.19 |
+
+Expected: within 0.3 of the teacher at home and in flat 2 (35 %): no, narrowly: 0.15 above it at home, 0.35 below it
+in flat 2 (s2's round 7 is above it in both); above exp90's brain (55 %): yes, by 0.77 and 0.59.
+
+exp90's network now walks between the chargers: on the test arenas s1's round 4 makes 7.0 and 5.9 meals (at 4.0 and
+3.5 of the 4 chargers), awake 319 and 252 s, against exp90's brain's 4.0 and 3.7 meals, awake 113 and 83 s. On the
+development arenas both pupils beat the teacher: they die in 0–3 % of the episodes (the teacher: 16 % at home, 3 % in
+flat 2) and take 5.6–6.4 blows weighing about 1.0 (the teacher: 7.2 and 8.5, weighing 1.7 and 1.8); a guess, not
+checked: their smoother commands break the teacher's back-and-forth. s1's round 4 loses its test score in flat 2 on a
+few arenas, mostly by touching:
+
+- 2000015: lies down on a charger, touching, and stays down 1776 s (2 meals): −2.04, −1.78 of it for the touching;
+- 2000014: 675 s touching, 4 meals: −1.23;
+- 2000003: lies down and gets up 66 times, 3 meals, and dies at 974 s: −0.27.
+
+**CMA-ES from the pupil** (planned before its results). exp90's command (every charger known, the weak world, the
+energy score, the training flats) from the pupil, `--sigma 0.02` as exp92, 600 generations:
+
+- `runs/exp93-evolve-from-pupil-s1`: `--init runs/exp93-pupil-s1/round4.npz --seed 1`, on the Mac (11 threads);
+- `runs/exp93-evolve-from-pupil-s2`: `--init runs/exp93-pupil-s2/round7.npz --seed 2`, on pc2 (8 threads).
+
+Their population means are scored about every 100 generations on the 64 development arenas at home and in flat 2
+(the starts: s1 +0.71 and +0.80, s2 +0.54 and +0.70), and the last on the 16 test arenas.
+
+**Expected** (CMA-ES):
+
+- At generation 100 the mean at least as good as its start (not 0.05 below) at home and in flat 2: 50 %.
+- At generation 600 above its start by 0.2 at home and in flat 2: 30 %.
+- At generation 600 within 0.3 of the resident `oracle-sonar` (+1.27, +1.21) on the test arenas: 15 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
