@@ -6846,7 +6846,7 @@ ways should be picked on development arenas from now on. What it keeps is real: 
 flat. It is U3's: W200 alone gives +0.023 ± 0.013 (+0.020 ± 0.015). Flat 5 gains least; exp107 asks what the teacher
 makes for as it dies. Exp93's CMA-ES brain, evolved with A's way, takes +0.07 from C without retraining.
 
-## 107. What the teacher makes for when it dies (2026-12-15)
+## 107. What the teacher makes for when it dies (2026-12-15, done: its way runs where its map has no wall)
 
 **Question.** In exp105, 29 of the teacher's 33 deaths in flats 4 and 5 are astray, and the PNGs show it making for a
 lit plate behind a wall. Its way (`fast_reflex.path`) runs over its own map to the plate its memory holds lit nearest in
@@ -6880,6 +6880,67 @@ exp104's flags) on pc2; the scores and the classes must be exp105's.
 By the result: (a) points at the unseen's price, or at a way that looks before it trusts what it has not seen; (b) at
 the wall cost (a sure wall dearer still) or at stray cells closing doorways; (c) at picking the plate by the way's
 length.
+
+**Actual.** At e0299fb on pc2 (`runs/exp107/f4`, `f5`). `spider.deaths` gives exp105's columns to the digit (64 + 64
+rows, no difference), so the new columns describe the same deaths. Over the 29 astray deaths:
+
+| Check | Deaths | Expected | Verdict |
+|---|---|---|---|
+| Its goal was a lit plate | 29 of 29 | at least three quarters: 70 % | yes |
+| (b) its own way crossed a cell its map held as an obstacle | 0 | at least a quarter: 35 % | no |
+| (a) crossing none, shorter than the true way by more than a third | 10 | at least half: 55 % | no |
+| (c) its goal was not the lit plate nearest by the true way | 3 | at least half: 40 % | no |
+
+By flat and world, (a), (c) and the lit goals: flat 5 nominal 4, 0, 9; robust 3, 1, 9; flat 4 nominal 2, 2, 5; robust 1,
+0, 6. Its own way over the true way: median 0.97, from 0.14 to 1.59.
+
+**Beyond the plan: where the way runs.** The snapshots made again on the Mac (the same command; the own way equals pc2's
+to the digit in all 33 deaths with a goal) and each way's cells taken from a copy of `fast_reflex.path`'s A* (its length
+equals the own way in all 33). A cell of the way squeezes if the body cannot be there: nearer than 0.23 m (the body's
+radius 0.28 m less 0.05) to a true wall or post, and more than 0.3 m from where it stood and 0.4 m from the plate.
+
+- In 21 of the 29 astray deaths the way squeezes (flat 5: 14 of 18, flat 4: 7 of 11), and in 16 its cells go inside a
+  true wall; so does it in all 4 stuck deaths. The plan's test for (a) caught 10 of the 21; the other 11 ways are not
+  much shorter than the true one, or longer (e.g. flat 5 robust 2000013: 9.6 m against 13.4 m, 21 cells inside walls).
+- Its map at the squeezes: 250 of the 264 cells unseen, 13 free, 1 weak, none an obstacle.
+- Mostly (15 deaths) the way goes 1–3 cells inside a wall, near walls its map holds: 18 of these 20 cells are 0.1–0.32 m
+  from the nearest cell its map holds as an obstacle. The walls there are mapped only in part (in the film's death,
+  below, with a gap of five cells never seen), and the way's margin, 2 cells (0.2 m), lets it pass nearer to a wall than
+  the body's radius, 0.28 m. In 4 deaths (flat 5 nominal 2000012, robust 2000012 stuck, 2000013 and 2000015) it runs
+  13–21 cells through walls, 8–13 of them more than 0.3 m from any cell its map holds as an obstacle: walls it never
+  mapped.
+- The 8 astray deaths without a squeeze died with a way the body can pass, 0.4–4.9 m long (the true way 0.4–4.6 m): what
+  spent their battery lies earlier than a snapshot at death can see.
+
+**The film's death traced** (flat 5, nominal arena 2000003, the same batch of 16 again on the Mac, its map near the wall
+kept every step; `/tmp/d107/trace.py`). It reproduces the death: 656 s, the same pose, and the map before the last step
+equals the snapshot. In this setup only the sonar and the bumps mark walls in the map (the camera's ranges are off), the
+sonar one cell an echo, on the beam's centre line. Woken full at 331 s with plate 2 the only lit one, it reaches the
+small room under that plate by 450 s and walks to and fro under the room's top wall (from x = −3.9 to −1.6 m) for 200 s.
+As it dies the plate is 1.0 m away straight and 7.8 m by the true way; its last way, 1.5 m, goes up through a gap in the
+mapped wall where five cells stayed exactly zero all 657 steps: never seen, not an echo cancelled out.
+
+![exp107: the teacher in flat 5, nominal arena 2000003](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp107-teacher-own-map-margin-2-wall-cost-200-unknown-cost-3-flat-5-arena-2000003.gif)
+
+Flat 5, nominal arena 2000003 (−0.471, as `deaths.tsv`): it wakes full at 331 s on the right, crosses to the small room
+under plate 2 by 450 s and walks to and fro under its top wall till it dies at 656 s.
+
+**Fixes tried on the snapshots** (`/tmp/d107/route2.py`): the way's price for an unseen cell within the margin of a
+mapped wall raised to the wall's, or for a cell between mapped walls nearer than the body's width. The film's way then
+goes round (7.1 m, the true way 7.8 m), but over the 33 the ways squeeze about as often (flat 5: 16 → 16; flat 4: 9 → 7,
+or 10 with free cells too), through walls not yet seen.
+
+**Conclusions.**
+
+- Not (b): the way never crosses a wall its map holds. Seldom (c): it makes for the right plate. It is (a) in a wider
+  sense than the plan's test: where the way runs, the map has no wall, though the way is often not much shorter than the
+  true one.
+- The map is thin: one cell an echo leaves stretches of walls unseen even after minutes beside them, and the margin lets
+  the way pass nearer than the body. A wider margin was worse in exp104 (issue 48: doorways close on stray cells), and
+  the cone did not help there; pricing the gaps cannot see walls not yet mapped.
+- A denser map: the camera as a range finder (exp77; its blind zone measured on the real robot, `--camera-near`) has
+  never fed the teacher's map: exp108.
+- In 8 of the 29 the way at death is sound: what went wrong lies earlier than a snapshot at death can see.
 
 ## What the literature says
 
