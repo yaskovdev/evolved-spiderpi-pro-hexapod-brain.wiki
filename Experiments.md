@@ -6711,12 +6711,14 @@ draws map_diag's PNG, its way from its last wake. Each death goes to the first c
 
 1. asleep: it dies asleep;
 2. out of reach: at its last wake no plate lit then is nearer by the true way than its battery carries it at full speed
-   straight ahead (battery × `LIFE` / the drain × `FORWARD`, about 75 m on a full battery);
+   straight ahead (battery × `--life` / the drain × `FORWARD`, about 75 m on a full battery);
 3. stuck: in its last 300 s alive it touched for at least a quarter of the time;
 4. astray: the rest, a lit plate in reach and few touches: its way led it elsewhere.
 
-Then each class's PNGs are looked at for what they share. Flat 5's 16 test arenas, nominal and robust, on the Mac, with
-exp104's flags; the scores must match exp104's to the digit.
+Then each class's PNGs are looked at for what they share. Flat 5's 16 test arenas, nominal and robust, with exp104's
+flags, on pc2 (it gives the same digits as pc1, where exp104 ran; the code is exp104's, 24c54e1, and the tool, 629a50c);
+the scores must match exp104's to the digit. Flat 4's 16 arenas the same way, for a second look (the Expected is for
+flat 5).
 
 **Expected.**
 
