@@ -4896,6 +4896,55 @@ score at 0.25 is within 0.1 of its score at 0.5 at home and in flat 2 (at the st
 - At generation 100 its score at 0.25 nearer its score at 0.5 than at the start, at home and in flat 2: 45 %.
 - Ready for 0.25 by generation 200: 25 %.
 
+## 93. A fair teacher on the brain's own inputs (2026-12-15, running)
+
+**Question.** Can a teacher that decides only on what the brain's network gets (the senses and the map's digests:
+danger, frontier, way, the remembered plate and its pose, the sleep) and three numbers of its own harvest as the
+resident oracle does? If it can, a network can copy it (DAgger), and evolution polishes the copy with the same score.
+
+**Why.** [Issue 42](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/42): the oracles know more
+than the brain (the true map, where every plate is), so their decisions cannot be copied; the DAgger pupils of
+exp52–60 and exp65 met that. In the resident weak world (every charger known, refilled in 1200–2400 s) exp90's brain
+scores −0.06 at home and −0.19 in flat 2, the resident `oracle-sonar` +1.27 and +1.21, and the resident
+`oracle-sonar-map`, which plans on the brain's map, −0.52 and −0.47 (exp91: the map closes doorways,
+[issue 48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48)). How much of the oracle's score
+survives the brain's inputs tells whether the inputs or the learning hold the brain back.
+
+**Setup.** `fast_reflex.teach`, turned on by `planner2d score --teach` (and `film`) on a brain of exp90's layout
+(frontier, way, plate near, sleep, forgetting). It reads the network's inputs, kept by the brain's own memory and map,
+and its own state: the decisions lying down, the plate's distance at the last decision, whether it has known a plate.
+
+- Asleep: it sleeps on while charging, in its first 4 decisions lying, on its plate, or when it holds no plate lit;
+  else it gets up.
+- Awake, a plate held lit: it walks the way to it; within 1.3 m and off the plate's normal by over 0.1 m, first to
+  the point 0.4 m out along the normal; within 0.4 m it slides straight on, turning to face the tag; within 0.1 m,
+  facing the tag, it lies down.
+- Awake, no plate held lit: it lies down where it is (by the plate it found dark); knowing no plate, it explores.
+- Walking: it turns on the spot when over 0.6 rad off; it backs off an echo nearer than 0.3 m; the map's danger at
+  its sides pushes it sideways.
+
+When a plate found dark is held lit again is the memory's: the brain's forgetting params. Two memories:
+
+- exp90's own (s6 generation 443, `runs/exp90-mean-gen443`): held dark 49 s, then 82 s, 138 s and so on;
+- one set for the world, `runs/exp93-memory` (the same brain, regrow 889 s, growth 0.3): 889 s, then 1200 s; an
+  emptied charger stays dark 600–1200 s (until half full).
+
+Both scored as the resident (`--know-chargers 1`) in the weak world at home and in flat 2, 16 arenas, with exp91's
+score command. A first run of 2 arenas for 120 s found many blows (14 in 120 s); fixes found by filming are recorded
+here with their scores.
+
+**The gate.** The teacher goes on once it scores at least +0.3 at home and in flat 2 with one of the memories. Then
+DAgger (`spider.distil`) into exp90's network, starting from its weights, measuring how closely the pupil copies the
+teacher and its score; then CMA-ES from the pupil, with the same energy score.
+
+**Expected.**
+
+- It passes the gate with the world's memory on the first version scored: 30 %; after at most three fixes: 60 %.
+- With exp90's memory it scores lower than with the world's, at home and in flat 2: 75 %.
+- With the world's memory it beats exp90's brain (−0.06, −0.19) at home and in flat 2: 75 %.
+- It comes within 0.3 of the resident `oracle-sonar` (+1.27, +1.21): 15 %.
+- Past the gate, the DAgger pupil scores within 0.3 of the teacher at home and in flat 2: 35 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
