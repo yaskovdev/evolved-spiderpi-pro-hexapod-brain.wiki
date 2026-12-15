@@ -5086,6 +5086,42 @@ Their population means are scored about every 100 generations on the 64 developm
 - At generation 600 above its start by 0.2 at home and in flat 2: 30 %.
 - At generation 600 within 0.3 of the resident `oracle-sonar` (+1.27, +1.21) on the test arenas: 15 %.
 
+## 94. The brain's map with the sonar's cone (2026-12-15, running)
+
+**Question.** The brain's map puts walls 0.1–0.3 m out into the floor and closes doorways (exp91,
+[#48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48)). Does a sonar model with the
+sonar's cone clear them, and does a brain gain from the cleaner map?
+
+**Why.** The resident `oracle-sonar-map`, which plans on the brain's map, scores −0.52 and −0.47 at home and in flat
+2, against +1.27 and +1.21 for the resident `oracle-sonar`, which plans on the sonar's true hits: shut in a room by
+the map, it dies. The brain's inputs (danger, frontier, way) read the same map, and so does exp93's teacher, which
+dies in 12–16 % of the episodes at home.
+
+**Setup.** The map's sonar model, behind a flag (the old map stays the default: every brain so far learnt it). Now
+the map marks the echo at its range on the centre ray and the cells along that ray free, while the sonar reads the
+nearest of its rays (±8°). With the cone (Moravec and Elfes, 1985), the echo at range R makes the arc at R across the
+cone (±8°) more occupied, the evidence split over the arc's cells, and the cone's inside up to R − 0.1 m free. The
+surprise (a move much shorter than the body model expects, which marks three cells ahead) is changed too only if it
+makes a large share of the stray cells.
+
+1. The three home arenas filmed in exp91 (2000000–2000002) with the resident `oracle-sonar-map`: the old map, the
+   old map without the surprise (its share), and the cone; the share of occupied cells by their distance from a true
+   surface and how the oracle fares.
+2. The digest teacher (exp93) on the 64 development arenas at home and in flat 2 with the cone, against the old map
+   (+0.438 and +0.607).
+3. If the teacher gains: a pupil taught on the cone's map (as exp93's, seed 1) against exp93's pupil on the
+   development arenas (+0.71, +0.80), and the resident `oracle-sonar-map` with the cone on the 16 test arenas.
+
+**Expected.**
+
+- With the cone, the share of occupied cells 0.1–0.3 m out from a true surface below 15 % on the three arenas (now
+  31–33 %): 50 %.
+- Without the surprise, below 20 % (the surprise the main source): 30 %.
+- With the cone, the resident `oracle-sonar-map` lives the whole episode in at least two of the three arenas (it
+  died in all three): 55 %.
+- The teacher with the cone above the teacher with the old map at home and in flat 2: 45 %.
+- Its pupil above exp93's pupil at home and in flat 2: 30 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
