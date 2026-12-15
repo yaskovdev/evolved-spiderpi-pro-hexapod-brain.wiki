@@ -5071,6 +5071,12 @@ few arenas, mostly by touching:
 - 2000014: 675 s touching, 4 meals: −1.23;
 - 2000003: lies down and gets up 66 times, 3 meals, and dies at 974 s: −0.27.
 
+In the big flats 4 and 5 (97 and 144 m², 16 arenas each, the
+[Ladder of knowledge](Ladder-of-knowledge)) both lose: the teacher −0.630 ± 0.166 and −0.634 ± 0.178, dying in 69 %
+and 62 % of the episodes; s1's round 4 −0.471 ± 0.182 and −0.654 ± 0.138, dying in 38 % and 62 % (exp90's brain:
+−0.51 and −0.26). The teacher was tuned at home and in flat 2 only; why it fails in the big flats is not looked into
+yet (the map's closed doorways, exp94, are one guess).
+
 **CMA-ES from the pupil** (planned before its results). exp90's command (every charger known, the weak world, the
 energy score, the training flats) from the pupil, `--sigma 0.02` as exp92, 600 generations:
 
