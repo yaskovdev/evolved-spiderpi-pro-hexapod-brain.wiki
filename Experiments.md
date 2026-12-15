@@ -5653,6 +5653,50 @@ walls known at least as good as with K = 1 over the 8 pairs (50 %: yes, +0.070 o
 - K = 4 with the flag is a candidate default; whether it becomes one, and whether the brains train with it, is the
   user's call.
 
+## 100. What the false walls cost: the own map cleaned of them (2026-12-15)
+
+**Question.** With their own maps the brains lose much of what they get with the walls known from the start (exp96,
+exp99): the teacher 0.31 to 1.35 a flat (nominal), generation 113 0.27 to 0.94, and the teacher dies in 56 of its 128
+episodes against 1. Two causes are lumped there. The false walls (issue 48): the map puts walls 0.1 to 0.3 m out into
+the floor, from the sonar's side rays and the surprise, and they can close a doorway. And the walls not yet seen: the
+way runs through the unknown, 1 a cell, into walls and dead ends. How much of the loss is the false walls'?
+
+**The flag** (`--clean-map`, c41c2da; evolve and score; a diagnostic, as `--know-walls`). The map never holds a cell
+off every true surface as more than unknown (0). A cell is on a surface if its centre is inside a post or within
+0.1 m of its edge (`spider.map_diag`'s measure). A flat's square edge lies outside the flat, so every surface the robot
+can sense is a post. Only the false walls go; the true echoes, the free cells and the memory stay as they were.
+
+**Seen before the plan.** The test: the test brain at home for 120 s holds 5 to 12 of its 22 to 41 occupied cells off
+every surface in four arenas (1 of 16 in a fifth), and none with the flag. And exp99's gaps, walls known − own map
+(nominal (robust); the teacher's walls known on the Mac, the rest on pc1):
+
+| Brain | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| Teacher | +0.892 (+1.054) | +0.309 (+0.509) | +1.352 (+1.107) | +1.346 (+1.412) |
+| Gen 113 | +0.288 (+0.454) | +0.273 (+0.119) | +0.936 (+0.858) | +0.824 (+1.146) |
+
+**Setup.** Exp99's runs with their own maps (K = 4 with `--dark-when-emptied`, no wall cost), with `--clean-map`,
+commit c41c2da, all on pc1, on the same 16 test arenas of each flat, nominal and robust:
+
+1. The teacher and generation 113 with the clean map, each paired arena by arena with its exp99 run.
+2. The teacher with the walls known, again on pc1 (exp99's ran on the Mac), so that each gap is one machine's.
+3. A control: generation 113's own map in flat 2 without the flag at c41c2da, which must match exp99's to the digit.
+
+The share of the gap the clean map recovers: (clean − own) / (walls known − own), the means over the arenas.
+
+**Expected** (nominal unless said).
+
+- The teacher's clean map recovers at least a third of its gap in flats 4 and 5 together: 45 %.
+- It recovers more than two thirds: 15 %.
+- The teacher's deaths with its own map, 56 of 128, fall by a quarter or more (to 42 or fewer): 45 %.
+- Generation 113 recovers a smaller share of its gap in flats 4 and 5 than the teacher: 55 %. It evolved with the
+  false walls and may lean on them.
+- No flat's mean down by more than 0.1 with the clean map (either brain): 75 %.
+
+If the clean map recovers over half the gap, the way on is a better sensor model (issue 48). If under a quarter, the
+loss is the walls not yet seen: then a curriculum, or walls known for good, as for a robot that has lived in its flat
+for days (the user's call).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
