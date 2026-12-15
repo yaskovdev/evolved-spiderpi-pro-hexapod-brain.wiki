@@ -5817,6 +5817,51 @@ more than 0.1 (75 %: yes; the only one down is generation 113's flat 5, by 0.011
   known the robots bump 3 to 22 times less often an hour awake than with the clean map, and die in 1 and 3 of their
   128 episodes.
 
+## 101. A wider margin for the way (2026-12-15)
+
+**Question.** Exp100 suggests the false walls keep the robot off the true walls: with the clean map both brains bump
+1.2 to 2 times as often an hour awake. A possible reason: the way holds a cell as near an obstacle (1 + 20 = 21 times
+a free cell's cost) only within 2 cells of an occupied one (`INFLATE`). The nearest cell not near is then 0.22 m off
+an occupied cell's centre, less than the body's radius (0.28 m), so the way can lead the robot along a mapped wall
+close enough to rub it. Does a wider margin cut the blows, and with which map does it pay: the own map, the clean map
+or the walls known?
+
+**The flag** (`--way-margin R`, c36c2aa, its help made precise in db1d3b3; evolve and score; default 2, the old way
+byte for byte). The way holds a cell within R cells of an occupied one as near it. With R = 3 the nearest cell not
+near is 0.32 m off an occupied cell's centre, with R = 4 0.41 m. The risk: more of a doorway's cells are near one of
+its sides, so a way through it costs more (near cells are dearer, not forbidden), and the way may go round instead.
+
+**Setup.** Exp99's and exp100's runs (K = 4 with `--dark-when-emptied`, no wall cost) with `--way-margin 3`, commit
+db1d3b3, all on pc1, on the same 16 test arenas of each flat, nominal and robust:
+
+1. The teacher and generation 113, each with its own map, the clean map and the walls known: 24 runs, each paired
+   arena by arena with its run with margin 2 (exp99 or exp100, all from pc1).
+2. A dose check: the teacher with its own map and with the clean map, `--way-margin 4`: 8 runs.
+3. A control: generation 113's own map in flat 2 with `--way-margin 2`, which must match exp99's byte for byte.
+
+The measures: the score (paired, as in exp100); the blows an hour awake (all 16 arenas' blows over their hours awake,
+nominal and robust apart: 8 cells for a brain and a map); the deaths; and the share of the gap (walls known − own
+map, both with margin 2, as in exp100) that a map with margin 3 recovers.
+
+**Expected** (nominal unless said).
+
+- Margin 3 cuts the teacher's blows an hour awake with its own map in at least 6 of its 8 cells: 65 %.
+- The same with the clean map: 75 %. With the walls known: 60 %.
+- The teacher's clean map with margin 3 recovers at least a third of its gap in flats 4 and 5 together (with margin
+  2: 15 %): 35 %.
+- Margin 3 raises the teacher's own-map mean in flats 4 and 5 together by 0.1 or more: 35 %.
+- Margin 3 lowers some flat's mean by more than 0.1 (either brain, any map): 50 %.
+- Generation 113's own map gains less from margin 3 than the teacher's (the mean over the four flats): 60 %. It
+  evolved with margin 2 and may lean on the way as it was.
+- Margin 4 cuts the teacher's blows an hour awake with the clean map further than margin 3 in at least 6 of 8
+  cells: 50 %.
+- The control matches: 95 %.
+
+If margin 3 raises the mean over the four flats with both the own map and the clean map (nominal and robust) and
+lowers no flat's mean by more than 0.1, it is a candidate for the default (the user's call; the brains would then
+need scoring again, maybe training). If it helps only with the clean map, a fix of the sensor model (issue 48) needs
+it too. If it hurts with the own map, the wider margin waits for a better sensor model.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
