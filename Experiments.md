@@ -5368,7 +5368,7 @@ The teacher's two robust deaths, both in flat 4, looked into (`spider.map_diag`,
 - Two flaws of the digest's hand-made parts show even with the walls known: the way through a known wall (issue 49,
   exp97) and the plate memory's false bans (issue 50).
 
-## 97. The way's wall cost (2026-12-15, running)
+## 97. The way's wall cost (2026-12-15)
 
 **Question.** In exp96 the teacher, knowing the walls, still died in flat 4's arena 2000015 (robust): its way went
 through a known wall (issue 49). Does pricing the walls fix that? And what does it do with the brains' own maps, in
@@ -5403,6 +5403,58 @@ memory's (issue 50), which the cost does not touch.
 
 If the cost helps, it becomes the default (issue 49, the user's call) and the brains retrain with it; if not, the way
 waits for a better map (issue 48).
+
+**Actual.** The paired differences with the cost (nominal ± its standard error over the 16 arenas; robust in
+brackets):
+
+| Brain, map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| Teacher, walls known (− exp96) | −0.004 ± 0.004 (+0.001) | 0.000 ± 0.000 (+0.003) | +0.001 ± 0.001 (+0.417) | −0.044 ± 0.051 (+0.093) |
+| Teacher, own map (− exp95) | +0.075 ± 0.078 (+0.164) | 0.000 ± 0.000 (−0.080) | −0.026 ± 0.019 (−0.003) | +0.012 ± 0.010 (+0.034) |
+| Gen 113, walls known (− exp96) | 0.000 ± 0.000 (+0.021) | 0.000 ± 0.001 (+0.002) | 0.000 ± 0.000 (+0.007) | −0.001 ± 0.001 (+0.014) |
+| Gen 113, own map (− exp95) | +0.072 ± 0.072 (−0.083) | 0.000 ± 0.000 (0.000) | +0.002 ± 0.002 (−0.011) | +0.021 ± 0.013 (−0.001) |
+
+- Flat 4's 2000015 (the teacher, the walls known, robust) lives the whole 1800 s: +0.169 against −6.422, which is
+  +0.412 of flat 4's robust +0.417. 2000002 still dies, at 804 s instead of 1288 s (issue 50).
+- Most arenas do not change: 78 of the 512 (16 arenas, nominal and robust, in 16 runs) differ by more than 0.005 or
+  in how long the robot lived. Deaths go both ways. Five robots that died now live: 2000015 above; with its own map,
+  the teacher at home in 2000008 (nominal), 2000000 and 2000001 (robust); generation 113 at home in 2000013
+  (nominal). Four that lived now die: the teacher with the walls known in flat 5's 2000003 (nominal, at 1385 s); the
+  teacher with its own map at home in 2000006 (robust, at 1796 s) and in flat 2's 2000010 (robust, at 1511 s);
+  generation 113 with its own map at home in 2000006 (robust, at 1698 s).
+- Flat 5's 2000004 (the teacher, the walls known, robust) gains the most without a death: −1.255 → +0.385, 36 blows
+  against 6.
+- Flat 5's 2000003 (`runs/exp97/diag-teacher-walls-5-2000003-nominal*.txt`, with and without the cost) is a near
+  thing either way. Both robots charge on plate 2 till it goes dark at about 480 s and sleep there till 1260 s,
+  though plates 1, 0 and 3 light again at 870, 1140 and 1170 s. They wake with 0.40 and 0.36 of a battery and go to
+  plate 0, 10.6 m away as the crow flies. Without the cost the robot is 0.5 m from it at 1380 s with 0.055 left, and
+  charges. With the cost it has 0.038 less from 480 s on (on the way to plate 2 it touched for 10.6 s from 360 s to
+  390 s, against 4.8 s), touches for 4 s more just after waking, and dies 1 m short at 1385 s.
+- pc1's check (`--wall-cost 0`, the teacher with its own map in flat 4) matches exp95's run on the Mac byte for byte
+  (the `--each` file), so pc1's runs pair with the Mac's.
+- Five of the Mac's six runs (all but the teacher's flat 4) started after `fast_reflex.py` had taken `--dark-after`
+  (bf7fcb0) in the working tree, four of them after `planner2d.py` had too. At its default it is the old rule (the
+  pinned tests pass unchanged); exp98 checks that on a whole run.
+
+Against the expectations: 2000015 lives and 2000002 still dies (70 % and 85 %: yes); with the walls known the
+teacher's means stay within 0.1 of exp96's (60 %: yes, the largest change −0.044); with its own map flats 4 and 5 are
+not up by 0.1 (35 %: no, −0.026 and +0.012); with their own maps no flat's mean drops by more than 0.1 (60 %: yes, on
+the robust line too); the brain does not gain less than the teacher (60 %: no, +0.024 a flat on average against
++0.015; the robust line has it the other way, −0.024 against +0.029; all within the noise); pc1 matches the Mac (75 %:
+yes).
+
+**Conclusions.**
+
+- The cost does what it was made for: 2000015, whose way crossed a known wall, lives.
+- Otherwise it changes little. The nominal means move by 0.075 at most. The robust ones move more, by up to 0.417,
+  where a single arena swings by more than 1: a death that comes or goes, or flat 5's 2000004. The deaths it saves
+  and makes look like chance: the way differs a little, and a robot that is near the end of its battery either way
+  goes one way or the other.
+- It does not rescue the brains' own maps in flats 4 and 5: the teacher's means there stay at −0.62 and −0.64,
+  against +0.76 and +0.66 with the walls known. The false walls themselves (issue 48) need fixing.
+- In 2000003 the robot sleeps 13 minutes on a dark plate, though plate 1 has been lit since 870 s, and wakes with
+  little to spare. When the teacher wakes is worth a look.
+- Harmless on average and right in principle; whether it becomes the default is the user's call.
 
 ## 98. A plate held dark only after misses in a row (2026-12-15, running)
 
