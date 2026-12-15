@@ -5271,6 +5271,45 @@ and 3.6, the pupil 4.7 and 3.9).
   `oracle-sonar`'s +1.21 (scored before the fix, [Ladder of knowledge](Ladder-of-knowledge)). It evolves in the
   old world: its run began before the fix.
 
+## 96. What the map costs: the walls known from the start (2026-12-15, running)
+
+**Question.** In the big flats exp93's teacher lives the whole 30 minutes in only 31 % (flat 4) and 38 % (flat 5) of the
+arenas (exp95). In flat 4's arena 2000001 it died at 257 s because of its map: A* takes the cells it has not mapped as
+free, and the plate it heads for is the nearest in a straight line, so its way ran through walls it had not found yet.
+The way grew from 2.1 to 8.3 m as the sonar found them; at 205 s it turned to another plate, and its battery ran out on
+the way. How much of the big flats' deaths is the map's: how do the teacher and the brain do if they know the walls from
+the start, as a robot that has lived in the flat for days would?
+
+**The flag** (`--know-walls`, 89faf99; evolve, score and film). Before the first step the map holds every cell a post
+overlaps (the walls, the built-in fixtures and the closed doors) as occupied, as sure as the map gets. The chargers are
+known already (`--know-chargers 1`, as in the Ladder). The sonar and the camera go on as before, and the walls stay (the
+forgetting is the plates'). With the flag, score reproduces arena by arena the monkeypatch that tried it first (the
+teacher, flat 4, 2 arenas of 60 s); without it, exp95's teacher run in flat 4 is identical.
+
+**Seen before the plan.** That monkeypatch on flat 4's arena 2000001 (in the Ladder's batch, `spider.map_diag`): with
+the walls known the teacher lived the whole 1800 s, with 7 meals and 1 blow, and scored +0.79 (−1.14 with its own map).
+It went from plate to plate through the doorways. One arena, picked because the teacher died there; the other arenas are
+not seen.
+
+**Setup.** The Ladder's 16 test arenas in its four flats (home, 2, 4, 5), the Ladder's command with `--know-walls`,
+every arena's numbers (`score --each`), the Mac, commit 89faf99. Each run is paired arena by arena (`spider.paired`)
+with its run in exp95 (the same arenas and noise, the fixed world):
+
+1. exp93's teacher.
+2. The mean of exp93's CMA-ES at generation 113, the best network so far.
+
+**Expected** (nominal).
+
+- The teacher's mean up by at least 0.3 in both flat 4 and flat 5: 55 %.
+- The teacher's deaths in flats 4 and 5 (21 of the 32 arenas in exp95) at least halved: 50 %.
+- The teacher's mean changes by less than 0.15 at home and in flat 2: 50 %.
+- The brain (generation 113) gains less than the teacher in flats 4 and 5 together: it evolved with its own map, and
+  already dies less (in 9 of the 32): 65 %.
+
+If the teacher gains much, the map is what kills it in the big flats, and two ways follow: a better planner (a plate
+chosen by the length of its way, unknown cells dearer) or a curriculum (start knowing the walls, then forget them). If
+it gains little, the deaths come from elsewhere.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
