@@ -18,7 +18,7 @@ It should:
 How we know we are there:
 
 - **Days on its own:** how long it lives with no one stepping in.
-- **The tests of change:** [Experiments](Experiments) 1–4 and the held-out ones.
+- **The tests of change:** [Experiments](Experiments-1-to-50) 1–4 and the held-out ones.
 - **Does it look alive:** whether an observer reads its behaviour as an animal's. A Turing test for animals. The bar:
   told "a real rat's brain was put into this robot", a friend still believes it after hours of watching; on the way,
   the same with an insect's brain. Rat and mouse tracks are also the best-studied (open-field tests, Tolman's mazes),
@@ -61,8 +61,9 @@ hand-written baseline in [Experiments](Experiments).
 A guiding principle, from the tortoises and from behaviour-based robotics (Brooks' subsumption architecture, 1986:
 "the world is its own best model"): rich behaviour comes from the senses, the world and simple connections, not from
 a central program. Our results agree. A reflex with memory beat a planner that imagines ([Planner](Planner)). The
-limit shows too: reacting alone cannot find a way round a barrier or food out of sight ([Experiments](Experiments) 2,
-4). So the aim is a reactive core plus as little of a picture of the world as works: a map, a path.
+limit shows too: reacting alone cannot find a way round a barrier or food out of sight
+([Experiments](Experiments-1-to-50) 2, 4). So the aim is a reactive core plus as little of a picture of the world as
+works: a map, a path.
 
 Why simulation (or data) at all: evolving on the robot is far too slow. Our first gaits took about 1,200 hours of
 simulated walking (gait4) or about 48 hours just to start walking from zero (mod1); on the robot, with resets and servo
@@ -92,7 +93,7 @@ To live on its own, the robot needs motivation. The fitness is how long it lives
   it docks with would make the food real. Fatigue is the servos' heat: a natural need to rest that also looks after
   the hardware ([Foraging](Foraging)).
 - **Curiosity.** It is drawn to what it has not seen or cannot predict yet (Schmidhuber; Oudeyer). So far there are two
-  versions: the frontier of the map (where the camera has not looked, [Experiments](Experiments) 5b) and the
+  versions: the frontier of the map (where the camera has not looked, [Experiments](Experiments-1-to-50) 5b) and the
   disagreement of the world model's ensemble ([Planner](Planner)).
 - **Empowerment** (later). A drive towards states where it can do more, such as not getting stuck or falling over
   (Klyubin, Polani, Nehaniv; Salge).
@@ -122,7 +123,8 @@ By the four points of the goal. The tests that drive the work now are on the [Ex
 **The main aim now (2026-12-12): homeostasis in the flat world.** In the mixed world with its changes, the robot finds
 the chargers and docks on its own and lives longer than standing still. The score, the same for training and judging
 (Lessons 22): minutes lived, minus a minute of life for every blow and 0.01 for every second at a wall, so care gives a
-small edge and surviving the main one ([Experiments](Experiments) 62). The other points of the goal wait for this one.
+small edge and surviving the main one ([Experiments](Experiments-51-to-100) 62). The other points of the goal wait for
+this one.
 
 **1. Looking after itself**
 
@@ -269,7 +271,7 @@ motion, not a small foraging brain; recurrent agents without a map can plan-like
 (ForageWorld, 2025), so measure behaviour before assuming a map is needed; large ecologies of evolved agents
 ([2025](https://arxiv.org/abs/2510.18221)).
 
-**Survey of 2026-12-10** (after experiments 1–4 of [Experiments](Experiments)). The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
+**Survey of 2026-12-10** (after experiments 1–4 of [Experiments](Experiments-1-to-50)). The failures of experiments 1–4 are a known pattern: an evolved controller is fitted to the worlds it
 evolved in.
 
 - **Vary the worlds in evolution.** Jakobi's *envelope of noise* (Adaptive Behavior 1997), domain randomization

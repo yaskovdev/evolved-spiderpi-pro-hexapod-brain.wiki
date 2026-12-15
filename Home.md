@@ -9,7 +9,9 @@ built and matched to the real robot, every experiment with its numbers, and the 
 - [Home arena](Home-arena): the robot's flat as a world, the test arena for living at home.
 - [Foraging](Foraging): a virtual battery and AprilTag food, the first drive beyond wandering.
 - [Planner](Planner): a learned world model, memory and a planner with evolved drives; planning or memory?
-- [Experiments](Experiments): a log of experiments on the evolved brains in changed worlds: prediction first, then the test.
+- [Experiments](Experiments): a log of experiments on the evolved brains in changed worlds: prediction first, then the
+  test (1–50 and 51–100 on [Experiments 1 to 50](Experiments-1-to-50) and
+  [Experiments 51 to 100](Experiments-51-to-100)).
 - [Ladder of knowledge](Ladder-of-knowledge): hand-written robots knowing ever less beside the brain: where it loses.
 - [Robot sessions](Robot-sessions): prepared batches of tests on the real robot, checked in the model first.
 - [Measuring the sonar](Measuring-the-sonar): the real ultrasonic sensor, and how to fit the flat world's sonar to it.

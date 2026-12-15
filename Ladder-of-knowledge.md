@@ -1,10 +1,10 @@
 The ladder of knowledge: hand-written robots (`spider/oracle.py`) that each know one thing less than the one above,
 all else the same, and the evolved brain beside them. Where the score drops between two steps is what that knowledge
 is worth; a brain below the step that knows what it knows loses by its use of it. Started in
-[exp78](Experiments#78-the-ladder-of-knowledge-where-the-brains-lose-2026-12-13-done-the-1024-arena-scoring-stopped),
-per flat in [exp87](Experiments#87-the-oracle-in-small-and-big-flats-2026-12-14-done-exploring-pays-in-no-flat),
+[exp78](Experiments-51-to-100#78-the-ladder-of-knowledge-where-the-brains-lose-2026-12-13-done-the-1024-arena-scoring-stopped),
+per flat in [exp87](Experiments-51-to-100#87-the-oracle-in-small-and-big-flats-2026-12-14-done-exploring-pays-in-no-flat),
 under the net-energy score in
-[exp88](Experiments#88-the-net-energy-score-does-it-rank-the-robots-as-it-should-2026-12-14-running). Updated as the
+[exp88](Experiments-51-to-100#88-the-net-energy-score-does-it-rank-the-robots-as-it-should-2026-12-14-running). Updated as the
 runs finish.
 
 None of the oracles is optimal: they are a lower bound on what each piece of knowledge allows, not a ceiling. Only
@@ -66,6 +66,8 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy, weak | the brain (exp93's pupil), a resident | its own map | all, not which are lit | +0.72 ± 0.10‡ | +0.61 ± 0.19‡ | −0.44 ± 0.19‡ | −0.61 ± 0.14‡ |
 | energy, weak | the brain (exp93's CMA-ES from the pupil), a resident | its own map | all, not which are lit | +0.97 ± 0.11†‡ | +1.30 ± 0.12†‡ | +0.40 ± 0.11†‡ | −0.13 ± 0.14†‡ |
 | energy, weak | the brain (exp93's CMA-ES s2, from pupil s2), a resident | its own map | all, not which are lit | +1.20 ± 0.09†‡ | +1.12 ± 0.15†‡ | +0.04 ± 0.15†‡ | −0.39 ± 0.16†‡ |
+| energy, weak | the digest teacher (exp93), a resident | its own map, the camera's ranges in it (exp108) | all, not which are lit | +1.18 ± 0.09‡ | +1.22 ± 0.10‡ | +0.70 ± 0.08‡ | +0.34 ± 0.16‡ |
+| energy, weak | the brain (exp93's CMA-ES from the pupil), a resident | its own map, the camera's ranges in it (exp108) | all, not which are lit | +1.26 ± 0.07†‡ | +1.40 ± 0.10†‡ | +0.67 ± 0.20†‡ | +0.56 ± 0.13†‡ |
 | energy, weak | the digest teacher (exp93), a resident | all, from the start (exp96) | all, not which are lit | +1.15 ± 0.09‡ | +1.20 ± 0.11‡ | +0.76 ± 0.11‡ | +0.71 ± 0.08‡ |
 | energy, weak | the brain (exp93's CMA-ES from the pupil), a resident | all, from the start (exp96) | all, not which are lit | +1.31 ± 0.07†‡ | +1.15 ± 0.19†‡ | +1.02 ± 0.08†‡ | +0.71 ± 0.13†‡ |
 | energy, weak | camp | all | all | −0.21 ± 0.04 | −0.16 ± 0.04 | −0.37 ± 0.03 | −0.24 ± 0.03 |
@@ -90,14 +92,20 @@ and 38 %) and passes both, by 0.25 ± 0.12 against the pupil at home and by 0.48
 5 it is level with exp90 s7. Seed 2, from seed 2's pupil (round 7), is above seed 1 at home (+1.20) and below it in
 the big flats (+0.04 and −0.39), where it dies in 25 % and 56 % of the episodes.
 With the walls known from the start (`--know-walls`,
-[exp96](Experiments#96-what-the-map-costs-the-walls-known-from-the-start-2026-12-15)), as for a robot that has lived in
+[exp96](Experiments-51-to-100#96-what-the-map-costs-the-walls-known-from-the-start-2026-12-15)), as for a robot that has lived in
 its flat for days, the teacher and the CMA-ES's brain live the whole episode in 94–100 % of the arenas. The brain comes
 within 0.07 of the resident `oracle-seen` (scored before the fixes) at home and in flat 4 and within 0.28 in flats 2 and
 5 (at generation 113 within 0.17 in every flat). Their own maps cost them most in the big flats, there mostly for the
 walls not yet seen (exp100).
+With the camera's ranges in its map too (`--camera-walls --camera-near`,
+[exp108](Experiments#108-the-cameras-ranges-in-the-teachers-map-2026-12-15-done-they-save-it-85--of-knowing-the-walls)),
+a sense assumed and not yet measured on the robot (7 rays across the camera's 73°, up to 2 m, 5 % noise), the teacher
+comes within 0.06 of the walls known at home and in flats 2 and 4, and 0.37 below them in flat 5, where it dies in 3 of
+the 16 arenas: over the four flats the ranges give it 90 % of what the walls known give. The CMA-ES's brain, evolved
+without them, takes +0.34 from them untaught, to 0.08 below the walls known.
 
 Every number in the table but those marked ‡ ran with some tags hidden in the flats' walls, unseen from their own
-plate (a bug of the flats, fixed in bfd9e9a, [exp95](Experiments#95-tags-hidden-in-the-flats-walls-2026-12-15)):
+plate (a bug of the flats, fixed in bfd9e9a, [exp95](Experiments-51-to-100#95-tags-hidden-in-the-flats-walls-2026-12-15)):
 of the 64 tags in each flat's 16 test arenas, 1 at home, 2 in flat 2, 3 in flat 4 and 2 in flat 5. The oracle rows
 also ran with the oracle's bug of the spot it stands on (fixed in 1630495, exp94), so they may move a little.
 
