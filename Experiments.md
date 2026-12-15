@@ -5964,8 +5964,9 @@ Deaths in each flat's 32 episodes (nominal and robust), margin 2 → 3 (→ 4):
   the wall cost (`--wall-cost 200`, exp97) margin 3's way at 300 s goes east (−1°, through none), and from where the
   robot is stuck it goes back west round the wall (6.69 m, through none) instead of 3.07 m through it.
 - The control matches exp99's run byte for byte, and pc1's second run of the teacher's walls known in flat 5 with
-  margin 3 matches its first. The Mac's run of it differs in 9 of its 32 arenas (in 2000004 nominal −2.49, dying at
-  624 s): the last bit of a sine (exp98).
+  margin 3 matches its first, as does pc2's (in a second clone at the same commit, `pc/submit.sh -r`): pc2's runs
+  pair with pc1's. The Mac's run of it differs in 9 of its 32 arenas (in 2000004 nominal −2.49, dying at 624 s): the
+  last bit of a sine (exp98).
 
 Against the expectations: margin 3 cuts the teacher's own-map blows an hour awake in at least 6 of its 8 cells (65 %:
 yes, 6, though flat 5 robust only from 111.7 to 111.3, and home and flat 2 robust go up); with the clean map (75 %:
@@ -5989,6 +5990,51 @@ flats, robust −0.18; in flat 2 −0.78, with 9 deaths against none); the contr
 - By the plan's rule the wider margin waits for a better sensor model (issue 48), which will need it. But a way that
   can cross a true wall is a bug of the way, whatever the map: a wider margin needs the wall cost. Exp102 tests
   margin 3 with it (issue 49).
+
+## 102. The wider margin with the wall cost (2026-12-15)
+
+**Question.** In exp101 margin 3 halved the blows with the clean map and recovered half of the teacher's gap in flats
+4 and 5, but with the own map and with the walls known it lost and killed. In the death traced, the sonar's stray
+cells, grown by 3 cells, made the way through a true wall cheaper than the way round, as without a wall cost a step
+into an occupied cell costs no more than into a near one (21 free steps). With the wall cost (`--wall-cost W`,
+exp97) a step into a known wall costs W free steps more, and there, at W = 200, margin 3's way went round. Does
+margin 3 with the wall cost keep its gain with the clean map and lose its harm with the walls known and the own map?
+And is W = 200 enough? It is the price of only about 10 steps through near cells (1 m).
+
+**Setup.** Exp101's runs (K = 4 with `--dark-when-emptied`; the same 16 test arenas of each flat, nominal and
+robust), commit db1d3b3, on pc1 and pc2 (which match, exp101; 2 on pc2, the rest on pc1):
+
+1. Margin 3 with `--wall-cost 200`: the teacher and generation 113, each with its own map, the clean map and the
+   walls known: 24 runs.
+2. Margin 2 with `--wall-cost 200`, the same 24: the fair baseline, as the cost alone changes the way too (exp97
+   measured that with older settings).
+3. The teacher with margin 3 and `--wall-cost 1000`, the three maps: 12 runs.
+
+Each is paired arena by arena: margin 3 + W200 with margin 2 + W200 (the main question) and with margin 3 alone
+(exp101); margin 2 + W200 with margin 2 alone (exp99, exp100); W1000 with W200. The measures as in exp101: the score,
+the blows an hour awake, the deaths and the share of the gap.
+
+**Expected** (nominal unless said).
+
+- With the walls known the teacher's margin 3 + W200 is within 0.1 of margin 2 + W200 over the four flats, or
+  above it: 50 %.
+- With the walls known the teacher's deaths with margin 3 + W200 are 5 or fewer of 128 (margin 2: 1; margin 3
+  alone: 43): 45 %.
+- With the walls known margin 3 + W200 cuts the teacher's blows an hour awake against margin 2 + W200 in at least 6
+  of 8 cells: 35 %.
+- With the clean map the teacher's margin 3 + W200 keeps margin 3's gain (its four-flat mean at least exp101's
+  − 0.05): 70 %.
+- With the clean map margin 3 + W200 beats margin 2 + W200 over the four flats, for both brains, nominal and
+  robust: 70 %.
+- With its own map the teacher's margin 3 + W200 is still below margin 2 + W200 over the four flats: 65 %.
+- The cost alone (margin 2 + W200 against margin 2) moves none of the 24 nominal flat means by more than 0.1: 50 %.
+- W1000 beats W200 with margin 3 over the four flats, the teacher with the walls known: 50 %.
+
+If margin 3 with a wall cost beats margin 2 + W200 over the four flats with the clean map and with the walls known
+(nominal and robust) and lowers no flat's mean there by more than 0.1, it is the way for a map without stray cells,
+ready for a fix of the sensor model (issue 48; the user's call). If it also wins with the own map, it is a candidate
+for the default now (the brains would then need scoring again, maybe training). If it still loses with the walls
+known, the wall cost is not the whole story: trace a death.
 
 ## What the literature says
 
