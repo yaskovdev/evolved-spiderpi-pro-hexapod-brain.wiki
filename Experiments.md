@@ -5176,7 +5176,7 @@ only if the teacher gains: the resident `oracle-sonar-map` with and without the 
 later). The teacher is scored by `planner2d score` (nominal and robust), with and without the cone. The cone is
 `--sonar-cone` (evolve, score, film, distil; off by default).
 
-## 95. Tags hidden in the flats' walls (2026-12-15, running)
+## 95. Tags hidden in the flats' walls (2026-12-15)
 
 **Question.** In the flats some tags hung where the camera could never see them. Fixed in bfd9e9a. What did they cost
 the brains, and do the results in the flats stand?
@@ -5223,6 +5223,53 @@ commit bfd9e9a:
 - The teacher lives longer in flat 4's arenas 2000005 and 2000009 (it died there with no meal): 70 %.
 - The teacher's mean in flat 4 up by at least 0.1 (nominal): 45 %.
 - The CMA-ES mean above the pupil in at least three of the four flats (nominal): 45 %.
+
+**Actual** (commit bfd9e9a, the Mac; nominal unless said).
+
+- Only the arenas with a moved tag changed: yes. Of each flat's 32 runs (16 arenas, nominal and robust) 30, 27, 28
+  and 28 are identical to the digit at home and in flats 2, 4 and 5, and every changed one had a moved tag. Flat
+  2's 2000007, its tag moved by 0.6 µm, changed only in its blows' weight (robust, 0.372004 → 0.372005).
+- The teacher lives longer in flat 4's 2000005 and 2000009: yes, 211 → 592 s and 308 → 403 s (0 → 3 and 0 → 1
+  meals), but it still dies there and scores lower: −0.69 → −0.77 and −1.41 → −1.51. A robot that dies keeps only
+  what went to its offspring (what its full battery could not hold); its meals here only refilled its battery, so
+  living longer added nothing but blows (3 → 6 and 15 → 17).
+- The teacher's mean in flat 4 up by at least 0.1: no, +0.036 ± 0.049 (−0.594 against −0.630). At home
+  −0.082 ± 0.082, in flat 2 +0.066 ± 0.116, in flat 5 −0.020 ± 0.014; robust within 0.03 in every flat. Single
+  arenas moved by up to 1.7, either way: at home 2000008 now dies at 523 s (+0.52 → −0.79); in flat 2 2000002 dies
+  at 504 s (+0.02 → −0.63), and 2000015 lives the whole episode (−1.10 → +0.60). A tag seen or not changes the
+  rest of the episode.
+- The CMA-ES mean above the pupil in at least three of the four flats: yes, in flats 2, 4 and 5, by 0.51–0.56
+  (2.8 standard errors each); at home +0.07 ± 0.17.
+
+The three brains in the fixed world, on the same 16 arenas: nominal ± standard error (robust), and how often each
+lived the whole episode.
+
+| Brain | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| teacher v2 | +0.473 ± 0.185 (+0.066), 81 % | +0.817 ± 0.173 (+0.652), 94 % | −0.594 ± 0.180 (−0.917), 31 % | −0.654 ± 0.182 (−0.942), 38 % |
+| pupil s1, round 4 | +0.723 ± 0.099 (+0.388), 100 % | +0.605 ± 0.188 (+0.448), 94 % | −0.442 ± 0.186 (−0.652), 62 % | −0.606 ± 0.137 (−1.002), 38 % |
+| CMA-ES s1, the mean at generation 113 | **+0.791 ± 0.159** (+0.606), 94 % | **+1.111 ± 0.121** (+0.968), 100 % | **+0.123 ± 0.162** (−0.285), 81 % | **−0.058 ± 0.169** (−0.426), 62 % |
+| generation 113 − pupil, arena by arena | +0.068 ± 0.171 (+0.218 ± 0.140) | +0.506 ± 0.181 (+0.521 ± 0.299) | +0.564 ± 0.201 (+0.368 ± 0.168) | +0.548 ± 0.196 (+0.577 ± 0.212) |
+| generation 113 − teacher, arena by arena | +0.318 ± 0.279 (+0.540 ± 0.257) | +0.294 ± 0.106 (+0.317 ± 0.235) | +0.717 ± 0.210 (+0.632 ± 0.162) | +0.596 ± 0.250 (+0.516 ± 0.180) |
+
+The pupil before the fix (exp93; the same arenas, noise and command): +0.707, +0.402, −0.471 and −0.654, so in
+flat 2 the fix gave it +0.20. In the big flats generation 113 eats 6.0 and 5.6 meals an episode (the teacher 3.9
+and 3.6, the pupil 4.7 and 3.9).
+
+**Conclusions.**
+
+- The hidden tags cost the brains little on the whole (the teacher's means moved by less than 0.09) but single
+  arenas a lot, so results from before the fix compare with those after it only by their means, not arena by arena.
+- The teacher's deaths in the big flats are not the hidden tags': in flat 4 it still dies in 11 of 16 arenas. One of
+  them, looked into (2000001, no hidden tag; `spider.map_diag` and a trace of its target): the teacher plans its way
+  across the unmapped part of the flat as if it were empty (`fast_reflex.path`: an unknown cell is free). Its way
+  to its plate grew from 2.1 to 8.3 m as it mapped the walls, and it zigzagged in the kitchen for about 150 s. At
+  205 s it switched to a plate nearer as the crow flies, whose way led into another room, and pushed into that
+  room's wall till its battery died at 257 s.
+- CMA-ES from the pupil (exp93) has passed both the pupil and its teacher, most in the big flats, where it lives the
+  whole episode in 81 % and 62 % of them (the teacher 31 % and 38 %). In flat 2 its +1.11 comes near the resident
+  `oracle-sonar`'s +1.21 (scored before the fix, [Ladder of knowledge](Ladder-of-knowledge)). It evolves in the
+  old world: its run began before the fix.
 
 ## What the literature says
 
