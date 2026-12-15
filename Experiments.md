@@ -15,6 +15,7 @@ its far end (`forage2d.barrier`).
 
 Experiments 1–50 are on [Experiments 1 to 50](Experiments-1-to-50), 51–100 on
 [Experiments 51 to 100](Experiments-51-to-100): GitHub shows only the first 512,000 bytes of a wiki page.
+`python -m spider.wiki_check WIKI --issues` finds a page near that and a link that no longer resolves.
 
 ## 101. A wider margin for the way (2026-12-15)
 
@@ -1074,6 +1075,26 @@ twice in flat 4. Here it touches as long as with the walls known (63.1 s an epis
 exp108's longer touching does not hold everywhere; its blows are 3.8 times theirs (7.23 against 1.88), as in exp108 (3.2
 times). Generation 599 takes +0.336 ± 0.061 (+0.580 ± 0.087) from them untaught, to +0.971, 0.078 ± 0.081 below the
 walls known.
+
+**Beyond the plan: what the gap to the walls known is made of** (K − D above split by the score's terms, from the runs'
+TSVs, after the scores, so with no Expected). A score is the energy taken less the energy spent, less 0.001 a second
+touching, less 0.1 for each blow at full speed (its speed², summed: forage2d's hits). K − D over the four flats' 256
+arenas, nominal (robust), ± SE:
+
+| Term | K − D |
+|---|---|
+| Energy taken − spent | +0.007 ± 0.008 (−0.032 ± 0.012) |
+| Touching | +0.045 ± 0.008 (+0.034 ± 0.005) |
+| Blows | +0.077 ± 0.006 (+0.085 ± 0.007) |
+| Score | +0.128 ± 0.015 (+0.087 ± 0.017) |
+
+- With the ranges the teacher takes as much energy as with the walls known (robust 0.032 more); the touching and the
+  blows are 95 % of the gap (robust 137 %: all of it and more).
+- Its blows are no harder (0.16 of a full-speed blow each, against K's 0.18; robust 0.19 both), only 3.2 times as many
+  (robust 2.9).
+- So what is left is not the way to the chargers but where its map's walls are as it walks: does it hit walls its map
+  does not hold yet (out of the camera's 73°, behind or beside it), or walls its map holds a cell off? Each blow's map
+  at that moment would tell (deaths.py's spy, per blow).
 
 ## What the literature says
 
