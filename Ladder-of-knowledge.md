@@ -79,6 +79,11 @@ The digest teacher is hand-written rules on the brain's own inputs, its map amon
 by it (DAgger, seed 1, round 4). Both live the whole episode in 88–100 % of the episodes at home and in flat 2, and
 die in 38–69 % of them in the big flats 4 and 5, where they score no better than exp90's brain.
 
+Every number in the table ran with some tags hidden in the flats' walls, unseen from their own plate (a bug of the
+flats, fixed in bfd9e9a, [exp95](Experiments#95-tags-hidden-in-the-flats-walls-2026-12-15-running)): of the 64 tags
+in each flat's 16 test arenas, 1 at home, 2 in flat 2, 3 in flat 4 and 2 in flat 5. The oracle rows also ran with
+the oracle's bug of the spot it stands on (fixed in 1630495, exp94), so they may move a little.
+
 The seen-only energy rows are being scored again with oracles that wait for a dark charger to relight (exp91,
 [#46](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/46)). Before, knowing no lit charger,
 they explored and mostly died. Their scores then: `oracle-seen` +0.13, +0.16, −0.53 and −0.71 (home, flats 2, 4, 5);

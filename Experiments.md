@@ -5176,6 +5176,54 @@ only if the teacher gains: the resident `oracle-sonar-map` with and without the 
 later). The teacher is scored by `planner2d score` (nominal and robust), with and without the cone. The cone is
 `--sonar-cone` (evolve, score, film, distil; off by default).
 
+## 95. Tags hidden in the flats' walls (2026-12-15, running)
+
+**Question.** In the flats some tags hung where the camera could never see them. Fixed in bfd9e9a. What did they cost
+the brains, and do the results in the flats stand?
+
+**How it was found.** Looking into why exp93's teacher dies in the big flats (flat 4's arena 2000005, alone): at
+156 s it stood on a lit plate, 2 cm from its centre, facing the tag 0.30 m away and 11° off, and did not see it. The
+brain took the plate for gone (its "miss": on the plate, facing the tag, no tag), so for 1200 s it did not go back.
+It charged at another plate until that went dark (201–243 s) and died at 363 s. The tag was inside a wall's post. A
+flat's walls are rows of posts, and a tag could be inside or behind them in three ways:
+
+- where a post touches its face: the faces' points (every 0.1 m) and the posts fall on regular grids, so a tag hangs
+  exactly there now and then, inside the post or not by rounding;
+- by the outline's outer corners: the last post of a row bulges up to 0.08 m past the other wall's face, and a tag
+  near the corner was inside it;
+- on a face with a box standing against it (thinner than 0.15 m, so the check of the tag's front passed).
+
+Under the old rule, of the 800 tags in each flat's first 200 arenas, 14–47 were hidden (311 of 8000, 3.9 %; 5.6 and
+5.9 % in flats 4 and 5), inside a post but for 5 at home and 10 in flat 8, which were behind one. In the
+Ladder's 16 test arenas: home 2000008; flat 2: 2000002 and 2000015; flat 4: 2000005, 2000009 and 2000013; flat 5:
+2000007 and 2000012.
+
+**The fix** (`flat.hang`). A tag hangs on the first surface seen from the room: it moves out along its normal past
+the posts its way meets within 0.15 m, 1 µm clear of them. The places drawn from stay as they were, so no other tag
+moves, and the draw of an arena changes only where the rule that keeps tags out of each other's sight then decides
+otherwise (3 of flat 8's 200 arenas). Of the 800 tags, 21–79 moved in each flat (525 of 8000): 336 by 1 µm (where
+a post touches the face), 177 by 1 mm to 9.8 cm, and in flat 8 the 12 of the arenas drawn otherwise. Now every tag
+is seen from its plate in every flat (`tests/test_flat.py`).
+
+**Which results it spoiled.** Every result in the flats so far: the brains met the same hidden tags, so comparisons
+between them hold, but every score is lower by what a hidden tag costs, most in the big flats. The training flats
+had them too.
+
+**Setup.** The Ladder's 16 test arenas in its four flats (home, 2, 4, 5), every arena's numbers (`score --each`),
+commit bfd9e9a:
+
+1. exp93's teacher against its runs in exp94 (the same arenas and noise, before the fix), arena by arena
+   (`spider.paired`).
+2. exp93's pupil (s1, round 4) and the mean of the CMA-ES from it at generation 113 (exp93), arena by arena.
+
+**Expected.**
+
+- The teacher's numbers change only in the arenas with a moved tag (the noise of a batch is one generator; if the
+  arenas share its draws, others change too): 60 %.
+- The teacher lives longer in flat 4's arenas 2000005 and 2000009 (it died there with no meal): 70 %.
+- The teacher's mean in flat 4 up by at least 0.1 (nominal): 45 %.
+- The CMA-ES mean above the pupil in at least three of the four flats (nominal): 45 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
