@@ -4896,6 +4896,39 @@ score at 0.25 is within 0.1 of its score at 0.5 at home and in flat 2 (at the st
 - At generation 100 its score at 0.25 nearer its score at 0.5 than at the start, at home and in flat 2: 45 %.
 - Ready for 0.25 by generation 200: 25 %.
 
+**Actual at generation 100** (population means; 16 test arenas, nominal; standard errors 0.06–0.15; the controls are
+exp90 and exp90 s7 at the same time, generations 549 and 721):
+
+| Brain | 0.75, home | 0.75, flat 2 | 0.5, home | 0.5, flat 2 | 0.25, home | 0.25, flat 2 |
+|---|---|---|---|---|---|---|
+| s6 start | −0.204 | −0.168 | −0.370 | −0.226 | | |
+| s6 at 0.75 | −0.217 | −0.333 | −0.353 | −0.326 | | |
+| s6 control | −0.172 | −0.263 | −0.300 | −0.290 | | |
+| s7 start | −0.163 | −0.131 | −0.150 | −0.169 | −0.375 | −0.405 |
+| s7 at 0.75 | −0.205 | −0.344 | −0.298 | −0.375 | | |
+| s7 at 0.5 | | | −0.194 | **−0.083** | −0.306 | −0.462 |
+| s7 control | −0.092 | −0.306 | −0.264 | −0.283 | | |
+
+The start rescored on pc2 at 0.75 in flat 2 gives −0.168 again, so the drop in flat 2 is the brains', not the code's
+or the machine's. s6 at 0.75 has turned passive: awake 66–101 s instead of 194–206 s, 0.6–0.8 blows instead of
+2.4–2.9, 3.8–4.2 meals at 1.6–1.8 chargers instead of 5.4–5.9 at 2.5; it no longer dies (100 % of the episodes lived,
+the start 94–100 %). Its control drifts the same way, less (awake 142–162 s, 4.5–5.1 meals at 2.2 chargers). s7 at
+0.5 holds its harvest and touches less in flat 2 (18 s against 24 s).
+
+Expected:
+
+- each run at 0.75 within 0.1 of its start (65 %): no, both fail in flat 2 (0.17 and 0.21 below), within 0.05 at home;
+  the controls fell in flat 2 too (0.10 and 0.18);
+- the gap 0.75 − 0.5 nearer than at the start (50 %): s6 yes (0.14 and −0.01 against 0.17 and 0.06), s7 at home no
+  (0.09 against −0.01), in flat 2 yes (0.03 against 0.04); nearer than the control's (40 %): no run in both flats
+  (s6 at home 0.14 against 0.13, s7 in flat 2 0.03 against −0.02);
+- s7 at 0.5 within 0.1 of its start at 0.5 (65 %): yes, 0.04 below at home and 0.09 above in flat 2;
+- s7 at 0.5, the gap 0.5 − 0.25 nearer than at the start (45 %): at home yes (0.11 against 0.23), in flat 2 no (0.38
+  against 0.24).
+
+By the step rule s7 at 0.75 is ready for 0.5 (0.09 and 0.03), s6 is not (0.14 at home); s7 at 0.5 is not ready for
+0.25 (0.11 and 0.38). The runs go on.
+
 ## 93. A fair teacher on the brain's own inputs (2026-12-15, running)
 
 **Question.** Can a teacher that decides only on what the brain's network gets (the senses and the map's digests:
