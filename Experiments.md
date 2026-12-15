@@ -5272,7 +5272,7 @@ and 3.6, the pupil 4.7 and 3.9).
   `oracle-sonar`'s +1.21 (scored before the fix, [Ladder of knowledge](Ladder-of-knowledge)). It evolves in the
   old world: its run began before the fix.
 
-## 96. What the map costs: the walls known from the start (2026-12-15, running)
+## 96. What the map costs: the walls known from the start (2026-12-15)
 
 **Question.** In the big flats exp93's teacher lives the whole 30 minutes in only 31 % (flat 4) and 38 % (flat 5) of the
 arenas (exp95). In flat 4's arena 2000001 it died at 257 s because of its map: A* takes the cells it has not mapped as
@@ -5310,6 +5310,99 @@ with its run in exp95 (the same arenas and noise, the fixed world):
 If the teacher gains much, the map is what kills it in the big flats, and two ways follow: a better planner (a plate
 chosen by the length of its way, unknown cells dearer) or a curriculum (start knowing the walls, then forget them). If
 it gains little, the deaths come from elsewhere.
+
+**Actual** (commit 89faf99, the Mac; nominal unless said).
+
+- The teacher's mean up by at least 0.3 in both flat 4 and flat 5: yes, by +1.353 ± 0.180 and +1.360 ± 0.184 arena
+  by arena, better in all 16 arenas of each.
+- The teacher's deaths in flats 4 and 5 at least halved: yes, from 21 of the 32 arenas to none (robust: 25 to 2).
+- The teacher's mean changes by less than 0.15 at home and in flat 2: no, +0.679 ± 0.192 at home (better in 15 of
+  the 16 arenas; its 3 deaths there are gone) and +0.380 ± 0.114 in flat 2 (10 better, 5 worse).
+- The brain (generation 113) gains less than the teacher in flats 4 and 5 together: yes, +0.86 against +1.36 (the
+  mean of the two flats' gains). It dies in 1 of the 32 arenas (9 with its own map).
+
+The two brains on exp95's arenas, with the walls known and with their own maps (exp95): nominal ± standard error
+(robust), and how often each lived the whole episode; the gains arena by arena (`spider.paired`, robust in brackets).
+
+| Brain | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| teacher v2, walls known | +1.153 ± 0.089 (+0.948), 100 % | +1.198 ± 0.107 (+1.105), 100 % | +0.759 ± 0.115 (+0.061), 100 % | +0.706 ± 0.078 (+0.371), 100 % |
+| teacher v2, own map (exp95) | +0.473 ± 0.185 (+0.066), 81 % | +0.817 ± 0.173 (+0.652), 94 % | −0.594 ± 0.180 (−0.917), 31 % | −0.654 ± 0.182 (−0.942), 38 % |
+| teacher: walls known − own map | +0.679 ± 0.192 (+0.882 ± 0.246) | +0.380 ± 0.114 (+0.453 ± 0.202) | +1.353 ± 0.180 (+0.978 ± 0.451) | +1.360 ± 0.184 (+1.313 ± 0.161) |
+| generation 113, walls known | **+1.190 ± 0.108** (+1.044), 100 % | **+1.379 ± 0.090** (+1.320), 100 % | **+0.951 ± 0.091** (+0.708), 100 % | **+0.833 ± 0.103** (+0.707), 94 % |
+| generation 113, own map (exp95) | +0.791 ± 0.159 (+0.606), 94 % | +1.111 ± 0.121 (+0.968), 100 % | +0.123 ± 0.162 (−0.285), 81 % | −0.058 ± 0.169 (−0.426), 62 % |
+| generation 113: walls known − own map | +0.399 ± 0.182 (+0.438 ± 0.182) | +0.268 ± 0.067 (+0.351 ± 0.101) | +0.828 ± 0.148 (+0.993 ± 0.157) | +0.891 ± 0.145 (+1.133 ± 0.147) |
+| walls known: generation 113 − teacher | +0.037 ± 0.077 (+0.096 ± 0.142) | +0.181 ± 0.044 (+0.215 ± 0.061) | +0.192 ± 0.130 (+0.647 ± 0.418) | +0.127 ± 0.073 (+0.336 ± 0.163) |
+
+Robust, the teacher now lives the whole episode in 100, 100, 88 and 100 % of the arenas (69, 88, 19 and 25 % with
+its own map), generation 113 in 100, 100, 100 and 94 % (94, 88, 50 and 38 %). Knowing the walls, the teacher eats
+7.3 and 7.2 meals an episode in the big flats (3.9 and 3.6 with its own map).
+
+The teacher's two robust deaths, both in flat 4, looked into (`spider.map_diag`, and a trace of its memory):
+
+- 2000015 (−6.42: 73 blows, touching for 1115 s). Its way ran through a known wall: A* priced a step into a wall as
+  a step near one, so it crossed the wall rather than go 4 m along it to a narrow doorway, and the teacher pushed
+  into the wall. Opened as [issue 49](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/49).
+  Without this arena the teacher's robust mean in flat 4 is +0.493.
+- 2000002 (−0.75, dead at 1288 s): the memory's, not the map's. At 7 s and 122 s the camera missed the lit tags of
+  plates 2 and 3 at the decision the robot reached them (it misses one decision in ten), and the memory held each
+  dark for 1200 s. The robot charged at plates 1 and 0 till each went dark, then from 300 s slept on plate 0, since
+  it held every plate dark. At 1207 s plate 2's ban ended: it got up with a quarter of its battery and died 4.8 m
+  short of that plate, 12 m away, past plates 3 and 1, lit but still held dark. A count over the 16 arenas of each
+  flat (the teacher, walls known, robust): such bans of a lit plate, 60 s or longer, come 12–22 times in a flat and
+  hit 7–13 of its 16 robots. Opened as
+  [issue 50](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/50); exp95's hidden tags did the
+  same through tags never seen.
+
+**Conclusions.**
+
+- The map is most of what kills the teacher in the big flats: knowing the walls, it lives in every arena (nominal)
+  and gains about 1.35 there. Its own map costs it at home and in flat 2 too (0.68 and 0.38).
+- The brain loses less to its own map than the teacher (+0.86 against +1.36 in the big flats): CMA-ES has learnt to
+  get round part of the map's faults. Knowing the walls it is still the better of the two, by 0.04–0.19, and comes
+  within 0.17 of the resident `oracle-seen` in every flat (above it in flat 2; the oracle was scored before exp95's
+  fix).
+- The ways on: a better map and way for the brain's own map (issues 48 and 49), or a curriculum that starts
+  knowing the walls and then forgets them, or the walls known for good, which on the robot needs it to find where it
+  is in a map it keeps. The user's choice.
+- Two flaws of the digest's hand-made parts show even with the walls known: the way through a known wall (issue 49,
+  exp97) and the plate memory's false bans (issue 50).
+
+## 97. The way's wall cost (2026-12-15, running)
+
+**Question.** In exp96 the teacher, knowing the walls, still died in flat 4's arena 2000015 (robust): its way went
+through a known wall (issue 49). Does pricing the walls fix that? And what does it do with the brains' own maps, in
+which a cell may be held as a wall by a false echo?
+
+**The flag** (`--wall-cost W`, c064eae; evolve, score and film). A step into a cell the map holds as an obstacle costs
+W free steps more, as sure as the map is of it: W × (g − OBSTACLE) / (LIMIT − OBSTACLE), so W for a known wall and a
+third of it for one echo. 0 is the old way. In the test (a wall with a one-cell doorway, 7 m out of the way) the way
+crosses the wall at W = 30 and goes round from W = 50. W = 200 is used here: a known wall then costs as much as 20 m
+of free floor.
+
+**Seen before the plan.** Nothing run with the flag but the test. The other robust death in exp96, 2000002, is the
+memory's (issue 50), which the cost does not touch.
+
+**Setup.** Exp96's command and arenas (the Ladder's 16 test arenas in its four flats, `score --each`) with
+`--wall-cost 200`, commit c064eae, on pc1 and the Mac. Each run is paired arena by arena with its run without the cost:
+
+1. The teacher with the walls known, against exp96.
+2. The teacher with its own map, against exp95.
+3. Generation 113 with the walls known (against exp96) and with its own map (against exp95).
+4. A check on pc1: the teacher with its own map in flat 4 and `--wall-cost 0` must match exp95's run on the Mac to
+   the digit; if it does not, pc1's runs cannot be paired with the Mac's.
+
+**Expected** (nominal unless said).
+
+- With the walls known, the teacher lives the whole episode in 2000015 (robust): 70 %; 2000002 still dies: 85 %.
+- With the walls known, the teacher's mean within 0.1 of exp96's in every flat: 60 %.
+- With its own map, the teacher's mean in flats 4 and 5 together up by at least 0.1: 35 %.
+- With its own map, no flat's mean down by more than 0.1 (the teacher's or the brain's): 60 %.
+- The brain gains less from the cost than the teacher, with its own map: 60 %.
+- pc1 matches the Mac to the digit: 75 %.
+
+If the cost helps, it becomes the default (issue 49, the user's call) and the brains retrain with it; if not, the way
+waits for a better map (issue 48).
 
 ## What the literature says
 
