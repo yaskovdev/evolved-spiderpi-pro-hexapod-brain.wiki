@@ -50,7 +50,7 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy | `oracle-sonar` | sonar hits | seen | +0.18 ± 0.06 | +0.29 ± 0.10 | −0.19 ± 0.09 | −0.17 ± 0.12 |
 | energy | `oracle-sonar-map` | the brain's map | seen | −0.11 ± 0.14 | +0.09 ± 0.13 | −0.42 ± 0.13 | −0.40 ± 0.13 |
 | energy | the brain (exp79) | its own map | its own map | −0.67 ± 0.07 | −0.59 ± 0.06 | −0.85 ± 0.05 | −0.88 ± 0.07 |
-| energy | the brain (exp89) | its own map | its own map | +0.29 ± 0.05† | +0.31 ± 0.09† | −0.54 ± 0.15† | −0.23 ± 0.17† |
+| energy | the brain (exp89) | its own map | its own map | +0.24 ± 0.06† | +0.28 ± 0.12† | −0.29 ± 0.13† | −0.17 ± 0.16† |
 | energy | camp | all | all | +0.37 ± 0.06 | +0.40 ± 0.05 | +0.19 ± 0.05 | +0.30 ± 0.06 |
 | energy | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
@@ -73,7 +73,8 @@ except `oracle-camera` at home under the awake score: its 20.25 is with the idea
 scores 20.51 ± 0.55 there (64 arenas, exp80) and 19.97 ± 0.19 (640 arenas, exp78's stopped rescoring). still and
 lie depend only on the arenas' starting batteries (± 0.03 under energy). Under the awake score camp would score under
 0.3: it is awake only on its walk to the charger (11–17 s in flat 2 and home). † The population's mean at generation
-284 (exp89), 233 (exp89b and exp90) and 319 (exp90 s7); exp89b was stopped at 324, the other three still evolve.
+599 (exp89, its last; at 284 +0.29, +0.31, −0.54, −0.23), 233 (exp89b and exp90) and 319 (exp90 s7); exp89b
+was stopped at 324, exp90 and exp90 s7 still evolve.
 The digest teacher is hand-written rules on the brain's own inputs, its map among them, and the pupil a brain taught
 by it (DAgger, seed 1, round 4). Both live the whole episode in 88–100 % of the episodes at home and in flat 2, and
 die in 38–69 % of them in the big flats 4 and 5, where they score no better than exp90's brain.

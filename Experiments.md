@@ -4481,7 +4481,7 @@ finished cells under the old policy, 16 arenas each: `oracle-seen` as above; `or
 +0.03 ± 0.12 in flat 2; in flat 2 settled +0.07 ± 0.14, explorer −0.56 ± 0.10, `oracle-sonar` −0.40 ± 0.10,
 `oracle-sonar-map` −0.81 ± 0.07.
 
-## 89. Evolving under the net-energy score (2026-12-14, running: camps so far)
+## 89. Evolving under the net-energy score (2026-12-14, done: it camps)
 
 **Question.** Evolved from exp79's brain under the net-energy score, does the brain learn to harvest (sleep on a
 charger till it goes dark, then go to another lit one), or does it only stop dying, or settle on camping? (E2 of #45.)
@@ -4556,6 +4556,17 @@ times an episode at 0.9–1.0 different chargers (counted since commit 7ece436; 
 awake 34–46 s. In flats 4 and 5 it touches walls for 228–249 s and lives the whole episode in 62 % and 88 % of them.
 In training the generation's mean, averaged over 20 generations, has stood at about −0.05 since generation 40
 (−0.04 at 40–59, −0.06 at 298–317).
+
+**exp89 done (2026-12-15)** at generation 599 (600 generations). The population's mean (`runs/exp89-mean-gen599`),
+scored as before: +0.24 ± 0.06 at home, +0.28 ± 0.12 in flat 2, −0.29 ± 0.13 and −0.17 ± 0.16 in flats 4 and 5 (at
+generation 284: +0.29, +0.31, −0.54, −0.23; camp +0.37, +0.40, +0.19, +0.30). Still a camper: at home and in flat 2 it
+eats 4.5 and 5.1 times at 1.0 and 1.1 different chargers, awake 87 and 84 s, 0.19 and 0.29 batteries to offspring; in
+flats 4 and 5 it lives the whole episode in 75 % of them (62 % and 88 % at 284) and touches walls for 114–121 s (228–249
+s). The generation's mean in training, averaged over 20 generations, was −0.03 to −0.05 at generations 400–419, 500–519
+and 580–599. Against the Expected (the mean for the champion): above camp in flat 2 and home: no; it harvests: no (0.29
+to offspring in flat 2); it camps: yes (asleep 27–29 of 30 min at home and in flat 2); it stops dying in flat 2: yes (94
+%). Lesson: 600 generations under nominal chargers settled on camping and never left it, as exp89's first results
+foresaw; the later runs (exp90, exp93) give the brain the chargers' places instead.
 
 ## 90. The resident: the chargers known from the start (2026-12-14, running: begins to harvest)
 
