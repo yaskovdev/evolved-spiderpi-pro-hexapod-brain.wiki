@@ -4971,6 +4971,21 @@ chance they train at, they do no better than the controls, which train knowing e
 passive. So the step to 0.25 is not taken; whether to go on with this curriculum is the user's call. The runs go on
 for now.
 
+**The end** (planned before its scores). The three runs ended at generation 599 (08:23–08:28), exp90 at 999 (07:54),
+exp90 s7 at 999 before. Their last population means (`runs/exp92-s6-know075-mean-gen599`,
+`runs/exp92-s7-know075-mean-gen599`, `runs/exp92-s7-know05-mean-gen599`, `runs/exp90-mean-gen999`,
+`runs/exp90-s7-mean-gen999`) and the two starts are scored on the 16 test arenas at home and in flat 2, at 0.75 and
+0.5 (s7's three brains also at 0.25), with the command above: 32 runs on pc1 at 24c54e1 (`runs/exp92/end-…`). The
+starts were scored before the flats were fixed (bfd9e9a,
+[exp95](Experiments#95-tags-hidden-in-the-flats-walls-2026-12-15)), so they are scored again. Every run is paired arena
+by arena with its control at the same chance.
+
+**Expected** (the end):
+
+- Each run, at the chance it trains at, below its control by more than 0.05 at home and in flat 2: 50 %.
+- Each run above its start at the chance it trains at, at home and in flat 2: 30 %.
+- s7 at 0.5 ready for 0.25 by the step rule: 40 %.
+
 ## 93. A fair teacher on the brain's own inputs (2026-12-15, running)
 
 **Question.** Can a teacher that decides only on what the brain's network gets (the senses and the map's digests:
