@@ -5493,6 +5493,45 @@ Each run is paired arena by arena with its run with K = 1:
 
 If it helps, K = 4 becomes the default (the user's call) and the brains train with it.
 
+## 99. A plate held dark once its charge stops (2026-12-15, running)
+
+**Question.** With K = 4 (exp98) generation 113 died in 8 of its 128 episodes with the walls known, against 2 with
+K = 1. In one of them (flat 2's 2000010, nominal) it charged on plate 3 till the plate ran out, woke, and stayed by it
+till its battery ran out at 506 s. It stood 0.02 to 0.09 m from the plate but turned 0.5 to 1.1 rad from its tag, so it
+was never "there", and its memory never held the plate dark. The memory learns that a plate is dark only from the
+camera: standing on the plate, facing its tag within 0.3 rad, not seeing it (K decisions in a row). Its meal rule,
+which held eaten food gone, is off with docks: forage2d gives it `vanishes = pad is None`, as a dock was food that never
+runs out before `--reserve`. Does holding a plate dark when its charge stops save those deaths?
+
+**The flag** (`--dark-when-emptied`, 41cf9b9 and 8f113ca; evolve, score and film). A charge that stops while the robot
+still asks to sleep holds the plate under it dark, as one found dark: a miss, so 1200 s for the teacher and 1314 s for
+generation 113. The world gets a robot up only when it asks, and its charging works or fails for the whole sleep, so the
+charge stops under a sleeper only when the plate runs out. The brain senses its charging already.
+
+**Seen before the plan.** The test, and one arena: generation 113 in flat 2's 2000010 (nominal, the walls known,
+K = 4) lives the whole 1800 s with the flag: 1.127 and 8 meals, against −0.878 without it (dead at 506 s) and 1.126
+with K = 1. A first version held the plate dark for `regrow` alone (889 s for both brains, as after a meal): 0.272
+there, 7 meals. Only `regrow × exp(growth)` was ever used before, so only it was tuned by evolution, and it matches
+the refill (1200 to 2400 s).
+
+**Setup.** Exp98's runs (K = 4, no wall cost) with `--dark-when-emptied`, commit 8f113ca, on pc1 and the Mac. Each run
+is paired arena by arena with its exp98 run:
+
+1. The teacher, with the walls known and with its own map.
+2. Generation 113, with the walls known and with its own map.
+
+**Expected** (nominal unless said).
+
+- Generation 113, the walls known: deaths down from 8 to 4 or fewer of its 128 episodes: 60 %.
+- Generation 113, the walls known: its mean up in at least 3 of the 4 flats: 60 %.
+- The teacher, the walls known: its mean up in at least 3 of the 4 flats: 50 %. It now gets up as soon as its plate
+  runs out, not 4 decisions later, but that is only a few seconds a meal.
+- No flat's mean down by more than 0.05 (either brain, either map): 60 %.
+- Generation 113 with the walls known at least as good as with K = 1 (exp96), over the 8 pairs (4 flats, nominal and
+  robust): 50 %.
+
+If it helps, K = 4 with the flag becomes the default (the user's call), and the brains train with it.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
