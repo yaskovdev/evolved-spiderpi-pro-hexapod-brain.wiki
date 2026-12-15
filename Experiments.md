@@ -4916,9 +4916,9 @@ and its own state: the decisions lying down, the plate's distance at the last de
 
 - Asleep: it sleeps on while charging, in its first 4 decisions lying, on its plate, or when it holds no plate lit;
   else it gets up.
-- Awake, a plate held lit: it walks the way to it; within 1.3 m and off the plate's normal by over 0.1 m, first to
-  the point 0.4 m out along the normal; within 0.4 m it slides straight on, turning to face the tag; within 0.1 m,
-  facing the tag, it lies down.
+- Awake, a plate held lit: it walks the way to it (v1: within 1.3 m and off the plate's normal by over 0.1 m, first
+  to the point 0.4 m out along the normal; v2 dropped that); within 0.4 m it slides straight on, turning to face the
+  tag; within 0.1 m, facing the tag, it lies down.
 - Awake, no plate held lit: it lies down where it is (by the plate it found dark); knowing no plate, it explores.
 - Walking: it turns on the spot when over 0.6 rad off; it backs off an echo nearer than 0.3 m; the map's danger at
   its sides pushes it sideways.
@@ -4944,6 +4944,60 @@ teacher and its score; then CMA-ES from the pupil, with the same energy score.
 - With the world's memory it beats exp90's brain (−0.06, −0.19) at home and in flat 2: 75 %.
 - It comes within 0.3 of the resident `oracle-sonar` (+1.27, +1.21): 15 %.
 - Past the gate, the DAgger pupil scores within 0.3 of the teacher at home and in flat 2: 35 %.
+
+**Actual: the teacher** (v1: commits 437aad5, 950a1ee; v2: bf9470d). The 16 test arenas (`--first 0`), nominal
+(robust in brackets):
+
+| Version, memory | Home | Flat 2 |
+|---|---|---|
+| v1, the world's | +0.597 ± 0.095 (−0.274) | +0.027 ± 0.288 (−0.072) |
+| v1, exp90's | −0.636 ± 0.071 (−0.847) | −1.095 ± 0.214 (−0.943) |
+| v2, the world's | **+0.555 ± 0.166** (+0.043) | **+0.752 ± 0.195** (+0.673) |
+| v2, exp90's | −0.552 ± 0.083 (−0.766) | −0.394 ± 0.107 (−0.459) |
+| exp90's brain | −0.06 | −0.19 |
+| resident `oracle-sonar` | +1.27 | +1.21 |
+
+v1 failed the gate in flat 2. There, against the resident `oracle-sonar`, it made 5.9 meals to 8.0, was awake 380 s
+to 255 s, took 15 blows (weighing 4.3), and a quarter of its episodes died. Single episodes, traced decision by
+decision, showed why:
+
+- the predock point (0.4 m out along the plate's normal) at an obstacle: it walked there, came too near the echo,
+  backed off and walked there again, for 100 s and more (development arena 2000134: dead, 0 meals, 62 blows);
+- scraping side walls the sonar never saw (the map's danger is zero there) and cutting corners: the way keeps 0.2 m
+  off what the map holds, while the robot's radius is 0.28 m.
+
+Fixes were tried on 64 development arenas (seeds 2000100–2000163, nominal, the world's memory) and kept only when
+better:
+
+| Change | Home | Flat 2 | Kept |
+|---|---|---|---|
+| v1 | +0.399 ± 0.091 | +0.181 ± 0.152 | |
+| No predock point | +0.438 ± 0.088 | +0.607 ± 0.077 | yes: v2 |
+| No predock point; the way's line check ignores grown cells within 0.2 m of the robot | +0.228 ± 0.109 | +0.639 ± 0.085 | no |
+
+Two changes of the brain's map had been tried before, on the test arenas, and dropped: the way's lookahead 6 cells
+instead of 15 (+0.16 at home, +0.13 in flat 2) and obstacles grown by 3 cells instead of 2 (−0.38, −0.28). A change of
+the map changes every brain's inputs, so a kept one would need a flag.
+
+Expected so far: passes on the first version (30 %): no; after at most three fixes (60 %): yes, after one; with
+exp90's memory lower (75 %): right, by about 1.1 at home and in flat 2; with the world's memory above exp90's brain
+(75 %): right, by 0.6 and 0.9; within 0.3 of `oracle-sonar` (15 %): no, 0.7 and 0.5 below.
+
+v2 still dies in 12 % of the test arenas at home (16 % of the development ones). Development arena 2000108: after its
+first meal it circles short of the next plate for 180 s, the way's direction jumping from side to side, till its
+battery is empty. Not fixed yet.
+
+**DAgger** (planned before its results). v2 teaches exp90's network (16 hidden units, starting from exp90's weights)
+with the world's memory, which the pupil keeps; as exp75: 8 rounds of 64 episodes in the training flats, the
+teacher's share halving every round from 1, 40 epochs, the fit measured on 16 held-out episodes; seeds 1 and 2, on
+the Mac:
+
+    SPIDER_FLAT=worlds/train python -m spider.distil --teacher digest --like runs/exp93-memory \
+        --init runs/exp93-memory/champion.npz --holdout 16 --threads 6 --seed S --run runs/exp93-pupil-sS
+
+Every round is scored on the 64 development arenas at home and in flat 2 (the teacher there: +0.438, +0.607); the
+best by their mean is scored on the 16 test arenas, for the Expected above (within 0.3 of the teacher's +0.555 and
++0.752: 35 %) and one more: it beats exp90's brain at home and in flat 2: 55 %.
 
 ## What the literature says
 
