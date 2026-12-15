@@ -6696,15 +6696,15 @@ never docks again: its battery runs out at 561 s (U = 1: at 588 s).
 - Generation 113 gains from U = 3 too (+0.14 and +0.19), though evolved with U = 1's ways: a teacher, pupil and
   evolution with U = 3 may gain more (issue 42's ladder, once the default is chosen).
 
-## 105. What kills the teacher in flat 5 (2026-12-15)
+## 105. What kills the teacher in flat 5 (2026-12-15, done: it heads for a lit plate behind a wall)
 
 **Question.** With exp104's best way (the old map, margin 2 + W200 + U = 3) the teacher with its own map lives every
 episode at home and in flat 2, but dies in 13 of flat 4's 32 episodes and 20 of flat 5's. The one death filmed (flat 5,
 2000012, nominal) ate twice by 210 s, then hit the walls 16 more times by the middle rooms' passages and never docked
 again. What happens in the others? Sorting them comes before another fix.
 
-**Setup.** A new tool, `spider.deaths` (map_diag's arguments; with score's `--episodes` and `--first` it runs score's
-batch, the same arenas and noise), takes each episode that dies from its last wake to its death: when it last ate and
+**Setup.** A new tool, `spider.deaths` (an output directory, then score's arguments; it runs score's batches in both
+worlds, the same arenas and noise), takes each episode that dies from its last wake to its death: when it last ate and
 woke, its battery then, the true way from where it woke to each plate lit then (over the true walls, keeping the body's
 radius off them), how far it walked after that, how long it touched and how many blows, and whether it died asleep; and
 draws map_diag's PNG, its way from its last wake. Each death goes to the first class it fits:
@@ -6733,6 +6733,45 @@ By the result: stuck points at the steering by the passages (the margin, the ref
 (stray cells, walls not yet seen), asleep at when the teacher wakes (exp97's 2000003), out of reach at which plate it
 picks and when it sets off.
 
+**Actual.** The tool gives all 32 of exp104's scores and lifetimes in each flat to the digit. The deaths by class,
+nominal + robust:
+
+| Flat | Deaths | Asleep | Out of reach | Stuck | Astray |
+|---|---|---|---|---|---|
+| 5 | 10 + 10 | 0 | 0 | 1 + 1 | 9 + 9 |
+| 4 | 5 + 8 | 0 | 0 | 0 + 2 | 5 + 6 |
+
+In flat 5, from its last wake:
+
+- its battery carried it 14 to 75 m (full in 10 of the 20), and a plate lit then was 4.6 to 17.6 m away by the true way;
+- it walked a median 2.5 times that way (1.6 to 5.0), came within 2 m of a lit plate in 19 of the 20 (median 1.31 m) and
+  lay on none;
+- it hit the walls 5 times or more in 16 of the 20 (median 8);
+- 4 never ate, dying at 205 to 318 s on the battery they started with.
+
+Flat 4 is the same: 10 of 13 came within 2 m of a lit plate (median 0.97 m), 11 hit the walls 5 times or more, and the
+median walk was 2.6 times the way.
+
+The PNGs share one picture: the lit plate it makes for is near in a straight line but behind a wall, and it walks along
+that wall, or presses into the corner of its room nearest the plate, till its battery is empty. In flat 5's robust
+2000004 it never eats and dies at 302 s against the wall over plate 1 (the film). In flat 4's nominal 2000003 it presses
+into its room's corner 0.68 m from plate 1 through the wall, 6.6 m by the way round. Once (flat 5's nominal 2000005,
+woken with 14 m of reach) it passed 0.12 m from lit plate 2 without lying down and died on its way to plate 0.
+
+![exp105: the teacher with its own map, margin 2 + W200 + U3, flat 5's arena 2000004 (robust): never eats, its battery empty at 302 s against the wall over plate 1](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp105-teacher-own-map-margin-2-wall-cost-200-unknown-cost-3-flat-5-arena-2000004.gif)
+
+Against the Expected:
+
+- the tool reproduces exp104's 32 scores to the digit (95 %): yes, in both flats;
+- stuck is the commonest class (40 %): no, 2 of 20; astray has 18;
+- astray takes at least a quarter (50 %): yes, 18 of 20;
+- asleep takes at least a quarter (25 %): no, none;
+- out of reach takes at least a quarter (25 %): no, none;
+- at least half hit the walls 5 times or more after the last wake (50 %): yes, 16 of 20.
+
+So it is the map and the way. The teacher dies neither asleep nor short of battery nor stuck, but making for a plate
+through a wall; exp107 asks why its way leads there.
+
 ## 106. Exp104's way on fresh arenas (2026-12-15)
 
 **Question.** The candidate way of exp102 and exp104 (the old map's margin 2 + W200 + U = 3) was picked on the same 16
@@ -6758,6 +6797,41 @@ exp93's), nominal and robust, exp104's flags otherwise. The arms, each with its 
 
 If the teacher's C keeps at least half its test gain both ways, the candidate stands (the defaults stay the user's
 call); if not, the test arenas flattered it, and ways should be picked on development arenas.
+
+## 107. What the teacher makes for when it dies (2026-12-15)
+
+**Question.** In exp105, 29 of the teacher's 33 deaths in flats 4 and 5 are astray, and the PNGs show it making for a
+lit plate behind a wall. Its way (`fast_reflex.path`) runs over its own map to the plate its memory holds lit nearest in
+a straight line. A cell its map holds as a wall is not forbidden, only dear (W200, scaled by how sure the map is); a
+cell near one costs 21 and an unseen one 3. Which is it:
+
+- (a) its map lacks the wall, and the way runs through the unseen where the wall stands (issue 49's unknown cost);
+- (b) its map holds the wall, but crossing it looks cheaper than the way round (the wall cost, or a doorway its map
+  holds closed, issue 48);
+- (c) it makes for the wrong plate, the nearest in a straight line rather than by the way?
+
+**Setup.** `spider.deaths` now also keeps each robot's brain as it died (its map, its memory of the plates and where it
+stood) and takes from it:
+
+- the plate its memory held lit nearest in a straight line (as `fast_reflex.step` picks it) and whether it was lit;
+- the straight distance and the true way to that plate;
+- its own way there over its map then (`fast_reflex.path` with its flags) and how many of that way's cells its map held
+  as obstacles (crossed);
+- the plate lit then nearest by the true way.
+
+The PNGs now draw its map as it died. Exp105's runs again (flats 4 and 5, the 16 test arenas, nominal and robust,
+exp104's flags) on pc2; the scores and the classes must be exp105's.
+
+**Expected** (over the astray deaths, 29 in exp105).
+
+- Its goal as it died was a lit plate in at least three quarters: 70 %.
+- Its own way crossed a cell its map held as an obstacle (b) in at least a quarter: 35 %.
+- Its own way, crossing none, was shorter than the true way by more than a third (a) in at least half: 55 %.
+- Its goal was not the lit plate nearest by the true way (c) in at least half: 40 %.
+
+By the result: (a) points at the unseen's price, or at a way that looks before it trusts what it has not seen; (b) at
+the wall cost (a sure wall dearer still) or at stray cells closing doorways; (c) at picking the plate by the way's
+length.
 
 ## What the literature says
 
