@@ -6942,6 +6942,35 @@ or 10 with free cells too), through walls not yet seen.
   never fed the teacher's map: exp108.
 - In 8 of the 29 the way at death is sound: what went wrong lies earlier than a snapshot at death can see.
 
+## 108. The camera's ranges in the teacher's map (2026-12-15, running)
+
+**Question.** In exp107 the teacher's way at death runs where its map has no wall. Its map's walls come only from the
+sonar's centre line and its bumps, one cell an echo, which leaves stretches of walls unseen after minutes beside them.
+The camera as a range finder (exp77: 7 rays across its 73° field, up to 2 m, off by 5 %; with `--camera-near`, no nearer
+than the floor it sees, measured on the robot: 0.43–0.63 m) has never fed the teacher's map. Would it save the teacher?
+The ranges are assumed, not measured: whether the real camera can tell how far a wall is (e.g. by where the floor meets
+it) is not known. So this asks what such a sensor would be worth; if much, measuring it on the robot comes next.
+
+**Setup.** Exp106's C (the old map's margin 2 + W200 + U = 3, each brain with its own map) on the same 64 development
+arenas of each of the four flats (`--episodes 64 --first 100`), nominal and robust, against D: C with the camera's
+ranges (`--camera-walls`, `--camera-near`; score takes them since 9e2dc77). The teacher, and exp93's CMA-ES s1 at
+generation 599, whose brain gets the ranges through its map only (`fast_reflex` puts them in the map and nowhere else).
+D is paired arena by arena with exp106's C. The new commit changes nothing without the flags: the teacher's C in flat 5
+is run again and must give exp106's to the digit. The ranges draw from the generator the noise draws from, so D's noise
+differs from C's, as between any two arms. 9 runs on pc2 at 9e2dc77.
+
+**Expected** (over the four flats' 256 arenas, nominal and robust). A smoke run before this plan, the teacher on flat
+5's first 4 development arenas, gave D − C +0.690 (robust +0.466), a hint only.
+
+- The teacher's D − C above +0.1 both ways: 55 %.
+- The teacher's deaths with D at most three quarters of C's (162 of 512): 50 %.
+- Of the four flats, flat 5 gains the teacher most, nominal: 40 %.
+- Generation 599's D − C above 0 both ways: 50 %.
+- The teacher's touching time with D below C's, both ways: 60 %.
+
+If the teacher's D − C is above +0.1 both ways, the camera's ranges are worth measuring on the robot; if not, the deaths
+with D (as exp107) tell whether its map is still thin where it dies, or the way fails elsewhere.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
