@@ -5749,6 +5749,74 @@ If the clean map recovers over half the gap, the way on is a better sensor model
 loss is the walls not yet seen: then a curriculum, or walls known for good, as for a robot that has lived in its flat
 for days (the user's call).
 
+**Actual.** The clean map − the own map (exp99), paired arena by arena (nominal ± its standard error over the 16
+arenas; robust ± its own in brackets; all on pc1), and the share of the gap (walls known − own map) it recovers:
+
+| Brain | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| Teacher | +0.441 ± 0.212 (+0.498 ± 0.264) | +0.215 ± 0.100 (+0.230 ± 0.200) | +0.389 ± 0.178 (+0.677 ± 0.240) | +0.023 ± 0.168 (+0.214 ± 0.181) |
+| Its share | 49 % (47 %) | 70 % (45 %) | 29 % (61 %) | 2 % (15 %) |
+| Gen 113 | +0.156 ± 0.153 (+0.121 ± 0.193) | +0.153 ± 0.097 (+0.060 ± 0.054) | +0.152 ± 0.129 (+0.163 ± 0.134) | −0.011 ± 0.104 (+0.067 ± 0.069) |
+| Its share | 54 % (27 %) | 56 % (51 %) | 16 % (19 %) | −1 % (6 %) |
+
+The score's two parts, clean − own a run, nominal (robust): the energy gained, and the price of the touching and the
+blows (60 / life × (0.01 a second touching + 1 a blow at full speed)); the score is the first less the second:
+
+| Brain | Part | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Energy | +0.403 (+0.621) | +0.209 (+0.244) | +0.638 (+0.987) | +0.214 (+0.382) |
+| | Touch, blows | −0.038 (+0.123) | −0.006 (+0.014) | +0.248 (+0.311) | +0.191 (+0.168) |
+| Gen 113 | Energy | +0.151 (+0.112) | +0.165 (+0.094) | +0.190 (+0.283) | +0.105 (+0.252) |
+| | Touch, blows | −0.005 (−0.009) | +0.013 (+0.034) | +0.038 (+0.120) | +0.116 (+0.185) |
+
+Deaths in each flat's 32 episodes (nominal and robust), own map → clean map (walls known):
+
+| Brain | Home | Flat 2 | Flat 4 | Flat 5 | All |
+|---|---|---|---|---|---|
+| Teacher | 8 → 0 (0) | 3 → 1 (0) | 24 → 9 (1) | 21 → 16 (0) | 56 → 26 (1) |
+| Gen 113 | 2 → 0 (0) | 1 → 0 (0) | 9 → 6 (1) | 15 → 10 (2) | 27 → 16 (3) |
+
+- In flats 4 and 5 together the teacher's clean map recovers 15 % of its gap (robust 35 %), generation 113's 8 %
+  (robust 11 %). Over all four flats: 27 % and 19 % (robust 40 % and 16 %).
+- The false walls kill: without them the teacher's deaths fall from 56 to 26, and at home and in flat 2 nearly all
+  go. In flat 5 they are only a quarter to two fifths of the deaths the walls known save.
+- But they also seem to hold the robot off the true walls. With the clean map both brains bump more often per hour
+  awake, in all 16 cells, by 1.2 to 2.0 times. The teacher: 85 to 112 blows an hour awake with its own map, 120 to 195
+  with the clean one, 17 to 68 with the walls known. Generation 113: 46 to 69, 58 to 121, and 3 to 25. In flats 4 and
+  5 the touching and the blows take back a fifth to all of the energy the clean map gains (in flat 5 nominal nearly
+  all: the teacher's 0.191 of 0.214, generation 113's 0.116 of 0.105).
+- An example, the teacher in flat 5's 2000005 (nominal; `spider.map_diag`). With either map it eats at plate 0, then
+  at plate 2, full at 120 s. With its own map it goes on west to plate 3, then to plate 1, charging at each to over
+  0.9, sleeps at plate 1 till 1260 s, eats at plates 2, 0 and 3 again and lives (7 meals, 4 blows, 22 s touching).
+  With the clean map it goes east to plate 1 instead, rubbing along walls on the way there and on to plate 3 (up to
+  21 s of touching in 30 s), often along walls its map holds only in part. Both plates run dry under it, at about
+  0.7 and 0.56 of its battery. It sleeps on at plate 3 till 1260 s and dies about 0.4 m from plate 0 at 1320 s (4
+  meals, 21 blows, 126 s touching). At the end its clean map holds 148 occupied cells, all on true surfaces; its own
+  map 203, 54 % within 0.1 m of a true surface and 37 % 0.1 to 0.3 m off one.
+- The control matches exp99's run byte for byte, and so do pc1's runs of the teacher with the walls known and the
+  Mac's, in all four flats.
+
+Against the expectations: the teacher's clean map recovers at least a third of its gap in flats 4 and 5 (45 %: no,
+15 %; robust 35 %); more than two thirds (15 %: no); the teacher's deaths fall by a quarter or more (45 %: yes, 56 to
+26); generation 113 recovers a smaller share than the teacher (55 %: yes, 8 % against 15 %); no flat's mean down by
+more than 0.1 (75 %: yes; the only one down is generation 113's flat 5, by 0.011).
+
+**Conclusions.**
+
+- In the small flats (home, flat 2) the false walls are about half of the map's cost (27 to 70 %) and nearly all of
+  its deaths. In flats 4 and 5 they are 15 % of the teacher's loss and 8 % of generation 113's (robust 35 % and
+  11 %), and a quarter to two thirds of the deaths: there the loss is mostly the walls not yet seen.
+- The false walls also seem to do good: lying out in the floor in front of the true walls, they keep the robot off
+  them. A cleaner map alone trades deaths for blows. A possible reason: the way pays extra only within 0.2 m of an
+  occupied cell (`INFLATE`, 2 cells), less than the robot's radius (0.28 m), so it can lead the robot along a mapped
+  wall close enough to rub it. A fix of the sensor model (issue 48) may need a way that keeps the body off the walls
+  (issue 49), else it may lose to its blows much of what it saves.
+- By the plan's rule, in flats 4 and 5, where most of the gap is, the clean map recovers under a quarter: the next step
+  there is about the walls not yet seen, a curriculum or walls known for good (the user's call). Over all four flats
+  the teacher's 27 % (robust 40 %) lies between the rule's two marks: the false walls matter too. With the walls
+  known the robots bump 3 to 22 times less often an hour awake than with the clean map, and die in 1 and 3 of their
+  128 episodes.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
