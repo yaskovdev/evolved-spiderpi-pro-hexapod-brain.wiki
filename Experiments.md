@@ -5551,7 +5551,7 @@ no, the teacher with its own map in flats 4 and 5, generation 113 with the walls
   exp99 shows.
 - The dock's memory needs another way to learn that a dock ran out: exp99.
 
-## 99. A plate held dark once its charge stops (2026-12-15, running)
+## 99. A plate held dark once its charge stops (2026-12-15)
 
 **Question.** With K = 4 (exp98) generation 113 died in 8 of its 128 episodes with the walls known, against 2 with
 K = 1. In one of them (flat 2's 2000010, nominal) it charged on plate 3 till the plate ran out, woke, and stayed by it
@@ -5589,6 +5589,69 @@ is paired arena by arena with its exp98 run:
   robust): 50 %.
 
 If it helps, K = 4 with the flag becomes the default (the user's call), and the brains train with it.
+
+**Actual.** The paired differences with the flag, against exp98 (nominal ± its standard error over the 16 arenas;
+robust ± its own in brackets; each pair ran on one machine, the teacher's with the walls known on the Mac, the rest on
+pc1):
+
+| Brain, map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| Teacher, walls known | +0.038 ± 0.069 (+0.067 ± 0.086) | −0.007 ± 0.028 (+0.096 ± 0.048) | −0.003 ± 0.022 (−0.180 ± 0.200) | +0.017 ± 0.056 (−0.108 ± 0.093) |
+| Teacher, own map | −0.330 ± 0.225 (−0.105 ± 0.269) | −0.051 ± 0.139 (+0.068 ± 0.144) | +0.202 ± 0.150 (−0.078 ± 0.170) | +0.280 ± 0.139 (+0.033 ± 0.131) |
+| Gen 113, walls known | −0.057 ± 0.104 (+0.268 ± 0.147) | +0.352 ± 0.172 (+0.020 ± 0.100) | +0.094 ± 0.064 (+0.114 ± 0.177) | +0.218 ± 0.153 (+0.200 ± 0.102) |
+| Gen 113, own map | −0.082 ± 0.107 (+0.057 ± 0.128) | +0.017 ± 0.130 (+0.258 ± 0.155) | −0.032 ± 0.071 (+0.072 ± 0.112) | +0.097 ± 0.151 (+0.131 ± 0.095) |
+
+K = 4 with the flag against the old rule, K = 1 without it (exp96 for the teacher with the walls known; for the rest,
+pc1's own runs of exp95's and exp96's arenas, `runs/exp99/k1-*`):
+
+| Brain, map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| Teacher, walls known | +0.091 ± 0.081 (+0.198 ± 0.078) | +0.039 ± 0.038 (+0.124 ± 0.048) | +0.088 ± 0.039 (+0.047 ± 0.052) | +0.025 ± 0.014 (+0.066 ± 0.043) |
+| Teacher, own map | −0.122 ± 0.202 (+0.026 ± 0.038) | +0.110 ± 0.052 (+0.069 ± 0.096) | +0.088 ± 0.080 (−0.082 ± 0.113) | +0.039 ± 0.136 (−0.032 ± 0.044) |
+| Gen 113, walls known | +0.025 ± 0.091 (+0.255 ± 0.093) | +0.061 ± 0.035 (−0.015 ± 0.059) | +0.111 ± 0.094 (+0.031 ± 0.157) | +0.019 ± 0.042 (+0.071 ± 0.070) |
+| Gen 113, own map | +0.136 ± 0.175 (+0.239 ± 0.089) | +0.056 ± 0.116 (+0.217 ± 0.148) | +0.003 ± 0.109 (+0.167 ± 0.101) | +0.086 ± 0.106 (+0.058 ± 0.102) |
+
+- Against the old rule 28 of the 32 numbers are up, and only 2 down by more than 0.05 (the teacher with its own map,
+  at home and in flat 4's robust line). Over each brain's 8 pairs: the teacher +0.045 (robust +0.052), generation 113
+  +0.062 (robust +0.128). With the walls known the teacher is up in all 8.
+- Generation 113 with the walls known dies in 3 of its 128 episodes: 8 in exp98, 2 with K = 1. Seven of exp98's deaths
+  are saved, flat 2's 2000010 among them. Flat 5's 2000003 (nominal) dies at 1504 s, as with K = 1, and flat 4's
+  2000013 (robust) is new.
+- Flat 4's 2000013 (`runs/exp99/diag-gen113-walls-4-2000013-robust.*`): plates 3, 0 and 2 run out under the robot one
+  after another (dark by 120, 210 and 330 s), and it leaves each soon after for the next. From 450 s it lies down
+  again and again by lit plate 1, 0.2 to 0.4 m from its stand point, outside the pad's 0.15 m: 100 sleeps, no charge,
+  dead at 1068 s. With K = 1 and in exp98 its way differed and it lived (8 meals). Generation 113 lies down off a pad
+  like this in other runs too, with the flag or without: 40 sleeps or more in 2 of the 512 episodes with K = 1 and in
+  3 with the flag; the teacher never.
+- The teacher with the walls known dies once, as in exp98: flat 4's 2000015 (robust) at 1581 s, the same second as in
+  exp96, the way through a wall (issue 49) that the wall cost fixed in exp97. Flat 5's 2000003 lives again.
+- With their own maps the deaths barely move: the teacher's 56 of 128 (58 in exp98, 57 with K = 1), generation 113's
+  27 (27 and 31). At home the teacher loses 0.330 against exp98, which had dodged 6 of K = 1's deaths there: the flag
+  brings 5 of them back, 3 at the same second as with K = 1 (2000003 and 2000008 nominal, 2000013 robust). It sets the
+  robot back on K = 1's way, which meets the own map's dead ends (issue 48).
+- Run again on the Mac, pc1's run of generation 113 with the walls known in flat 2 matches in all its 32 episodes
+  (K = 4 alone: 7 of 64 differed, exp98).
+- The plan's 0.02 to 0.09 m and 0.5 to 1.1 rad for flat 2's 2000010 held for its first 30 s awake; over the whole
+  470 s they are 0.01 to 0.12 m and 0.25 to 1.23 rad, and it faced the tag within 0.3 rad at 4 single decisions
+  (exp98).
+
+Against the expectations: generation 113 with the walls known dies 4 times or fewer (60 %: yes, 3); its mean goes up in
+at least 3 of the 4 flats (60 %: yes, in flats 2, 4 and 5; home −0.057); the teacher's with the walls known goes up in
+at least 3 (50 %: no, in 2; flats 2 and 4 down by 0.007 and 0.003); no flat's mean drops by more than 0.05 (60 %: no,
+the teacher with its own map at home and in flat 2, generation 113 at home with either map); generation 113 with the
+walls known at least as good as with K = 1 over the 8 pairs (50 %: yes, +0.070 on average, up in all four flats).
+
+**Conclusions.**
+
+- The flag closes the hole K = 4 opened: a dock that runs out under a sleeper is held dark at once, as K = 1 did by
+  luck. Generation 113 with the walls known is back to K = 1's deaths, and its run no longer differs between machines
+  (the one tried).
+- K = 4 and the flag together beat the old rule in 28 of 32 numbers, for the teacher and for the brain that evolved
+  with the old rule. Small gains (0.05 a flat on average), but nearly everywhere.
+- What is left is not the memory: the way through walls (2000015, issue 49), the own map's dead ends (issue 48), and
+  generation 113 lying down off a pad (2000013).
+- K = 4 with the flag is a candidate default; whether it becomes one, and whether the brains train with it, is the
+  user's call.
 
 ## What the literature says
 
