@@ -5892,6 +5892,104 @@ lowers no flat's mean by more than 0.1, it is a candidate for the default (the u
 need scoring again, maybe training). If it helps only with the clean map, a fix of the sensor model (issue 48) needs
 it too. If it hurts with the own map, the wider margin waits for a better sensor model.
 
+**Actual.** Margin 3 − margin 2 (exp99, exp100), paired arena by arena (nominal ± its standard error over the 16
+arenas; robust ± its own in brackets; all on pc1), and in the last two rows the teacher's margin 4 − margin 2:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | −0.632 ± 0.216 (−0.537 ± 0.342) | −0.583 ± 0.184 (−1.017 ± 0.356) | −0.551 ± 0.232 (−0.228 ± 0.137) | −0.370 ± 0.208 (−0.374 ± 0.148) |
+| | Clean | +0.306 ± 0.084 (+0.389 ± 0.136) | +0.056 ± 0.030 (+0.156 ± 0.165) | +0.398 ± 0.103 (+0.305 ± 0.133) | +0.536 ± 0.102 (+0.448 ± 0.137) |
+| | Walls known | −0.699 ± 0.311 (−0.746 ± 0.272) | −0.165 ± 0.107 (−0.450 ± 0.152) | −1.018 ± 0.241 (−1.198 ± 0.433) | −1.408 ± 0.216 (−1.357 ± 0.255) |
+| Gen 113 | Own | +0.092 ± 0.163 (−0.194 ± 0.266) | −0.164 ± 0.165 (−0.442 ± 0.260) | −0.394 ± 0.164 (−0.603 ± 0.188) | −0.468 ± 0.180 (−0.354 ± 0.172) |
+| | Clean | +0.119 ± 0.107 (+0.015 ± 0.086) | +0.017 ± 0.046 (−0.165 ± 0.147) | +0.151 ± 0.075 (+0.224 ± 0.093) | +0.155 ± 0.073 (+0.222 ± 0.105) |
+| | Walls known | −0.052 ± 0.159 (−0.411 ± 0.242) | −0.153 ± 0.133 (−0.008 ± 0.079) | −0.394 ± 0.172 (−0.421 ± 0.229) | −0.247 ± 0.175 (−0.315 ± 0.134) |
+| Teacher, margin 4 | Own | −1.218 ± 0.273 (−1.732 ± 0.361) | −1.356 ± 0.301 (−2.024 ± 0.378) | −0.763 ± 0.243 (−0.458 ± 0.191) | −0.644 ± 0.221 (−0.502 ± 0.155) |
+| | Clean | +0.195 ± 0.109 (+0.352 ± 0.146) | −0.727 ± 0.247 (−0.328 ± 0.212) | +0.032 ± 0.187 (+0.170 ± 0.217) | +0.219 ± 0.092 (+0.373 ± 0.213) |
+
+The mean over the four flats' 64 arenas, nominal (robust), with margin 2 → 3 (→ 4):
+
+| Brain | Own map | Clean map | Walls known |
+|---|---|---|---|
+| Teacher | 0.039 → −0.495 → −0.956 (−0.290 → −0.829 → −1.469) | 0.306 → 0.630 → 0.236 (0.115 → 0.439 → 0.256) | 1.014 → 0.192 (0.730 → −0.207) |
+| Gen 113 | 0.562 → 0.328 (0.386 → −0.012) | 0.674 → 0.785 (0.489 → 0.564) | 1.142 → 0.931 (1.030 → 0.742) |
+
+Blows an hour awake (all 16 arenas' blows over their hours awake), margin 2 → 3, nominal (robust); in the last two
+rows the teacher's margin 2 → 4:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | 110 → 62 (85 → 101) | 90 → 63 (88 → 118) | 96 → 89 (107 → 99) | 111 → 83 (112 → 111) |
+| | Clean | 139 → 51 (171 → 76) | 120 → 64 (141 → 68) | 172 → 78 (189 → 92) | 187 → 75 (195 → 90) |
+| | Walls known | 21 → 89 (34 → 93) | 35 → 46 (44 → 61) | 22 → 92 (68 → 147) | 17 → 117 (44 → 125) |
+| Gen 113 | Own | 48 → 25 (46 → 23) | 61 → 41 (61 → 65) | 58 → 36 (68 → 74) | 69 → 36 (60 → 47) |
+| | Clean | 58 → 23 (70 → 40) | 82 → 43 (89 → 70) | 84 → 35 (116 → 51) | 97 → 45 (121 → 59) |
+| | Walls known | 3 → 7 (5 → 26) | 14 → 6 (25 → 11) | 8 → 26 (15 → 41) | 5 → 7 (12 → 22) |
+| Teacher, margin 4 | Own | 110 → 133 (85 → 187) | 90 → 144 (88 → 211) | 96 → 133 (107 → 155) | 111 → 159 (112 → 155) |
+| | Clean | 139 → 41 (171 → 43) | 120 → 78 (141 → 87) | 172 → 43 (189 → 59) | 187 → 55 (195 → 62) |
+
+Deaths in each flat's 32 episodes (nominal and robust), margin 2 → 3 (→ 4):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 | All |
+|---|---|---|---|---|---|---|
+| Teacher | Own | 8 → 17 (28) | 3 → 13 (21) | 24 → 32 (32) | 21 → 32 (32) | 56 → 94 (113) |
+| | Clean | 0 → 0 (0) | 1 → 0 (9) | 9 → 6 (12) | 16 → 11 (17) | 26 → 17 (38) |
+| | Walls known | 0 → 6 | 0 → 1 | 1 → 15 | 0 → 21 | 1 → 43 |
+| Gen 113 | Own | 2 → 4 | 1 → 4 | 9 → 23 | 15 → 24 | 27 → 55 |
+| | Clean | 0 → 0 | 0 → 1 | 6 → 4 | 10 → 9 | 16 → 14 |
+| | Walls known | 0 → 4 | 0 → 1 | 1 → 5 | 2 → 6 | 3 → 16 |
+
+- With the clean map margin 3 works as meant. The blows an hour awake fall in all 16 cells, the teacher's by 46 to
+  64 %. Most of the teacher's gain is the price of the touching and the blows, which falls by 0.08 to 0.34 a
+  run in every cell (the energy changes by −0.02 to +0.20). Its clean map now recovers 50 % of its gap in flats 4
+  and 5 (robust 65 %; with margin 2 15 % and 35 %) and 61 % over the four flats (robust 71 %); generation 113's 25 %
+  and 38 % (robust 34 % and 28 %). Only one cell of the clean map goes down by more than 0.1, generation 113's flat 2
+  robust (−0.165 ± 0.147).
+- With its own map the teacher loses energy in every cell (0.12 to 0.69 a run), 0.53 over the four flats (robust
+  0.54), and all of its 64 episodes in flats 4 and 5 die. Generation 113 loses less, 0.23 (robust 0.40).
+- With the walls known margin 3 is a disaster for the teacher: −0.82 over the four flats (robust −0.94), deaths 1 →
+  43, blows 1.3 to 6.8 times as often an hour awake. Generation 113: −0.21 (robust −0.29), deaths 3 → 16.
+- Why, in one arena: the teacher in flat 5's 2000004, walls known (nominal; `spider.map_diag` on pc1, which matches
+  pc1's score to the digit). With either margin it charges at plate 3 (asleep there at 240 s with margin 2, at 270 s
+  with margin 3). With margin 2 it then goes east into plate 2's room (at 300 s it is in its door, at (−2.77,
+  −5.06)), sleeps at plate 2 from 330 s and lives: +0.68, 5 blows, 7 meals. With margin 3 it goes south from plate
+  3 into the room west of plate 2's, and from 330 s till its battery is empty at 621 s it pushes into the wall
+  between the two rooms (x = −3.5) at about (−3.9, −5.5): −2.38, 39 blows, 161 s touching, 2 meals.
+- Its way, worked out again on its map at 300 s (dumped from the Mac's run, which goes as pc1's till past 500 s),
+  from plate 3 to plate 2: with margin 2 5.18 m, east (its first steps at −6°), through no occupied cell; with margin
+  3 5.33 m, south (−87°), through 2 occupied cells, both inside a post of the true wall at x = −3.5. By 300 s the
+  sonar has added 71 occupied cells to the known walls (48 of them more than 0.1 m off every true surface) and
+  erased none, and on the known walls alone margin 3's way goes east too (−5°). So it is the added cells: grown by 3
+  cells they make much of the way round near an obstacle (21 times a free cell's cost), and without a wall cost a
+  step into an occupied cell costs no more than into a near one, so the wall's 2 cells become the cheaper way. With
+  the wall cost (`--wall-cost 200`, exp97) margin 3's way at 300 s goes east (−1°, through none), and from where the
+  robot is stuck it goes back west round the wall (6.69 m, through none) instead of 3.07 m through it.
+- The control matches exp99's run byte for byte, and pc1's second run of the teacher's walls known in flat 5 with
+  margin 3 matches its first. The Mac's run of it differs in 9 of its 32 arenas (in 2000004 nominal −2.49, dying at
+  624 s): the last bit of a sine (exp98).
+
+Against the expectations: margin 3 cuts the teacher's own-map blows an hour awake in at least 6 of its 8 cells (65 %:
+yes, 6, though flat 5 robust only from 111.7 to 111.3, and home and flat 2 robust go up); with the clean map (75 %:
+yes, all 8); with the walls known (60 %: no, none); the teacher's clean map with margin 3 recovers at least a third of
+its gap in flats 4 and 5 (35 %: yes, 50 %; robust 65 %); margin 3 raises the teacher's own-map mean in flats 4 and 5
+by 0.1 or more (35 %: no, it lowers it by 0.46; robust 0.30); it lowers some flat's mean by more than 0.1 (50 %: yes,
+14 of the 24 nominal means, all with the own map or the walls known); generation 113's own map gains less than the
+teacher's (60 %: no, it loses less, 0.23 against 0.53); margin 4 cuts the teacher's clean-map blows further than
+margin 3 in at least 6 of 8 cells (50 %: yes, 6, all but flat 2's), yet it scores below margin 3 (−0.39 over the four
+flats, robust −0.18; in flat 2 −0.78, with 9 deaths against none); the control matches (95 %: yes).
+
+**Conclusions.**
+
+- Exp100's extra blows with the clean map were the way's narrow margin: with margin 3 the clean map halves them and
+  recovers half of the teacher's gap in flats 4 and 5 and three fifths over the four flats (robust 65 % and 71 %),
+  against 15 % and 27 % with margin 2.
+- A wider margin is safe only in a map without stray cells. In the one death traced the sonar's stray cells, grown
+  by 3 cells, make the way round dearer than the way through a true wall, as without a wall cost an occupied cell is
+  no dearer than a near one; the robot then pushes into the wall till it dies. The own map has its false walls as
+  stray cells (exp100), which fits its loss too, though no own-map death is traced. Margin 4 is worse still.
+- By the plan's rule the wider margin waits for a better sensor model (issue 48), which will need it. But a way that
+  can cross a true wall is a bug of the way, whatever the map: a wider margin needs the wall cost. Exp102 tests
+  margin 3 with it (issue 49).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
