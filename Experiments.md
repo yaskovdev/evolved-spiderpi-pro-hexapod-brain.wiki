@@ -6733,6 +6733,32 @@ By the result: stuck points at the steering by the passages (the margin, the ref
 (stray cells, walls not yet seen), asleep at when the teacher wakes (exp97's 2000003), out of reach at which plate it
 picks and when it sets off.
 
+## 106. Exp104's way on fresh arenas (2026-12-15)
+
+**Question.** The candidate way of exp102 and exp104 (the old map's margin 2 + W200 + U = 3) was picked on the same 16
+test arenas a flat that measured it: with its own map the teacher's mean over the four flats rose from 0.039 (robust
+−0.290) with the defaults (margin 2, no wall cost, U = 1) to 0.373 (0.081), and +0.290 (0.332) of it came from U = 3.
+Does the gain hold on arenas none of the choices saw?
+
+**Setup.** The 64 development arenas of each of the four flats (`--episodes 64 --first 100`; at home and in flat 2
+exp93's), nominal and robust, exp104's flags otherwise. The arms, each with its own map:
+
+- the teacher: A, the defaults; B, `--way-margin 2 --wall-cost 200`; C, B with `--unknown-cost 3`;
+- exp93's CMA-ES s1 at generation 599 (evolved with A's way): A and C.
+
+20 runs on pc2 at 629a50c, paired arena by arena.
+
+**Expected** (over the four flats' 256 arenas, nominal and robust).
+
+- The teacher's C − A at least half its gain on the test arenas (+0.334, robust +0.371) both ways: 60 %.
+- The teacher's C − B at least half its gain there (+0.290, robust +0.332) both ways: 50 %.
+- With C no flat's mean falls below A's by more than 0.1, for the teacher, nominal and robust: 70 %.
+- The teacher's deaths with C at most two thirds of A's (of 512 episodes): 60 %.
+- Generation 599's C − A above 0 both ways: 55 %.
+
+If the teacher's C keeps at least half its test gain both ways, the candidate stands (the defaults stay the user's
+call); if not, the test arenas flattered it, and ways should be picked on development arenas.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
