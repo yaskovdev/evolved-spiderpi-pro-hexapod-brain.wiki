@@ -6036,6 +6036,50 @@ ready for a fix of the sensor model (issue 48; the user's call). If it also wins
 for the default now (the brains would then need scoring again, maybe training). If it still loses with the walls
 known, the wall cost is not the whole story: trace a death.
 
+## 103. The sonar's cone with the wider margin (2026-12-15)
+
+**Question.** In exp102 margin 3 with the wall cost (W200) gained with the clean map (the teacher +0.337 over the four
+flats) but lost with the brain's own map (−0.429), and with the walls known it fell a little short (−0.095, robust
+−0.211). In the death traced, the sonar's stray cells, each grown by margin 3 into a disc 0.7 m wide, turned the way
+about. The sonar's cone (`--sonar-cone`, exp94) cut the share of the map's cells 0.1–0.3 m off the true surfaces from
+27–33 % to 7–18 % (three home arenas, nominal), but with it the oracle that plans on the map bumped about twice as often
+and the teacher 20–50 % more (nominal), and why was not looked into. Exp102 suggests why: the stray cells kept margin
+2's way off the walls (with the clean map the teacher's margin 2 + W200 bumps 120 to 187 times an hour awake, with its
+own map 85 to 111), and margin 3 cuts that (to 51 to 78). Does the cone with margin 3 + W200 give the own map the clean
+map's gain?
+
+**Setup.** Exp102's runs with `--sonar-cone`: margin 2 + W200 and margin 3 + W200, the teacher and generation 113, with
+its own map and with the walls known (the clean map holds no cell more than 0.1 m off a true surface, so the cone has
+little to clear there), in the four flats: 32 runs, on pc1 at exp102's commit db1d3b3. Each is paired arena by arena
+with exp102's run without the cone (the old map), and the cone's margin 3 with its margin 2. And `spider.map_diag` of
+the death traced in exp102 (flat 5's arena 2000009, robust, the walls known, margin 3 + W200) with the cone: whether it
+lives (one arena: a changed map changes the whole walk), and the share of its map's cells within 0.1 m of a true surface
+at the end (without the cone 94 %).
+
+**Expected** (the teacher, its own map and nominal, unless said).
+
+- With the cone and margin 3 + W200 it beats the old map's margin 2 + W200 (0.083) over the four flats: 40 %.
+- With the cone margin 3 + W200 beats margin 2 + W200 over the four flats: 45 %.
+- The cone's gain with margin 3 + W200 (against the old map's −0.346) is smaller robust than nominal: 75 %.
+- With the walls known, the cone with margin 3 + W200 is within 0.05 of the old map's margin 2 + W200 (1.001) or above
+  it: 40 %.
+- With margin 2 + W200 the cone raises the blows an hour awake in at least 6 of the 8 cells (four flats, nominal and
+  robust), as in exp94: 70 %.
+- With the cone margin 3 + W200 cuts the blows an hour awake against margin 2 + W200 in at least 6 of the 8 cells:
+  80 %.
+- With the cone and margin 3 + W200 it dies no more often than with the old map's margin 2 + W200 (54 of the 128
+  episodes): 40 %.
+- Generation 113 with the cone and margin 3 + W200 is more than 0.1 below its old map's margin 2 + W200 (0.562): 55 %.
+- In the traced death, with the cone it lives: 45 %; at least 97 % of its map's cells lie within 0.1 m of a true
+  surface at the end: 50 %.
+
+If the teacher's own map with the cone and margin 3 + W200 beats the old map's margin 2 + W200 over the four flats,
+nominal and robust, lowering no flat's mean by more than 0.1, it is a candidate for the default (the user's call; the
+brains would need training again, as their map changes). If it wins only nominal, the cone's fixed 8° is the limit, as
+in exp94 (the robust sonar's beam is 3 to 20° wide): the next step to propose is a sonar model that fits the beam (issue
+48). If it does not win even nominal, the cone does not clear enough for margin 3: trace a death and look to how the way
+treats the cells the map is unsure of (issue 49).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
