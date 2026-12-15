@@ -6942,7 +6942,7 @@ or 10 with free cells too), through walls not yet seen.
   never fed the teacher's map: exp108.
 - In 8 of the 29 the way at death is sound: what went wrong lies earlier than a snapshot at death can see.
 
-## 108. The camera's ranges in the teacher's map (2026-12-15, running)
+## 108. The camera's ranges in the teacher's map (2026-12-15, done: they save it, 85 % of knowing the walls)
 
 **Question.** In exp107 the teacher's way at death runs where its map has no wall. Its map's walls come only from the
 sonar's centre line and its bumps, one cell an echo, which leaves stretches of walls unseen after minutes beside them.
@@ -6970,6 +6970,90 @@ differs from C's, as between any two arms. 9 runs on pc2 at 9e2dc77.
 
 If the teacher's D − C is above +0.1 both ways, the camera's ranges are worth measuring on the robot; if not, the deaths
 with D (as exp107) tell whether its map is still thin where it dies, or the way fails elsewhere.
+
+**Actual.** 9 runs at 9e2dc77 on pc2 (`runs/exp108`). The teacher's C in flat 5 run again gives exp106's table to the
+digit (all 128 rows, every column). The teacher's mean by flat, nominal (robust), and its deaths of 64 a flat
+(home/2/4/5), D paired arena by arena with C, ± SE:
+
+| Arm | Home | Flat 2 | Flat 4 | Flat 5 | Four flats | Deaths, nominal; robust |
+|---|---|---|---|---|---|---|
+| C (exp106) | +0.744 (+0.436) | +0.965 (+0.767) | −0.415 (−0.601) | −0.690 (−0.766) | +0.151 (−0.041) | 1/0/28/42; 11/1/37/42 |
+| D | +1.125 (+1.080) | +1.169 (+1.116) | +0.714 (+0.596) | +0.475 (+0.413) | +0.871 (+0.801) | 0/0/0/0; 0/0/0/5 |
+| D − C | +0.382 ± 0.050 (+0.645 ± 0.090) | +0.204 ± 0.034 (+0.349 ± 0.063) | +1.128 ± 0.098 (+1.198 ± 0.092) | +1.165 ± 0.096 (+1.179 ± 0.096) | +0.720 ± 0.037 (+0.843 ± 0.043) | |
+
+D does better on 240 of the 256 arenas (robust 243). Generation 599 of exp93's s1:
+
+| Arm | Home | Flat 2 | Flat 4 | Flat 5 | Four flats | Deaths, nominal; robust |
+|---|---|---|---|---|---|---|
+| C (exp106) | +1.042 (+0.789) | +1.309 (+1.138) | +0.195 (−0.120) | −0.042 (−0.369) | +0.626 (+0.360) | 1/0/14/24; 6/0/28/39 |
+| D | +1.302 (+1.266) | +1.342 (+1.240) | +0.808 (+0.747) | +0.608 (+0.465) | +1.015 (+0.929) | 0/0/0/1; 0/0/0/5 |
+| D − C | +0.261 ± 0.050 (+0.477 ± 0.066) | +0.033 ± 0.044 (+0.101 ± 0.048) | +0.614 ± 0.080 (+0.867 ± 0.076) | +0.650 ± 0.073 (+0.834 ± 0.077) | +0.389 ± 0.032 (+0.570 ± 0.034) | |
+
+**Beyond the plan: the walls known.** How much of what its map lacks do the ranges give? The teacher's C with the true
+walls in its map from the start (`--know-walls`, K; 4 runs more, the same arenas):
+
+| Arm | Home | Flat 2 | Flat 4 | Flat 5 | Four flats | Deaths, nominal; robust |
+|---|---|---|---|---|---|---|
+| K | +1.190 (+1.100) | +1.208 (+1.107) | +0.865 (+0.770) | +0.733 (+0.577) | +0.999 (+0.888) | 0/0/0/0; 0/0/1/2 |
+| K − D | +0.065 ± 0.022 (+0.020 ± 0.029) | +0.039 ± 0.023 (−0.008 ± 0.016) | +0.152 ± 0.032 (+0.173 ± 0.040) | +0.258 ± 0.036 (+0.163 ± 0.046) | +0.128 ± 0.015 (+0.087 ± 0.017) | |
+
+K − C is +0.848 ± 0.040 (robust +0.930 ± 0.046), so the ranges give 85 % (91 %) of what knowing the walls gives. The
+teacher an episode, over the 256 arenas, nominal (robust):
+
+| Arm | Meals | Awake | Touching | Blows |
+|---|---|---|---|---|
+| C | 5.87 (5.33) | 382 s (382 s) | 74.2 s (91.0 s) | 11.33 (11.07) |
+| D | 7.47 (7.38) | 314 s (327 s) | 90.5 s (97.1 s) | 7.29 (7.06) |
+| K | 7.50 (7.42) | 313 s (341 s) | 45.8 s (63.3 s) | 2.29 (2.44) |
+
+The films: flat 5's nominal arena 2000160, where D gains most (+3.906). With C the teacher docks once, by 120 s, then
+knocks about the crowded middle below the middle plate (46 blows, touching 171 s) till its battery is empty at 418 s
+(−3.109). With D it docks 7 times and lives the 1800 s with 3 blows (+0.797).
+
+![exp108: the teacher with the sonar's map (C), flat 5's arena 2000160 (nominal): 46 blows, its battery empty at 418 s](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp108-teacher-own-map-sonar-only-flat-5-arena-2000160.gif)
+
+![exp108: the teacher with the camera's ranges in its map too (D), the same arena: 7 dockings, lives the 1800 s](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp108-teacher-own-map-camera-ranges-flat-5-arena-2000160.gif)
+
+Against the Expected:
+
+- the teacher's D − C above +0.1 both ways (55 %): yes, +0.720 ± 0.037 (+0.843 ± 0.043);
+- its deaths with D at most three quarters of C's (50 %): yes, 5 of 512 against 162, all robust and in flat 5;
+- flat 5 gains the teacher most, nominal (40 %): yes, by a hair: +1.165 ± 0.096 against flat 4's +1.128 ± 0.098 (robust,
+  flat 4's +1.198 is above flat 5's +1.179);
+- generation 599's D − C above 0 both ways (50 %): yes, +0.389 ± 0.032 (+0.570 ± 0.034), flat 2's +0.033 ± 0.044 the
+  least;
+- the teacher's touching time with D below C's, both ways (60 %): no, 90.5 s against 74.2 s (robust 97.1 s against 91.0
+  s), though its blows fall by a third.
+
+**Conclusions.**
+
+- The camera's ranges in its map save the teacher: over the four flats from +0.151 to +0.871 (robust −0.041 to +0.801),
+  its deaths from 162 to 5; flats 4 and 5, where it died, gain over 1.1. Exp107's reading holds: its map was too thin.
+- They give 85 % (91 %) of what knowing the walls gives. What is left, K − D +0.128 (+0.087), is mostly flats 4 and 5's,
+  and shows in the touching: D eats as often as K and is awake as long, but touches twice as long (robust half as long
+  again), with three times the blows. Its map still misses or misplaces walls where it walks; where, is a question for
+  the deaths' tools.
+- Generation 599, evolved without the ranges, takes +0.389 (+0.570) from them untaught, to +1.015 (+0.929), above the
+  teacher with them and level with the teacher with the walls known.
+- By the plan's rule, the camera's ranges are worth measuring on the robot: can its camera tell how far a wall is, by
+  where the floor meets it, within 5 % up to 2 m? Until then they are an assumed sense, and the map stays the sonar's by
+  default.
+
+**Beyond the plan: the Ladder's rows** (planned after the conclusions above, before their scores). The Ladder's 16 test
+arenas in its four flats and its command (exp95's: without exp106's
+`--dark-after 4 --dark-when-emptied --way-margin 2 --wall-cost 200 --unknown-cost 3`), with
+`--camera-walls --camera-near`: the teacher and generation 599, 8 runs on pc2 at 9e2dc77. Each is paired arena by arena
+with its Ladder rows: its own map (the teacher exp95, generation 599 exp93's scoring in the fixed world) and the walls
+known (exp96). exp95's teacher in flat 5 is run again without the flags, to confirm the commit gives its numbers.
+
+**Expected** (nominal).
+
+- The teacher with the ranges at least 0.3 above its own map in both flats 4 and 5: 80 %.
+- Its deaths in flats 4 and 5 at most 2 of the 32 (21 with its own map): 75 %.
+- The teacher with the ranges within 0.2 of the walls known in every flat: 40 %.
+- The ranges give at least 70 % of what the walls known give the teacher over the four flats (85 % on exp108's arenas):
+  65 %.
+- Generation 599 with the ranges above its own map in every flat: 55 %.
 
 ## What the literature says
 
