@@ -96,7 +96,8 @@ too old for it.
   `-t THREADS` if given, else its `--threads` (times its `--processes`), its `--workers` or its module's default
   (`planner2d evolve` 4, `planner2d score` every core: give scores `--threads 1`). Busy are the threads of the runs let
   in and of every other `python -m spider.*` process: those queued with a plain `pueue add` or started in a shell
-  count too, but do not wait. Runs are let in in the order they came, so small ones do not starve a big one, and one
+  count too, but do not wait (but `spider.population_mean`, which takes none: with `--at` it may wait for hours). Runs
+  are let in in the order they came, so small ones do not starve a big one, and one
   bigger than the budget runs alone. The groups' slots
   (`pueue parallel N -g GROUP`) now bound only how many runs start, and so the memory: on pc2 `default` 12 (the
   evolutions), `oracle` 32 and `probe` 16 scores. Before the gate the slots alone bounded the threads, up to 144 on
