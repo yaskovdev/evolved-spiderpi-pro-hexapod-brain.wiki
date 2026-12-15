@@ -4793,6 +4793,14 @@ the fixed world (2026-12-15, 10:20; `runs/exp90/end-<seed>-gen999-<flat>.txt`). 
 row (s6 at generation 233: −0.06, −0.19, −0.51, −0.26; s7 at 319: −0.12, −0.10, −0.40, −0.45) in every flat: 60 %; above
 its row in the mean of the four flats: 50 %.
 
+Result (10:18; nominal; standard errors 0.08–0.13): s6 −0.02, −0.08, −0.20 and −0.37 (at 233, before the fix: −0.06,
+−0.19, −0.51, −0.26), s7 −0.04, −0.04, −0.26 and −0.20 (at 319: −0.12, −0.10, −0.40, −0.45). Both live the whole episode
+in 94–100 % of the episodes, awake only 113–237 s of the 1800, with 4.4–5.2 meals at 2.1–2.6 chargers. Against the
+Expected: within 0.15 in every flat: no, each rose by more in one flat (s6 by 0.31 in flat 4, s7 by 0.25 in flat 5);
+above its row in the mean of the four flats: yes (s6 −0.17 against −0.26, s7 −0.13 against −0.27). Part of the change
+may be the fixed world. They stay far below exp93's CMA-ES (+0.97, +1.30, +0.40, −0.13), but in flat 5, where it dies in
+a quarter of the episodes, it is level with s7.
+
 ## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, done: the rows fall with the knowledge)
 
 **Question.** Under the net-energy score, what do the seen-only oracles score once they wait for a dark charger to
