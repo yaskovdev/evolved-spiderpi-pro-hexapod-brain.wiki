@@ -6454,6 +6454,10 @@ call; the brains that take the way as an input would need training again). If wi
 option for margin 3. If it does not help, the detours through the unseen are not what kills the teacher with its own map
 in most arenas: next, sort a sample of its deaths by what happened, before trying another fix.
 
+**Added when the results were in** (2026-12-15). The rule asks a candidate to cost less than 0.05 with the walls known,
+and there only U = 5 ran. So the teacher with the walls known, the old map's margin 2 + W200, U = 3, in the four flats:
+4 runs on pc2 (a second clone there at 24c54e1). Expected: within 0.05 of U = 1 (1.001): 80 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
