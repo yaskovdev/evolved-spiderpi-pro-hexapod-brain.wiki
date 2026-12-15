@@ -5456,7 +5456,7 @@ yes).
   little to spare. When the teacher wakes is worth a look.
 - Harmless on average and right in principle; whether it becomes the default is the user's call.
 
-## 98. A plate held dark only after misses in a row (2026-12-15, running)
+## 98. A plate held dark only after misses in a row (2026-12-15)
 
 **Question.** One decision on a plate, facing its tag, with the tag out of sight holds the plate dark for 15 to 20
 minutes, and the camera misses a lit tag now and then: issue 50 counts 12 to 22 such bans of 60 s or more in each
@@ -5492,6 +5492,64 @@ Each run is paired arena by arena with its run with K = 1:
   have learned to live with it.
 
 If it helps, K = 4 becomes the default (the user's call) and the brains train with it.
+
+**Actual.** The paired differences with K = 4 (nominal ± its standard error over the 16 arenas; robust ± its own in
+brackets). The teacher's runs with the walls known ran on the Mac, the rest on pc1; with K = 1 pc1's runs of exp95's
+and exp96's arenas match the Mac's in 383 of their 384 episodes (below), so the numbers are the same against either.
+
+| Brain, map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| Teacher, walls known (− exp96) | +0.052 ± 0.025 (+0.130 ± 0.083) | +0.046 ± 0.044 (+0.029 ± 0.063) | +0.091 ± 0.043 (+0.227 ± 0.206) | +0.008 ± 0.058 (+0.175 ± 0.097) |
+| Teacher, own map (− exp95) | +0.208 ± 0.165 (+0.131 ± 0.256) | +0.161 ± 0.123 (+0.001 ± 0.183) | −0.113 ± 0.134 (−0.004 ± 0.132) | −0.241 ± 0.185 (−0.066 ± 0.145) |
+| Gen 113, walls known (− exp96) | +0.082 ± 0.068 (−0.013 ± 0.145) | −0.291 ± 0.181 (−0.035 ± 0.075) | +0.017 ± 0.112 (−0.083 ± 0.136) | −0.199 ± 0.155 (−0.129 ± 0.125) |
+| Gen 113, own map (− exp95) | +0.218 ± 0.170 (+0.182 ± 0.132) | +0.039 ± 0.110 (−0.040 ± 0.134) | +0.034 ± 0.099 (+0.094 ± 0.123) | −0.011 ± 0.173 (−0.072 ± 0.102) |
+
+- The long false bans are gone. With K = 1 the teacher (the walls known, robust) held a lit plate dark for 60 s or
+  more 22, 18, 12 and 16 times at home and in flats 2, 4 and 5, in 12, 13, 7 and 8 of the 16 robots; with K = 4,
+  never. A lit plate's misses fall from 553 to 577 a flat to 2 to 4; a dark plate's go from 100 to 106 up to 117 to
+  123 (`spider.false_bans`, `runs/exp98/bans-teacher-walls-*`; a miss here is a rise of the plate's count).
+- The teacher with the walls known dies in 1 of its 128 episodes, against 2. Flat 4's 2000002 and 2000015 (robust)
+  live: 2000002 was the false ban's death (+0.063 against −0.753), and 2000015, the way's (issue 49), scores −3.42
+  alive with 49 blows (−6.42 dead with 73). Flat 5's 2000003 (nominal) dies at 1389 s, as it did with the wall cost
+  in exp97 (1385 s).
+- Generation 113 with the walls known dies in 8 of 128, against 2: at home in 2000000 (robust, at 802 s), in flat 2's
+  2000010 (nominal, 503 s), in flat 4's 2000009 and 2000011 (robust, 830 and 1437 s), and in flat 5's 2000007 and
+  2000013 (nominal, 564 and 1524 s) and 2000002 (robust, 782 s); flat 5's 2000003 (nominal) now lives.
+- Flat 2's 2000010 (generation 113, the walls known, nominal; `runs/exp98/diag-gen113-walls-2-2000010-*` and a log of
+  each decision from 30 s on). The robot sleeps on plate 3, 0.03 m from its stand point and 0.33 rad from its
+  tag; the plate runs out at 32 s, and the robot gets up at 36 s. At 38 s it faces the tag within 0.3 rad and does not
+  see it. With K = 1 that miss holds the plate dark: the robot leaves for plate 0 and lives (1.126). With K = 4 it
+  starts the count; at 39 s the robot has turned 0.60 rad away and the count starts again. For the next 470 s it
+  stands awake 0.01 to 0.12 m from the stand point, turned 0.25 to 1.23 rad from the tag, and faces it within 0.3 rad
+  at only 4 decisions, never two in a row, till its battery runs out at 503 s (506 s in the Mac's replay).
+- Nothing else would have told the memory: its meal rule, which holds eaten food gone, is off with docks, as forage2d
+  gives it `vanishes = pad is None` (a dock never ran out before `--reserve`). Exp99 asks about that.
+- With K = 1 the new code matches exp97's run byte for byte (the teacher with the walls known in flat 4,
+  `--wall-cost 200`: `runs/exp98/check-teacher-walls-4-w200-k1.tsv`), so K = 1 is the old rule.
+- pc1 and the Mac do not always agree, and K = 4 makes it worse. Run again on the Mac, two of the runs above
+  (generation 113 with the walls known in flats 2 and 5) differ in 5 and 2 of their 32 episodes, by up to 1.34
+  (flat 2's 2000014, robust: 0.894 with 8 meals on pc1, −0.450 with 3 on the Mac). Each machine gives its own result
+  again at bf7fcb0 and at 8f113ca (exp99's commit, the new flag off), so the code is not the cause. With K = 1, pc1's
+  runs of exp95's and exp96's arenas (`runs/exp99/k1-*`) differ from the Mac's in 1 of 384 episodes, by less than
+  0.1. Most likely a robot standing askew by a dark plate is chaotic, and the last bit of a sine on ARM or on x86
+  tips it one way or the other. The pairs here and in exp99 are made on one machine.
+
+Against the expectations: the long false bans fall by 90 % or more in every flat (70 %: yes, 68 → 0); with the walls
+known the teacher's mean goes up in at least 3 of the 4 flats (65 %: yes, in all 4, and on the robust line too); with
+the walls known no robust death of the teacher in flat 4 but 2000015's (60 %: yes, 2000015 lives too); with its own map
+the teacher's mean goes up in at least 3 of the 4 flats (55 %: no, in 2); no flat's mean drops by more than 0.05 (65 %:
+no, the teacher with its own map in flats 4 and 5, generation 113 with the walls known in flats 2 and 5); generation
+113 gains less than the teacher over the 8 pairs (60 %: yes, −0.014 against +0.027; robust −0.012 against +0.078).
+
+**Conclusions.**
+
+- K = 4 does what it was made for: the long false bans are gone, and the teacher, which knows the walls, gains in all
+  four flats and loses no robot in flat 4.
+- But it opens a hole that K = 1 hid. The memory learns that a dock is dark only by the camera, and a robot that
+  stands by one askew never learns it. K = 1 caught such plates by one lucky decision; K = 4 needs four in a row.
+  Flat 2's 2000010 shows it; how many of generation 113's 6 new deaths and of the losses elsewhere come from it,
+  exp99 shows.
+- The dock's memory needs another way to learn that a dock ran out: exp99.
 
 ## 99. A plate held dark once its charge stops (2026-12-15, running)
 
