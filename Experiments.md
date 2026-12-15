@@ -5104,7 +5104,7 @@ Their population means are scored about every 100 generations on the 64 developm
 - At generation 600 above its start by 0.2 at home and in flat 2: 30 %.
 - At generation 600 within 0.3 of the resident `oracle-sonar` (+1.27, +1.21) on the test arenas: 15 %.
 
-## 94. The brain's map with the sonar's cone (2026-12-15, running)
+## 94. The brain's map with the sonar's cone (2026-12-15)
 
 **Question.** The brain's map puts walls 0.1–0.3 m out into the floor and closes doorways (exp91,
 [#48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48)). Does a sonar model with the
@@ -5176,6 +5176,58 @@ only if the teacher gains: the resident `oracle-sonar-map` with and without the 
 (the fix where the walls are true), in exp91's parts of the 16 test arenas at home and in flat 2 (flats 4 and 5
 later). The teacher is scored by `planner2d score` (nominal and robust), with and without the cone. The cone is
 `--sonar-cone` (evolve, score, film, distil; off by default).
+
+**Actual (2).** The teacher on the 64 development arenas, with the cone − with the old map (`spider.paired`, nominal
+(robust); pc2 at dda5ef0, so on the world before the tags' fix bfd9e9a, exp95):
+
+| | Home | Flat 2 |
+|---|---|---|
+| Score | +0.046 ± 0.095 (−0.175 ± 0.121) | −0.093 ± 0.086 (−0.100 ± 0.093) |
+| Arenas better, worse | 28, 36 (26, 38) | 31, 33 (30, 34) |
+| Deaths of 64 | 10 → 6 (16 → 16) | 2 → 7 (9 → 12) |
+| Blows | 7.2 → 10.2 (8.0 → 12.1) | 8.5 → 10.5 (8.4 → 9.8) |
+
+On the Ladder's 16 test arenas (the Mac, the same old world), with the cone − without:
+
+| | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| Score | −0.118 ± 0.182 (+0.154 ± 0.210) | −0.071 ± 0.124 (−0.345 ± 0.177) | +0.048 ± 0.151 (−0.091 ± 0.120) | −0.150 ± 0.231 (−0.115 ± 0.125) |
+| Deaths of 16 | 2 → 2 (5 → 2) | 1 → 2 (2 → 4) | 11 → 9 (13 → 12) | 10 → 12 (13 → 13) |
+| Blows | 6.7 → 8.1 (9.3 → 12.0) | 8.6 → 10.4 (6.9 → 11.4) | 11.9 → 15.9 (11.4 → 15.7) | 13.3 → 19.7 (13.9 → 19.4) |
+
+`runs/exp94/teacher-cone-world-*`, the same runs without the per-arena files, match these to the digit.
+
+**Actual (3).** The resident oracles on the 16 test arenas in exp91's four parts (pc2 at dda5ef0: the oracle fixed,
+the old world as in exp91). The mean of the parts' means, nominal (robust); in how many of the 16 arenas it lived the
+whole time; the blows:
+
+| Oracle | Home | Flat 2 |
+|---|---|---|
+| `oracle-sonar`, exp91 | +1.273 (+1.089); 16 (15); 0.8 (1.6) | +1.210 (+1.183); 16 (16); 2.5 (2.2) |
+| `oracle-sonar`, fixed | +1.277 (+1.083); 16 (15); 0.8 (1.8) | +1.224 (+1.168); 16 (16); 2.2 (2.5) |
+| `oracle-sonar-map`, exp91 | −0.518 (−0.710); 2 (2); 3.1 (3.9) | −0.474 (−0.794); 3 (2); 4.5 (5.5) |
+| `oracle-sonar-map`, fixed | −0.732 (−0.890); 1 (1); 2.9 (4.1) | −0.481 (−0.870); 4 (1); 4.3 (4.4) |
+| `oracle-sonar-map`, fixed, cone | +0.138 (−0.817); 11 (2); 6.2 (7.1) | −0.057 (−0.538); 9 (5); 7.5 (8.2) |
+
+- The fix barely moves `oracle-sonar` (+0.004 and +0.014). `oracle-sonar-map` with the old map moves by chance (home
+  −0.214), and it still dies in nearly every arena.
+- With the cone and the nominal sonar, `oracle-sonar-map` lives the whole time in 11 and 9 of the 16 arenas, against
+  1 and 4 with the old map. With the robust sonar it gains little: 2 against 1 at home, 5 against 1 in flat 2. The
+  robust sonar's beam is 3 to 20° wide (drawn for each episode); the cone is 8°.
+- With the cone it bumps about twice as often (blows 2.9 → 6.2 at home, 4.3 → 7.5 in flat 2). Why was not looked into.
+- Flats 4 and 5's parts were not run.
+
+Against the expectations: the teacher with the cone above the teacher with the old map at home and in flat 2 (45 %:
+no; at home +0.046 ± 0.095 nominal, within the noise, and down robust; down in flat 2); its pupil above exp93's pupil
+(30 %: not run, as the teacher did not gain).
+
+**Conclusions.**
+
+- The cone makes the map much cleaner, and with the nominal sonar it saves the oracle that plans on that map. But the
+  teacher, whose inputs read the same map, gains nothing, and every brain and oracle bumps more with it.
+- With the robust sonar the cone's fixed 8° is mostly wrong (the beam is 3 to 20° wide), and the gain mostly goes.
+- The cone stays off by default. Whether a better sensor model is worth more work: exp100 measures what the false
+  walls cost when they go and nothing else changes.
 
 ## 95. Tags hidden in the flats' walls (2026-12-15)
 
