@@ -6653,6 +6653,41 @@ never docks again: its battery runs out at 561 s (U = 1: at 588 s).
 - Generation 113 gains from U = 3 too (+0.14 and +0.19), though evolved with U = 1's ways: a teacher, pupil and
   evolution with U = 3 may gain more (issue 42's ladder, once the default is chosen).
 
+## 105. What kills the teacher in flat 5 (2026-12-15)
+
+**Question.** With exp104's best way (the old map, margin 2 + W200 + U = 3) the teacher with its own map lives every
+episode at home and in flat 2, but dies in 13 of flat 4's 32 episodes and 20 of flat 5's. The one death filmed (flat 5,
+2000012, nominal) ate twice by 210 s, then hit the walls 16 more times by the middle rooms' passages and never docked
+again. What happens in the others? Sorting them comes before another fix.
+
+**Setup.** A new tool, `spider.deaths` (map_diag's arguments; with score's `--episodes` and `--first` it runs score's
+batch, the same arenas and noise), takes each episode that dies from its last wake to its death: when it last ate and
+woke, its battery then, the true way from where it woke to each plate lit then (over the true walls, keeping the body's
+radius off them), how far it walked after that, how long it touched and how many blows, and whether it died asleep; and
+draws map_diag's PNG, its way from its last wake. Each death goes to the first class it fits:
+
+1. asleep: it dies asleep;
+2. out of reach: at its last wake no plate lit then is nearer by the true way than its battery carries it at full speed
+   straight ahead (battery × `LIFE` / the drain × `FORWARD`, about 75 m on a full battery);
+3. stuck: in its last 300 s alive it touched for at least a quarter of the time;
+4. astray: the rest, a lit plate in reach and few touches: its way led it elsewhere.
+
+Then each class's PNGs are looked at for what they share. Flat 5's 16 test arenas, nominal and robust, on the Mac, with
+exp104's flags; the scores must match exp104's to the digit.
+
+**Expected.**
+
+- The tool reproduces exp104's 32 scores to the digit: 95 %.
+- stuck is the commonest class: 40 %.
+- astray takes at least a quarter of the deaths: 50 %.
+- asleep takes at least a quarter: 25 %.
+- out of reach takes at least a quarter: 25 %.
+- In at least half of the deaths it hits the walls 5 times or more after its last wake: 50 %.
+
+By the result: stuck points at the steering by the passages (the margin, the reflex), astray at the map and the way
+(stray cells, walls not yet seen), asleep at when the teacher wakes (exp97's 2000003), out of reach at which plate it
+picks and when it sets off.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
