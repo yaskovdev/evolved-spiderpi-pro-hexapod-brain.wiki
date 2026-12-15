@@ -81,15 +81,17 @@ too old for it.
 - **Pause a machine** (to free its CPUs for a while): `pueue pause` stops the runs where they are (SIGSTOP: their memory
   stays taken) and starts no new ones; `pueue start` lets them go on. On the PCs:
   `ssh pc1 'wsl -d Ubuntu-22.04 --cd ~ -- .local/bin/pueue pause'`.
-- **Watch**: `pc/watch.sh [hosts]` on the Mac (hosts `mac pc1 pc2` by default) exits as soon as a queued run ends on any
-  machine, done or failed, a machine has nothing running or queued (idle, from the start too), or a PC does not
-  answer three polls; left running in the background, it tells at once that a run is to be fetched and scored and a
-  machine is free. Leave out of the hosts a machine meant to stay idle. It sees only pueue tasks, so queue all work,
-  scores too, rather than starting it in a shell (on 13.12 the Mac sat idle unnoticed after scores run that way).
+- **Watch**: `pc/watch.sh [-b prefix]... [hosts]` on the Mac (hosts `mac pc1 pc2` by default) exits as soon as a queued
+  run ends on any machine, done or failed, a machine has nothing running or queued (idle, from the start too), or a PC
+  does not answer three polls; left running in the background, it tells at once that a run is to be fetched and scored
+  and a machine is free. Leave out of the hosts a machine meant to stay idle. It sees only pueue tasks, so queue all
+  work, scores too, rather than starting it in a shell (on 13.12 the Mac sat idle unnoticed after scores run that way).
   (Before the queue it counted processes against the count at its start, so it missed runs started after it.) Tasks
   labelled `<job>-<number>` are the parts of one job (a score split into parts) and end together: it reports
-  `<highest id>:<job>-*` once all of them have ended, but a failed part at once. So a run's name must not end in a
-  bare number. (Until 14.12 each part ended the watch: 128 times for exp91.)
+  `<highest id>:<job>-*` once all of them have ended, but a failed part at once. So a run's name must not end in a bare
+  number. (Until 14.12 each part ended the watch: 128 times for exp91.) Likewise `-b exp102-` makes the tasks whose
+  labels start with `exp102-` one batch (an experiment's scores), reported as `<highest id>:exp102-*` once all of them
+  have ended on that machine, a failed one at once. (Until 15.12 each of a batch's runs ended the watch.)
 - **Cores**: a queued run starts only when its threads fit the machine's budget (`pc/gate.py`, since 14.12,
   [#47](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/47)): its physical cores (pc2 64, pc1 8,
   the Mac 14) or the number in `~/.spider-threads` (a lower one where an evolution's speed matters most). A run takes
