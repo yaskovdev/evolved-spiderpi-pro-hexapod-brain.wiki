@@ -5105,7 +5105,7 @@ at its chance in both flats (30 %): no, none; s7 at 0.5 ready for 0.25 (40 %): n
   and the CMA-ES from it) are far above exp90's ([Ladder](Ladder-of-knowledge)): forgetting the chargers may be tried
   again on them, the user's call.
 
-## 93. A fair teacher on the brain's own inputs (2026-12-15, running)
+## 93. A fair teacher on the brain's own inputs (2026-12-15, done: CMA-ES lifts the pupil by 0.3 in 100 generations, then stalls)
 
 **Question.** Can a teacher that decides only on what the brain's network gets (the senses and the map's digests:
 danger, frontier, way, the remembered plate and its pose, the sleep) and three numbers of its own harvest as the
@@ -5267,6 +5267,49 @@ Their population means are scored about every 100 generations on the 64 developm
 - At generation 100 the mean at least as good as its start (not 0.05 below) at home and in flat 2: 50 %.
 - At generation 600 above its start by 0.2 at home and in flat 2: 30 %.
 - At generation 600 within 0.3 of the resident `oracle-sonar` (+1.27, +1.21) on the test arenas: 15 %.
+
+**Actual** (CMA-ES). Both ran their 600 generations in the world before the fix (bfd9e9a, exp95); their means are scored
+in the fixed world, each against its pupil scored on the same machine (s1 on the Mac; s2's generation 114 on the Mac,
+300 on pc1, 599 on pc2). The nominal world gives the same digits on the Mac and the PCs (the pupil s2's 128 development
+arenas), the robust one differs in 1 of 64. On the 64 development arenas, the mean minus its pupil, paired, nominal
+(robust):
+
+| Brain | Home | Flat 2 |
+|---|---|---|
+| s1, generation 113 | +0.296 ± 0.078 (+0.490 ± 0.080) | +0.256 ± 0.077 (+0.465 ± 0.106) |
+| s1, generation 200 | +0.264 ± 0.082 (+0.249 ± 0.101) | +0.256 ± 0.078 (+0.406 ± 0.095) |
+| s1, generation 500 | +0.290 ± 0.069 (+0.365 ± 0.097) | +0.242 ± 0.084 (+0.581 ± 0.101) |
+| s1, generation 599 | **+0.345 ± 0.062** (+0.486 ± 0.076) | **+0.264 ± 0.074** (+0.454 ± 0.113) |
+| s2, generation 114 | +0.312 ± 0.070 (+0.385 ± 0.080) | +0.364 ± 0.091 (+0.083 ± 0.112) |
+| s2, generation 300 | +0.385 ± 0.067 (+0.377 ± 0.103) | +0.433 ± 0.072 (+0.328 ± 0.106) |
+| s2, generation 599 | **+0.412 ± 0.063** (+0.454 ± 0.094) | **+0.318 ± 0.080** (+0.279 ± 0.090) |
+
+The pupils there score +0.680 and +0.822 (s1) and +0.601 and +0.717 (s2), the means at generation 599 +1.025 and +1.085
+(s1) and +1.014 and +1.036 (s2). From generation 113 to 599 s1 gains +0.049 ± 0.060 and +0.007 ± 0.066, s2 from 114
++0.101 ± 0.062 and −0.046 ± 0.085 (nominal; from 300 to 599 +0.028 ± 0.047 and −0.115 ± 0.054). On the 16 test arenas,
+nominal (robust), the deaths of the 16 nominal and 16 robust episodes:
+
+| Brain | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| s1, generation 599 (the Mac) | +0.969 (+0.576), 0 + 2 | +1.303 (+0.908), 0 + 1 | +0.399 (−0.029), 0 + 5 | −0.129 (−0.297), 4 + 6 |
+| its pupil's gain, paired | +0.246 ± 0.121 (+0.188 ± 0.227) | +0.697 ± 0.185 (+0.461 ± 0.305) | +0.841 ± 0.188 (+0.624 ± 0.177) | +0.477 ± 0.135 (+0.706 ± 0.224) |
+| s2, generation 599 (pc2) | +1.201 (+0.469), 0 + 1 | +1.115 (+1.099), 0 + 0 | +0.042 (−0.043), 4 + 5 | −0.391 (−0.514), 9 + 8 |
+| its pupil's gain, paired | +0.498 ± 0.132 (+0.578 ± 0.255) | +0.184 ± 0.150 (+0.412 ± 0.215) | +0.336 ± 0.189 (+0.526 ± 0.159) | +0.067 ± 0.161 (+0.277 ± 0.181) |
+| s2 − s1, paired, nominal | +0.232 ± 0.091 | −0.188 ± 0.157 | −0.357 ± 0.128 | −0.263 ± 0.197 |
+
+- At generation 100 at least as good as the start at home and in flat 2 (50 %): yes, both seeds, 0.26–0.36 above it at
+  generations 113 and 114.
+- At generation 600 above the start by 0.2 at home and in flat 2 (30 %): yes, both (s1 +0.35 and +0.26, s2 +0.41 and
+  +0.32), but all of it by about generation 100.
+- At generation 600 within 0.3 of the resident `oracle-sonar` (+1.277 and +1.224, scored before the fixes) on the test
+  arenas (15 %): s2 yes, 0.08 and 0.11 below it; s1 no, narrowly: 0.31 below at home, 0.08 above in flat 2.
+
+CMA-ES lifts either pupil by about 0.3 on the development arenas in its first 100 generations and by nothing measurable
+in the next 500. A guess, not checked: at sigma 0.02, with 8 episodes a candidate, what is left to gain drowns in the
+fitness's noise. On the test arenas both pass their pupils in every flat, s2 in flat 5 by only 0.07 ± 0.16. The seeds
+differ: s2 is 0.23 ± 0.09 above s1 at home and 0.36 ± 0.13 below it in flat 4, where it dies in 4 of 16 nominal episodes
+(s1 in none), and in flat 5 in 9 (s1 in 4). The big flats stay the weak point; with the walls known s1's brain lives
+there (exp96), so its map, more than its steering, is what fails.
 
 ## 94. The brain's map with the sonar's cone (2026-12-15)
 

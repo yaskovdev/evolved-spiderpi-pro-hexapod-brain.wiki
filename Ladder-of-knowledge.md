@@ -65,6 +65,7 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy, weak | the digest teacher (exp93), a resident | its own map | all, not which are lit | +0.47 ± 0.18‡ | +0.82 ± 0.17‡ | −0.59 ± 0.18‡ | −0.65 ± 0.18‡ |
 | energy, weak | the brain (exp93's pupil), a resident | its own map | all, not which are lit | +0.72 ± 0.10‡ | +0.61 ± 0.19‡ | −0.44 ± 0.19‡ | −0.61 ± 0.14‡ |
 | energy, weak | the brain (exp93's CMA-ES from the pupil), a resident | its own map | all, not which are lit | +0.97 ± 0.11†‡ | +1.30 ± 0.12†‡ | +0.40 ± 0.11†‡ | −0.13 ± 0.14†‡ |
+| energy, weak | the brain (exp93's CMA-ES s2, from pupil s2), a resident | its own map | all, not which are lit | +1.20 ± 0.09†‡ | +1.12 ± 0.15†‡ | +0.04 ± 0.15†‡ | −0.39 ± 0.16†‡ |
 | energy, weak | the digest teacher (exp93), a resident | all, from the start (exp96) | all, not which are lit | +1.15 ± 0.09‡ | +1.20 ± 0.11‡ | +0.76 ± 0.11‡ | +0.71 ± 0.08‡ |
 | energy, weak | the brain (exp93's CMA-ES from the pupil), a resident | all, from the start (exp96) | all, not which are lit | +1.31 ± 0.07†‡ | +1.15 ± 0.19†‡ | +1.02 ± 0.08†‡ | +0.71 ± 0.13†‡ |
 | energy, weak | camp | all | all | −0.21 ± 0.04 | −0.16 ± 0.04 | −0.37 ± 0.03 | −0.24 ± 0.03 |
@@ -77,16 +78,17 @@ except `oracle-camera` at home under the awake score: its 20.25 is with the idea
 only on the arenas' starting batteries (± 0.03 under energy). Under the awake score camp would score under 0.3: it is
 awake only on its walk to the charger (11–17 s in flat 2 and home). † The population's mean at generation 599 (exp89,
 its last; at 284 +0.29, +0.31, −0.54, −0.23), 233 (exp89b), 999 (exp90 and exp90 s7, their last; at 233 and 319, before
-the fix, −0.06, −0.19, −0.51, −0.26 and −0.12, −0.10, −0.40, −0.45) and 599 (exp93's CMA-ES, seed 1, its last; at 113
-+0.79, +1.11, +0.12, −0.06, and with the walls known +1.19, +1.38, +0.95, +0.83); exp89b was stopped at 324. ‡ Scored in
-the fixed world (bfd9e9a, below). Before the fix the teacher scored +0.56, +0.75, −0.63 and −0.63, the pupil +0.71,
-+0.40, −0.47 and −0.65.
+the fix, −0.06, −0.19, −0.51, −0.26 and −0.12, −0.10, −0.40, −0.45) and 599 (exp93's CMA-ES, seeds 1 and 2, their
+last; seed 1 at 113 +0.79, +1.11, +0.12, −0.06, and with the walls known +1.19, +1.38, +0.95, +0.83); exp89b was
+stopped at 324. ‡ Scored in the fixed world (bfd9e9a, below). Before the fix the teacher scored +0.56, +0.75, −0.63
+and −0.63, the pupil +0.71, +0.40, −0.47 and −0.65.
 The digest teacher is hand-written rules on the brain's own inputs, its map among them, the pupil a brain taught by it
 (DAgger, seed 1, round 4), and exp93's CMA-ES evolves from the pupil (in the world before the fix). The teacher and the
 pupil live the whole episode in 81–100 % of the episodes at home and in flat 2, and die in 38–69 % of them in the big
 flats 4 and 5, where they score below exp90's brains. The CMA-ES dies there in none and 25 % (at generation 113 in 19 %
 and 38 %) and passes both, by 0.25 ± 0.12 against the pupil at home and by 0.48–0.84 in the other flats (exp93); in flat
-5 it is level with exp90 s7.
+5 it is level with exp90 s7. Seed 2, from seed 2's pupil (round 7), is above seed 1 at home (+1.20) and below it in
+the big flats (+0.04 and −0.39), where it dies in 25 % and 56 % of the episodes.
 With the walls known from the start (`--know-walls`,
 [exp96](Experiments#96-what-the-map-costs-the-walls-known-from-the-start-2026-12-15)), as for a robot that has lived in
 its flat for days, the teacher and the CMA-ES's brain live the whole episode in 94–100 % of the arenas. The brain comes
