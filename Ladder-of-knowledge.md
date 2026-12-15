@@ -46,7 +46,7 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy | `oracle-seen` | all | seen | +0.28 ± 0.07 | +0.39 ± 0.05 | +0.11 ± 0.06 | +0.04 ± 0.11 |
 | energy | `oracle-camera` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | −0.01 ± 0.09 | −0.02 ± 0.11 |
 | energy | `oracle-camera-settled` | camera (blind near) and sonar hits | seen | +0.22 ± 0.06 | +0.36 ± 0.05 | −0.01 ± 0.09 | −0.02 ± 0.11 |
-| energy | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | −0.10 ± 0.06 | −0.17 ± 0.05 | running | running |
+| energy | `oracle-camera-explorer` | camera (blind near) and sonar hits | seen | −0.10 ± 0.06 | −0.17 ± 0.05 | −0.32 ± 0.07 | −0.33 ± 0.07 |
 | energy | `oracle-sonar` | sonar hits | seen | +0.18 ± 0.06 | +0.29 ± 0.10 | −0.19 ± 0.09 | −0.17 ± 0.12 |
 | energy | `oracle-sonar-map` | the brain's map | seen | −0.11 ± 0.14 | +0.09 ± 0.13 | −0.42 ± 0.13 | −0.40 ± 0.13 |
 | energy | the brain (exp79) | its own map | its own map | −0.67 ± 0.07 | −0.59 ± 0.06 | −0.85 ± 0.05 | −0.88 ± 0.07 |
@@ -57,7 +57,7 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | +0.61 ± 0.07 |
 | energy, weak | `oracle-seen`, a resident (exp90) | all | all, not which are lit | +1.36 ± 0.06 | +1.35 ± 0.08 | +1.09 ± 0.08 | +0.98 ± 0.06 |
 | energy, weak | `oracle-sonar`, a resident (exp90) | sonar hits | all, not which are lit | +1.27 ± 0.07 | +1.21 ± 0.09 | running | running |
-| energy, weak | `oracle-sonar-map`, a resident (exp91) | the brain's map | all, not which are lit | −0.52 ± 0.15 | −0.47 ± 0.19 | running | running |
+| energy, weak | `oracle-sonar-map`, a resident (exp91) | the brain's map | all, not which are lit | −0.52 ± 0.15 | −0.47 ± 0.19 | −0.93 ± 0.06 | −0.93 ± 0.07 |
 | energy, weak | the brain (exp79) | its own map | its own map | −0.83 ± 0.03 | −0.82 ± 0.05 | −0.87 ± 0.04 | −0.88 ± 0.05 |
 | energy, weak | the brain (exp89b) | its own map | its own map | −0.28 ± 0.04† | −0.21 ± 0.04† | −0.73 ± 0.14† | −0.61 ± 0.14† |
 | energy, weak | the brain (exp90), a resident | its own map | all, not which are lit | −0.06 ± 0.08† | −0.19 ± 0.17† | −0.51 ± 0.11† | −0.26 ± 0.07† |
@@ -96,7 +96,7 @@ plate (a bug of the flats, fixed in bfd9e9a, [exp95](Experiments#95-tags-hidden-
 of the 64 tags in each flat's 16 test arenas, 1 at home, 2 in flat 2, 3 in flat 4 and 2 in flat 5. The oracle rows
 also ran with the oracle's bug of the spot it stands on (fixed in 1630495, exp94), so they may move a little.
 
-The seen-only energy rows are being scored again with oracles that wait for a dark charger to relight (exp91,
+The seen-only energy rows were scored again with oracles that wait for a dark charger to relight (exp91,
 [#46](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/46)). Before, knowing no lit charger,
 they explored and mostly died. Their scores then: `oracle-seen` +0.13, +0.16, −0.53 and −0.71 (home, flats 2, 4, 5);
 `oracle-camera` −0.01 at home and +0.03 in flat 2; in flat 2 settled +0.07, explorer −0.56, `oracle-sonar` −0.40 and

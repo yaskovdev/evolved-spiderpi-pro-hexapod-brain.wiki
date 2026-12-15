@@ -4781,7 +4781,7 @@ the Expected: at 0.75 within 0.1: yes (+0.04, −0.03); at 0.5 above knowing non
 −0.01 in flat 2). So the plan's first step, to 0.75, costs this brain nothing now; at 0.5 it loses on searching for
 the chargers it does not know (mostly walls), not on its harvest. The step is taken on both seeds in exp92.
 
-## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, running)
+## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, done: the rows fall with the knowledge)
 
 **Question.** Under the net-energy score, what do the seen-only oracles score once they wait for a dark charger to
 relight instead of exploring till they die? Is the resident under weak chargers then well above weak camp, and how
@@ -4832,7 +4832,7 @@ much of that survives planning on it? The same arm on the brain's map (`oracle-s
 `oracle-sonar` there: 35 %.
 
 **Result so far (home and flat 2).** The resident `oracle-sonar-map` scores −0.52 ± 0.15 at home and −0.47 ± 0.19 in
-flat 2 (nominal; robust −0.80 and −0.79). Both Expected failed: it is 1.7 below the resident `oracle-sonar`, below
+flat 2 (nominal; robust −0.71 and −0.79). Both Expected failed: it is 1.7 below the resident `oracle-sonar`, below
 exp90's brain (−0.06 and −0.19) and even below weak camp (−0.21 and −0.16). It lives 759 and 938 s of 1800 (the
 resident `oracle-sonar` lives them all), eats 2.7 and 3.2 times (8) and touches walls 67–170 s an episode (10–15 s).
 
@@ -4847,6 +4847,51 @@ lit, so its waiting rule (every known charger dark: sleep on the nearest) never 
 oracle's planner on a thickened map more than what the map knows; the brain's own path input never forbids a cell, it
 only makes occupied ones dear. The map's fix:
 [#48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48).
+
+**Actual** (the old world: before the tags' fix bfd9e9a, exp95, and the oracle's, exp94). The mean of the four parts'
+means, nominal ± standard error, and in brackets in how many of the 16 arenas it lived the whole episode, where not in
+all; camp and `oracle` from the [Ladder](Ladder-of-knowledge), weak: `--refill 1200 2400`:
+
+| Oracle | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|
+| `oracle-seen` | +0.28 ± 0.07 | +0.39 ± 0.05 | +0.11 ± 0.06 | +0.04 ± 0.11 (14) |
+| `oracle-camera`, `oracle-camera-settled` | +0.22 ± 0.06 | +0.36 ± 0.05 | −0.01 ± 0.09 (14) | −0.02 ± 0.11 (14) |
+| `oracle-camera-explorer` | −0.10 ± 0.06 | −0.17 ± 0.05 | −0.32 ± 0.07 (14) | −0.33 ± 0.07 (14) |
+| `oracle-sonar` | +0.18 ± 0.06 | +0.29 ± 0.10 | −0.19 ± 0.09 (12) | −0.17 ± 0.12 (12) |
+| `oracle-sonar-map` | −0.11 ± 0.14 (11) | +0.09 ± 0.13 (13) | −0.42 ± 0.13 (7) | −0.40 ± 0.13 (8) |
+| camp | +0.37 ± 0.06 | +0.40 ± 0.05 | +0.19 ± 0.05 | +0.30 ± 0.06 |
+| weak: the resident `oracle-seen` | +1.36 ± 0.06 | +1.35 ± 0.08 | +1.09 ± 0.08 | +0.98 ± 0.06 |
+| weak: the resident `oracle-sonar` | +1.27 ± 0.07 | +1.21 ± 0.09 | +0.86 ± 0.08 | +0.58 ± 0.10 (15) |
+| weak: the resident `oracle-sonar-map` | −0.52 ± 0.15 (2) | −0.47 ± 0.19 (3) | −0.93 ± 0.06 (0) | −0.93 ± 0.07 (1) |
+| weak: `oracle` | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | +0.61 ± 0.07 |
+| weak: camp | −0.21 ± 0.04 | −0.16 ± 0.04 | −0.37 ± 0.03 | −0.24 ± 0.03 |
+
+Robust within 0.15 of these but for the resident `oracle-sonar` (0.18 lower at home and in flat 5), `oracle-sonar-map`
+in flat 5 (0.23 lower) and its resident (0.11–0.32 lower). The robust half of `oracle-camera-explorer`'s last part in
+flat 4 still runs (pc2, task 392). `runs/exp91/*` on pc2.
+
+- The weak resident `oracle-seen` above weak camp by 0.5 or more in every flat: yes, by 1.22–1.57.
+- It scores within 0.2 of `oracle` (weak) at home and in flat 2: no, it is above it, by 0.25 and 0.23 (in flats 4 and 5
+  by 0.38 and 0.37): waiting on a dark charger beats walking to one that relit (the Ladder's opening).
+- `oracle-seen` (nominal) above camp at home and in flat 2: no, +0.28 against +0.37 and +0.39 against +0.40; in flats 4
+  and 5: no, +0.11 against +0.19 and +0.04 against +0.30.
+- Every seen-only arm but `oracle-sonar-map` lives the whole episode in 90 % of them or more: no. At home and in flat 2
+  they all live every episode, in flats 4 and 5 every nominal arm dies in 2–4 of the 16 (`oracle-seen` in flat 4 in
+  none). The residents live 15–16 of 16.
+- The nominal rows fall step by step in every flat: yes, in all four, each strictly below the one above.
+
+**Conclusions.**
+
+- Waiting fixed the seen-only rows. `oracle-seen` rose from +0.13, +0.16, −0.53 and −0.71 to +0.28, +0.39, +0.11 and
+  +0.04, the weak resident `oracle-seen` from +0.03 and −0.04 (home, flat 2) to +1.36 and +1.35, and the rows now fall
+  with what each knows.
+- With the nominal chargers none beats camp: when a charger refills in 10–20 min, lying on the first one pays more than
+  walking among them. With weak ones knowing the chargers pays: the residents are 0.8–1.6 above camp, even on the
+  sonar's walls alone.
+- Exploring costs 0.31–0.53 (`oracle-camera-explorer` against `oracle-camera`).
+- Planning on the brain's map costs the most: the resident `oracle-sonar-map` dies in 13–16 of the 16 arenas, 1.5–1.8
+  below the resident `oracle-sonar`. Its stray cells close doorways (above); the cone (exp94) and the way's prices
+  (exp97–104) work on that.
 
 ## 92. Forgetting the chargers: the resident at 0.75 and 0.5 (2026-12-15, running)
 
