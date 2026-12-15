@@ -5968,6 +5968,12 @@ Deaths in each flat's 32 episodes (nominal and robust), margin 2 → 3 (→ 4):
   pair with pc1's. The Mac's run of it differs in 9 of its 32 arenas (in 2000004 nominal −2.49, dying at 624 s): the
   last bit of a sine (exp98).
 
+The traced arena filmed (nominal; made on the Mac, where margin 3's run of it differs from pc1's in the last bit of a
+sine, exp98, so it dies at 624 s with 42 blows against 621 s and 39):
+
+![exp101: the teacher with the walls known, margin 2, flat 5's arena 2000004, nominal: +0.677, lives, 5 blows, 7 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp101-teacher-walls-known-margin-2-flat-5-arena-2000004.gif)
+![exp101: the same with margin 3 (the Mac's run): −2.487, its battery empty at 624 s, 42 blows, 160 s touching, 2 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp101-teacher-walls-known-margin-3-flat-5-arena-2000004.gif)
+
 Against the expectations: margin 3 cuts the teacher's own-map blows an hour awake in at least 6 of its 8 cells (65 %:
 yes, 6, though flat 5 robust only from 111.7 to 111.3, and home and flat 2 robust go up); with the clean map (75 %:
 yes, all 8); with the walls known (60 %: no, none); the teacher's clean map with margin 3 recovers at least a third of
@@ -6035,6 +6041,124 @@ If margin 3 with a wall cost beats margin 2 + W200 over the four flats with the 
 ready for a fix of the sensor model (issue 48; the user's call). If it also wins with the own map, it is a candidate
 for the default now (the brains would then need scoring again, maybe training). If it still loses with the walls
 known, the wall cost is not the whole story: trace a death.
+
+**Actual.** Margin 3 + W200 − margin 2 + W200, paired arena by arena (nominal ± its standard error over the 16 arenas;
+robust ± its own in brackets; margin 3 on pc1, margin 2 + W200 on pc2):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | −0.588 ± 0.160 (−0.554 ± 0.232) | −0.487 ± 0.165 (−0.495 ± 0.259) | −0.382 ± 0.209 (−0.007 ± 0.097) | −0.260 ± 0.183 (−0.166 ± 0.143) |
+|  | Clean | +0.358 ± 0.124 (+0.368 ± 0.127) | +0.056 ± 0.030 (+0.156 ± 0.165) | +0.398 ± 0.103 (+0.305 ± 0.133) | +0.537 ± 0.102 (+0.448 ± 0.137) |
+|  | Walls known | −0.096 ± 0.053 (−0.119 ± 0.076) | −0.053 ± 0.044 (−0.185 ± 0.043) | −0.103 ± 0.074 (−0.125 ± 0.093) | −0.129 ± 0.049 (−0.416 ± 0.115) |
+| Gen 113 | Own | +0.114 ± 0.151 (−0.110 ± 0.170) | −0.096 ± 0.123 (−0.314 ± 0.190) | −0.394 ± 0.166 (−0.448 ± 0.162) | −0.353 ± 0.168 (−0.278 ± 0.158) |
+|  | Clean | +0.119 ± 0.107 (+0.015 ± 0.086) | +0.017 ± 0.046 (−0.049 ± 0.072) | +0.151 ± 0.075 (+0.224 ± 0.093) | +0.155 ± 0.073 (+0.222 ± 0.105) |
+|  | Walls known | +0.078 ± 0.101 (+0.040 ± 0.076) | −0.132 ± 0.131 (+0.043 ± 0.076) | −0.016 ± 0.038 (−0.046 ± 0.139) | −0.021 ± 0.045 (−0.133 ± 0.056) |
+
+The mean over the four flats' 64 arenas, nominal (robust); margin 2 alone is exp99's and exp100's runs, margin 3 alone
+exp101's:
+
+| Brain | Map | Margin 2 | Margin 2 + W200 | Margin 3 | Margin 3 + W200 | Margin 3 + W1000 |
+|---|---|---|---|---|---|---|
+| Teacher | Own | 0.039 (−0.290) | 0.083 (−0.251) | −0.495 (−0.829) | −0.346 (−0.556) | −0.383 (−0.534) |
+|  | Clean | 0.306 (0.115) | 0.293 (0.120) | 0.630 (0.439) | 0.631 (0.439) | 0.631 (0.439) |
+|  | Walls known | 1.014 (0.730) | 1.001 (0.874) | 0.192 (−0.207) | 0.906 (0.663) | 0.905 (0.654) |
+| Gen 113 | Own | 0.562 (0.386) | 0.562 (0.385) | 0.328 (−0.012) | 0.380 (0.097) |  |
+|  | Clean | 0.674 (0.489) | 0.674 (0.489) | 0.785 (0.564) | 0.785 (0.592) |  |
+|  | Walls known | 1.142 (1.030) | 1.144 (1.036) | 0.931 (0.742) | 1.122 (1.012) |  |
+
+Blows an hour awake (all 16 arenas' blows over their hours awake), margin 2 + W200 → margin 3 + W200, nominal (robust):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | 85 → 39 (80 → 55) | 90 → 52 (97 → 60) | 95 → 56 (109 → 70) | 111 → 52 (110 → 68) |
+|  | Clean | 149 → 51 (170 → 76) | 120 → 64 (141 → 68) | 172 → 78 (189 → 92) | 187 → 75 (195 → 90) |
+|  | Walls known | 21 → 5 (33 → 13) | 35 → 24 (40 → 23) | 22 → 9 (29 → 21) | 19 → 9 (28 → 21) |
+| Gen 113 | Own | 48 → 23 (46 → 29) | 61 → 37 (61 → 49) | 58 → 35 (70 → 43) | 69 → 36 (60 → 45) |
+|  | Clean | 58 → 23 (70 → 40) | 82 → 43 (89 → 46) | 84 → 35 (116 → 51) | 97 → 45 (121 → 59) |
+|  | Walls known | 3 → 1 (4 → 5) | 14 → 5 (25 → 16) | 8 → 1 (13 → 5) | 5 → 1 (10 → 7) |
+
+Deaths in each flat's 32 episodes (nominal and robust), margin 2 + W200 → margin 3 + W200:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 | All |
+|---|---|---|---|---|---|---|
+| Teacher | Own | 4 → 17 | 4 → 11 | 24 → 32 | 22 → 32 | 54 → 92 |
+|  | Clean | 0 → 0 | 1 → 0 | 9 → 6 | 16 → 11 | 26 → 17 |
+|  | Walls known | 0 → 0 | 0 → 0 | 0 → 2 | 1 → 5 | 1 → 7 |
+| Gen 113 | Own | 2 → 1 | 1 → 2 | 9 → 23 | 15 → 23 | 27 → 49 |
+|  | Clean | 0 → 0 | 0 → 0 | 6 → 4 | 10 → 9 | 16 → 13 |
+|  | Walls known | 0 → 0 | 0 → 1 | 1 → 1 | 2 → 2 | 3 → 4 |
+
+- With the clean map the wall cost changes almost nothing: margin 3 + W200 scores as margin 3 alone (0.631 against
+  0.630, robust 0.439 both; 15 of the 16 cells of both brains within 0.001, the other generation 113's flat 2 robust,
+  +0.115 ± 0.115). It beats margin 2 + W200 for both brains, nominal and robust: the teacher +0.337 (robust +0.319),
+  generation 113 +0.111 (+0.103), and only generation 113's flat 2 robust goes down (−0.049 ± 0.072). The teacher's
+  clean map recovers 50 % of its gap in flats 4 and 5 (robust 65 %) and 61 % over the four flats (71 %), as in exp101.
+- With the walls known the wall cost takes away most of margin 3's harm: against margin 3 alone the teacher gains 0.714
+  (robust 0.870), its deaths fall from 43 to 7, and its blows an hour awake fall in all 8 cells (in flat 5 nominal from
+  117.5 to 9.4). But it stays below margin 2 + W200: −0.095 (robust −0.211), lower by more than 0.1 in flats 4 and 5
+  nominal and in all four flats robust, with 7 deaths against 1, though it bumps less in all 8 cells (at home 21 → 5 an
+  hour awake). Generation 113 is close: −0.023 (robust −0.024), deaths 3 → 4.
+- With its own map margin 3 + W200 still loses: the teacher −0.429 (robust −0.306), lower by more than 0.1 in all four
+  flats nominal (three robust), deaths 54 → 92; generation 113 −0.182 (robust −0.288), deaths 27 → 49. The cost helps
+  margin 3 there too (against margin 3 alone the teacher +0.148, robust +0.273; generation 113 +0.051 and +0.109), but
+  not enough.
+- The cost alone (margin 2 + W200 against margin 2) moves one of the 24 nominal flat means by more than 0.1, the
+  teacher's own map at home (+0.194 ± 0.139), and the four-flat means by −0.013 to +0.044 (robust −0.002 to +0.144, the
+  most the teacher's with the walls known, mostly flat 4's +0.461 ± 0.411).
+- W1000 does nothing that W200 does not: −0.001 with the walls known (robust −0.009), 0.000 with the clean map, −0.037
+  with its own map (robust +0.023), and the same deaths (7, 17 and 92).
+- Why margin 3 + W200 still dies with the walls known, in one arena: the teacher in flat 5's 2000009, robust
+  (`spider.map_diag` on the Mac, which matches both runs' scores to the digit: margin 2 + W200 +0.717, living; margin
+  3 + W200 −0.686, dying at 1455 s). Both charge at plates 3, 1 and 0 in turn till 330 s, then set off for plate 2
+  (−8.58, 10.89), the only one lit, 5.2 m to the north-west. With margin 2 it docks there at 399 s with its battery at
+  0.72; with margin 3 at 584 s with 0.20, after wandering east of the plate (as far as (−2.48, 13.31) at 540 s). From
+  370 s to its docking margin 3's way pointed more than 90° off the plate in 86 of its 214 decisions (40 %) and turned
+  by more than 90° from one decision to the next 18 times; margin 2's way in 3 of its 29 decisions, and never.
+- Its way, worked out again on its map at 400 s (at (−4.58, 10.00), the plate 4.1 m off at 167°): with margin 3 5.69 m,
+  its first steps at −19°; with margin 2 on the same map 4.37 m at 137°. Without the map's 87 stray cells (occupied, not
+  within a cell of a true wall): margin 3 4.37 m at 164°, margin 2 4.10 m at 167°. Grown by 3 cells, each stray cell
+  becomes a disc of near cells 0.7 m wide (21 times a free cell's cost): the way bends round them, and as the map grows
+  it swings from side to side.
+- So it reaches plate 2 three minutes late and low: when the plate empties at 660 s its battery is at 0.68 (margin 2's
+  at 0.99, at 480 s). Both then sleep on the dark plate. At 1320 s margin 2's battery is at 0.83 (plate 2 lit again
+  between 1260 and 1290 s and fed it), margin 3's at 0.35 (its plate 2 lights again only between 1440 and 1470 s); both
+  are walking by 1350 s. With margin 3 it walks 2.9 m east in 30 s, then from 1371 to 1417 s its way swings again (by
+  more than 90° 6 times): 3.4 m walked for 0.8 m gained, its battery 0.26 → 0.13. It dies at 1455 s, 1.6 m short of
+  plate 0, lit again since 1380–1410 s.
+
+The traced arena filmed (robust; made on the Mac, whose runs of it match pc1's and pc2's to the digit):
+
+![exp102: the teacher with the walls known, margin 2 + W200, flat 5's arena 2000009: +0.717, lives, 8 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp102-teacher-walls-known-margin-2-wall-cost-200-flat-5-arena-2000009.gif)
+![exp102: the same with margin 3 + W200: −0.686, its battery empty at 1455 s, 4 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp102-teacher-walls-known-margin-3-wall-cost-200-flat-5-arena-2000009.gif)
+
+The films: `planner2d film` now runs the episode score ran (score's `--episodes` and `--first`, 9cd7501); before, it ran
+the arena alone, with other noise than in score's batch, so it showed another episode (exp101's death lived 701 s in
+such a film against 624 s scored). And until 183e4e8 the films' blow counter and crosses took every touch for a blow,
+also those slower than 0.05 m/s (drift), which score does not count.
+
+Against the expectations: with the walls known the teacher's margin 3 + W200 is within 0.1 of margin 2 + W200 (50 %:
+yes, −0.095; robust −0.211); its deaths are 5 or fewer of 128 (45 %: no, 7); it cuts the blows an hour awake in at least
+6 of 8 cells (35 %: yes, all 8); with the clean map the teacher keeps margin 3's gain (70 %: yes, 0.631 against 0.630);
+with the clean map margin 3 + W200 beats margin 2 + W200 for both brains, nominal and robust (70 %: yes); with its own
+map the teacher is still below (65 %: yes, −0.429); the cost alone moves no nominal flat mean by more than 0.1 (50 %:
+no, one of 24); W1000 beats W200 (50 %: no, −0.001).
+
+By the plan's rule: with the clean map margin 3 + W200 wins, nominal and robust, lowering no flat's mean by more than
+0.1; with the walls known it still loses, so the wall cost is not the whole story, and the death traced points to the
+stray cells.
+
+**Conclusions.**
+
+- The wall cost does what it was for: with the walls known it takes away most of margin 3's harm (+0.714 over the four
+  flats, deaths 43 → 7, fewer blows in all 8 cells). W1000 adds nothing to W200. Alone, with margin 2, the cost is close
+  to neutral.
+- With the clean map margin 3 + W200 keeps exp101's gain: over margin 2 + W200 the teacher +0.337 (robust +0.319),
+  generation 113 +0.111 (+0.103). It is the way for a map without stray cells.
+- What is left of margin 3's harm (a little with the walls known, much with its own map) fits the stray cells: in the
+  death traced, grown by 3 cells, they make the way swing about, so the robot wanders, reaches the plate late and low,
+  and starves later. No own-map death is traced.
+- So margin 3 waits for a map with fewer stray cells. Exp103 tries the sonar's cone, which in exp94 left 7–18 % of the
+  map's cells 0.1–0.3 m off the true surfaces, against 27–33 % (issue 48).
 
 ## 103. The sonar's cone with the wider margin (2026-12-15)
 
