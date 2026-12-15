@@ -65,6 +65,8 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy, weak | the digest teacher (exp93), a resident | its own map | all, not which are lit | +0.47 ± 0.18‡ | +0.82 ± 0.17‡ | −0.59 ± 0.18‡ | −0.65 ± 0.18‡ |
 | energy, weak | the brain (exp93's pupil), a resident | its own map | all, not which are lit | +0.72 ± 0.10‡ | +0.61 ± 0.19‡ | −0.44 ± 0.19‡ | −0.61 ± 0.14‡ |
 | energy, weak | the brain (exp93's CMA-ES from the pupil), a resident | its own map | all, not which are lit | +0.79 ± 0.16†‡ | +1.11 ± 0.12†‡ | +0.12 ± 0.16†‡ | −0.06 ± 0.17†‡ |
+| energy, weak | the digest teacher (exp93), a resident | all, from the start (exp96) | all, not which are lit | +1.15 ± 0.09‡ | +1.20 ± 0.11‡ | +0.76 ± 0.11‡ | +0.71 ± 0.08‡ |
+| energy, weak | the brain (exp93's CMA-ES from the pupil), a resident | all, from the start (exp96) | all, not which are lit | +1.19 ± 0.11†‡ | +1.38 ± 0.09†‡ | +0.95 ± 0.09†‡ | +0.83 ± 0.10†‡ |
 | energy, weak | camp | all | all | −0.21 ± 0.04 | −0.16 ± 0.04 | −0.37 ± 0.03 | −0.24 ± 0.03 |
 | energy, weak | still | – | – | −0.81 | −0.81 | −0.81 | −0.81 |
 | energy, weak | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
@@ -83,6 +85,11 @@ it (DAgger, seed 1, round 4), and exp93's CMA-ES evolves from the pupil (in the 
 and the pupil live the whole episode in 81–100 % of the episodes at home and in flat 2, and die in 38–69 % of them
 in the big flats 4 and 5, where they score no better than exp90's brain. The CMA-ES dies there in 19 % and 38 %
 and passes both, at home only within the noise against the pupil (exp95).
+With the walls known from the start (`--know-walls`,
+[exp96](Experiments#96-what-the-map-costs-the-walls-known-from-the-start-2026-12-15)), as for a robot that has lived in
+its flat for days, the teacher and the CMA-ES's brain live the whole episode in 94–100 % of the arenas. The brain comes
+within 0.17 of the resident `oracle-seen` (scored before the fixes) in every flat, and above it by 0.03 in flat 2.
+Their own maps cost them most in the big flats, there mostly for the walls not yet seen (exp100).
 
 Every number in the table but those marked ‡ ran with some tags hidden in the flats' walls, unseen from their own
 plate (a bug of the flats, fixed in bfd9e9a, [exp95](Experiments#95-tags-hidden-in-the-flats-walls-2026-12-15)):
