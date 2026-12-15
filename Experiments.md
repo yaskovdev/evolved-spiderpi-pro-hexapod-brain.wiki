@@ -5139,6 +5139,43 @@ makes a large share of the stray cells.
 - The teacher with the cone above the teacher with the old map at home and in flat 2: 45 %.
 - Its pupil above exp93's pupil at home and in flat 2: 30 %.
 
+**Actual (1).** One nominal run per cell: the score, how long it lived, and the share of the map's occupied cells
+0.1–0.3 m off the nearest true surface. † It died of the oracle's bug (below).
+
+| Map                          | 2000000             | 2000001             | 2000002             |
+|------------------------------|---------------------|---------------------|---------------------|
+| old                          | −0.734, 549 s, 28 % | −0.601, 520 s, 33 % | −0.648, 1750 s, 31 % |
+| old, no surprise             | +1.192, 1800 s, 25 % | −0.049, 1800 s, 32 % | −0.664, 786 s †, 32 % |
+| cone                         | −0.238, 1800 s, 9 % | +0.059, 1800 s, 7 % | −0.745, 761 s †, 13 % |
+| cone, no surprise            | +1.343, 1800 s, 9 % | −0.453, 1800 s, 5 % | +0.894, 1800 s, 6 % |
+| old, the oracle fixed        | −1.088, 846 s, 30 % | −0.601, 520 s, 33 % | −0.861, 489 s, 27 % |
+| cone, the oracle fixed       | −1.042, 829 s, 13 % | −1.026, 603 s, 18 % | +0.444, 1800 s, 11 % |
+
+- The cone's stray share below 15 % in all three arenas: yes with the old oracle (9, 7 and 13 %); not with the fixed
+  oracle (13, 18 and 11 %), because its walks, and so its maps, differ. Within 0.1 m of a true surface: 78–94 % of
+  the cells with the cone, 56–64 % without.
+- Without the surprise, below 20 %: no (25–32 %). The surprise is not the source, and it stays: it marks walls the
+  sonar misses.
+- With the cone, the oracle lives the whole episode in at least two of the three arenas: yes with the old oracle,
+  where it died only of the bug; not with the fixed oracle (one of three). With the old map and the surprise, as the
+  brains have it: none of the six runs (without the surprise two of three). Three arenas are too few to judge
+  survival: one changed spot changes the whole walk. The fixed oracle's runs that died went off exploring with the
+  only lit plate in another room and no way to it on the map, which is #48's problem itself.
+
+**The oracle's bug.** In the two † runs it stood 0.125 m from a lit plate's centre, 6 mm from the spot it held,
+awake till its battery ran out. The spot (where on the plate it stands, clear of everything) was searched up to 0.8
+of the pad's radius (0.12 m) from the centre. But the oracle lies down only nearer than that, and it holds anywhere
+within 0.3 of the radius (0.045 m) of its spot. Fixed in 1630495: the spot is now searched only within 0.8 − 0.3 of
+the radius. This touches every oracle, also with the true walls: of the 64 plates in each flat's 16 test arenas, 4–7
+had their spot beyond 0.075 m, and the fix moves some spot in 4–9 of the 16 arenas, so the Ladder's oracle rows may
+move a little.
+
+**Changed (before the results of 2 and 3).** Since the fix moves the oracle's scores, the test arenas run now, not
+only if the teacher gains: the resident `oracle-sonar-map` with and without the cone, and the resident `oracle-sonar`
+(the fix where the walls are true), in exp91's parts of the 16 test arenas at home and in flat 2 (flats 4 and 5
+later). The teacher is scored by `planner2d score` (nominal and robust), with and without the cone. The cone is
+`--sonar-cone` (evolve, score, film, distil; off by default).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
