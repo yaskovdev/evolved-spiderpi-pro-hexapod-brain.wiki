@@ -3,7 +3,8 @@ decide: meta-experiments) go here too, marked *Meta*. Each one has its Question,
 before it runs, with numbers that can be checked), Actual (opening with a verdict against Expected: met, partly or not,
 and where it differs) and Lessons, like a test's expected and actual values. Changes an experiment leads to (a new model, a new world) are made
 as usual and linked from here. A run's result is usually its population's mean (CMA-ES's mean), saved as a brain by
-`python -m spider.population_mean RUN OUT` (more robust than the champion).
+`python -m spider.population_mean RUN OUT` (more robust than the champion; with `--at GEN` it waits for generation
+GEN, as a run keeps only its last generation's mean).
 
 The brain so far is memory1 ([Planner](Planner)): the reflex with the planner's memory (a map, the food it has seen),
 driving omni5. The world: life 300 s, regrow 30 s, four tags on different walls. In MuJoCo, arena 1000003 unless
