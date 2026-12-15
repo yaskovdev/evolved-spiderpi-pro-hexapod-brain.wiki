@@ -5404,6 +5404,43 @@ memory's (issue 50), which the cost does not touch.
 If the cost helps, it becomes the default (issue 49, the user's call) and the brains retrain with it; if not, the way
 waits for a better map (issue 48).
 
+## 98. A plate held dark only after misses in a row (2026-12-15, running)
+
+**Question.** One decision on a plate, facing its tag, with the tag out of sight holds the plate dark for 15 to 20
+minutes, and the camera misses a lit tag now and then: issue 50 counts 12 to 22 such bans of 60 s or more in each
+flat's 16 arenas, and one of them killed 2000002 in flat 4 in exp96. Does waiting for a few misses in a row fix it,
+and what is that worth to the teacher and to the brain?
+
+**The flag** (`--dark-after K`, bf7fcb0; evolve, score and film). The memory holds a plate dark only once K decisions
+in a row have found the robot on it, facing its tag, with the tag out of sight; a sighting starts the count again.
+K = 1 is the old rule. K = 4 is used here: four random misses in a row (`MISS` 0.1 a decision) come once in 10,000
+decisions; sitting down and getting up (`BLINK`) can still make four, but rarely; a dark plate is found 3 s later
+than before (a decision a second).
+
+**Seen before the plan.** The test, and one arena: with K = 4 the teacher (the walls known, robust) lives the whole
+1800 s in flat 4's 2000002, which killed it in exp96 (+0.063 against −0.753, 7 meals).
+
+**Setup.** Exp96's command and arenas with `--dark-after 4` and no wall cost, commit bf7fcb0, on pc1 and the Mac.
+Each run is paired arena by arena with its run with K = 1:
+
+1. The teacher with the walls known, against exp96.
+2. The teacher with its own map, against exp95.
+3. Generation 113 with the walls known (against exp96) and with its own map (against exp95).
+4. The long false bans (a lit plate held dark for 60 s or more) counted again with K = 4, as in issue 50: the
+   teacher, the walls known, robust, the 16 arenas of each flat.
+
+**Expected** (nominal unless said).
+
+- The long false bans down by 90 % or more in every flat: 70 %.
+- With the walls known, the teacher's mean up in at least 3 of the 4 flats: 65 %.
+- With the walls known, no robust death of the teacher in flat 4 but 2000015's (the way's, issue 49): 60 %.
+- With its own map, the teacher's mean up in at least 3 of the 4 flats: 55 %.
+- No flat's mean down by more than 0.05 (either brain, either map), the price of finding a dark plate later: 65 %.
+- Generation 113 gains less than the teacher (the mean of the 8 pairs): 60 %; it evolved with the old rule and may
+  have learned to live with it.
+
+If it helps, K = 4 becomes the default (the user's call) and the brains train with it.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
