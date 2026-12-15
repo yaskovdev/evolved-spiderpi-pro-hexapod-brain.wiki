@@ -4788,6 +4788,11 @@ chance of 0.75 and 0.5
 end); at 0.75, home and flat 2: s6 −0.042 and −0.209, s7 −0.152 and −0.101 (nominal). They were not scored knowing every
 charger.
 
+For the [Ladder](Ladder-of-knowledge) both are scored knowing every charger on the 16 test arenas of the four flats, in
+the fixed world (2026-12-15, 10:20; `runs/exp90/end-<seed>-gen999-<flat>.txt`). Expected: each within 0.15 of its Ladder
+row (s6 at generation 233: −0.06, −0.19, −0.51, −0.26; s7 at 319: −0.12, −0.10, −0.40, −0.45) in every flat: 60 %; above
+its row in the mean of the four flats: 50 %.
+
 ## 91. Waiting oracles: the seen-only rows rescored (2026-12-14, done: the rows fall with the knowledge)
 
 **Question.** Under the net-energy score, what do the seen-only oracles score once they wait for a dark charger to
