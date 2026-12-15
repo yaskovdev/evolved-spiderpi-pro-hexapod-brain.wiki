@@ -4976,8 +4976,8 @@ better:
 | No predock point; the way's line check ignores grown cells within 0.2 m of the robot | +0.228 ± 0.109 | +0.639 ± 0.085 | no |
 
 Two changes of the brain's map had been tried before, on the test arenas, and dropped: the way's lookahead 6 cells
-instead of 15 (+0.16 at home, +0.13 in flat 2) and obstacles grown by 3 cells instead of 2 (−0.38, −0.28). A change of
-the map changes every brain's inputs, so a kept one would need a flag.
+instead of 15 (+0.16 at home, +0.13 in flat 2) and obstacles grown by 3 cells instead of 2 (−0.38, −0.28). A
+change of the map changes every brain's inputs, so a kept one would need a flag.
 
 Expected so far: passes on the first version (30 %): no; after at most three fixes (60 %): yes, after one; with
 exp90's memory lower (75 %): right, by about 1.1 at home and in flat 2; with the world's memory above exp90's brain
