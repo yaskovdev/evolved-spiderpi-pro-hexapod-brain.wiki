@@ -1256,6 +1256,29 @@ keeps k0's gain and loses nothing at k0.5 and k1, the pupil needs a sense of how
 show the explorer's walk into the unknown is costly: 30 blows against 11 at home, k1. On the side: an arena's score
 depends on the batch it runs in (issue #52), so a film of one arena is not the run of its table's row.
 
+## 111. An explorer that stops once it knows enough plates (2026-12-20, planned)
+
+**Question.** In exp110 exploring while fed paid only to a newcomer who knows no charger, and cost much once it knew
+two or so. Does an explorer that stops exploring once it knows N plates keep the newcomer's gain and lose nothing
+when it knows enough?
+
+**Setup.** exp110's X8 (`--teach-explore 0.8 --frontier-turn 1`) plus `--teach-explore-until N` (4d4f5fa): it explores
+only while its memory knows fewer than N plates, lit or dark. For now the teacher reads that count from its memory,
+which no input shows. If the rule pays, the pupil needs a sense for it. The arms are U1, U2 and U3 (N = 1, 2, 3).
+Everything else is exp110's: flats home, 2, 4 and 5; k0, k0.5 and k1; 30 minutes and 2 hours; the 64 development
+arenas, nominal and robust; 72 runs. Each arm is paired per arena with exp110's W1 and X8 (the same batches).
+
+**Expected** (paired against W1, nominal, by flat; "wins" and "loses" are beyond twice the standard error):
+
+- At k1 (it knows all four plates from the start), every U equals W1 to the digit: 95 %.
+- 2 hours, k0: U2 keeps at least half of X8's gain over W1 in home and flat 2: 55 %.
+- 2 hours, k0.5: U2 loses to W1 in at most one flat: 60 %.
+- U1 at k0 is close to W1, within twice the error, in every flat. Knowing one plate it stops, as the waiter does: 60 %.
+- The best N, summed over the k0 and k0.5 cells at 2 h: 2: 45 %; 3: 30 %; 1: 25 %.
+
+If some N keeps the k0 gain without the k0.5 loss, the next step is a sense of the plates known (a new input), and
+then distilling the explorer into a pupil (`spider.distil` takes the teacher's flags since c584548).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
