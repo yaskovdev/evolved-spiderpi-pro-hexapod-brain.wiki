@@ -1737,6 +1737,16 @@ and 0.16 its survivors; of PUd's 0.25 over U3 there, 0.08 and 0.15 (its survivor
 Why the pupils' survivors end fuller, the tables do not say. At k0, PU and X0U3 die as often (45 and 46 %), PU's dead
 later (16.8 against 10.9 minutes).
 
+**Later still: traces (plan, 2026-12-20).** To see where X0U3's survivors lose what PU's keep, `planner2d film` now
+writes a trace of every decision (`--trace`, commit 5743b54): the battery, the offspring, lying and charging, and what
+each plate holds. Eight traces, k0.5, nominal, each arena as score ran it: X0U3 and PU-s2 at home in 2000101, 2000110
+(where X0U3 dies after one meal) and 2000118, and in flat 2 in 2000140. In each, PU-s2 lives and ends at 0.89–0.95,
+X0U3 ends at 0.17–0.38 or dies. A full plate wastes its refill (0.75–1.5 batteries an hour), and lying drains 1.8 an
+hour. Both brains' survivors eat at 3.2 chargers on average, so the gap is in how they use the plates they find.
+Expected: X0U3 lets more refill go to waste at full plates than PU-s2 does (85 %); most of that extra is at plates it
+has already eaten from, so it comes back to them too late rather than finding too few (55 %); X0U3 lies uncharged for
+longer (55 %).
+
 ## 118. A pupil of the teacher that explores while hungry (2026-12-19, planned)
 
 **Question.** exp117's first cells say the teacher that explores at any battery until it knows three plates (X0U3)
