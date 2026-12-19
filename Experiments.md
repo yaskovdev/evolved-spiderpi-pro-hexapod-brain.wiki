@@ -1096,6 +1096,29 @@ arenas, nominal (robust), ± SE:
   does not hold yet (out of the camera's 73°, behind or beside it), or walls its map holds a cell off? Each blow's map
   at that moment would tell (deaths.py's spy, per blow).
 
+## 109. Whether the teacher's map held what it struck (2026-12-19, planned)
+
+**Question.** In exp108 the camera's ranges cut the teacher's blows an episode from 11.3 (C) to 7.3 (D), but knowing the
+walls (K) cuts them to 2.3. Are D's remaining blows on walls its map still lacks (the senses fail), or on walls its map
+holds (the way or the walk fails)? The answer says whether a better camera or a better way is worth more.
+
+**Setup.** `spider.blows` (7858452) runs score's arenas as score does and, at each blow, takes the true contact point
+and whether the brain's map at its last decision held an obstacle cell within one cell of it. The teacher's C, D and K
+of exp108, flats home, 2, 4 and 5, the same 64 development arenas (`--episodes 64 --first 100`), nominal and robust: 12
+runs on pc2. Checks: the per-arena fitness must equal exp108's `--each` tables, and K's blows must be on the map. The
+brain's pose is the true pose in the sim, so a blow off the map is a map failure, not drift.
+
+**Expected** (pooled over the four flats, both worlds). A trial before this plan on flat 5's first 4 arenas (not the 64
+here) gave on the map: K 100 % (14 blows), D 95 % and 100 % (77), C 64 % and 77 % (87). A hint only, so:
+
+- K's blows on its map: at least 95 %: 90 %.
+- D's blows on its map: at least 80 % (its way or walk fails, not the camera): 70 %.
+- C's share on the map below D's by at least 10 points: 70 %.
+- The checks hold (fitness to the digit as exp108's `--each`): 90 %.
+
+If D's blows are mostly on its map, the next step is the way (its margin to walls the map holds) or the walk, not the
+camera; if mostly off, the map's walls from the camera are too thin.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
