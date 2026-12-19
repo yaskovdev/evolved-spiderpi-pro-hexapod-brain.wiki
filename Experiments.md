@@ -1340,6 +1340,36 @@ robust; 48 runs, in `runs/exp112/exp112-<arm>-<flat>-k<0|05>-s<sec>.{tsv,txt}`. 
 If U3 holds up, it is the teacher for the pupil with a sense of the plates it knows. If it does not, N = 3 was luck of
 the four flats, and the pupil's teacher should be U2, the safer of the two.
 
+## 113. A pupil of the explorer that stops at three plates (2026-12-20, planned)
+
+**Question.** exp111's U3 teacher explores while fed until it knows three plates, and beats the waiter W1 as a
+newcomer in long lives. Can the brain's network copy it, now that it senses how many plates its memory knows?
+
+**Setup.** A new sense (81fa86c, `planner2d.KNOWN_INPUTS`): the plates its memory knows, lit or dark, over 4 (at most
+1), after the sleep senses (`--plates-known`); with it the teacher reads the count from that input, not the memory, and
+scores the same to the digit (16 arenas of flat 2). Grown into a brain with zero weights, it changes nothing.
+
+DAgger as exp93 (8 rounds of 64 episodes in the training flats, the teacher's share halving from 1, 40 epochs, 16
+held-out episodes), from exp93's CMA-ES champion (`runs/exp93-evolve-from-pupil-s1`, generation 340) grown with the
+sense, in exp111's world: 2 hours, `--know-chargers 0.5`, the map and way flags of exp110. Two teachers, seeds 1 and 2:
+
+- PU: U3 (`--teach-explore 0.8 --frontier-turn 1 --teach-explore-until 3`), `runs/exp113-PU-sS`;
+- PW: W1 (`--frontier-turn 1`), the control, `runs/exp113-PW-sS`.
+
+The round with the best `test` (rounds.csv) of each is scored as exp111: flats home, 2, 4 and 5, k0 and k0.5, 2 hours,
+the 64 development arenas, nominal and robust. PU against PW, and each against its teacher, paired.
+
+**Expected** (nominal, summed or by flat as said; "wins" and "loses" beyond twice the standard error):
+
+- PU within 0.3 of U3 on average over the 8 cells (each pupil seed): 40 %.
+- PU beats PW at k0 in home and flat 2 (the seeds' mean): 45 %.
+- PU loses to PW at k0.5 in at most one flat: 55 %.
+- PW within 0.3 of W1 on average over the 8 cells: 55 %.
+- PU explores more than PW as a newcomer (the share of the floor seen at k0, home): 70 %.
+
+If PU copies the explorer, it is the start for CMA-ES with a curriculum on `--know-chargers` from 0.5 down to 0. If
+not, the fits (fitN.json) and films show what it misses: the stopping (the new sense) or the exploring itself.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
