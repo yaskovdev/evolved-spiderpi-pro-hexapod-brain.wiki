@@ -1632,7 +1632,7 @@ teacher that does it. Once the senses match, DAgger copies the teacher closely, 
 teacher: improve the teacher, then distil, then evolve. PU stays a valid brain, scored and evolved (exp114) with the
 same senses throughout.
 
-## 117. A teacher that explores while hungry (2026-12-19, planned)
+## 117. A teacher that explores while hungry (2026-12-19, done: X0U3 is the next teacher)
 
 **Question.** As exp113–115 scored it, the explorer's pupil PU senses no plate once all its plates have gone dark,
 at any battery, and explores; its teacher U3, hungry, walks to the nearest dark plate and lies down there to wait. PU
@@ -1672,6 +1672,58 @@ If X0U3 beats U3 and is near PU, it is the next teacher: exp118 distils its pupi
 teacher's (distil records `dark_below` 0: none), and CMA-ES evolves that pupil. If X0U3 falls short of PU, the pupil
 does something its teacher's rule lacks, and the per-arena tables and films should show what. If X0 beats X0U3,
 stopping at three plates no longer pays once hunger no longer sends the robot to a dark plate.
+
+**Actual.** All 40 runs (`runs/exp117`). Paired per arena, averaged over the ten flats, nominal, ± the standard
+error; * beyond twice it:
+
+| Known | X0U3 − U3 | X0U3 − PU | X0U3 − W1 | X0 − U3 | X0 − X0U3 |
+|---|---|---|---|---|---|
+| k0 | +0.53 ± 0.04* | −0.13 ± 0.04* | +0.84 ± 0.04* | −0.63 ± 0.03* | −1.17 ± 0.04* |
+| k0.5 | +0.22 ± 0.03* | −0.32 ± 0.03* | +0.34 ± 0.03* | −1.17 ± 0.04* | −1.39 ± 0.04* |
+| All 20 cells | +0.38 ± 0.02* | −0.22 ± 0.03* | +0.59 ± 0.03* | −0.90 ± 0.03* | −1.28 ± 0.03* |
+
+Robust, the same signs: +0.26, −0.16, +0.44, −0.82 and −1.08 over the 20 cells. The check passed: U3 run again at
+this commit (home, k0, all 64 arenas; `runs/chk117/U3-home-full.tsv`) equals exp111's table in all 128 rows.
+
+![exp117: teachers that explore while hungry against U3 and the pupil PU](images/exp117-teachers-that-explore-while-hungry.png)
+
+X0U3 beats U3 beyond twice the error in 14 of the 20 cells and loses in none. The other six are the three biggest
+flats, 3, 4 and 5, at both k, where it is within the noise (−0.01 to +0.19). There, as a newcomer, it sees more of the
+floor than U3 (40–60 % against 26–38 %) and finds more chargers, but dies sooner: it lives 45.0, 29.5 and 20.9
+minutes against U3's 55.4, 51.5 and 45.0, and eats no more often (6.5, 4.3 and 3.1 meals against 5.0, 4.3 and 3.7).
+In the other seven flats it lives longer than U3 (66–110 minutes against 61–91) and eats more (9.5–16.1 meals against
+5.7–10.5). It strikes 2–5 times as often as U3 at k0 (8.5–11.5 blows against 1.8–5.0), as PU does (7.4–11.2), which
+costs little: `--hit 1` prices a blow's weight at 0.1 of a battery, so the film's 9 blows below cost 0.13.
+
+X0U3 loses to PU beyond twice the error in 10 of the 20 cells, 8 of them at k0.5, and beats it in none. At k0.5 PU
+lives longer than X0U3 in all ten flats (by 2–16 minutes) and eats more, seeing about as much of the floor (37–81 %
+against 33–83 %).
+
+X0 loses to both U3 and X0U3 in all 20 cells. It lives 7.4–12.6 minutes, sees more of the floor than any other arm in
+every cell (39–99 %) and strikes 9–26 times. Its meals equal the chargers it found (1.3–3.7, to 0.1): it eats once at
+each and is dead before any relights (1200–2400 s after it is emptied). Exploring whenever no plate it knows is lit,
+at any battery, it walks till the battery is gone.
+
+A film of X0U3 as a newcomer in flat 4, in the arena exp115 filmed (2000126; it scores as its table row, to the
+digit): it docks 3 times in the first 15 minutes, finds all 4 chargers, docks 21 times in all, sleeps 6473 of the
+7200 s and strikes 9 times (+2.85). There U3 docked 12 times at 2 chargers (−0.12), and PU-s2 died at 392 s
+(−0.78). It is a good arena for X0U3: over all of flat 4's arenas it only equals U3 (+0.01 ± 0.09).
+
+![exp117: the teacher X0U3, a newcomer in flat 4, 2 h, arena 2000126](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp117-teacher-X0U3-newcomer-flat4-2h-arena-2000126.gif)
+
+- X0U3 beats U3 on average: yes, by 0.38 ± 0.02.
+- X0U3 within 0.3 of PU on average: yes, −0.22 ± 0.03.
+- X0U3 beats U3 at home, k0: yes, by 1.00 ± 0.17.
+- X0 loses to X0U3 on average over the ten k0.5 cells: yes, by 1.39 ± 0.04.
+- At k0, X0U3 beats U3 in neither flat 4 nor flat 5: yes, +0.01 ± 0.09 and −0.01 ± 0.07.
+
+**Conclusion.** A teacher that explores at any battery until it knows three plates gains over U3 about two thirds of
+what the pupil PU gained (+0.38 against +0.60): everywhere but the three biggest flats, where it dies exploring. So
+exploring while hungry was most of PU's gain. The rest (0.22) is mostly at k0.5 (0.32 there, 0.13 at k0), where PU
+lives longer and eats more without seeing more of the floor: the same unexplained extra as PUd's 0.25 over U3 there
+(exp116), not exploring. The stop at three plates is what keeps the explorer alive: without it (X0) it eats once at
+each charger and dies within 13 minutes. X0U3 is the next teacher; exp118 distils it, and exp119 looks for the
+battery below which it had better stop exploring, for the big flats.
 
 ## 118. A pupil of the teacher that explores while hungry (2026-12-19, planned)
 
