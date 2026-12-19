@@ -1423,6 +1423,17 @@ stays awake 590 s of its life against U3's 185 s, finds 2.9 chargers against 1.5
 against U3's 2. In the big flats 4 and 5 as a newcomer it dies sooner than both teachers (21–48 minutes against
 45–58), and still scores no worse, since it gains more energy before.
 
+The films, a newcomer at home, arena 2000112 (the median of PU-s2 − U3 there; each film scores as its table, to the
+digit). The pupil docks in turn at two plates, in the left room and in the middle one, 16 times, and is at 91 % after
+2 hours; it strikes 11 times. U3 docks 6 times, all at the one plate of the left room, and dies at 3779 s.
+
+![exp113: the pupil PU-s2, a newcomer at home, 2 h, arena 2000112](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp113-pupil-PU-s2-newcomer-home-2h-arena-2000112.gif)
+
+![exp113: its teacher U3, the same arena](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp113-teacher-U3-newcomer-home-2h-arena-2000112.gif)
+
+The home flat is the one flat of the ten that the distils did not train in (`SPIDER_FLAT=worlds/train` is flats 1–9,
+`spider/flat.py`'s worlds), and there the pupil gains most over its teacher.
+
 - PU within 0.3 of U3 on average over the 8 cells: no, above it by 0.66, 0.65 and 0.56.
 - PU beats PW at k0 in home and flat 2: yes, by 1.45–1.91 in every seed.
 - PU loses to PW at k0.5 in at most one flat: yes, in none.
