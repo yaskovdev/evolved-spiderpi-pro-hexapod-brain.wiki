@@ -1447,6 +1447,11 @@ three plates known while it has seen only some of the flat, and the network, sta
 that champion's better docking and sleeping. The cost is the blows and, in the big flats, shorter lives; the pupil is
 the start of exp114.
 
+**Note** (after exp116). Why: the pupil was scored without some of the senses it learnt with. Below 0.8, holding no
+plate lit, its teacher senses the plates it holds dark and lies down by the nearest; scored without them, the pupil,
+hungry with its plates dark, senses no plate and explores. Given them (exp116) it copies U3 as a newcomer, within 0.06
+on average over the ten flats; with half the chargers known it still beats U3 by 0.25, without exploring more.
+
 ## 114. Evolving the explorer's pupil while it forgets the chargers (2026-12-19, planned)
 
 **Question.** exp113's pupil PU explores as a newcomer. Can CMA-ES improve it as a newcomer (k0), and does it help to
@@ -1548,7 +1553,7 @@ one. exp116 scores it with the senses it learnt with.
 flats of 7 rooms, where it strikes most. What it does is not what it was taught, though: exp116 checks whether the
 gain comes from the senses it was scored with.
 
-## 116. The explorer's pupil with the senses it learnt with (2026-12-19, planned)
+## 116. The explorer's pupil with the senses it learnt with (2026-12-19, done: the senses were its gain)
 
 **Question.** The explorer teacher's explore battery (0.8) also sets its senses: below it, holding no plate lit, they
 show the plates its memory holds dark, and it goes to the nearest of them and lies down to wait. Its DAgger pupils PU
@@ -1587,6 +1592,45 @@ dark, it explores rather than lies down by one. These worlds reward that: a plat
 20–40 minutes, and a robot lying down at 0.8 lasts 27. The next teacher then explores while hungry too, and its pupil
 learns with the senses it is scored with. PU stays a valid brain, scored and evolved (exp114) with the same senses
 throughout, but it does what it was not taught. If PUd holds against PU, the senses are not the cause.
+
+**Actual.** All 60 runs (`runs/exp116`). The seeds' mean, paired per arena, averaged over the ten flats, nominal, ±
+the standard error; * beyond twice it:
+
+| Known | PUd − PU | PUd − U3 | PUd − W1 | PU − U3 |
+|---|---|---|---|---|
+| k0 | −0.72 ± 0.03* | −0.06 ± 0.03 | +0.25 ± 0.03* | +0.66 ± 0.04* |
+| k0.5 | −0.29 ± 0.02* | +0.25 ± 0.03* | +0.38 ± 0.03* | +0.54 ± 0.03* |
+| All 20 cells | −0.50 ± 0.02* | +0.10 ± 0.02* | +0.31 ± 0.02* | +0.60 ± 0.03* |
+
+Robust, the same signs: −0.36, +0.06, +0.25 and +0.42 over the 20 cells. PUd loses to PU beyond twice the error in
+19 of the 20 cells (not k0, flat 5: −0.07 ± 0.05).
+
+![exp116: the explorer's pupil scored with the senses it learnt with](images/exp116-pupil-with-its-teachers-senses.png)
+
+As a newcomer (k0, nominal) PUd does what U3 does. It sees 25–63 % of the floor against U3's 26–69 %, finds 0.8–1.7
+chargers against 0.9–2.0 and strikes 1.9–3.6 times against 1.8–5.0; at home it sees 49 % (U3 49 %), eats 6.9 times
+(6.7) and strikes 2.2 times (2.2). In the big flats 3, 4 and 5 it lives longer than PU, by 6.8 ± 4.1, 6.3 ± 3.8 and
+17.0 ± 3.1 minutes; in the other seven, 7–30 minutes less.
+
+With half the chargers known it beats U3 beyond twice the error in eight flats (not 1 and 3), by 0.25 on average: it
+lives longer (in flat 5 59 minutes against 44, in flat 7 91 against 78) and eats more, with about as many blows. That
+is not exploring: it sees as much of the floor as U3 there (32–75 % against 30–76 %). Perhaps it is the docking and
+sleeping of exp93's champion it started from, or that it learnt with half known; not checked.
+
+- PUd loses to PU at k0 at home, in every seed: yes, by 0.93, 1.14 and 1.31.
+- PUd loses to PU on average over the 20 cells: yes, by 0.50 ± 0.02.
+- PUd within 0.3 of U3 on average over the 20 cells: yes, +0.10 ± 0.02.
+- PUd beats U3 at k0 at home: no, +0.17 ± 0.10.
+- PUd lives longer than PU at k0 in both flats 4 and 5: yes, by 6 and 17 minutes on average (in flat 4 within the
+  noise).
+
+**Conclusion.** The senses were the pupil's gain. Given the senses it learnt with, it copies its teacher as a
+newcomer: within 0.06 of U3 on average, with the same share of the floor seen, meals and blows; of its 0.66 over U3
+at k0 it loses all. PU beat its teacher because, scored without the dark plates, hungry with its plates dark, it
+sensed no plate and explored where U3 lies down by a dark plate to wait. In these worlds that pays, so exp117 tests a
+teacher that does it. Once the senses match, DAgger copies the teacher closely, and a pupil is about as good as its
+teacher: improve the teacher, then distil, then evolve. PU stays a valid brain, scored and evolved (exp114) with the
+same senses throughout.
 
 ## 117. A teacher that explores while hungry (2026-12-19, planned)
 
