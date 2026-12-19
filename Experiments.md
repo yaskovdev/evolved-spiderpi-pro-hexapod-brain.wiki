@@ -1096,7 +1096,7 @@ arenas, nominal (robust), ± SE:
   does not hold yet (out of the camera's 73°, behind or beside it), or walls its map holds a cell off? Each blow's map
   at that moment would tell (deaths.py's spy, per blow).
 
-## 109. Whether the teacher's map held what it struck (2026-12-19, planned)
+## 109. Whether the teacher's map held what it struck (2026-12-19, done: it did, 97 % with the camera's ranges)
 
 **Question.** In exp108 the camera's ranges cut the teacher's blows an episode from 11.3 (C) to 7.3 (D), but knowing the
 walls (K) cuts them to 2.3. Are D's remaining blows on walls its map still lacks (the senses fail), or on walls its map
@@ -1118,6 +1118,36 @@ here) gave on the map: K 100 % (14 blows), D 95 % and 100 % (77), C 64 % and 77 
 
 If D's blows are mostly on its map, the next step is the way (its margin to walls the map holds) or the walk, not the
 camera; if mostly off, the map's walls from the camera are too thin.
+
+**Actual.** Blows on the brain's map, of all blows, the four flats pooled (`runs/exp109/<arm>-<flat>/arenas.tsv`):
+
+| Arm | Nominal | Robust |
+|---|---|---|
+| C (sonar only) | 83.1 % of 2901 | 81.5 % of 2833 |
+| D (and the camera's ranges) | 97.9 % of 1865 | 97.3 % of 1808 |
+| K (walls known) | 100 % of 585 | 100 % of 625 |
+
+By flat, nominal: C 80, 80, 85, 85 %; D 94, 99, 98, 99 % (home, 2, 4, 5). Every blow was on a post: the flats' walls
+are posts too.
+
+- K's blows on its map, at least 95 %: yes, 100 %.
+- D's, at least 80 %: yes, 97–98 %.
+- C below D by at least 10 points: yes, by 13–19 points in each flat and world.
+- The checks: fitness and blows equal exp108's `--each` tables to the digit in all 128 arenas of each table there is:
+  D and K in all four flats, C in flat 5 only (exp108 kept C's 64-arena tables for flat 5 alone).
+
+Left: blows an episode by flat, hatched off the brain's map. Right: where C, D and K struck in the home flat, blue on
+the map, red off it.
+
+![exp109: blows on and off the brain's map](images/exp109-blows-on-the-brains-map.png)
+
+**Conclusion.** With the camera's ranges the teacher's map holds almost every post it strikes (98 %), as with the walls
+known (100 %); so D's 4.4 to 10.5 blows an episode, against K's 1.4 to 3.1, are not the senses' failures but the way's
+or the walk's: it runs or rubs along posts it knows. The way's margin round known posts (exp104: margin 3 pays with a
+clean map) and the walk's drift are the next steps for blows, not a better camera. The sim's camera is far kinder than
+the real one, though (Robot-sessions, the ranges session: 35–38 % range error from the colour floor model), so on the
+robot the camera's share will be lower. Why D still blows about three times as often as K with almost the same posts on
+its map is open: K's map has the posts whole from the start, so its way never runs into a post it has seen only in part.
 
 ## What the literature says
 
