@@ -1149,6 +1149,61 @@ the real one, though (Robot-sessions, the ranges session: 35–38 % range error 
 robot the camera's share will be lower. Why D still blows about three times as often as K with almost the same posts on
 its map is open: K's map has the posts whole from the start, so its way never runs into a post it has seen only in part.
 
+## 110. A teacher that explores while it is fed (2026-12-20, planned)
+
+**Question.** Issue #40 asks the robot to explore, not only to find food when it is hungry. In exp87, with strong
+chargers and every charger known, exploring while charged paid in no flat. The case it is for was never tried: a
+newcomer, who knows few chargers or none, with weak ones (a plate holds 0.5 of a battery and refills in 20 to 40
+minutes), so one charger cannot feed it. Does an explorer teacher then beat the digest teacher, who waits on the first
+charger it finds? If it does, it is the teacher to distil a pupil from and to evolve with a curriculum that forgets the
+chargers step by step.
+
+**Setup.** The digest teacher (`fast_reflex.teach`) with `--teach-explore E` (cc8c761): with no plate it holds lit, a
+frontier on its map and its battery above E, it walks to the frontier instead of lying down, and it gets up from a
+plate that stopped charging it. With its battery below E and no plate it holds lit, it goes to the nearest plate it
+holds dark and waits there. `--frontier-turn 1` (077f3c7) picks the frontier block by its distance plus 1 m a radian
+off the heading. Without it the explorer spun on the spot: turning to the nearest block made the camera mark that block
+looked, and the next nearest lay behind it. Two bugs found on the way are fixed:
+
+- The tutor's last plate distance started at 0. So a teacher knowing no charger (`--know-chargers 0`) lay down at its
+  first step and slept all episode. It now starts at inf; with `--know-chargers 1` the scores are unchanged to the
+  digit.
+- The explorer, hungry, saw its dark plates even when it held lit ones. So it slept on the emptied plate under it.
+
+The arms:
+
+- W0 is the digest teacher as in exp108's C.
+- W1 adds `--frontier-turn 1`.
+- X8 is the explorer with E = 0.8, X6 with E = 0.6, both with the turn.
+
+The flats are home, 2, 4 and 5, with `--know-chargers` 0, 0.5 and 1, 30-minute and 2-hour episodes, on the 64
+development arenas (`--episodes 64 --first 100`), nominal and robust: 96 runs. The flags are exp109's C plus `--seconds
+1800` or `7200`. The measure is the score (`--fitness energy`), paired per arena; X against W1 isolates exploring.
+
+A sweep before this plan, on 16 arenas with the first bug fixed but not the second (`runs/x110`), nominal, X8 against
+the waiter W0:
+
+| | home, k0 | home, k0.5 | flat 5, k0 | flat 5, k0.5 |
+|---|---|---|---|---|
+| 30 min | −0.42 vs −0.47 | −0.34 vs −0.04 | −0.68 vs −0.55 | −0.54 vs −0.47 |
+| 2 h | −0.69 vs −0.80 | −0.64 vs −0.14 | −0.95 vs −0.82 | −0.73 vs −0.43 |
+
+After the second fix, home k0.5 2 h: X8 −0.21 against −0.14, with more meals (13.8 against 11.4) and more chargers found
+(2.5 against 2.1), but 12.9 blows an episode against 5.2.
+
+**Expected** (paired, X8 − W1, nominal, by flat; "wins" means by more than twice its standard error):
+
+- With all chargers known (k1), X8 wins in no flat, either length: 85 %. There is nothing to find.
+- 30 minutes, k0: X8 wins in at most one flat of four: 70 %. The episode is too short for a charger found to pay back
+  a refill's wait.
+- 2 hours, k0 or k0.5: X8 wins in at least two flats of four, at either k: 40 %. Its blows may eat what it finds.
+- X6 does worse than X8 in most cells: 65 %. Exploring at a lower battery risks the way back.
+- W1 is at least W0 at k0 in three flats of four: 55 %.
+
+If the explorer wins somewhere, a pupil is distilled from it and evolved with a curriculum on `--know-chargers`. If it
+wins nowhere, the reasons are its blows (more walking in the unknown) or the world, where a newcomer finds its chargers
+while hungry anyway. The next steps would then be the #40 fitness term (the fresh share seen) or longer lives.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
