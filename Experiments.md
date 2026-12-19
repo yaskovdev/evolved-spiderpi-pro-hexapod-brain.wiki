@@ -1320,6 +1320,26 @@ flats 4 and 5 it gains nothing at 2 h. So the teacher worth copying is U3. The n
 how many plates it knows (a new input; the teacher then reads it instead of its memory), then distilling U3 into the
 pupil and evolving it with a curriculum on `--know-chargers`.
 
+## 112. The explorer that stops at three plates in flats it was not chosen on (2026-12-20, planned)
+
+**Question.** exp111 chose N = 3 on four flats (home, 2, 4 and 5), so its gain there is partly picked. Does U3 still
+beat the waiter W1 in the six flats not used to choose it?
+
+**Setup.** exp111's arms U3 and exp110's W1, unchanged, in flats 1, 3, 6, 7, 8 and 9 (`worlds/train`); k0 and k0.5
+(at k1 they are the same by construction); 30 minutes (pc1) and 2 hours (pc2); the 64 development arenas, nominal and
+robust; 48 runs, in `runs/exp112/exp112-<arm>-<flat>-k<0|05>-s<sec>.{tsv,txt}`. Paired per arena, U3 against W1.
+
+**Expected** (nominal; "wins" and "loses" beyond twice the standard error):
+
+- 2 hours, k0: U3 wins in at least three of the six flats: 55 %.
+- 2 hours, k0: the mean over the six flats of U3 − W1 is above 0: 80 %.
+- 2 hours, k0.5: U3 loses in at most one flat: 70 %.
+- 30 minutes, k0: U3 loses in at most two flats (it lost in two of four in exp111): 60 %.
+- At 2 hours, k0, the flats with 4 or 5 rooms (1, 6, 8, 9) gain more on average than those with 7 (3, 7): 55 %.
+
+If U3 holds up, it is the teacher for the pupil with a sense of the plates it knows. If it does not, N = 3 was luck of
+the four flats, and the pupil's teacher should be U2, the safer of the two.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
