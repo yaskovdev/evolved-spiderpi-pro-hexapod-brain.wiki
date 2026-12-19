@@ -23,8 +23,8 @@ The score is in the first column
 - **energy**: the net energy, in batteries: what went to the offspring (the charge a full battery cannot hold) plus
   the battery's gain over the episode, less 0.001 a second touching and 0.1 a blow at full speed. 0 is breaking even;
   doing nothing loses the starting battery (still −0.81, lie −0.80).
-- **energy, weak**: the same with chargers that relight after 20–40 min, not 10–20 (`--refill 1200 2400`): no charger
-  alone keeps the robot going, all of them together can.
+- **energy, weak**: the same with chargers that refill in 20–40 min, not 10–20 (`--refill 1200 2400`; an emptied one
+  relights half full after half that): no charger alone keeps the robot going, all of them together can.
 
 All nominal, the exp73 world (`--life 600`, reserve 0.5). Awake: home 64 arenas (exp78, exp84; `oracle-sonar-map` 16,
 exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86), still 256. Energy: 16 arenas each

@@ -1701,8 +1701,8 @@ against 33–83 %).
 
 X0 loses to both U3 and X0U3 in all 20 cells. It lives 7.4–12.6 minutes, sees more of the floor than any other arm in
 every cell (39–99 %) and strikes 9–26 times. Its meals equal the chargers it found (1.3–3.7, to 0.1): it eats once at
-each and is dead before any relights (1200–2400 s after it is emptied). Exploring whenever no plate it knows is lit,
-at any battery, it walks till the battery is gone.
+each and dies exploring before it eats at one again (a plate relights 600–1200 s after it is emptied, half its
+refill). Exploring whenever no plate it knows is lit, at any battery, it walks till the battery is gone.
 
 A film of X0U3 as a newcomer in flat 4, in the arena exp115 filmed (2000126; it scores as its table row, to the
 digit): it docks 3 times in the first 15 minutes, finds all 4 chargers, docks 21 times in all, sleeps 6473 of the
@@ -1724,6 +1724,18 @@ lives longer and eats more without seeing more of the floor: the same unexplaine
 (exp116), not exploring. The stop at three plates is what keeps the explorer alive: without it (X0) it eats once at
 each charger and dies within 13 minutes. X0U3 is the next teacher; exp118 distils it, and exp119 looks for the
 battery below which it had better stop exploring, for the big flats.
+
+**Later: what the rest is** (2026-12-20; these tables and exp113–116's, nominal, all ten flats). Dying less and
+harvesting more, not exploring more. A plate relights holding a quarter of a battery (half its reserve) 600–1200 s
+after it is emptied, and lying drains 0.3–0.6 of a battery in that time: waiting on one or two plates starves a robot
+slowly. At k0.5, 40 % of U3's robots die within the 2 hours; they found 1.5 chargers and lay asleep 86 % of their
+lives, waiting below 0.8. 32 % of X0U3's die, and those that found fewer than three chargers were asleep 15 % of
+theirs: exploring at any battery, they walk till it is gone. 26 % of PU's die, asleep 30 % of theirs: between the
+two. PU's survivors eat as often as X0U3's (18.1 and 17.7 meals at 3.2 chargers) but take more (6.98 against 6.70
+batteries) and end the 2 hours fuller (0.90 against 0.68). Of PU's 0.32 over X0U3 at k0.5, 0.13 is its fewer deaths
+and 0.16 its survivors; of PUd's 0.25 over U3 there, 0.08 and 0.15 (its survivors end at 0.84 against U3's 0.63).
+Why the pupils' survivors end fuller, the tables do not say. At k0, PU and X0U3 die as often (45 and 46 %), PU's dead
+later (16.8 against 10.9 minutes).
 
 ## 118. A pupil of the teacher that explores while hungry (2026-12-19, planned)
 
@@ -1774,8 +1786,9 @@ had better stop and wait, keeping X0U3's gain in the small flats and U3's lives 
 `--teach-explore E` for E = 0.2, 0.4 and 0.6: the arms X2U3, X4U3 and X6U3 (X0U3 is E = 0, U3 is E = 0.8). Above E
 it explores as X0U3; below E, with no plate it knows lit, its senses show the plates its memory holds dark, so it walks
 to the nearest and lies down there till it relights, as U3 does below 0.8. Lying drains 0.3 of treading in place
-(`forage2d.LYING_DRAIN`), so a full battery lasts 2000 s lying, and a plate relights 1200–2400 s after it is emptied:
-E = 0.2 leaves 400 s of waiting, 0.6 leaves 1200 s. Everything else is exp117's: all ten flats, k0 and k0.5,
+(`forage2d.LYING_DRAIN`), so a full battery lasts 2000 s lying, and a plate relights 600–1200 s after it is emptied,
+holding a quarter of a battery (this plan first said 1200–2400 s, the whole refill; the predictions were made with
+that): E = 0.2 leaves 400 s of waiting, 0.6 leaves 1200 s. Everything else is exp117's: all ten flats, k0 and k0.5,
 2 hours, the 64 development arenas, nominal and robust. 60 runs on the Mac, after exp118's:
 `runs/exp119/exp119-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena against X0U3 (exp117), U3 (exp111,
 exp112) and the mean of PU's three seeds (exp113, exp115).
