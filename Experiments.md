@@ -1398,6 +1398,34 @@ the 64 development arenas, nominal and robust. PU against PW, and each against i
 If PU copies the explorer, it is the start for CMA-ES with a curriculum on `--know-chargers` from 0.5 down to 0. If
 not, the fits (fitN.json) and films show what it misses: the stopping (the new sense) or the exploring itself.
 
+## 114. Evolving the explorer's pupil while it forgets the chargers (2026-12-20, planned)
+
+**Question.** exp113's pupil PU explores as a newcomer. Can CMA-ES improve it as a newcomer (k0), and does it help to
+start where it knows half the chargers and forget them gradually, as a robot that lives in the flat?
+
+**Setup.** A new flag (d498753): evolve's `--know-ramp G` fades `--know-chargers` linearly to 0 by generation G; the
+test (every 10 generations, the champion) then judges with none known. CMA-ES as exp93's evolution from the pupil
+(`--hidden 16`, sigma 0.02, `--sleep --plates-known`, the map and way flags of exp110, `SPIDER_FLAT=worlds/train`),
+but 2-hour lives, population 32, 8 episodes, 300 generations, 15 threads each, on pc2. From exp113's PU-s2 champion
+(the best pupil in its round tests and in the first scores):
+
+- R: `--know-chargers 0.5 --know-ramp 150`, `runs/exp114-R-sS`;
+- Z: `--know-chargers 0` from the start, `runs/exp114-Z-sS`;
+
+seeds 1 and 2. The champions are scored as exp113 (home, 2, 4 and 5; k0 and k0.5; 2 hours; 64 development arenas),
+paired against the pupil PU-s2 and each other.
+
+**Expected** (nominal; the seeds' mean; "wins" beyond twice the standard error):
+
+- The champion's test rises above generation 0's in at least three of the four runs: 65 %.
+- Z beats the pupil at k0, averaged over the four flats: 40 %.
+- R beats the pupil at k0, averaged over the four flats: 45 %.
+- R beats Z at k0, averaged over the four flats: 40 %.
+- Neither loses to the pupil by more than 0.1 at k0.5, averaged over the four flats: 60 %.
+
+If evolution gains, the exploring brain is the base for the next steps (the real camera's ranges, the robot). If it
+does not, the pupil is already near what this network can do in this world, and the next gain is in its senses.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
