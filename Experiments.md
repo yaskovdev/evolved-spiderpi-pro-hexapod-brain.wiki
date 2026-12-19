@@ -1747,6 +1747,44 @@ Expected: X0U3 lets more refill go to waste at full plates than PU-s2 does (85 %
 has already eaten from, so it comes back to them too late rather than finding too few (55 %); X0U3 lies uncharged for
 longer (55 %).
 
+**Actual (traces).** All three hold, but the waste is not the gap. In the three arenas where both live, X0U3 wastes
+2.51 against 2.44, 2.45 against 2.37 and 2.54 against 2.35 batteries (2000101, 2000118, flat 2). Nearly all of it, for
+both, is the plate neither finds in the 2 hours (2.34–2.37 each); X0U3's extra (0.08, 0.08 and 0.19) is all at plates
+after its first meal there, where PU-s2 wastes nothing. X0U3 lies uncharged longer: 5878 against 5712, 6030 against
+5927 and 5812 against 5625 s.
+
+What the traces show instead: between rounds both lie on the plate they emptied last, facing its tag. PU-s2 gets up
+as that plate relights, in all 15 of its later rounds (to the decision), and eats at all three, the other two lit by
+then: a round every 22 minutes, 18 meals, its battery filled and the rest put into offspring. The teacher gets up as
+soon as its memory holds another plate lit (`fast_reflex.teach`): in 12 of X0U3's 15 rounds that is 0.1–2.2 minutes
+before its own plate relights, and it eats at the other two only, leaving that one to the next round (a round every
+20 minutes). After the first round its battery dips to 0.04–0.16 before a round and gets to 0.84–1 after one, PU-s2's
+to 0.43–0.48 and 1, and the difference waits in X0U3's plates: at the end they hold 1.43–1.47 batteries, PU-s2's
+0.69–0.74. That is 81–92 % of the gaps in what the two take (0.83, 0.77 and 0.95), X0U3's extra waste the rest. The
+energy fitness counts a charge in the battery, not one waiting in a plate: with what is left in the plates added, X0U3
+is ahead by 0.07 in 2000101 and by 0.23 in flat 2, behind by 0.12 in 2000118. In 2000110 X0U3 dies exploring at 406 s
+after one meal; PU-s2 lives.
+
+In flat 2's arena both lie touching on one plate for most of their touching (2174 of X0U3's 2274 s, 2419 of PU-s2's
+2564 s), which costs each about 2.2–2.4 there: that plate's centre is 0.32 m from a post's edge, the robot's radius
+0.28 m.
+
+![Traces of X0U3 and PU-s2 in three arenas: battery, offspring, and each plate's fill (dotted while dark)](images/exp117-traces-X0U3-and-PU-s2.png)
+
+**Conclusion (traces).** The pupil learnt to wait on its plate until it relights, which its teachers' rule does not do
+(the same for U3 and X0U3): so it eats at all its plates each round and its battery stays full. In these arenas, most
+of what that gains by the end of the 2 hours is reserve (X0U3 runs lower, the difference in its plates); X0U3 loses
+only its extra waste (0.08–0.19 in 2 hours) for good. Neither brain finds the fourth plate there, which wastes 2.3–2.4
+batteries in each: the most left to gain by exploring further.
+
+**Rescore (plan, 2026-12-20).** `planner2d score` now also reports what the plates lose while full (`wasted`, and
+`wasted_before`, the part before the robot first charged at that plate) and hold at the end (`left`; commit bfc110d):
+what they held at the start and their refill is what was taken, wasted and left. X0U3, U3 and PU-s1, s2 and s3
+rescored with them at k0.5 at home and in flats 2, 4 and 5 (the fitness comes out as before). Expected: PU's survivors'
+gain over X0U3's survivors in fitness + left is under half their gain in fitness (75 %), and over U3's survivors too
+(60 %); X0U3 wastes under 0.2 a battery more than PU after its first meal at a plate, on average (80 %); for every
+brain, most of the waste is before its first meal at a plate (90 %).
+
 ## 118. A pupil of the teacher that explores while hungry (2026-12-19, planned)
 
 **Question.** exp117's first cells say the teacher that explores at any battery until it knows three plates (X0U3)
