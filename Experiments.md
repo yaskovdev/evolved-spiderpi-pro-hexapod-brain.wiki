@@ -1382,6 +1382,8 @@ sense, in exp111's world: 2 hours, `--know-chargers 0.5`, the map and way flags 
 - PU: U3 (`--teach-explore 0.8 --frontier-turn 1 --teach-explore-until 3`), `runs/exp113-PU-sS`;
 - PW: W1 (`--frontier-turn 1`), the control, `runs/exp113-PW-sS`.
 
+Added before any result: seed 3 of both, on pc1, which was idle.
+
 The round with the best `test` (rounds.csv) of each is scored as exp111: flats home, 2, 4 and 5, k0 and k0.5, 2 hours,
 the 64 development arenas, nominal and robust. PU against PW, and each against its teacher, paired.
 
