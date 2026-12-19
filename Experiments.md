@@ -1475,6 +1475,26 @@ paired against the pupil PU-s2 and each other.
 If evolution gains, the exploring brain is the base for the next steps (the real camera's ranges, the robot). If it
 does not, the pupil is already near what this network can do in this world, and the next gain is in its senses.
 
+## 115. The explorer's pupil in the six other flats (2026-12-20, planned)
+
+**Question.** exp113's pupil PU beat its teacher U3 and the waiter W1 in four flats (home, 2, 4, 5). Does it in the six
+others (1, 3, 6, 7, 8, 9), where exp112 scored U3 and W1? It trained in them, as in 2, 4 and 5, but on other arenas.
+
+**Setup.** exp113's three PU champions, scored as exp112 (flats 1, 3, 6, 7, 8, 9; k0 and k0.5; 2 hours; the 64
+development arenas, nominal and robust), 36 runs in `runs/exp115/exp115-PU-sS-<flat>-k<0|05>-s7200.{tsv,txt}`; seed 1
+on the Mac, 2 and 3 on pc1 (pc2 runs exp114). Paired per arena against exp112's U3 and W1 tables.
+
+**Expected** (nominal, the seeds' mean; "wins" and "loses" beyond twice the standard error):
+
+- PU beats W1 at k0 in at least five of the six flats: 65 %.
+- PU beats U3 at k0 on average over the six flats: 70 %.
+- PU loses to W1 at k0.5 in no flat: 70 %.
+- PU − U3 at k0 is larger in the flats of 4 or 5 rooms (1, 6, 8, 9) than in those of 7 (3, 7): 55 %.
+- PU sees more of the floor than U3 at k0 in every flat: 85 %.
+
+If it holds, the pupil is the better explorer in all ten flats, and exp114's evolution starts from a brain that is
+better than its teacher everywhere. If it fails in some flats, their rooms and the films say where it goes wrong.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
