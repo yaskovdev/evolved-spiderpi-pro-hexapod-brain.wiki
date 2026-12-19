@@ -1320,7 +1320,7 @@ flats 4 and 5 it gains nothing at 2 h. So the teacher worth copying is U3. The n
 how many plates it knows (a new input; the teacher then reads it instead of its memory), then distilling U3 into the
 pupil and evolving it with a curriculum on `--know-chargers`.
 
-## 112. The explorer that stops at three plates in flats it was not chosen on (2026-12-20, planned)
+## 112. The explorer that stops at three plates in flats it was not chosen on (2026-12-20, done: it holds)
 
 **Question.** exp111 chose N = 3 on four flats (home, 2, 4 and 5), so its gain there is partly picked. Does U3 still
 beat the waiter W1 in the six flats not used to choose it?
@@ -1339,6 +1339,32 @@ robust; 48 runs, in `runs/exp112/exp112-<arm>-<flat>-k<0|05>-s<sec>.{tsv,txt}`. 
 
 If U3 holds up, it is the teacher for the pupil with a sense of the plates it knows. If it does not, N = 3 was luck of
 the four flats, and the pupil's teacher should be U2, the safer of the two.
+
+**Actual.** All 48 runs (`runs/exp112`). U3 − W1, paired per arena, nominal (robust), ± the standard error; * beyond
+twice it:
+
+| Known, length | flat 1 | flat 3 | flat 6 | flat 7 | flat 8 | flat 9 |
+|---|---|---|---|---|---|---|
+| k0, 30 min | +0.13 ± 0.06* (+0.06) | −0.04 ± 0.04 (−0.05) | +0.05 ± 0.04 (−0.00) | −0.05 ± 0.04 (−0.06) | −0.02 ± 0.05 (−0.04) | +0.07 ± 0.05 (+0.04) |
+| k0.5, 30 min | +0.03 ± 0.04 (+0.06) | +0.03 ± 0.04 (+0.08) | +0.05 ± 0.04 (+0.02) | −0.02 ± 0.03 (−0.06*) | +0.03 ± 0.04 (−0.03) | −0.00 ± 0.03 (+0.03) |
+| k0, 2 h | +0.56 ± 0.15* (+0.40*) | +0.17 ± 0.09 (+0.19*) | +0.31 ± 0.08* (+0.18*) | +0.20 ± 0.08* (+0.17*) | +0.21 ± 0.09* (+0.18*) | +0.41 ± 0.10* (+0.37*) |
+| k0.5, 2 h | +0.20 ± 0.09* (+0.29*) | +0.18 ± 0.08* (+0.26*) | +0.22 ± 0.08* (+0.18*) | +0.08 ± 0.07 (−0.00) | +0.16 ± 0.08* (+0.06) | +0.15 ± 0.07* (+0.18*) |
+
+![exp112: U3 against the waiter W1 in the six held-out flats, paired](images/exp112-stopping-explorer-in-held-out-flats.png)
+
+As a newcomer for 2 hours U3 finds 1.1–1.6 chargers against W1's 0.9–1.0 and sees 38–52 % of the floor against
+29–34 %, for 1–2 more blows.
+
+- 2 hours, k0, U3 wins in at least three of six: yes, in five (flat 3 +0.17 ± 0.09 nominal; robust it wins there too).
+- 2 hours, k0, the mean over six above 0: yes, +0.31.
+- 2 hours, k0.5, U3 loses in at most one flat: yes, in none; it wins in five of six.
+- 30 minutes, k0, U3 loses in at most two flats: yes, in none (it wins in flat 1).
+- The flats of 4 or 5 rooms gain more at 2 hours, k0: yes, +0.37 on average (1, 6, 8, 9) against +0.19 (3, 7).
+
+**Conclusion.** U3's gain is not luck of the four flats it was chosen on. In the six others it is larger: at 2 hours it
+wins as a newcomer in every flat but one (nominal), and, unlike in exp111, also when it knows half the chargers. In
+these smaller flats the fourth plate is perhaps near enough to pay (a guess, not checked). At 30 minutes it neither wins
+nor loses. U3 is the teacher for the pupil (exp113).
 
 ## 113. A pupil of the explorer that stops at three plates (2026-12-20, planned)
 
