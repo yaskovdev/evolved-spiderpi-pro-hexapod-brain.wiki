@@ -1475,6 +1475,12 @@ paired against the pupil PU-s2 and each other.
 If evolution gains, the exploring brain is the base for the next steps (the real camera's ranges, the robot). If it
 does not, the pupil is already near what this network can do in this world, and the next gain is in its senses.
 
+**Note while it runs** (generation 17). Generation 0's test is taken after CMA-ES's first step, so it is not the
+pupil's: the pupil itself tests at −0.12 in the same test (16 arenas, 2 hours, none known; its exp113 test of 1.05 was
+with half known). Generation 0 tests at 0.58, 0.28, 0.05 and 0.04 (R-s1, R-s2, Z-s1, Z-s2). The test is noisy: its
+arenas' standard deviation is 1.56, so its standard error is 0.39, and the champion is picked nearly by luck among
+brains within the noise. The first prediction therefore says little; the scores on the 64 development arenas decide.
+
 ## 115. The explorer's pupil in the six other flats (2026-12-20, planned)
 
 **Question.** exp113's pupil PU beat its teacher U3 and the waiter W1 in four flats (home, 2, 4, 5). Does it in the six
