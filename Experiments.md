@@ -1256,7 +1256,7 @@ keeps k0's gain and loses nothing at k0.5 and k1, the pupil needs a sense of how
 show the explorer's walk into the unknown is costly: 30 blows against 11 at home, k1. On the side: an arena's score
 depends on the batch it runs in (issue #52), so a film of one arena is not the run of its table's row.
 
-## 111. An explorer that stops once it knows enough plates (2026-12-20, planned)
+## 111. An explorer that stops once it knows enough plates (2026-12-20, done: stopping at 3 pays)
 
 **Question.** In exp110 exploring while fed paid only to a newcomer who knows no charger, and cost much once it knew
 two or so. Does an explorer that stops exploring once it knows N plates keep the newcomer's gain and lose nothing
@@ -1278,6 +1278,47 @@ arenas, nominal and robust; 72 runs. Each arm is paired per arena with exp110's 
 
 If some N keeps the k0 gain without the k0.5 loss, the next step is a sense of the plates known (a new input), and
 then distilling the explorer into a pupil (`spider.distil` takes the teacher's flags since c584548).
+
+**Actual.** All 72 runs (`runs/exp111`), paired per arena against exp110's W1, nominal (robust), the mean difference
+± its standard error; * marks those beyond twice it. U1 equals W1 to the digit in all 24 tables, and U2 and U3 equal it
+at k1 in all 16: they are left out.
+
+| Known, length | Arm | home | flat 2 | flat 4 | flat 5 |
+|---|---|---|---|---|---|
+| k0, 30 min | X8 | −0.05 ± 0.05 (−0.07*) | +0.07 ± 0.05 (+0.10) | −0.09 ± 0.03* (−0.09*) | −0.08 ± 0.02* (−0.10*) |
+| | U2 | +0.03 ± 0.05 (+0.03) | +0.17 ± 0.04* (+0.18*) | −0.06 ± 0.04 (−0.07*) | −0.06 ± 0.02* (−0.09*) |
+| | U3 | −0.03 ± 0.06 (−0.06) | +0.18 ± 0.06* (+0.20*) | −0.08 ± 0.04* (−0.07*) | −0.07 ± 0.02* (−0.09*) |
+| k0.5, 30 min | X8 | −0.20 ± 0.05* (−0.17*) | −0.21 ± 0.05* (−0.27*) | −0.11 ± 0.04* (−0.13*) | −0.11 ± 0.02* (−0.06*) |
+| | U2 | −0.02 ± 0.03 (−0.02) | +0.01 ± 0.02 (+0.02) | −0.03 ± 0.01* (−0.02) | −0.01 ± 0.01 (−0.01) |
+| | U3 | −0.06 ± 0.05 (−0.01) | +0.00 ± 0.04 (+0.02) | −0.01 ± 0.04 (−0.05) | −0.01 ± 0.02 (−0.02*) |
+| k0, 2 h | X8 | +0.13 ± 0.07 (+0.17*) | +0.41 ± 0.08* (+0.22*) | +0.06 ± 0.05 (+0.00) | +0.02 ± 0.02 (+0.00) |
+| | U2 | +0.29 ± 0.09* (+0.30*) | +0.54 ± 0.09* (+0.39*) | +0.11 ± 0.06 (+0.02) | +0.06 ± 0.03 (+0.02) |
+| | U3 | +0.27 ± 0.11* (+0.22*) | +0.83 ± 0.14* (+0.67*) | +0.10 ± 0.07 (+0.03) | +0.05 ± 0.04 (+0.03) |
+| k0.5, 2 h | X8 | −0.52 ± 0.11* (−0.50*) | −0.85 ± 0.16* (−0.83*) | −0.34 ± 0.09* (−0.27*) | −0.23 ± 0.07* (−0.10) |
+| | U2 | +0.00 ± 0.05 (+0.04) | +0.07 ± 0.04 (+0.05) | −0.01 ± 0.01 (−0.00) | +0.00 ± 0.00 (−0.00) |
+| | U3 | +0.01 ± 0.07 (+0.05) | +0.18 ± 0.10 (+0.20*) | +0.05 ± 0.06 (+0.03) | +0.03 ± 0.04 (−0.02) |
+
+![exp111: the explorers that stop at N plates against the waiter W1, paired, nominal](images/exp111-explorers-that-stop-minus-waiter.png)
+
+What they do, means of the 64 arenas, nominal, flat 2, k0, 2 h, W1, X8, U2 and U3: chargers found 1.02, 2.28, 1.67 and
+2.02; blows 0.4, 12.8, 2.4 and 5.0; lived 4193 s, 5375 s, 5374 s and 5430 s. U3 finds nearly as many chargers as X8,
+lives as long, and strikes less than half as often. At k0.5 it strikes 9.7 times against X8's 26.5 (W1: 7.4).
+
+- At k1 every U equals W1 to the digit: yes, all 12 tables (U1 in all 24).
+- 2 hours, k0, U2 keeps at least half of X8's gain in home and flat 2: yes, more than all of it (+0.29 against +0.13,
+  +0.54 against +0.41).
+- 2 hours, k0.5, U2 loses in at most one flat: yes, in none.
+- U1 at k0 close to W1: yes, the same to the digit. Knowing no plate the waiter explores too, and knowing one it stops:
+  U1 is the waiter.
+- The best N summed over k0 and k0.5 at 2 h: 3 (+1.50; U2 +1.06; U1 0), which I gave 30 %.
+
+**Conclusion.** Stopping at three known plates keeps all of the explorer's gain and drops nearly all of its losses:
+at 2 hours U3 wins in home and flat 2 as a newcomer (+0.27, +0.83) and loses nowhere, beyond twice the error, at
+k0.5 or k1. Exploring past what it needs was what cost X8, mostly by blows. Two weaknesses are left: at 30 minutes in
+flats 4 and 5 a newcomer still loses a little (−0.07), as X8 did (and U3 −0.02, robust, in flat 5 at k0.5), and in
+flats 4 and 5 it gains nothing at 2 h. So the teacher worth copying is U3. The next step is the pupil's sense of
+how many plates it knows (a new input; the teacher then reads it instead of its memory), then distilling U3 into the
+pupil and evolving it with a curriculum on `--know-chargers`.
 
 ## What the literature says
 
