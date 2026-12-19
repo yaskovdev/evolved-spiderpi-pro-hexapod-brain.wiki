@@ -1149,7 +1149,7 @@ the real one, though (Robot-sessions, the ranges session: 35–38 % range error 
 robot the camera's share will be lower. Why D still blows about three times as often as K with almost the same posts on
 its map is open: K's map has the posts whole from the start, so its way never runs into a post it has seen only in part.
 
-## 110. A teacher that explores while it is fed (2026-12-20, planned)
+## 110. A teacher that explores while it is fed (2026-12-20, done: it pays only to a newcomer in long lives)
 
 **Question.** Issue #40 asks the robot to explore, not only to find food when it is hungry. In exp87, with strong
 chargers and every charger known, exploring while charged paid in no flat. The case it is for was never tried: a
@@ -1203,6 +1203,58 @@ After the second fix, home k0.5 2 h: X8 −0.21 against −0.14, with more meals
 If the explorer wins somewhere, a pupil is distilled from it and evolved with a curriculum on `--know-chargers`. If it
 wins nowhere, the reasons are its blows (more walking in the unknown) or the world, where a newcomer finds its chargers
 while hungry anyway. The next steps would then be the #40 fitness term (the fresh share seen) or longer lives.
+
+**Actual.** All 96 runs (`runs/exp110`), paired per arena against W1, nominal (robust), the mean difference ± its
+standard error; * marks those beyond twice it.
+
+X8 − W1:
+
+| Known, length | home | flat 2 | flat 4 | flat 5 |
+|---|---|---|---|---|
+| k0, 30 min | −0.05 ± 0.05 (−0.07*) | +0.07 ± 0.05 (+0.10) | −0.09 ± 0.03* (−0.09*) | −0.08 ± 0.02* (−0.10*) |
+| k0.5, 30 min | −0.20 ± 0.05* (−0.17*) | −0.21 ± 0.05* (−0.27*) | −0.11 ± 0.04* (−0.13*) | −0.11 ± 0.02* (−0.06*) |
+| k1, 30 min | −0.48 ± 0.03* (−0.41*) | −0.56 ± 0.03* (−0.53*) | −0.21 ± 0.04* (−0.21*) | −0.15 ± 0.04* (−0.15*) |
+| k0, 2 h | +0.13 ± 0.07 (+0.17*) | +0.41 ± 0.08* (+0.22*) | +0.06 ± 0.05 (+0.00) | +0.02 ± 0.02 (+0.00) |
+| k0.5, 2 h | −0.52 ± 0.11* (−0.50*) | −0.85 ± 0.16* (−0.83*) | −0.34 ± 0.09* (−0.27*) | −0.23 ± 0.07* (−0.10) |
+| k1, 2 h | −2.04 ± 0.08* (−1.73*) | −2.21 ± 0.08* (−2.22*) | −0.79 ± 0.12* (−0.74*) | −0.49 ± 0.10* (−0.51*) |
+
+![exp110: the explorers X8 and X6 against the waiter W1, paired, nominal](images/exp110-explorer-minus-waiter.png)
+
+What the explorer does, means of the 64 arenas, nominal, 2 h, W1 against X8:
+
+- Home, k1: it has seen 82 % of the floor against 98 %, been awake 812 s against 1436 s, struck 11.3 times against 30.0,
+  and spent 5.68 batteries against 7.29 for about the same intake (8.22 against 8.38).
+- Home, k0: 0.97 chargers found against 1.50; it lives 3772 s against 4115 s.
+- Flat 2, k0: 1.02 chargers against 2.28; it lives 4193 s against 5375 s, takes 1.48 batteries against 4.19, and strikes
+  0.4 times against 12.8.
+
+In half of flat 2's k0 arenas the two do the same: the explorer never had its battery above 0.8 with no plate lit.
+Its gain comes from a few arenas, up to +2.1 each.
+
+- With all chargers known, X8 wins in no flat: yes. It loses in all 8 cells, by up to 2.2 in 2 h: it explores the
+  whole flat for nothing and strikes much more.
+- 30 minutes, k0, X8 wins in at most one flat: yes, in none. It loses in flats 4 and 5.
+- 2 hours, X8 wins in at least two flats at k0 or k0.5: no. At k0 it wins in flat 2 only (robust in home and 2); at
+  k0.5 it loses in every flat.
+- X6 worse than X8 in most cells: yes, in all 24, each beyond twice its error.
+- W1 at least W0 at k0 in three flats of four: at 30 minutes yes (home −0.02, 2 +0.04, 4 +0.07, 5 +0.08), at 2 h no (2
+  of 4); none beyond twice its error. W1 and W0 differ only when the waiter roams, so only at k0.
+
+Films of flat 2's arena 2000102 at k0, 2 h. The film's batch is the one arena, so it is not the run behind the table's
+row (+1.96 there; issue #52). The explorer: +0.20, 14 dockings, 3 blows. The waiter: −0.66, 11 dockings.
+
+![exp110: the explorer X8, a newcomer in flat 2, 2 h, arena 2000102](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp110-explorer-X8-newcomer-flat-2-2h-arena-2000102.gif)
+
+![exp110: the waiter W1, the same arena](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp110-waiter-W1-newcomer-flat-2-2h-arena-2000102.gif)
+
+**Conclusion.** Exploring while fed pays only where the plan expected least: a newcomer who knows no charger and has
+two hours, and even then only in some flats (2 nominal; home and 2 robust). As soon as the robot knows half the
+chargers, two or so, they keep it alive, and the rest are not worth the walking and the blows. With all known it loses
+up to 2 batteries in 2 h. So the explorer must stop exploring once it knows enough plates; it does not know when.
+That is the next experiment: the teacher stops exploring once it knows N plates (`--teach-explore-until N`). If that
+keeps k0's gain and loses nothing at k0.5 and k1, the pupil needs a sense of how many plates it knows. The blows also
+show the explorer's walk into the unknown is costly: 30 blows against 11 at home, k1. On the side: an arena's score
+depends on the batch it runs in (issue #52), so a film of one arena is not the run of its table's row.
 
 ## What the literature says
 
