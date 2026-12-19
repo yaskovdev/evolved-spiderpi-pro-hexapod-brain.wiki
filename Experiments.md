@@ -1629,6 +1629,43 @@ teacher's (distil records `dark_below` 0: none), and CMA-ES evolves that pupil. 
 does something its teacher's rule lacks, and the per-arena tables and films should show what. If X0 beats X0U3,
 stopping at three plates no longer pays once hunger no longer sends the robot to a dark plate.
 
+## 118. A pupil of the teacher that explores while hungry (2026-12-19, planned)
+
+**Question.** exp117's first cells say the teacher that explores at any battery until it knows three plates (X0U3)
+gains over U3 nearly as much as the pupil PU did. Its pupil learns with the senses it is scored with: it never senses
+dark plates, as its teacher. Does it copy its teacher, as PU, given the senses it learnt with, copied U3 (exp116)? If
+so, it does what PU does, without the mismatch.
+
+**Setup.** DAgger as exp113 (8 rounds of 64 episodes in the training flats, the teacher's share halving from 1, 40
+epochs, 16 held-out episodes; 2 hours, `--know-chargers 0.5`; from exp93's CMA-ES champion grown with
+`--plates-known`), with X0U3 as the teacher: `--teach-explore 0 --teach-explore-until 3`. distil records `dark_below`
+0, so the pupil PX senses no dark plates in the distil, the scores and any evolution, like its teacher. Seeds 1 and 3
+on pc1, 2 on the Mac: `runs/exp118-PX-sS`. Each champion (its best round test) is scored as exp116 and exp117: all
+ten flats, k0 and k0.5, 2 hours, the 64 development arenas, nominal and robust. 60 runs,
+`runs/exp118/exp118-PX-sS-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena against X0U3 (exp117), the mean of the
+three PU seeds (exp113, exp115) and U3 (exp111, exp112).
+
+Seen before this plan:
+
+- exp117's X0U3 in 8 of the 20 cells (home and flats 1–3, k0 and k0.5; nominal): it beats U3 by 0.50 ± 0.04 on
+  average and loses to PU by 0.22 ± 0.05. It sees as much of the floor as PU (59–89 % against 58–81 %) and strikes
+  about as often.
+- exp116 in 5 cells, all three seeds: PU with the senses it learnt with is within 0.07 ± 0.05 of U3 on average.
+
+**Expected** (nominal, the seeds' mean, averages over the 20 cells; "wins" and "loses" beyond twice the standard
+error):
+
+- PX within 0.3 of X0U3 on average: 75 %.
+- PX beats U3 on average: 80 %.
+- PX within 0.3 of PU on average: 60 %.
+- PX beats X0U3 on average: 20 %.
+- PX beats U3 at home, k0, in every seed: 80 %.
+
+If PX copies X0U3, the explorer has a pupil whose senses are the same when it learns, is scored and evolves, and
+CMA-ES evolves it next (as exp114, on pc2 once exp114 ends). If it falls short of X0U3, the network misses some of the
+rule, and its fits and films show what. If it beats X0U3 by much, look for another difference between the senses of
+the teacher and of the pupil before trusting the gain.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
