@@ -1366,7 +1366,7 @@ wins as a newcomer in every flat but one (nominal), and, unlike in exp111, also 
 these smaller flats the fourth plate is perhaps near enough to pay (a guess, not checked). At 30 minutes it neither wins
 nor loses. U3 is the teacher for the pupil (exp113).
 
-## 113. A pupil of the explorer that stops at three plates (2026-12-20, planned)
+## 113. A pupil of the explorer that stops at three plates (2026-12-20, done: it beats its teacher)
 
 **Question.** exp111's U3 teacher explores while fed until it knows three plates, and beats the waiter W1 as a
 newcomer in long lives. Can the brain's network copy it, now that it senses how many plates its memory knows?
@@ -1397,6 +1397,44 @@ the 64 development arenas, nominal and robust. PU against PW, and each against i
 
 If PU copies the explorer, it is the start for CMA-ES with a curriculum on `--know-chargers` from 0.5 down to 0. If
 not, the fits (fitN.json) and films show what it misses: the stopping (the new sense) or the exploring itself.
+
+**Actual.** All 6 distils and 48 scores (`runs/exp113-P{U,W}-s{1,2,3}`, `runs/exp113`; s2 on pc2, s3 on pc1). Each
+pupil's champion (its best round test) was scored. Paired per arena, nominal, ± the standard error; * beyond twice it.
+Seeds 1, 2 and 3 in turn:
+
+| Known, flat | U3 − W1 (exp111) | PU − U3 | PW − W1 | PU − PW |
+|---|---|---|---|---|
+| k0, home | +0.27 ± 0.11* | +1.20*, +1.38*, +1.30* | +0.02, +0.09, +0.08 | +1.45*, +1.55*, +1.49* |
+| k0, flat 2 | +0.83 ± 0.14* | +0.88*, +1.00*, +0.82* | −0.09, −0.09, −0.00 | +1.79*, +1.91*, +1.65* |
+| k0, flat 4 | +0.10 ± 0.07 | +0.24, +0.22, +0.30* | +0.06, −0.04, +0.10 | +0.27*, +0.36*, +0.29* |
+| k0, flat 5 | +0.05 ± 0.04 | +0.08, +0.13, −0.07 | −0.03, −0.04, +0.01 | +0.15, +0.21, −0.04 |
+| k0.5, home | +0.01 ± 0.07 | +1.22*, +0.97*, +1.04* | +0.20, +0.27*, +0.25* | +1.03*, +0.72*, +0.80* |
+| k0.5, flat 2 | +0.18 ± 0.10 | +0.84*, +0.75*, +0.61* | +0.25*, +0.22*, +0.21 | +0.76*, +0.71*, +0.58* |
+| k0.5, flat 4 | +0.05 ± 0.06 | +0.52*, +0.37*, +0.33* | +0.22*, +0.19*, +0.05 | +0.35*, +0.22*, +0.34* |
+| k0.5, flat 5 | +0.03 ± 0.04 | +0.27*, +0.40*, +0.12 | +0.27*, +0.22*, +0.23* | +0.03, +0.21*, −0.08 |
+
+Robust, the same signs, a little smaller; PU − PW loses nowhere.
+
+![exp113: the pupils of the explorer and of the waiter, against their teachers and each other](images/exp113-pupils-of-explorer-and-waiter.png)
+
+The pupil of the explorer does not copy it: it beats it, in every seed. As a newcomer at home (k0, nominal, seed 2) it
+stays awake 590 s of its life against U3's 185 s, finds 2.9 chargers against 1.5, eats 15 times against 7 and lives
+102 minutes against 69; it sees 72–78 % of the floor against U3's 49 % and W1's 30 %. The price is the blows: 9
+against U3's 2. In the big flats 4 and 5 as a newcomer it dies sooner than both teachers (21–48 minutes against
+45–58), and still scores no worse, since it gains more energy before.
+
+- PU within 0.3 of U3 on average over the 8 cells: no, above it by 0.66, 0.65 and 0.56.
+- PU beats PW at k0 in home and flat 2: yes, by 1.45–1.91 in every seed.
+- PU loses to PW at k0.5 in at most one flat: yes, in none.
+- PW within 0.3 of W1 on average over the 8 cells: yes, +0.11, +0.10 and +0.11.
+- PU sees more of the floor than PW at k0, home: yes, 72–78 % against 31–32 %.
+
+**Conclusion.** DAgger from the explorer gave a brain that explores far more than the teacher and gains more from it:
++1.2 to +1.4 batteries over its teacher and +1.5 over the waiter's pupil as a newcomer at home, the same in three
+seeds. Why the pupil does better than its teacher is not checked. A guess: it explores longer than U3, which stops at
+three plates known while it has seen only some of the flat, and the network, started from a CMA-ES champion, keeps
+that champion's better docking and sleeping. The cost is the blows and, in the big flats, shorter lives; the pupil is
+the start of exp114.
 
 ## 114. Evolving the explorer's pupil while it forgets the chargers (2026-12-20, planned)
 
