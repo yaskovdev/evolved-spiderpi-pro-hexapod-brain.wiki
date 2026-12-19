@@ -1149,7 +1149,7 @@ the real one, though (Robot-sessions, the ranges session: 35–38 % range error 
 robot the camera's share will be lower. Why D still blows about three times as often as K with almost the same posts on
 its map is open: K's map has the posts whole from the start, so its way never runs into a post it has seen only in part.
 
-## 110. A teacher that explores while it is fed (2026-12-20, done: it pays only to a newcomer in long lives)
+## 110. A teacher that explores while it is fed (2026-12-19, done: it pays only to a newcomer in long lives)
 
 **Question.** Issue #40 asks the robot to explore, not only to find food when it is hungry. In exp87, with strong
 chargers and every charger known, exploring while charged paid in no flat. The case it is for was never tried: a
@@ -1256,7 +1256,7 @@ keeps k0's gain and loses nothing at k0.5 and k1, the pupil needs a sense of how
 show the explorer's walk into the unknown is costly: 30 blows against 11 at home, k1. On the side: an arena's score
 depends on the batch it runs in (issue #52), so a film of one arena is not the run of its table's row.
 
-## 111. An explorer that stops once it knows enough plates (2026-12-20, done: stopping at 3 pays)
+## 111. An explorer that stops once it knows enough plates (2026-12-19, done: stopping at 3 pays)
 
 **Question.** In exp110 exploring while fed paid only to a newcomer who knows no charger, and cost much once it knew
 two or so. Does an explorer that stops exploring once it knows N plates keep the newcomer's gain and lose nothing
@@ -1320,7 +1320,7 @@ flats 4 and 5 it gains nothing at 2 h. So the teacher worth copying is U3. The n
 how many plates it knows (a new input; the teacher then reads it instead of its memory), then distilling U3 into the
 pupil and evolving it with a curriculum on `--know-chargers`.
 
-## 112. The explorer that stops at three plates in flats it was not chosen on (2026-12-20, done: it holds)
+## 112. The explorer that stops at three plates in flats it was not chosen on (2026-12-19, done: it holds)
 
 **Question.** exp111 chose N = 3 on four flats (home, 2, 4 and 5), so its gain there is partly picked. Does U3 still
 beat the waiter W1 in the six flats not used to choose it?
@@ -1366,7 +1366,7 @@ wins as a newcomer in every flat but one (nominal), and, unlike in exp111, also 
 these smaller flats the fourth plate is perhaps near enough to pay (a guess, not checked). At 30 minutes it neither wins
 nor loses. U3 is the teacher for the pupil (exp113).
 
-## 113. A pupil of the explorer that stops at three plates (2026-12-20, done: it beats its teacher)
+## 113. A pupil of the explorer that stops at three plates (2026-12-19, done: it beats its teacher)
 
 **Question.** exp111's U3 teacher explores while fed until it knows three plates, and beats the waiter W1 as a
 newcomer in long lives. Can the brain's network copy it, now that it senses how many plates its memory knows?
@@ -1447,7 +1447,7 @@ three plates known while it has seen only some of the flat, and the network, sta
 that champion's better docking and sleeping. The cost is the blows and, in the big flats, shorter lives; the pupil is
 the start of exp114.
 
-## 114. Evolving the explorer's pupil while it forgets the chargers (2026-12-20, planned)
+## 114. Evolving the explorer's pupil while it forgets the chargers (2026-12-19, planned)
 
 **Question.** exp113's pupil PU explores as a newcomer. Can CMA-ES improve it as a newcomer (k0), and does it help to
 start where it knows half the chargers and forget them gradually, as a robot that lives in the flat?
@@ -1481,7 +1481,7 @@ with half known). Generation 0 tests at 0.58, 0.28, 0.05 and 0.04 (R-s1, R-s2, Z
 arenas' standard deviation is 1.56, so its standard error is 0.39, and the champion is picked nearly by luck among
 brains within the noise. The first prediction therefore says little; the scores on the 64 development arenas decide.
 
-## 115. The explorer's pupil in the six other flats (2026-12-20, planned)
+## 115. The explorer's pupil in the six other flats (2026-12-19, planned)
 
 **Question.** exp113's pupil PU beat its teacher U3 and the waiter W1 in four flats (home, 2, 4, 5). Does it in the six
 others (1, 3, 6, 7, 8, 9), where exp112 scored U3 and W1? It trained in them, as in 2, 4 and 5, but on other arenas.
@@ -1500,6 +1500,46 @@ on the Mac, 2 and 3 on pc1 (pc2 runs exp114). Paired per arena against exp112's 
 
 If it holds, the pupil is the better explorer in all ten flats, and exp114's evolution starts from a brain that is
 better than its teacher everywhere. If it fails in some flats, their rooms and the films say where it goes wrong.
+
+## 116. The explorer's pupil with the senses it learnt with (2026-12-19, planned)
+
+**Question.** The explorer teacher's explore battery (0.8) also sets its senses: below it, holding no plate lit, they
+show the plates its memory holds dark, and it goes to the nearest of them and lies down to wait. Its DAgger pupils PU
+learnt with those senses, but exp113–115 tested, scored and evolved them without: there a hungry pupil whose plates
+have gone dark senses no plate at all and explores. Is that where PU's gain over its teacher comes from?
+
+**Setup.** A new flag (78a1e19): `--dark-below B` gives a brain the explorer's senses below battery B. distil now
+records the digest teacher's explore as the run's `dark_below`, so new pupils are tested, scored and evolved with the
+senses they learn with; older runs lack it and score as before. exp113's three PU champions are scored with
+`--dark-below 0.8` (PUd), otherwise as exp113 and exp115: all ten flats (home, 1–9), k0 and k0.5, 2 hours, the 64
+development arenas, nominal and robust. 60 runs, `runs/exp116/exp116-PUd-sS-<flat>-k<0|05>-s7200.{tsv,txt}`: seeds 1
+and 2 on the Mac, 3 on pc1. Paired per arena against the same seed's PU tables (exp113, exp115) and against U3 and W1
+(exp110–112).
+
+Seen before this plan:
+
+- In flats 4 and 5 (k0, nominal), PU's robots that found a charger and died anyway lived 9–16 minutes on average,
+  U3's 49–52 and W1's 56–62.
+- exp115's films of a newcomer in flat 4 (arena 2000126): PU-s2 docks once, walks off through the rooms at the top
+  as its battery runs down and dies at 392 s; U3 docks 12 times and lives 2 hours.
+- A rough check (a script in `/tmp`: PU-s2 driving inside distil's recorder, so with the teacher's senses; the first
+  16 arenas, k0). It spends 95 % of its life below 0.8, sensing a plate, asleep 98–99 % of that time, and lives 51
+  minutes on average both at home and in flat 4. On the same arenas PU-s2's score tables have it living 2 hours in all
+  16 at home and 60 minutes in flat 4 (2 hours in 8, under 10 minutes in 7), U3's 60 and 52 minutes.
+
+**Expected** (nominal, the seeds' mean unless said; "wins" and "loses" beyond twice the standard error):
+
+- PUd loses to PU at k0 at home, in every seed: 90 %.
+- PUd loses to PU on average over the 20 cells (ten flats, k0 and k0.5): 80 %.
+- PUd within 0.3 of U3 on average over the 20 cells: 60 %.
+- PUd beats U3 at k0 at home: 25 %.
+- PUd lives longer than PU at k0 in both flats 4 and 5 (the mean life): 50 %.
+
+If PUd loses to PU and is near U3, the pupil copies its teacher, and its gain was the senses: hungry, its plates
+dark, it explores rather than lies down by one. These worlds reward that: a plate holds half a battery and refills in
+20–40 minutes, and a robot lying down at 0.8 lasts 27. The next teacher then explores while hungry too, and its pupil
+learns with the senses it is scored with. PU stays a valid brain, scored and evolved (exp114) with the same senses
+throughout, but it does what it was not taught. If PUd holds against PU, the senses are not the cause.
 
 ## What the literature says
 
