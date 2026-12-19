@@ -1710,6 +1710,38 @@ CMA-ES evolves it next (as exp114, on pc2 once exp114 ends). If it falls short o
 rule, and its fits and films show what. If it beats X0U3 by much, look for another difference between the senses of
 the teacher and of the pupil before trusting the gain.
 
+## 119. How low a battery the explorer explores on (2026-12-20, planned)
+
+**Question.** X0U3 (exp117) explores at any battery until it knows three plates, and beats U3, which explores only
+above 0.8 and below walks to a dark plate it knows to wait there, by 0.38 on average over the 20 cells. At k0 in the
+two biggest flats, 4 and 5, it gains nothing: it lives 29.5 and 20.9 minutes there against U3's 51.5 and 45.0, and
+eats as often (4.3 and 3.1 meals against 4.3 and 3.7). Is there a battery between 0 and 0.8 below which the explorer
+had better stop and wait, keeping X0U3's gain in the small flats and U3's lives in the big ones?
+
+**Setup.** The digest teacher as X0U3 (`runs/exp93-memory/champion.npz --teach --teach-explore-until 3`) with
+`--teach-explore E` for E = 0.2, 0.4 and 0.6: the arms X2U3, X4U3 and X6U3 (X0U3 is E = 0, U3 is E = 0.8). Above E
+it explores as X0U3; below E, with no plate it knows lit, its senses show the plates its memory holds dark, so it walks
+to the nearest and lies down there till it relights, as U3 does below 0.8. Lying drains 0.3 of treading in place
+(`forage2d.LYING_DRAIN`), so a full battery lasts 2000 s lying, and a plate relights 1200–2400 s after it is emptied:
+E = 0.2 leaves 400 s of waiting, 0.6 leaves 1200 s. Everything else is exp117's: all ten flats, k0 and k0.5,
+2 hours, the 64 development arenas, nominal and robust. 60 runs on the Mac, after exp118's:
+`runs/exp119/exp119-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena against X0U3 (exp117), U3 (exp111,
+exp112) and the mean of PU's three seeds (exp113, exp115).
+
+Seen before this plan: all of exp117's X0U3 and 11 of X0's 20 cells (exp117), nothing of these arms.
+
+**Expected** (nominal; "wins" and "loses" beyond twice the standard error; averages over the 20 cells):
+
+- Every arm beats U3 on average: 80 %.
+- Some arm beats X0U3 on average: 40 %.
+- The best of X0U3, X2U3, X4U3 and X6U3 on average: X0U3 35 %, X2U3 35 %, X4U3 20 %, X6U3 10 %.
+- At k0, X6U3 lives longer than X0U3 in both flat 4 and flat 5: 85 %.
+- At k0, some arm beats both X0U3 and U3 in flat 4 or in flat 5: 45 %.
+
+If an arm beats X0U3, it is the next teacher, and exp118's distil runs again with it (distil records `dark_below` E,
+so its pupil senses the dark plates when hungry, as its teacher). If none does, waiting on a dark plate pays at no
+battery, X0U3 stays the teacher, and what it loses in the big flats needs a rule that knows the way back to a plate.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
