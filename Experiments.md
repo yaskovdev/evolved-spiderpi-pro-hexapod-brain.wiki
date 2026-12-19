@@ -1753,9 +1753,9 @@ both, is the plate neither finds in the 2 hours (2.34–2.37 each); X0U3's extra
 after its first meal there, where PU-s2 wastes nothing. X0U3 lies uncharged longer: 5878 against 5712, 6030 against
 5927 and 5812 against 5625 s.
 
-What the traces show instead: between rounds both lie on the plate they emptied last, facing its tag. PU-s2 gets up
-as that plate relights, in all 15 of its later rounds (to the decision), and eats at all three, the other two lit by
-then: a round every 22 minutes, 18 meals, its battery filled and the rest put into offspring. The teacher gets up as
+What the traces show instead: between rounds both lie on the plate they emptied last, facing its tag. PU-s2 lies on
+until that plate relights, in all 15 of its later rounds, charges there and only then gets up for the other two, lit
+by then: a round every 22 minutes, 18 meals, its battery filled and the rest put into offspring. The teacher gets up as
 soon as its memory holds another plate lit (`fast_reflex.teach`): in 12 of X0U3's 15 rounds that is 0.1–2.2 minutes
 before its own plate relights, and it eats at the other two only, leaving that one to the next round (a round every
 20 minutes). After the first round its battery dips to 0.04–0.16 before a round and gets to 0.84–1 after one, PU-s2's
