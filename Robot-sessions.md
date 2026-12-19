@@ -360,7 +360,7 @@ does it shake after the screws were tightened on 2026-12-12? Evening, the living
   the walls close into a ring about 1.8 m around the robot; walking forward the nearest unexplored block is behind
   it, where the camera never looked.
 
-## Ranges session: the camera's rays against the truth (2026-12-19, planned)
+## Ranges session: the camera's rays against the truth (2026-12-19)
 
 Why: exp108's camera ranges in the brain's map are modelled (7 rays across 73°, up to 2 m, 5 % noise, blind nearer than
 `WALL_NEAR`, 0.63 m behind the claws and 0.43 m at the sides), not measured end to end: the Wall camera session measured
@@ -381,6 +381,64 @@ Expected:
 - Under the sofa the rays read 30 % farther than its front: 70 %.
 - On open floor, false walls nearer than 1.5 m in under 10 % of frames: 55 %.
 - In dim light the errors at 1 m grow by more than half, or the rays read nothing: 50 %.
+
+**Actual.** Run from the Mac over ssh, not through `session.py`: each film is `camera_probe.py film` with the arm at
+550:91:450 (4 s still, treading in place), the user placing the robot and measuring by tape from the sonar's front.
+Filmed: a flat wall at 2.7, 1.5, 1, 0.75 and 0.5 m (a dark wall under a desk, its floor in the desk's shadow), at 1 m
+turned about 30° by eye, two cardboard boxes at 0.93 m, the middle of the room (3.4 m free ahead), a full turn, and,
+last, a plain lit wall at 1 m with a radiator 15 cm above the floor along it, no shadow (`lit-1`). Two walks to the wall
+by the sonar turned the robot 10–20° on the way, so their stops have no truth. Not filmed: the door, the sofa, the chair
+and dim light. The films, notes and eyes videos: `robot/captures/ranges-20261219/`.
+
+`camera_ranges.py`'s error of each ray's median over a film (left first: +36.5°, +24.3°, +12.2°, 0°, −12.2°, −24.3°,
+−36.5°), in % of the truth:
+
+| Film | Truth (middle ray) | Errors | Middle ray: share of frames "nearer than the floor in sight" |
+|---|---|---|---|
+| wall-2.7 | none (beyond 2 m) | 4 rays none (right), 3 read 1.82–1.99 m | 10 % |
+| wall-1.5 | 1.51 m | −35, −32, −30, −34, −54, −40, −71 | 23 % |
+| wall-1 | 1.01 m | −21, −29, −35, −36, −36, −36, −34 | 73 % |
+| wall-0.75 | 0.77 m | −45, −42, +20, −4, −7, −9, −25 | 14 % |
+| wall-0.5 | 0.52 m | +30, +15, +27, +28, +27, +18, +31 (the near limit, 0.66 m) | 5 % |
+| wall-1-at-30 | about 1.2 m | 6 rays none, 1 at 1.27 m | 19 % |
+| lit-1 | 1.01 m | 0.81, 0.87, 0.72, 0.69, 0.67, 0.69, 0.80 m: −20 to −36 | 0 % |
+
+The boxes at 0.93 m: the middle two rays read nothing within 2 m in 77 % of the frames. Walking to the wall, the middle
+ray against the sonar: −14 % at 1–1.5 m, −22 % to −31 % at 1.5–2 m (median).
+
+Against the Expected:
+
+- flat walls at 0.75–2 m, every ray within 10 % (55 %): no; at 1 and 1.5 m every ray is 21–71 % short, at 0.75 m three
+  of seven within 10 %;
+- a single frame's spread at 2 m within 7 % (60 %): not measured squarely; turned at about 2 m 4.8–9.2 %, four of seven
+  rays above 7 %;
+- the box or the door missed (65 %): yes, the boxes (floor-coloured cardboard) read nothing in 77 % of the frames; the
+  door not filmed;
+- under the sofa 30 % farther (70 %), dim light (50 %): not filmed;
+- open floor, false walls nearer than 1.5 m in under 10 % of frames (55 %): not judged: the left rays read 1.4–1.6 m
+  where chairs and a table stood at distances not measured.
+
+Why: the geometry holds (where the floor meets the wall in the frame, row 265 for the lit wall and 215 for the 1.5 m one
+by eye, gives 1.09 and 1.52 m), the floor's segmentation fails. `eyes_video`'s floor is one colour for the whole film,
+from the patches beside the claws. The floor in the shade under the desk, the far floor darker and redder than the near,
+even the lit wall's far floor: all "not floor", so the rays stop at 0.6–1.1 m. And with the light floor and the shade
+both beside the claws (turned 30°) the colour model is so wide it takes the white wall for floor: nothing within 2 m.
+
+So exp108's camera (5 % noise) is far from this camera: its rays are a third short on most walls, miss floor-coloured
+things, and sometimes see no wall at all.
+
+**Beyond the plan: a learned floor.** On the six films with a truth (wall-2.7, 1.5, 1, 0.75, lit-1, wall-1-at-30 with
+0.86 m across, all frames every 4th), the mean |error| of the 7 rays: the colour model 38 %. Growing the floor up each
+column from the claws by its running colour: 33–46 % (wood grain and the frame's dark corners stop it). SegFormer-b0
+(`nvidia/segformer-b0-finetuned-ade-512-512`, 3.7 M parameters, ADE20K's "floor" and "rug"): 25 %; with the colour
+model's floor added only nearer than 0.8 m (SegFormer misses the overexposed floor by the claws) and gaps up to 8 px
+bridged, 16.5 % (15 % at 256 px), 0.18 s a frame on the Mac (0.11 s at 256 px). The middle rays: −1 to +16 % at 1–1.5 m.
+Left: the frame's edges (the ±36.5° rays lie beyond the pinhole frame's ±32.4°, F = 505, and the lens bends the wall's
+foot up there: +11 to +20 % at 1 m), a reflection on the floor under the radiator, and the desk's legs at 1.5 m. The
+three knobs were set on these same films, so fresh films must confirm it. Not yet timed on the robot's Raspberry Pi.
+
+![The floor as the colour model (left) and SegFormer-b0 with the colour near the claws (right) see it, and the rays (green, m): wall-1, wall-1.5, lit-1, wall-1-at-30](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/robot/captures/ranges-20261219/floor-masks.jpg)
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
