@@ -1855,6 +1855,61 @@ If an arm beats X0U3, it is the next teacher, and exp118's distil runs again wit
 so its pupil senses the dark plates when hungry, as its teacher). If none does, waiting on a dark plate pays at no
 battery, X0U3 stays the teacher, and what it loses in the big flats needs a rule that knows the way back to a plate.
 
+## 120. A teacher that waits on its plate and looks for the fourth (2026-12-20, planned)
+
+**Question.** exp117's traces show where the pupil PU gains over its teacher X0U3. Between rounds PU lies on the plate
+it emptied last until that plate relights, so each round it eats at all three plates it knows; X0U3 gets up as soon as
+its memory holds another plate lit, 0.1–2.2 minutes too early, and eats at two. Neither finds the fourth plate there,
+which wastes 2.3–2.4 batteries in 2 hours. Does a teacher that waits as PU does (W) gain what PU gains? Does one that,
+fed, goes on exploring until it knows four plates (F) find the fourth, and does that pay?
+
+**Setup.** X0U3 (`runs/exp93-memory/champion.npz --teach --teach-explore 0 --teach-explore-until 3`) with two new
+rules (`fast_reflex.teach`, commit 2333606):
+
+- W, `--teach-wait 0.3`: on a plate that has charged it since it lay down, it gets up only at the moment the charge
+  stops, for a plate its memory holds lit (or, with F, to explore); after that it lies on until the plate relights and
+  charges it again, unless its battery falls to 0.3.
+- F, `--teach-explore-fed B --teach-explore-fed-until 4`: with no plate it knows lit, it explores while its battery is
+  above B and it knows fewer than four plates, as X0U3 does at any battery below three; then it lies down where it is.
+
+The arms: X0U3W (W), X0U3WF8 (W and F with B = 0.8) and X0U3WF5 (W and F with B = 0.5). Everything else as
+exp117–119: all ten flats, k0 and k0.5, 2 hours, the 64 development arenas, nominal and robust. 60 runs on pc2's spare
+threads, pc1 and the Mac, after the runs queued there: `runs/exp120/exp120-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`.
+Paired per arena against X0U3 (exp117) and the mean of PU's three seeds (exp113, exp115).
+
+Seen before this plan: one arena, home 2000118 at k0.5, nominal, run alone rather than in its batch of 64 (so not
+quite as score runs it; issue #52), with `film --trace`:
+
+- X0U3 scores −0.30 with 13 meals, X0U3W 0.31 with 18. X0U3W eats at all three plates each round: its battery is
+  0.43–0.48 as a round starts and 0.99–1 after it, X0U3's 0.11–0.31 and 0.72–0.76.
+- X0U3WF8 scores −0.36 with 13 meals. F explores once, for 63 s after the first round (the battery 0.99 to 0.80), from
+  plate 0 in the hall into the bathroom and the hall's far end, and it lies down there, not on a plate. From then on
+  it gets to its plates one at a time, as its memory guesses them lit, with 0.02–0.39 left; after a meal its battery
+  falls to 0.3 before the plate relights, so it stops waiting, the rounds never come together again, and its battery
+  never gets above 0.8 again.
+- None of the three finds the fourth plate, 0.7 m east of the start on the living room's east wall: they walk west to
+  the two plates they know and never come back. Exploring goes to the nearest 0.4 m block of floor less than half
+  looked at (`fast_reflex.step`), and from the hall that is not the living room's east side.
+
+![The three teachers' tracks at home in arena 2000118: the fourth plate (3) is never found](images/exp120-check-map.png)
+
+![The three teachers' battery, offspring and plates in arena 2000118](images/exp120-check-traces.png)
+
+**Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3W beats X0U3 on average: 85 %.
+- X0U3W within 0.2 of PU on average, or above it: 65 %.
+- X0U3W beats PU on average: 30 %.
+- X0U3WF8 beats X0U3W on average: 15 %.
+- X0U3WF5 beats X0U3W on average: 25 %.
+- X0U3WF5 eats at more chargers than X0U3W on average: 80 %.
+- X0U3WF5 takes more blows than X0U3W on average: 70 %.
+
+If X0U3W beats X0U3, it is the next teacher: exp118's distil runs again with it, and its pupil is scored as exp118's.
+If an F arm also beats X0U3W, F goes into the teacher too. If F loses, exploring fed has to end on a plate (walking
+back to one it knows to wait there) or look where plates can be (the walls the camera has not faced), not at the
+nearest floor; that is the next rule to try.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
