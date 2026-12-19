@@ -1588,6 +1588,47 @@ dark, it explores rather than lies down by one. These worlds reward that: a plat
 learns with the senses it is scored with. PU stays a valid brain, scored and evolved (exp114) with the same senses
 throughout, but it does what it was not taught. If PUd holds against PU, the senses are not the cause.
 
+## 117. A teacher that explores while hungry (2026-12-19, planned)
+
+**Question.** As exp113–115 scored it, the explorer's pupil PU senses no plate once all its plates have gone dark,
+at any battery, and explores; its teacher U3, hungry, walks to the nearest dark plate and lies down there to wait. PU
+beats U3 by 0.60 on average over the 20 cells (ten flats, k0 and k0.5), and exp116's first cells say the senses are
+why. Does a teacher that does what PU does, as scored, do as well? If so, it is the teacher for the next pupil, which
+then learns with the senses it is scored with.
+
+**Setup.** The digest teacher (`runs/exp93-memory/champion.npz --teach`, as U3) with `--teach-explore 0`: its battery
+is always above E, so it explores while no plate it holds is lit and a frontier is left, and it never senses dark
+plates. With no frontier left (or enough plates known, below) it lies down where it is, and gets up for a plate its
+memory holds lit. The arms:
+
+- X0U3: `--teach-explore 0 --teach-explore-until 3`, with U3's stop at three plates. PU senses the plates it knows
+  (`--plates-known`) and copied that stop above 0.8.
+- X0: `--teach-explore 0`, which never stops.
+
+Everything else is U3's (exp111, exp112) and PU's (exp113, exp115): all ten flats, k0 and k0.5, 2 hours, the 64
+development arenas, nominal and robust. 40 runs, `runs/exp117/exp117-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`: X0U3 on
+pc1 and X0 on the Mac, after exp116. Paired per arena against U3, W1 and the mean of the three PU seeds. A check
+first: U3, run again at this commit in one cell (home, k0, all 64 arenas), must equal exp111's table to the digit.
+The world's noise depends on how many episodes run together (`world2d.py:174`), so a run of fewer arenas differs: U3
+on the first two home arenas alone gave −0.775 and −0.629 where exp111's table has −0.790 and −0.614.
+
+**Expected** (nominal; "wins" and "loses" beyond twice the standard error; averages over the 20 cells):
+
+- X0U3 beats U3 on average: 75 %.
+- X0U3 within 0.3 of PU on average: 55 %.
+- X0U3 beats U3 at home, k0, where PU gained most (+1.29): 80 %.
+- X0 loses to X0U3 on average over the ten k0.5 cells: 75 %. In exp111 the explorer that never stopped (X8) lost to
+  U3 at k0.5, by its blows.
+- At k0, X0U3 beats U3 in neither flat 4 nor flat 5, where PU gained +0.25 and +0.04: 60 %.
+
+Seen after these were written, before the runs: X0U3 on the same two home arenas alone (k0, nominal) scored +0.650
+and +0.137, living the 2 hours with 16 and 15 meals at 3 chargers.
+
+If X0U3 beats U3 and is near PU, it is the next teacher: exp118 distils its pupil, whose senses then match its
+teacher's (distil records `dark_below` 0: none), and CMA-ES evolves that pupil. If X0U3 falls short of PU, the pupil
+does something its teacher's rule lacks, and the per-arena tables and films should show what. If X0 beats X0U3,
+stopping at three plates no longer pays once hunger no longer sends the robot to a dark plate.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
