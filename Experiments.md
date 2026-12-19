@@ -1481,7 +1481,7 @@ with half known). Generation 0 tests at 0.58, 0.28, 0.05 and 0.04 (R-s1, R-s2, Z
 arenas' standard deviation is 1.56, so its standard error is 0.39, and the champion is picked nearly by luck among
 brains within the noise. The first prediction therefore says little; the scores on the 64 development arenas decide.
 
-## 115. The explorer's pupil in the six other flats (2026-12-19, planned)
+## 115. The explorer's pupil in the six other flats (2026-12-19, done: it beats both teachers there)
 
 **Question.** exp113's pupil PU beat its teacher U3 and the waiter W1 in four flats (home, 2, 4, 5). Does it in the six
 others (1, 3, 6, 7, 8, 9), where exp112 scored U3 and W1? It trained in them, as in 2, 4 and 5, but on other arenas.
@@ -1500,6 +1500,53 @@ on the Mac, 2 and 3 on pc1 (pc2 runs exp114). Paired per arena against exp112's 
 
 If it holds, the pupil is the better explorer in all ten flats, and exp114's evolution starts from a brain that is
 better than its teacher everywhere. If it fails in some flats, their rooms and the films say where it goes wrong.
+
+**Actual.** All 36 runs (`runs/exp115`). The seeds' mean, paired per arena against exp112's tables, nominal, ± the
+standard error; * beyond twice it. The flats' rooms in brackets:
+
+| Flat | k0: U3 − W1 | k0: PU − U3 | k0: PU − W1 | k0.5: PU − U3 | k0.5: PU − W1 |
+|---|---|---|---|---|---|
+| 1 (5) | +0.56 ± 0.15* | +0.78 ± 0.15* | +1.34 ± 0.15* | +0.33 ± 0.10* | +0.54 ± 0.11* |
+| 3 (7) | +0.17 ± 0.09 | +0.19 ± 0.11 | +0.36 ± 0.09* | +0.39 ± 0.12* | +0.56 ± 0.11* |
+| 6 (5) | +0.31 ± 0.08* | +1.10 ± 0.13* | +1.41 ± 0.11* | +0.54 ± 0.10* | +0.76 ± 0.11* |
+| 7 (7) | +0.20 ± 0.08* | +0.44 ± 0.13* | +0.64 ± 0.12* | +0.54 ± 0.11* | +0.63 ± 0.12* |
+| 8 (4) | +0.21 ± 0.09* | +0.91 ± 0.11* | +1.12 ± 0.10* | +0.50 ± 0.11* | +0.66 ± 0.12* |
+| 9 (4) | +0.41 ± 0.10* | +0.70 ± 0.14* | +1.11 ± 0.12* | +0.61 ± 0.12* | +0.75 ± 0.13* |
+| Mean | | +0.69 ± 0.05* | +1.00 ± 0.05* | +0.48 ± 0.04* | +0.65 ± 0.05* |
+
+Robust, the means are +0.47, +0.72, +0.39 and +0.55, each beyond twice its error; PU − U3 at k0 is not beyond it in
+flats 3 and 7. Each seed beats W1 in every cell, nominal.
+
+![exp115: the explorer's pupil PU in the six other flats, against its teacher U3 and the waiter W1](images/exp115-pupil-in-six-other-flats.png)
+
+As a newcomer (k0, nominal) PU sees 55–81 % of the floor against U3's 38–52 % and finds 1.8–2.9 chargers
+against 1.1–1.6. In the flats of 4 or 5 rooms it also lives longer (79–103 minutes against U3's 64–75); in those of 7
+it lives no longer (44–65 against 55–61) and strikes 9–12 times against 3.
+
+- PU beats W1 at k0 in at least five of the six flats: yes, in all six, in every seed.
+- PU beats U3 at k0 on average over the six flats: yes, by 0.69 ± 0.05.
+- PU loses to W1 at k0.5 in no flat: yes; it beats it in all six, by 0.54–0.76.
+- PU − U3 at k0 is larger in the flats of 4 or 5 rooms than in those of 7: yes, +0.87 against +0.32.
+- PU sees more of the floor than U3 at k0 in every flat: yes, in every flat and seed.
+
+Where it does worst, the big flats 4 and 5 (exp113), its robots that find a charger and die anyway die young: at 9–16
+minutes on average (k0, nominal), U3's at 49–52 and W1's at 56–62. Films of a newcomer in flat 4, arena 2000126 (the
+films score as the tables' rows, to the digit): PU-s2 docks once, walks off through the rooms at the top as its battery
+runs down, striking 9 times, and dies at 392 s (−0.78). U3 docks 12 times and lives the 2 hours (−0.12).
+
+![exp115: the pupil PU-s2, a newcomer in flat 4, 2 h, arena 2000126](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp115-pupil-PU-s2-newcomer-flat4-2h-arena-2000126.gif)
+
+![exp115: its teacher U3, the same arena](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp115-teacher-U3-newcomer-flat4-2h-arena-2000126.gif)
+
+Looking into why it walks off, a mismatch was found: the explorer teacher's senses show the plates its memory holds
+dark when its battery is below 0.8, and the pupil learnt with them, but it was scored (exp113, exp115) and evolved
+(exp114) without them. So, hungry, its plates dark, it senses none and explores, where its teacher would lie down by
+one. exp116 scores it with the senses it learnt with.
+
+**Conclusion.** With exp113, the pupil beats its teacher as a newcomer in eight of the ten flats (not in flats 3 and
+5, where it matches it) and with half the chargers known in all ten; it explores far more. Its gain is smallest in the
+flats of 7 rooms, where it strikes most. What it does is not what it was taught, though: exp116 checks whether the
+gain comes from the senses it was scored with.
 
 ## 116. The explorer's pupil with the senses it learnt with (2026-12-19, planned)
 
