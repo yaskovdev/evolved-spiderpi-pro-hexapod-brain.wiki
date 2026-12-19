@@ -56,7 +56,7 @@ exp87), flats 2, 4, 5 of `worlds/train` 16 arenas (exp87), the brain 256 (exp86)
 | energy | lie | – | – | −0.80 | −0.80 | −0.80 | −0.80 |
 | energy, weak | `oracle` | all | all | +1.11 ± 0.06 | +1.12 ± 0.10 | +0.71 ± 0.09 | +0.61 ± 0.07 |
 | energy, weak | `oracle-seen`, a resident (exp90) | all | all, not which are lit | +1.36 ± 0.06 | +1.35 ± 0.08 | +1.09 ± 0.08 | +0.98 ± 0.06 |
-| energy, weak | `oracle-sonar`, a resident (exp90) | sonar hits | all, not which are lit | +1.27 ± 0.07 | +1.21 ± 0.09 | running | running |
+| energy, weak | `oracle-sonar`, a resident (exp90; exp95) | sonar hits | all, not which are lit | +1.28 ± 0.08‡ | +1.22 ± 0.10‡ | +0.86 ± 0.08‡ | +0.60 ± 0.11‡ |
 | energy, weak | `oracle-sonar-map`, a resident (exp91) | the brain's map | all, not which are lit | −0.52 ± 0.15 | −0.47 ± 0.19 | −0.93 ± 0.06 | −0.93 ± 0.07 |
 | energy, weak | the brain (exp79) | its own map | its own map | −0.83 ± 0.03 | −0.82 ± 0.05 | −0.87 ± 0.04 | −0.88 ± 0.05 |
 | energy, weak | the brain (exp89b) | its own map | its own map | −0.28 ± 0.04† | −0.21 ± 0.04† | −0.73 ± 0.14† | −0.61 ± 0.14† |
@@ -108,6 +108,10 @@ Every number in the table but those marked ‡ ran with some tags hidden in the 
 plate (a bug of the flats, fixed in bfd9e9a, [exp95](Experiments-51-to-100#95-tags-hidden-in-the-flats-walls-2026-12-15)):
 of the 64 tags in each flat's 16 test arenas, 1 at home, 2 in flat 2, 3 in flat 4 and 2 in flat 5. The oracle rows
 also ran with the oracle's bug of the spot it stands on (fixed in 1630495, exp94), so they may move a little.
+
+The resident `oracle-sonar`, scored again with both fixes (exp95), moved by less than 0.03: before them it scored +1.27,
++1.21, +0.86 and +0.58 (home, flats 2, 4, 5). Rows joined from score parts without their per-arena tables (exp87–91)
+understate their errors by about a tenth: `spider.score_parts` took only the spread within each part (fixed in e96ae76).
 
 The seen-only energy rows were scored again with oracles that wait for a dark charger to relight (exp91,
 [#46](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/46)). Before, knowing no lit charger,

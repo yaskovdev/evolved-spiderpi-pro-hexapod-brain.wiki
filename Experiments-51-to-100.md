@@ -2200,7 +2200,8 @@ all; camp and `oracle` from the [Ladder](Ladder-of-knowledge), weak: `--refill 1
 
 Robust within 0.15 of these but for the resident `oracle-sonar` (0.18 lower at home and in flat 5), `oracle-sonar-map`
 in flat 5 (0.23 lower) and its resident (0.11–0.32 lower). The robust half of `oracle-camera-explorer`'s last part in
-flat 4 still runs (pc2, task 392). `runs/exp91/*` on pc2.
+flat 4 never ended: killed after 14 h of CPU (pc2, task 392,
+[#51](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/51)). `runs/exp91/*` on pc2.
 
 - The weak resident `oracle-seen` above weak camp by 0.5 or more in every flat: yes, by 1.22–1.57.
 - It scores within 0.2 of `oracle` (weak) at home and in flat 2: no, it is above it, by 0.25 and 0.23 (in flats 4 and 5
@@ -2850,6 +2851,26 @@ the chargers from the start was scored only in the old world (exp91; exp94 with 
 
 Expected: within 0.1 of the old world's in every flat (exp94's +1.277 and +1.224 at home and in flat 2, exp91's
 +0.86 and +0.58 in flats 4 and 5): 60 %; up by more than 0.05 in flat 4 or 5, where most tags hid: 35 %.
+
+**Actual (resident `oracle-sonar`, fixed world, 16 arenas, mean ± SE):**
+
+| Flat | Nominal | Old world | Robust | Old world |
+|---|---|---|---|---|
+| Home | +1.276 ± 0.076 | +1.277 | +1.090 ± 0.162 | +1.083 |
+| Flat 2 | +1.219 ± 0.104 | +1.225 | +1.164 ± 0.089 | +1.168 |
+| Flat 4 | +0.863 ± 0.081 | +0.857 | +0.735 ± 0.089 | +0.732 |
+| Flat 5 | +0.603 ± 0.111 | +0.578 | +0.394 ± 0.139 | +0.400 |
+
+- Within 0.1 of the old world's in every flat: yes, the largest change is +0.025 (flat 5, nominal).
+- Up by more than 0.05 in flat 4 or 5: no (+0.005 and +0.025).
+- Deaths (nominal/robust) as before: 0/1, 0/0, 0/0, 1/2.
+
+Why: the resident knows every plate from the start (`--know-chargers 1`), so a hidden tag hid no plate from it. The fix
+matters only to brains that must find the plates by their tags.
+
+Beyond the plan: `spider.score_parts` understated the errors of split scores, combining only the spread within each part
+(here 0.072–0.148 against the true 0.076–0.162, about 5–15 % low, as √(3/4) predicts for parts of 4 arenas). It now
+takes the error from the parts' `--each` tables over all arenas (e96ae76, with a test). The Ladder row is updated.
 
 ## 96. What the map costs: the walls known from the start (2026-12-15)
 

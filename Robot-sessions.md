@@ -360,6 +360,27 @@ does it shake after the screws were tightened on 2026-12-12? Evening, the living
   the walls close into a ring about 1.8 m around the robot; walking forward the nearest unexplored block is behind
   it, where the camera never looked.
 
+## Ranges session: the camera's rays against the truth (2026-12-19, planned)
+
+Why: exp108's camera ranges in the brain's map are modelled (7 rays across 73°, up to 2 m, 5 % noise, blind nearer than
+`WALL_NEAR`, 0.63 m behind the claws and 0.43 m at the sides), not measured end to end: the Wall camera session measured
+the parts (the calibration, the noise at 2 m, the near limit), not the rays the brain would get. Before making
+`--camera-walls --camera-near` the default, measure them.
+
+How: `python3 session.py --ranges` (a3688cf, 17 steps, about 11 min): films of 4 s with the arm at 550:91:450 facing a
+flat wall at 0.5, 0.75, 1, 1.5, 2 and 2.5 m (from the sonar's front), at 1 m turned by 30°, facing a cardboard box, an
+open door, the sofa and a chair at 1 m, open floor, a wall at 1 m in dim light, a walk to a wall (15 s) and a turn in
+the room (12 s), servo temperatures at the start and end. Then `robot/camera_ranges.py` measures each film's rays as
+`eyes_video` does and compares them with the truth (still films) or with the sonar (the walk).
+
+Expected:
+
+- Flat walls at 0.75–2 m: every ray within 10 % of the truth: 55 %.
+- A single frame's spread at 2 m within 7 %: 60 %.
+- The box or the door is missed (a ray reads 30 % farther, or nothing): 65 %.
+- Under the sofa the rays read 30 % farther than its front: 70 %.
+- On open floor, false walls nearer than 1.5 m in under 10 % of frames: 55 %.
+- In dim light the errors at 1 m grow by more than half, or the rays read nothing: 50 %.
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
