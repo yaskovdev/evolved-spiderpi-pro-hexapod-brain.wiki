@@ -2714,7 +2714,11 @@ with the frontier as the crow flies it tied (+0.02 ± 0.03, exp124). Paired per 
   blows an episode cost 0.062 ± 0.002 (without R 5.2 cost 0.099), its touching 0.045 ± 0.012, as before.
 - By flat (the figure's bottom left, k0 and k0.5 averaged): with R exploring beats waiting at home and in flats 1, 2, 6,
   8 and 9 (+0.43 to +0.74), ties in flat 7 (+0.13) and loses in flats 3, 4 and 5 (−0.29 to −0.35), where it lost without
-  R too.
+  R too. These are the three biggest flats (outlines of 78, 97 and 144 m², three to five rooms; the others 44 to 70 m²).
+  There the explorer finds only 0.11 to 0.31 more chargers than the waiter (0.48 to 0.81 elsewhere) and lives 203 to 539
+  s less an episode. The fourth biggest, flat 7 (70 m², three rooms), gains least of the rest (+0.13); in these four the
+  waiter too lives less (4773 to 6831 s; 7085 to 7200 s in the rest) and sees less of the floor (0.55 to 0.72; 0.77 to
+  0.85).
 - The check arena (home, arena 2000118, k0.5, nominal; `runs/chk125/`): X0U3WF8DKCR's frontier lies on the floor 97 % of
   its 616 s awake, outside the flat 3 % (50 % without R); it scores 2.72 against −0.74, with 16 blows against 41 and 22
   meals against 17. X0U3WKCR's lies outside 4 % of its 454 s awake (32 % without), and it scores 1.16 against 0.87.
@@ -2742,8 +2746,9 @@ Next: the pupils of both teachers (exp127, running), and the teachers under the 
   it by 0.29 once its frontier was floor it could walk to.
 - A goal the robot cannot reach costs blows, not only time: going for floor behind walls, both teachers struck about 10
   times more an hour awake.
-- Flats 3, 4 and 5 stay exploring's losses with either frontier: what makes it lose there is something else, still to
-  find.
+- Exploring fed pays in the flats of one or two rooms, like the robot's home, and loses in the three biggest: there its
+  trips find too few more plates to pay for themselves. A plain battery threshold did not save X0U3 in the big flats
+  (exp119); what might is a bound on how far it goes from the plates it knows.
 
 ## 126. A pupil that senses the charge since it lay down (2026-12-20, running)
 
