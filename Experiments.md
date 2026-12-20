@@ -4578,7 +4578,7 @@ X0U3WF8DKCRMFO in either world, so D = 0.5 joins the explorers' map (`--occlude 
 still loses, in the flats of 4 plates by what exploring a flat whose plates are all found costs. Before asking when
 exploring fed should stop, exp140 asks whether 2 hours is long enough to judge it.
 
-## 140. The teachers over 6 hours (2026-12-20, running)
+## 140. The teachers over 6 hours (2026-12-20, done: a tie; the look past the wall hides the room behind a door)
 
 **Question.** In exp139 X0U3WF8DKCRMIFOD5, the teacher that explores fed with no end with the look 0.5 m past the wall,
 lost 0.671 ± 0.038 to X0U3WF8DKCRM over the standard 2 hours. Exploring costs once a life, and the plates it finds
@@ -4615,6 +4615,86 @@ weighed against its 3 times the computing, and do not change it alone. If it sco
 7, exploring pays where there are plates to find, and the next question is when exploring fed should stop. If it
 loses at 6 hours there too, exploring fed does not pay in these worlds even when its cost is paid once, and its cost
 comes next: the blows on the way and the frontier that issue #53 would end sooner.
+
+**Actual.** Partly as expected, and its deaths found a fault. Over 6 hours X0U3WF8DKCRMIFOD5 no longer loses to
+X0U3WF8DKCRM: −0.045 ± 0.108 (2 hours: −0.671 ± 0.038), a tie in both worlds. Where there are plates to find it pays
+well (flats 3, 4, 5 and 7: +1.841), and in the flats of 4 plates it loses more than at 2 hours (−1.302 against
+−0.846). Most of its extra deaths are in flat 9 (8 against none), and they come from the look past the wall: it marks
+the room behind a door as looked at, so the frontier never leads there.
+
+- X0U3WF8DKCRMIFOD5 − X0U3WF8DKCRM is higher than at 2 hours (80 %): yes, −0.045 ± 0.108.
+- It scores higher (25 %): no; beats it (15 %): no; loses to it (55 %): no. A tie: 5 cells won, 10 lost; at k0
+  +0.150 ± 0.180, at k0.5 −0.240 ± 0.119.
+- In flats 3, 4, 5 and 7 it scores higher on their mean (65 %): yes, +1.841; at k0 (70 %): yes, +2.085 ± 0.396
+  (k0.5: +1.596 ± 0.269). Flat 5 at k0: +4.434 ± 0.985.
+- In the flats of 4 plates it still scores lower (85 %): yes, −1.302; within 0.3 of the 2 hours' −0.846 (55 %): no,
+  0.456 lower.
+- In flats 3, 4, 5 and 7 its energy gained over X0U3WF8DKCRM is positive at both k (65 %): yes, +3.328 at k0 and
+  +2.894 at k0.5.
+- At k0 it dies in at most 15 more of the 640 arenas (70 %): yes, 51 against 37 (+14); flat 9 alone 8 against none.
+- The robust world agrees (75 %): yes, a tie there too: −0.115 ± 0.121, 5 cells won, 8 lost.
+
+By flat group (nominal, the cells' arenas pooled; exp139's score over 2 hours for comparison):
+
+| Flats | Score | Energy gained | Blows | Touching | Plates | Meals | Awake (s) | Score over 2 hours |
+|---|---|---|---|---|---|---|---|---|
+| 3, 4, 5, 7 (6 to 10 plates), k0 | +2.085 ± 0.396 | +3.328 | −0.867 | −0.376 | +2.01 | +19.18 | +1968 | −0.263 ± 0.120 |
+| 3, 4, 5, 7, k0.5 | +1.596 ± 0.269 | +2.894 | −0.917 | −0.381 | +1.81 | +19.62 | +2163 | −0.555 ± 0.084 |
+| the six of 4 plates, k0 | −1.140 ± 0.153 | −1.009 | −0.090 | −0.041 | −0.10 | −1.41 | +245 | −0.769 ± 0.066 |
+| the six of 4 plates, k0.5 | −1.464 ± 0.102 | −1.228 | −0.166 | −0.070 | −0.04 | −0.80 | +401 | −0.924 ± 0.050 |
+
+(Plates: those it charged at. Deaths at k0 of 64 arenas, X0U3WF8DKCRM / X0U3WF8DKCRMIFOD5: home 3 / 3, flat 1 4 / 2,
+2 3 / 1, 6 1 / 4, 8 5 / 7, 9 0 / 8, 3 1 / 3, 7 3 / 4, 4 6 / 10, 5 11 / 9.)
+
+The films (the figure's bottom row) show the explorer's frontier at home ending in the first 2 hours, and in flat 5
+going on for most of the 6. In flat 5's arena 2000120 it scores 17.27 against X0U3WF8DKCRM's 8.39 (136 dockings
+against 58); in the other three arenas 0.47 to 0.74 less.
+
+![exp140: per flat, X0U3WF8DKCRMIFOD5's score over X0U3WF8DKCRM at k0 and at k0.5 over 2 hours (exp139 against exp130) and over 6 hours, the deaths at k0, and the frontier decisions awake per hour in exp138's four film arenas over 6 hours at k0](images/exp140-six-hours.png)
+
+**Why the flats of 4 plates lose more over a longer life.** exp139 thought the walk after the plates are found was
+paid once a life, and the walk is: in the arenas where neither arm dies (347 of 384 at k0) the explorer is awake 255 s
+more than X0U3WF8DKCRM over 2 hours and 294 s more over 6. But its loss there still grows, from −0.777 to −1.071 ±
+0.139: it takes less from the plates (offspring −0.571, then −0.914), the refill lost at plates it has not charged at
+yet grows (−0.026, then +0.183), and by 6 hours it has charged at 3.88 of the 4 plates against X0U3WF8DKCRM's 3.94
+(at 2 hours 3.82 against 3.83). The arenas with a death in either arm make 15 % of the loss at k0 (5 % at k0.5).
+
+**Flat 9's deaths.** Seven of the explorer's eight deaths there at k0 come in its first 23 minutes (500 to 1389 s,
+with 2 or 3 meals; the eighth at 5.2 hours). map_diag reproduces all seven, and its new layer (lavender: the cells
+the map knows nothing of but has looked at) shows why. The look 0.5 m past the wall marks the strip behind every
+wall cell of the map as looked at, a door's jambs too, though the map knows nothing there. The blocks across a
+doorway become half looked at and close, and with `--frontier-free` the unlooked cells beyond no longer touch the
+floor held free: the room behind the door drops out of the frontier, and the explorer takes the flat for explored.
+In arena 2000113 it never looks at the north-west room with plates 0 and 1 (3 frontier cells left, 1176 unknown
+cells looked at), falls asleep hungry 1.27 m from a dark plate and dies at 988 s; in 2000148 it never enters the west
+half with plates 0 and 2 (the figure's top row). X0U3WF8DKCRMIFO (no look past the wall) and X0U3WF8DKCRM live the
+30 minutes in both arenas they were run in (2000113, 2000135); X0U3WF8DKCRMIFO keeps 192 and 163 frontier cells
+there, with 475 and 262 unknown cells looked at. exp139's four film arenas did not show this.
+
+The fix, `--occlude-known` (commit 599c68f): past the first obstacle the look goes on only over cells the map knows,
+and stops at the first it knows nothing of. The wall's line is still looked at, the next room's floor is not. With
+it the explorer explores both rooms and lives the 30 minutes (the figure's bottom row; the pilot is exp141's).
+
+![exp140: map_diag's maps of X0U3WF8DKCRMIFOD5 in flat 9's arenas 2000113 and 2000148 over 1800 s (top), and the same with --occlude-known (bottom): lavender, the unknown cells looked at; orange squares, the frontier; amber circles are lit plates, grey ones dark; the way goes from blue to red, black where it touches, × where it ends](images/exp140-d5-blind-strip.png)
+
+**Lessons.**
+
+- Over 6 hours exploring fed pays where there are plates to find: in flats 3, 4, 5 and 7 at k0 the explorer charges
+  at 2 more plates and makes 19 more meals, and its energy (+3.33) is far more than its blows and touching cost
+  (−1.24). Over 2 hours it was −0.26 there: a 2-hour life hides most of what exploring is for.
+- The look past the wall has a cost exp139 did not see: it marks the room behind a door as looked at, so the
+  explorer may never go there. Most of its extra deaths come from it (flat 9), and so does the plate it finds late
+  in the flats of 4 plates.
+- exp139's "paid once a life" holds for the walk, not for a plate not found: that plate's refill is lost for the
+  rest of the life, so the loss grows with the life.
+- If the explorer's lead grew on as it did from 2 to 6 hours (+0.157 an hour), it would beat X0U3WF8DKCRM by about
+  0.9 over 12 hours. Which teacher is the best depends on the life we judge them over.
+
+**Decision.** By the rule, the second branch: the explorer scores higher only in flats 3, 4, 5 and 7, so exploring
+pays where there are plates to find, and when exploring fed should stop is the next question. The look's fault
+comes first: `--occlude-known` (599c68f) stops the look past the wall at the first cell the map knows nothing of, and
+exp141 scores the explorer with it against X0U3WF8DKCRM over 6 hours and over 2. The standard life stays 2 hours
+until the user decides.
 
 ## What the literature says
 
