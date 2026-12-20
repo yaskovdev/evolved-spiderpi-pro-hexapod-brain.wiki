@@ -3435,6 +3435,13 @@ Seen before this plan:
 - Where the pupil's error lies (exp127 s3, 8 episodes): the sleep output holds 71 % of its squared error when the
   teacher drives (0.0118 of 0.0166 a decision, 0.0093 of it while lying) and 67 % when the pupil drives. Weighting
   the sleep output more would not resolve calls that contradict each other, so there is no such arm.
+- How the calls clash (the explorer driving, 8 episodes in the training flats, 57,600 decisions): lying after a
+  charge, not charging, with a lit plate known farther than 0.1 m, it called to get up at all 116 decisions where a
+  charge stopped, and to lie on at the 232 decisions of getting up after them, which differ from the stop's inputs
+  only in the sonar (by 0.24 of its range on average; the battery is 0.88 in all three). Later it called to lie on
+  (its waits), all but 18 times: 345 decisions 11–100 after a stop (the battery 0.73), 11,260 later (0.54). A pupil
+  that lies on past the stop keeps the stop's inputs and is told to lie on, so a single decision teaches it to get
+  up. With the hold the 232 become calls to get up, and nothing else changes while the teacher drives.
 - The hold cannot change the teacher's own driving: the world ignores the wish while the robot gets up, and the
   memory's emptied rule reads the call made while the charge was on. Checked on pc1: the explorer teacher scored with
   and without the hold, flat 1, k0.5, 8 arenas, must give the same table.
