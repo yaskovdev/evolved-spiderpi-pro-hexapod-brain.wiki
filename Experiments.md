@@ -3736,7 +3736,7 @@ A memory that beats m1200x135 for the pupil and does not lose for the teacher is
 scored; if the three seeds beat PWF8DKCRSMT, it is adopted, and the distil's `--init` takes it. If none beats it,
 exp93-memory's memory stays; the next memory to score is the best one's neighbour.
 
-**Actual (20:55 on 20.12).** Six of the seven Expected hold; m900x135 does not score higher for either brain. No
+**Actual (20:45 on 20.12).** Six of the seven Expected hold; m900x135 does not score higher for either brain. No
 memory tried scores higher than exp93-memory's, bar one pupil's +0.002: its first wait of 1200 s is the best of five,
 and at 1200 s the factor changes almost nothing. Nominal, over the 20 cells, each memory paired per arena against
 m1200x135 of the same brain (in the base's row its mean score); the lie-downs and the mean sleep are the teacher's,
@@ -3845,7 +3845,7 @@ If PWF8DKCRSMI scores higher than PWF8DKCRSMT and does not lose to the teacher, 
 the way it is scored. Unless it loses to PWF8DKCRSMT, the distils from now on take an `--init` with the memory of the
 brain their teacher is scored with.
 
-## 135. What finding the plates costs (2026-12-20, running)
+## 135. What finding the plates costs (2026-12-20, done: knowing every plate doubles the store; the stop at 4 first)
 
 **Question.** How much more would the robot store if it knew every plate from the start (`--know-chargers 1`, k1)? No
 way of finding plates sooner, such as looking at the walls first
@@ -3883,6 +3883,110 @@ arena against its own k0 and k0.5 cells (exp130, exp132) with `spider.paired --c
 If the teacher gains +0.8 or more, finding plates is where most is left to win: "What next" puts #53's faced-wall
 frontier first, tried first in the flats that gain most. If it gains less, the plates the robot finds by itself are
 nearly as good as knowing them all, and "What next" puts other weaknesses first.
+
+**Actual (20:55 on 20.12).** Eight of the nine Expected hold; the gain is not +0.8 to +1.6 but +2.42. Knowing every
+plate more than doubles the teacher's store: 1.94 at k0, 2.56 at k0.5, 4.36 at k1 (nominal means). Per flat, each arm
+paired per arena against itself at k0 (64 arenas a flat, nominal); the different plates it eats at and the floor it
+looks at are the teacher's, at k0 and at k1:
+
+| flat | plates | the teacher, k0.5 | the teacher, k1 | the pupil, k1 | plates eaten at | floor looked at |
+|---|---|---|---|---|---|---|
+| home | 4 | +0.24 | +1.21 | +1.21 | 3.78, 4.00 | 97 %, 78 % |
+| flat 1 | 4 | +0.15 | +1.02 | +1.22 | 3.83, 4.00 | 94 %, 72 % |
+| flat 2 | 4 | +0.34 | +1.07 | +0.96 | 3.83, 4.00 | 97 %, 85 % |
+| flat 6 | 4 | −0.11 | +1.03 | +1.13 | 3.83, 4.00 | 95 %, 70 % |
+| flat 8 | 4 | +0.15 | +1.24 | +1.15 | 3.73, 4.00 | 96 %, 73 % |
+| flat 9 | 4 | +0.50 | +1.45 | +0.85 | 3.75, 4.00 | 96 %, 74 % |
+| flat 3 | 6 | +0.92 | +3.55 | +3.64 | 3.84, 6.00 | 74 %, 77 % |
+| flat 7 | 6 | +0.38 | +3.00 | +3.02 | 4.03, 5.98 | 78 %, 79 % |
+| flat 4 | 7 | +1.19 | +4.13 | +4.61 | 4.00, 7.00 | 62 %, 75 % |
+| flat 5 | 10 | +2.49 | +6.54 | +6.46 | 3.72, 9.72 | 48 %, 73 % |
+| all | | +0.624 ± 0.071 | +2.424 ± 0.062 | +2.424 ± 0.061 | 3.83, 5.27 | 84 %, 76 % |
+
+- The teacher at k1 beats itself at k0 (95 %): yes, in all ten flats.
+- Its gain is +0.8 to +1.6 (55 %): no, +2.42; only the flats of 4 plates gain that little (+1.02 to +1.45).
+- It beats itself at k0.5 (85 %), by +0.2 or more (75 %): yes, by 1.800 ± 0.065, in all ten flats.
+- Its gain is larger in the flats of 6 to 10 plates than in those of 4 (85 %): yes, +4.30 against +1.17 on their
+  means; largest in flat 5 (70 %): yes, +6.54.
+- At k1 it eats at least 3 meals more than at k0 (60 %): yes, 6.87 ± 0.21 more (26.6 against 19.8).
+- The candidate PWF8DKCRSMT s1 gains within 0.3 of the teacher (65 %): yes, the same to the third decimal; at k1 it
+  ties the teacher (70 %): yes, +0.010 ± 0.043, no flat won or lost.
+
+More:
+
+- Robust, the same: the teacher +2.378 ± 0.061 over k0 and +1.922 ± 0.068 over k0.5, the pupil +2.316 ± 0.070 and
+  +1.769 ± 0.071, every flat won.
+- At k0 the teacher eats at about 4 plates in every flat (3.72–4.03): in the flats of 6 to 10 it stops exploring
+  once it knows 4 (`--teach-explore-fed-until 4`) and leaves 22–52 % of the floor unlooked at. At k1 it eats at all of
+  them and walks between them: awake 141 ± 9 s longer, 7.0 ± 0.3 more blows.
+- In the flats of 4 plates it looks at 94–97 % of the floor at k0 and eats at 3.73–3.83 of the 4 plates. Knowing them
+  saves it about 145 s awake (550 s against 695 s on the six flats' means) and adds about 2 meals, and it dies in none
+  of their arenas (at k0 it lives 7064 s of the 7200 on average).
+- At k1 the pupil eats 0.35 ± 0.18 meals fewer than the teacher, is awake 33 s longer and takes 0.92 fewer blows;
+  robust it ties (−0.059 ± 0.049, flat 4 lost).
+
+![exp135: per flat, ordered by its plates, what knowing half the plates and every plate adds over knowing none, to the
+teacher and to the pupil: the score, the meals, and the floor looked at by each at k0, k0.5 and
+k1](images/exp135-knowing-every-plate.png)
+
+**Lessons.**
+
+- What the robot does not know costs it more than anything else measured: the teacher more than doubles its store
+  when it knows every plate. Most of that is in the big flats, and there the cause is not where it looks but when it
+  stops looking: once it knows 4 plates (exp120's number, chosen when every flat had 4; since exp129 they have 4 to
+  10). Raising that stop is one flag.
+- Where the teacher finds all 4 plates by itself, knowing them is still worth about +1.2: some 145 s less awake, 2
+  more meals and no deaths. That is the most that finding them sooner, as #53's faced-wall frontier would, can win
+  there.
+- The pupil copies its teacher's exploring so closely that knowing the plates changes both alike, so a teacher that
+  explores better should make a pupil that does too.
+
+**Decision.** The rule puts #53's faced-wall frontier first, tried first in the flats that gain most. Those flats (3,
+4, 5 and 7) gain most because the teacher stops exploring there with plates and floor left, not because it looks in
+the wrong places; so the stop goes first, as exp136, and #53 second, for the flats of 4 plates. This departs from the
+rule's letter.
+
+## 136. The teacher that goes on exploring fed (2026-12-20, running)
+
+**Question.** Fed (its battery above 0.8) and with no plate it knows lit, the teacher X0U3WF8DKCRM explores only while
+it knows fewer than 4 plates (`--teach-explore-fed-until 4`). In the flats of 6 to 10 plates that leaves plates
+unfound, and knowing them all is worth +3.0 to +6.5 there (exp135). Does a teacher that goes on exploring fed while
+floor is left, however many plates it knows (`--teach-explore-fed-until inf`), win part of that? And what does it cost
+in the flats of 4, where once it knows all 4 there is nothing left to find?
+
+Seen before this plan:
+
+- exp135, above: the teacher eats at about 4 plates in every flat at k0; in flats 3, 4, 5 and 7 it looks at 48–78 %
+  of the floor; knowing the plates is worth +1.02 to +1.45 in the flats of 4 and +3.00 to +6.54 in the others.
+- exp120 (four plates in every flat): exploring fed until 4 plates found more plates (+0.23 chargers) but took 3.6
+  more blows and lost to the teacher that waits by 0.39. It paid only once the map and the frontier along the way were
+  fixed (exp124, exp125); with a charger per 12 m² it pays in every flat (exp129).
+- Hungry, the teacher explores only while it knows fewer than 3 plates; knowing 3, with `--dark-fed 0.8 3` it is
+  shown the plates it holds dark and waits on one. So raising the hungry stop alone would change nothing; it stays.
+
+**Setup.** X0U3WF8DKCRMI: X0U3WF8DKCRM (`runs/exp93-memory/champion.npz --teach` with the explorer's flags) with
+`--teach-explore-fed-until inf`, the only change (its flags diffed against exp130's queue). Scored as exp130: its 20
+cells (ten flats, k0 and k0.5), 64 arenas, nominal and robust, 2 hours, on pc2's oracle group (tasks 1714–1733,
+queued at 20:55, before this plan was written): `runs/exp136/exp136-X0U3WF8DKCRMI-<flat>-k<0|05>-s7200.{tsv,txt}`.
+Paired per arena against X0U3WF8DKCRM (exp130) with `spider.paired --cells`. exp133's teacher tables, byte for byte
+the same as exp130's, show that the code since scores it the same.
+
+**Expected** (nominal; over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3WF8DKCRMI scores higher than X0U3WF8DKCRM: 80 %; beats it: 65 %; by +0.3 or more: 50 %.
+- It beats it at k0 in flat 5: 90 %; in each of flats 3, 4, 5 and 7 at k0: 50 %.
+- It gains more in flats 3, 4, 5 and 7 than in the flats of 4 plates (on the means of their cells): 90 %.
+- In the flats of 4 plates (12 cells) it scores lower: 65 %; by 0.1 or more: 35 %.
+- At k0 in flat 5 it eats at 6 different plates or more (from 3.72): 55 %; it looks at 65 % of the floor or more
+  (from 48 %): 65 %.
+- At k0 in flats 3, 4, 5 and 7 it wins at least a quarter of what knowing every plate wins there (+1.08 of +4.30, on
+  their mean): 45 %.
+- The robust world agrees in sign: 80 %.
+
+If it beats X0U3WF8DKCRM and does not lose in the robust world, it becomes the teacher: the next distil learns from it
+(with the candidate's `--init`), and #53's frontier is tried on it. If it gains in the big flats but loses in the
+flats of 4, the next plan stops it by what is left to look at rather than by a count, before adopting it. If it does
+not score higher, flat 5's traces show why before anything else.
 
 ## What the literature says
 
