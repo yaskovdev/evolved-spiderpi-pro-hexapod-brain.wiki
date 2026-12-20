@@ -2385,6 +2385,45 @@ walls the camera has not faced ([issue 53](https://github.com/yaskovdev/evolved-
 If it loses to PX, its fits and films show what it misses of its teacher. If its gain over X0U3 is in fitness and not in
 fitness + left, it is the store again (issue 54).
 
+## 124. Whether exploring pays with a good map (2026-12-20, planned)
+
+**Question.** In exp122's first 8 cells the teacher that explores fed and goes back to a plate as its battery falls
+(X0U3WF8DK) gains more energy than the one that waits on its plate (X0U3WK), +0.09 ± 0.04 batteries an episode, but pays
+more for its blows, 0.11 ± 0.01, and its touching, 0.04 ± 0.02: it strikes 14.3 times an episode against 9.8. Both map
+with the sonar alone. In exp108 the camera's ranges cut that teacher's blows from 11.3 to 7.3 an episode and its deaths
+from 162 to 5, and its map then held 98 % of the posts it struck, against 83 % with the sonar (exp109). Does exploring
+pay once the map is that good: does X0U3WF8DK with the camera's ranges beat X0U3WK with them?
+
+**Setup.** exp122's X0U3WK and X0U3WF8DK with `--camera-walls --camera-near` (C, as exp108: 7 rays across the camera's
+73° field, up to 2 m, off by 5 %, none nearer than `forage2d.WALL_NEAR`): X0U3WKC and X0U3WF8DKC. Everything else as
+exp122: all ten flats, k0 and k0.5, 2 hours, the 64 development arenas, nominal and robust. 40 runs on pc2 after
+exp122's X0U3WF8DK: `runs/exp124/exp124-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`, paired per arena against exp122's arms
+and each other (`spider.paired --cells`). Checks first: both arms in exp122's check arena (home, arena 2000118, k0.5,
+nominal; `runs/chk124/chk124-*`).
+
+The camera's ranges are still an assumed sense: on the robot they wait for the floor detector ([Robot
+sessions](Robot-sessions)). So this asks what a good map is worth to exploring, not which brain goes on the robot.
+
+Seen before this plan: exp122's X0U3WF8DK in 8 of its 20 cells (home and flats 1 to 3, k0 and k0.5), against X0U3WK
+−0.06 ± 0.05 (as above). In the check arena 2 of its 9 blows fall while it explores (at 312 and 358 s); 7 fall within
+0.6 m of one point about 1 m south of plate 2, mostly on its later rounds, where X0U3WK takes all 5 of its own.
+
+**Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3WKC beats X0U3WK: 85 %.
+- X0U3WF8DKC beats X0U3WF8DK: 85 %.
+- X0U3WF8DKC − X0U3WKC above X0U3WF8DK − X0U3WK (the explorer gains more from the map): 50 %.
+- X0U3WF8DKC beats X0U3WKC: 30 %.
+- X0U3WF8DKC's blows over X0U3WKC's under half of X0U3WF8DK's over X0U3WK's: 40 %.
+- In the check arena, X0U3WF8DKC lives the 2 hours: 50 %.
+
+If X0U3WF8DKC beats X0U3WKC, exploring pays once the map holds the walls: the camera's ranges on the robot become what
+makes exploring worth teaching, and the next teacher explores with them once the robot's ranges hold up. If it gains
+more from the map than X0U3WKC but does not beat it, the thin map is part of exploring's cost but not all of it; if it
+does not gain more, the map is not why exploring does not pay. Either way, exploring has to find more for its walking:
+aimed at the walls the camera has not faced, where plates can be ([issue
+53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
