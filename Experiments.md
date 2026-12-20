@@ -3405,6 +3405,73 @@ candidate: distilling again in the new world does not pay by itself. If the new 
 exploring gets lost in the distilling under the measured camera; its distil_fit and the cells show where. Either way
 the next step is the missing lie-downs, which cost exp127's pupil about 0.35 batteries an episode.
 
+## 131. The teacher holds its call to get up (2026-12-20, running)
+
+**Question.** exp127's explorer's pupils sometimes lie on after a charge stops where their teacher gets up to go to
+a plate lit elsewhere, and then lie there for a quarter of an hour. The teacher calls to get up only at the decision
+the charge stops; on the next decisions (the robot getting up, or a pupil that lay on) it says "lie on and wait", as
+it does in its waits. So each such meal shows the pupil one call to get up next to two calls to lie on with nearly
+the same inputs, and a pupil that missed the call is told to lie on. Does a teacher that holds its call for 10
+decisions more while the robot still lies (`--teach-hold-rise 10`, 928280b) give a pupil that misses fewer of them
+and eats more?
+
+Seen before this plan:
+
+- `spider.distil_fit --events` (4f3f5b0) on exp127's pupils PWF8DKCRS s1–s3, 32 episodes of 2 hours in the training
+  flats (4 chargers, the old world), each driver:
+
+  | an episode | teacher | s1 | s2 | s3 |
+  |---|---|---|---|---|
+  | meals | 15.75 | 15.44 | 16.03 | 14.62 |
+  | lie-downs | 13.44 | 13.81 | 13.78 | 13.41 |
+  | calls to get up as a charge stops | 10.22 | 10.69 | 10.56 | 10.00 |
+  | of them got up late | — | 0.19 | 0.03 | 0.50 |
+  | lying on after each late one (s) | — | 1158 | 879 | 930 |
+  | rises where the teacher lies on | 0 | 0.56 | 0.88 | 1.38 |
+  | lies down where the teacher stays up | 0 | 2.44 | 1.69 | 2.75 |
+
+  The late get-ups are the largest loss that can be fixed: about 465 s of lying on an episode in s3, 220 s in s1,
+  26 s in s2. The lie-downs where the teacher stays up all happen within 0.4 m of a plate and cost seconds each.
+- Where the pupil's error lies (exp127 s3, 8 episodes): the sleep output holds 71 % of its squared error when the
+  teacher drives (0.0118 of 0.0166 a decision, 0.0093 of it while lying) and 67 % when the pupil drives. Weighting
+  the sleep output more would not resolve calls that contradict each other, so there is no such arm.
+- The hold cannot change the teacher's own driving: the world ignores the wish while the robot gets up, and the
+  memory's emptied rule reads the call made while the charge was on. Checked on pc1: the explorer teacher scored with
+  and without the hold, flat 1, k0.5, 8 arenas, must give the same table.
+- The control is exp130's PWF8DKCRSM, distilled at b7684df. The code since then changed only `spider.distil_fit` and
+  the distil without `--like`, so with the hold off a distil is the same.
+- A hold longer than 10 decisions would also overrule the teacher's waits: lying on after a charge, it stays even
+  when a plate elsewhere comes due to relight, and such a wait looks to the pupil like the decisions after a stop.
+
+**Setup.** In the adopted world, scored as in exp130 (its 20 cells, nominal and robust;
+`runs/exp131/exp131-<arm>-s<seed>-<flat>-k<0|05>-s7200.{tsv,txt}`):
+
+- PWF8DKCRSMH: exp130's distil of PWF8DKCRSM with `--teach-hold-rise 10`, seeds 1–6 (the Mac: s1, s2; pc1: s3;
+  pc2: s4–s6).
+- PWF8DKCRSM, the control: exp130's seeds 1–3 (their cells from exp130) and seeds 4–6 distilled here on pc2 with the
+  same command.
+- Every pupil gets `spider.distil_fit --events` (32 episodes; its teacher from its own run, so the holding one for
+  PWF8DKCRSMH).
+
+The arms count as the mean of their 6 seeds, paired per arena (`spider.paired --cells`).
+
+**Expected** (nominal; over the 20 cells; "beats" beyond twice the standard error):
+
+- The hold leaves the teacher's driving as it was: the check's two tables are equal, and so are the teacher's events
+  in the distil_fit of each arm's seeds 4–6 (all on pc2): 95 %.
+- The control lies on after late get-ups at a stop (late ones × lying on after each) for 100 s an episode or more in
+  at least half of its seeds: 60 %.
+- PWF8DKCRSMH lies on after late get-ups at a stop for 60 s an episode or less in every seed: 50 %.
+- PWF8DKCRSMH lies on after late get-ups at a stop less than the control, mean over the seeds: 80 %.
+- PWF8DKCRSMH rises where its teacher lies on more often than the control, by 0.5 an episode or more: 25 %.
+- PWF8DKCRSMH eats more than the control in distil_fit (pupil driving, mean over the seeds): 65 %.
+- PWF8DKCRSMH scores higher than the control: 65 %; beats it: 20 %; loses to it: 10 %.
+
+If PWF8DKCRSMH lies on less after a stop and does not score lower than the control, the hold joins the distil's
+flags. If it lies on as much, the calls also clash in the waits, beyond the 10 decisions; the next try would tell the
+pupil how long ago the charge stopped, or score a teacher that gets up during a wait when a plate elsewhere comes due.
+If it scores lower, its distil_fit shows where it rises where the teacher lies on.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
