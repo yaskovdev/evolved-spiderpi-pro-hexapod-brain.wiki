@@ -3191,6 +3191,60 @@ go. If the waiter does not gain, something else is wrong: `map_diag` first. If t
 before reading the rest. If leaving out the touching asleep moves Δ by 0.1 or more anywhere, the score leaves it out
 from the next experiments on, in training and judging alike.
 
+## 130. The explorer's pupil in the adopted world (2026-12-20, running)
+
+**Question.** Since exp128 and exp129 the world for training and judging has a charger per 12 m² of rooms
+(`--charger-area 12`), counts touching only while the robot is up and awake (`--touch-awake`) and gives the robot the
+measured camera (`--camera-measured`). exp127's explorer's pupil, PWF8DKCRS, learned in the old world: 4 chargers in
+every flat, the exact camera, touching charged while asleep too. Does a pupil distilled from the same teacher in the
+new world do better there than exp127's? How close does it come to its teacher, and does it still beat the waiter?
+
+Seen before this plan:
+
+- In exp127 (the old world) PWF8DKCRS scored 1.354 (its seeds 1–3, their mean, over the 20 cells) and its teacher
+  X0U3WF8DKCR 1.472: −0.119 ± 0.031. It beat the waiter X0U3WKCR by +0.175 ± 0.028 and the waiter's pupil by
+  +0.342 ± 0.025. It looked at as much floor as its teacher (0.872 and 0.871; at k0 0.916 and 0.918) and ate at as
+  many plates (3.61 and 3.61). It lost by eating less: 1.26 meals an episode fewer, 1.15 ± 0.10 lie-downs fewer,
+  0.35 ± 0.04 batteries taken less.
+- In exp128 (4 chargers) the measured camera cost the explorer 0.25 and the waiter 0.15; under it the explorer beat the
+  waiter by +0.194 ± 0.033 over the 20 cells, losing in flats 3–5.
+- In exp129 (the exact camera) the explorer beat the waiter by +0.579 ± 0.032 over the 20 cells with a charger per
+  12 m².
+- The code (master at b7684df): exp127's pupil gives the same rows there as at 546ff11, before the change (flat 7,
+  k0.5, 4 chargers, 2 arenas of 2 hours). A pupil's row in an arena depends on the batch it runs in, though: the same
+  arena gives other rows in a batch of 2 than in one of 4. So such a check must repeat the batch; exp127's rows came
+  from batches of 64, and every arm here runs in those.
+- A short distil in the training flats with the three flags runs, and its arguments record them.
+
+**Setup.** Every arm scored in the new world: exp127's scoring command with `--charger-area 12 --touch-awake
+--camera-measured`; 20 cells (the home and flats 1–9, k0 and k0.5), the 64 development arenas of 2 hours, nominal and
+robust; `runs/exp130/exp130-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`.
+
+- PWF8DKCRSM: exp127's distil of the explorer (its teacher's flags, `--plates-known --sense-charged`, seeds 1–3) with
+  the three flags; on pc2, each followed by its distil_fit and its 20 cells.
+- PWF8DKCRS: exp127's three pupils as they are (pc2: s1 and s3; the Mac: s2).
+- The two teachers in the new world, X0U3WF8DKCRM and X0U3WKCRM (exp128's names), on pc2.
+
+Pupils count as the mean of their 3 seeds, paired per arena (`spider.paired --cells`). The waiter's pupil is left out:
+in exp127 it lost to the explorer's by 0.34, and the new world favours exploring more. The bar for the explorer's
+pupil is the waiter itself.
+
+**Expected** (nominal; over the 20 cells; "beats" beyond twice the standard error):
+
+- The explorer beats the waiter: 95 %; by +0.3 to +0.6: 65 %.
+- At k0 the explorer beats the waiter in each of flats 3, 4 and 5: 50 %.
+- The new pupil beats the waiter: 85 %.
+- The new pupil beats exp127's: 55 %.
+- The new pupil comes within 0.1 of its teacher: 25 %.
+- exp127's pupil falls further behind the teacher than in exp127 (below −0.119): 70 %.
+- At k0 the new pupil looks at as much floor as its teacher (within 0.03): 80 %.
+- The new pupil still lies down less often than its teacher, by 0.5 an episode or more: 80 %.
+
+If the new pupil beats exp127's, it becomes the candidate for the robot's brain. If not, exp127's pupil stays the
+candidate: distilling again in the new world does not pay by itself. If the new pupil does not beat the waiter, the
+exploring gets lost in the distilling under the measured camera; its distil_fit and the cells show where. Either way
+the next step is the missing lie-downs, which cost exp127's pupil about 0.35 batteries an episode.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
