@@ -4704,7 +4704,7 @@ flats' 12.02 the explorer wins +2.085 at k0: most of what exploring could win th
 
 ![exp140: per flat, X0U3WF8DKCRM at k1 against itself at k0 over 2 hours (exp135 against exp130) and over 6 hours, and X0U3WF8DKCRMIFOD5 against X0U3WF8DKCRM at k0 over 6 hours, nominal, paired per arena; the bars are the standard errors](images/exp140-k1-prize.png)
 
-## 141. The look past the wall that stops at the unknown (2026-12-21, running)
+## 141. The look past the wall that stops at the unknown (2026-12-21, done: it loses; the map has floor past walls)
 
 **Question.** In exp140 the explorer X0U3WF8DKCRMIFOD5 tied X0U3WF8DKCRM over 6 hours: it won in flats 3, 4, 5 and 7
 and lost more in the flats of 4 plates, partly because its look 0.5 m past a wall marks the room behind a door as
@@ -4755,6 +4755,76 @@ X0U3WF8DKCRMIFOD5 over 6 hours without beating X0U3WF8DKCRM, K stays in the expl
 brings back is the next fault to end: a look that sees a wall's far side without looking into the room behind a door.
 If it loses to X0U3WF8DKCRMIFOD5, the walls' line costs more than the rooms it finds: K is dropped, and the next look
 must do both.
+
+**Actual.** Not as expected: X0U3WF8DKCRMIFOD5K loses, to X0U3WF8DKCRMIFOD5 and to X0U3WF8DKCRM, over 6 hours and
+over 2. It dies less than X0U3WF8DKCRMIFOD5, but its exploring does not end. The camera's readings too far map floor
+past the outer walls, and K's look leaves the unknown cells beside that floor unlooked, so they stay frontier.
+
+- Over 6 hours it scores higher than X0U3WF8DKCRMIFOD5 (50 %): no, −1.087 ± 0.098, 0 cells won, 16 lost; beats it
+  (25 %): no; loses to it (20 %): yes.
+- Over 6 hours it scores higher than X0U3WF8DKCRM (45 %): no, −1.132 ± 0.101, 3 cells won, 12 lost; beats it (15 %):
+  no; loses to it (20 %): yes.
+- Over 2 hours it scores higher than X0U3WF8DKCRMIFOD5 (35 %): no, −0.196 ± 0.032, 0 cells won, 10 lost; it loses to
+  X0U3WF8DKCRM (95 %): yes, −0.867 ± 0.038.
+- At k0 over 6 hours it dies in fewer of the 640 arenas than X0U3WF8DKCRMIFOD5 (70 %): yes, 40 against 51
+  (X0U3WF8DKCRM: 37); in at most 3 of flat 9's 64 (65 %): no, 4. Three of the four come in its first 22 minutes (321,
+  483 and 1309 s), in arenas 2000122, 2000140 and 2000136; X0U3WF8DKCRMIFOD5 died early in seven, 2000140 among
+  them.
+- Over 6 hours in flats 3, 4, 5 and 7 its lead over X0U3WF8DKCRM is above X0U3WF8DKCRMIFOD5's (60 %): no, +0.678 ±
+  0.217 against +1.841. In the flats of 4 plates its loss is smaller (40 %): no, −2.339 ± 0.097 against −1.302; it
+  still loses there (95 %): yes.
+- In the flats of 4 plates over 6 hours it is awake longer than X0U3WF8DKCRMIFOD5 (75 %): yes, 390 s more at k0 and
+  318 s at k0.5.
+- The robust world agrees on X0U3WF8DKCRM over 6 hours (75 %): yes, it loses there too, −1.018 ± 0.112.
+
+By flat group, over X0U3WF8DKCRMIFOD5 (nominal, the cells' arenas pooled; over 2 hours exp139's):
+
+| Flats | Score | Energy gained | Blows | Touching | Plates | Meals | Awake (s) | Score over 2 hours |
+|---|---|---|---|---|---|---|---|---|
+| 3, 4, 5, 7 (6 to 10 plates), k0 | −0.679 ± 0.368 | −0.165 | −0.391 | −0.124 | +0.20 | +4.15 | +548 | +0.002 ± 0.115 |
+| 3, 4, 5, 7, k0.5 | −1.646 ± 0.197 | −1.188 | −0.351 | −0.107 | −0.01 | +1.80 | +542 | −0.082 ± 0.069 |
+| the six of 4 plates, k0 | −1.076 ± 0.135 | −0.798 | −0.210 | −0.068 | +0.03 | +0.96 | +390 | −0.305 ± 0.047 |
+| the six of 4 plates, k0.5 | −0.998 ± 0.101 | −0.748 | −0.191 | −0.058 | +0.04 | +0.23 | +318 | −0.295 ± 0.038 |
+
+(Blows and touching: their price in the score. Plates: those it charged at. Deaths at k0 of 64 arenas,
+X0U3WF8DKCRMIFOD5 / X0U3WF8DKCRMIFOD5K: home 3 / 5, flat 1 2 / 3, 2 1 / 2, 6 4 / 3, 8 7 / 1, 9 8 / 4, 3 3 / 2,
+7 4 / 3, 4 10 / 6, 5 9 / 11.) It finds no more plates and makes more meals, yet gains less: it is awake 431 s more
+over the 20 cells, and takes 13 more blows.
+
+![exp141: per flat at k0, X0U3WF8DKCRMIFOD5 (exp140) and X0U3WF8DKCRMIFOD5K over X0U3WF8DKCRM over 6 hours, and X0U3WF8DKCRMIFOD5K over X0U3WF8DKCRMIFOD5 over 2 hours, nominal, paired per arena; below, the deaths at k0 over 6 hours](images/exp141-scores.png)
+
+**Why its exploring does not end.** map_diag's new `--targets` (commit d07ebcf) reports what the frontier it goes for
+lies on. In the four film arenas over 2 hours (`runs/dg141t`), X0U3WF8DKCRMIFOD5K went for frontier outside the flat
+for 2260 s of the 7258 s it went for frontier, X0U3WF8DKCRMIFOD5 for 763 s of 4187: 1151 s of it in the outer
+wall's own 0.16 m, 1007 s from 0.16 to 0.5 m past the outline, 102 s further. The map shows why (the figure): it
+holds floor free 1 to 3 cells past the line of obstacles along the outer wall, and there are gaps in that line.
+
+- The camera's readings go too far. With `--camera-measured` it reads true · (1 + error), with error 0.027 +
+  0.174 · (a place's normal value) + 0.033 · (a frame's): one place in five reads 17 % too far or more, 0.35 m at 2 m.
+  The map marks free up to the reading − 0.1 m, so it maps floor past the wall, and the free steps over the wall's own
+  cells open gaps in its line. The sonar is accurate, and its marks agree with the walls.
+- With `--frontier-free` the way to the frontier goes on from cells held free, so it gets out through the gaps.
+- K's look stops at the first unknown cell past an obstacle, so the unknown cells beside that outside floor are never
+  looked at, and they stay frontier. X0U3WF8DKCRMIFOD5's look goes on 0.5 m past any wall, over them.
+
+The real camera has the same errors (they were measured), so the map, not the world, is at fault: issue #57.
+
+![exp141: X0U3WF8DKCRMIFOD5K's map in home's arena 2000143 after 2 hours (map_diag --targets, runs/dg141t); right, the box enlarged: red, the map's obstacles along the east outer wall; pale blue, the floor the map holds free, outside the flat too; lavender, unknown cells looked at; orange squares, frontier; the magenta dot, a frontier target it went for outside the flat](images/exp141-camera-leak.png)
+
+**Lessons.**
+
+- Stopping the look past a wall at the first unknown cell keeps the room behind a door in the frontier (flat 9's
+  deaths 8 to 4, all deaths 51 to 40), but over 6 hours it costs 1.09 more than it saves.
+- X0U3WF8DKCRMIFOD5's look 0.5 m past every wall hid a fault in the map: the camera's readings too far map floor past
+  the walls and gaps in their line. A look cannot be judged apart from the map it looks over.
+- An exploring that does not end costs most where there is least to find: in the flats of 4 plates over 6 hours it
+  loses 2.34 to X0U3WF8DKCRM, against X0U3WF8DKCRMIFOD5's 1.30.
+
+**Decision.** By the rule, the third branch: it loses to X0U3WF8DKCRMIFOD5, so K alone is dropped, and the next look
+must do both. `--occlude-wall` (commit bba650a; the letter T): past the first obstacle the look first goes on over
+any cells for a wall's thickness, then by K's rule. It looks at the outer wall's far side and at the floor the camera
+mapped past it, and stops at a room's unknown floor behind a door. Its pilot is exp142's. The map's fault itself is
+issue #57; a margin on the camera's free marks is the fix at its source, for an experiment of its own.
 
 ## What the literature says
 
