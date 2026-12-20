@@ -1911,7 +1911,7 @@ PU-s2 and s3 where both live the 2 hours. Expected (nominal, the seeds pooled): 
 fitness + left is under half their gain in fitness (70 %); PX's survivors beat X0U3's in fitness + left (20 %); PX's
 survivors are within 0.15 of PU's in fitness + left (60 %).
 
-## 119. How low a battery the explorer explores on (2026-12-20, planned)
+## 119. How low a battery the explorer explores on (2026-12-20, done: waiting pays at no battery)
 
 **Question.** X0U3 (exp117) explores at any battery until it knows three plates, and beats U3, which explores only
 above 0.8 and below walks to a dark plate it knows to wait there, by 0.38 on average over the 20 cells. At k0 in the
@@ -1943,6 +1943,54 @@ Seen before this plan: all of exp117's X0U3 and 11 of X0's 20 cells (exp117), no
 If an arm beats X0U3, it is the next teacher, and exp118's distil runs again with it (distil records `dark_below` E,
 so its pupil senses the dark plates when hungry, as its teacher). If none does, waiting on a dark plate pays at no
 battery, X0U3 stays the teacher, and what it loses in the big flats needs a rule that knows the way back to a plate.
+
+**Actual.** All 60 runs (`runs/exp119`). Paired per arena against X0U3 (exp117), U3 (exp111, exp112) and the mean of
+PU's three seeds (exp113, exp115), averaged over the ten flats, nominal, ± the standard error; * beyond twice it:
+
+| Arm (E) | − X0U3, k0 | − X0U3, k0.5 | − X0U3 | − U3 | − PU |
+|---|---|---|---|---|---|
+| X0U3 (0) | — | — | — | +0.38 ± 0.02* | −0.22 ± 0.03* |
+| X2U3 (0.2) | −0.01 ± 0.02 | +0.00 ± 0.00 | −0.00 ± 0.01 | +0.37 ± 0.02* | −0.23 ± 0.03* |
+| X4U3 (0.4) | −0.12 ± 0.03* | −0.04 ± 0.01* | −0.08 ± 0.01* | +0.29 ± 0.02* | −0.30 ± 0.03* |
+| X6U3 (0.6) | −0.29 ± 0.03* | −0.12 ± 0.02* | −0.21 ± 0.02* | +0.17 ± 0.02* | −0.43 ± 0.03* |
+
+Robust, the same: X2U3 ties X0U3 (+0.00 ± 0.01), X4U3 and X6U3 lose to it by 0.06 ± 0.02 and 0.14 ± 0.02; against
+U3 the four arms gain 0.26, 0.26, 0.20 and 0.12, against PU they lose 0.16, 0.16, 0.22 and 0.30.
+
+![exp119: the explorer that stops exploring below a battery E, against U3, by flat at k0, and its life](images/exp119-the-battery-the-explorer-explores-down-to.png)
+
+The higher the battery it stops exploring at, the worse. E = 0.2 changes nothing (X2U3 − X0U3 is −0.002 ± 0.008; it
+wins 2 cells by 0.01 and loses none); E = 0.4 loses 4 cells and E = 0.6 loses 10, 6 of them at k0; neither wins one.
+Stopping sooner, it finds fewer chargers and eats less, and in the seven smallest flats at k0 it lives 4–26 minutes
+less: at home X6U3 finds 2.0 chargers, eats 8.7 times and lives 70.8 minutes, X0U3 2.8, 13.0 and 88.4, U3 1.5, 6.7
+and 68.6. It strikes less (5.3 blows against 9.5), which costs little (exp117).
+
+In the two biggest flats at k0 waiting buys life, not food. X6U3 lives 10.6 ± 4.9 minutes longer than X0U3 in flat 4
+and 14.4 ± 4.6 in flat 5 (40.1 and 35.4 minutes against 29.5 and 20.9; still 11.4 ± 2.1 and 9.7 ± 2.6 less than U3),
+but eats no more (3.9 and 3.3 meals against 4.3 and 3.1) and scores the same: +0.01 ± 0.08 and +0.06 ± 0.06 over
+X0U3, +0.02 ± 0.05 and +0.06 ± 0.05 over U3. No arm beats X0U3 or U3 there beyond twice the error (the closest is
+X4U3 in flat 4: +0.06 ± 0.04 over X0U3 and +0.07 ± 0.08 over U3). Robust, X2U3 and X4U3 beat X0U3 in both flats at
+k0 (by 0.02–0.10) but not U3 (−0.01 to +0.06).
+
+By fitness + left (exp117's rescore; k0.5 at home and in flats 2, 4 and 5, paired per arena where both live the 2
+hours), the order holds: X6U3 − X0U3 is −0.073 ± 0.030 over 147 arenas against −0.080 ± 0.032 by fitness (it wastes
+0.11 ± 0.04 more of the plates' store; robust −0.053 ± 0.029 and −0.057 ± 0.031), and X4U3 − X0U3 is
++0.000 ± 0.002 over 154. 17 of X2U3's 20 tables were made before the scorer wrote the plates' columns, so it is not
+in this check.
+
+- Every arm beats U3 on average: yes, by 0.37, 0.29 and 0.17.
+- Some arm beats X0U3 on average: no. X2U3 ties it; X4U3 and X6U3 lose.
+- The best of the four on average: X0U3 and X2U3, tied, which I gave 35 % each; X4U3 and X6U3 lose to both.
+- At k0, X6U3 lives longer than X0U3 in both flat 4 and flat 5: yes, by 10.6 ± 4.9 and 14.4 ± 4.6 minutes.
+- At k0, some arm beats both X0U3 and U3 in flat 4 or in flat 5: no; none beats either.
+
+**Conclusion.** Waiting on a dark plate pays at no battery: the explorer had better explore until it knows three plates,
+however hungry. Stopping at 0.2 changes nothing; at 0.4 and 0.6 it finds fewer plates and loses on average. Only in the
+two biggest flats at k0 does stopping at 0.6 buy life (10–14 minutes), and no more meals. X0U3 stays the teacher. What
+it loses in the big flats needs a rule that knows the way back to a plate (exp120, exp122). A newcomer there finds too
+few plates to wait on (X0U3 finds 1.7 and 1.3 chargers at k0 in flats 4 and 5, 2.4–3.1 in the seven smallest), so where
+it explores may matter more there than when it stops
+([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
 
 ## 120. A teacher that waits on its plate and looks for the fourth (2026-12-20, planned)
 
