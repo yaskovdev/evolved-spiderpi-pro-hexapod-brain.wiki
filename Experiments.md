@@ -2426,6 +2426,48 @@ does not gain more, the map is not why exploring does not pay. Either way, explo
 aimed at the walls the camera has not faced, where plates can be ([issue
 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
 
+**Checks (after the plan).** In the check arena (`runs/chk124/chk124-*`; exp122's checks of the same teachers without
+the camera's ranges are `runs/chk121/chk121b-*`):
+
+| arm | lived | meals | fitness | touching | blows |
+|---|---|---|---|---|---|
+| X0U3WK | 2 hours | 18 | +0.43 | 46 s | 5 |
+| X0U3WKC | 2 hours | 17 | +0.87 | 88 s | 9 |
+| X0U3WF8DK | 5208 s | 12 | −0.65 | 61 s | 9 |
+| X0U3WF8DKC | 2 hours | 17 | −0.74 | 248 s | 41 |
+
+With the camera's ranges both teachers find plate 3, 0.7 m east of the start, which none found in exp122's checks. Their
+map changes their way from the ninth second: to plate 2 round the bedroom doorway's east jamb, not to plate 1 across the
+living room. Having emptied plates 2 and 0 they explore for a third (U3), through the bathroom and the bedroom, and find
+plate 3 at 6 minutes; then they know three and stop. Plate 1 they never find (1.57 batteries wasted there), not even
+X0U3WF8DKC, which explores fed for a fourth. Plate 3 refills fastest (1.22 batteries an hour, the others 0.80 to 0.87),
+so X0U3WKC's offspring is 1.13 against X0U3WK's 0.58.
+
+X0U3WF8DKC lives the 2 hours, yet scores below X0U3WF8DK: its 41 blows weigh 7.88 (0.79 of its fitness) and it touches
+for 248 s. 22 of the blows and 120 s of the touching fall in the bathroom, which it enters three times exploring (at 185
+s for a third plate, as X0U3WKC does then; at 2195 and 5560 s fed, for a fourth) and where it is caught in the pocket
+between the toilet, the washbasin and the west wall (about 0.76 by 0.89 m for a body 0.56 m across), where exp122's
+X0U3WF8K lay down. Why it goes there the trace cannot tell: a replay of its camera's looks puts the nearest unlooked
+floor 5 to 6 m east then, by plate 1 and the kitchen block, so it had given those up or its way to them led west ([issue
+55](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/55): the trace should record what the teacher
+goes for). Its other 19 blows: 7 at the bathroom doorway's south jamb, 6 at the bedroom doorway's east jamb, 4 at the
+west end of the kitchen's wall in the hall, 1 each at the kitchen block and the fridge. X0U3WKC strikes 5 times at the
+bedroom doorway's east jamb and 4 elsewhere. The camera's ranges do not stop the blows at wall ends: each of the four
+teachers strikes that jamb 5 to 7 times.
+
+Judged now:
+
+- In the check arena, X0U3WF8DKC lives the 2 hours: yes (50 %), with 17 meals; but at −0.74 it scores below X0U3WF8DK's
+  −0.65.
+
+In this arena X0U3WF8DKC strikes 32 times more than X0U3WKC, against 4 without the camera's ranges: the opposite of the
+fifth item, if the 20 cells say the same. The 40 runs were queued at 04:30, once both checks had run cleanly for a
+minute, not after they ended as "checks first" meant; nothing in the checks argues against them.
+
+![exp124's checks: the four teachers' tracks at home in arena 2000118](images/exp124-check-map.png)
+
+![exp124's checks: the four teachers' battery, offspring and plates](images/exp124-check-traces.png)
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
