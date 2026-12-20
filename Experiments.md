@@ -2833,6 +2833,58 @@ but not the waiter's pupil, the camera's world and the sense pay a pupil, but ex
 PXCR, distil_fit shows which decisions it fails to copy: most likely the awake ones, where the explorer spends more of
 its time than the waiter.
 
+## 128. The teachers under the camera's measured errors (2026-12-20, running)
+
+**Question.** The camera's ranges are the sense worth most so far: +0.56 batteries an episode to the waiter (exp124),
+and with the frontier along the way the explorer X0U3WF8DKCR scores 1.47, the best brain yet (exp125). But the simulated
+camera errs by 5 % a frame, a new error every frame, so the map averages its errors out. The real one (SegFormer's
+floor, measured on 2026-12-19, [Robot sessions](Robot-sessions)) errs by about 17 % at a place, the same at every look,
+and beyond 1.5 m it misses some walls at every look. Such errors do not average out: a wall read too far has its cells
+freed, one read too near puts a false wall in front of it, which can narrow a doorway. Do the camera's ranges still pay
+with the real camera's errors, and does exploring still beat waiting?
+
+**Setup.** `--camera-measured` (0754e39, `forage2d.CameraErrors`): a ray reads its true range times 1 + 0.027 + 0.174
+z + 0.033 e, with z a standard normal field over the floor drawn for each arena (a value every 0.5 m, bilinear between
+them: two places 0.25 m apart are correlated 0.74, 0.5 m apart 0.29, 1 m apart not at all) and e new every frame. A
+wall 1.5 m away or more is missed (read as none) in the places where a second such field is below its median, half of
+them, at every look. Off, the camera is as before (the tests' pinned numbers hold). The arms (M: `--camera-measured`):
+exp125's two teachers under the measured camera, X0U3WKCRM and X0U3WF8DKCRM; and both without the camera's ranges but
+with the frontier along the way, X0U3WKR and X0U3WF8DKR, to measure what the camera adds now. All ten flats, k0 and
+k0.5, 2 hours, the 64 development arenas, nominal and robust. 80 runs, the M arms on the Mac and the others on pc2:
+`runs/exp128/exp128-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`, paired per arena against exp125's arms and each other
+(`spider.paired --cells`). Check: X0U3WKCR and X0U3WKCRM in exp124's check arena (home, arena 2000118, k0.5, nominal)
+with `spider.map_diag`: the map's occupied cells by how far they lie from a true surface, and where the frontier lay;
+`runs/chk128/`.
+
+The measured errors come from one room: 7 scenes nearer than 1.5 m and 4 films of two walls beyond; how far a place's
+error reaches (0.5 m) is a guess. The model is a first copy of the real camera, not a calibration.
+
+Seen before this plan:
+
+- At random places on a wall 1 m away the readings are 2.5 % too far on average, with a spread of 17.7 %; on one 1.6 m
+  away 55 % read none (half by the misses, the rest read beyond 2 m). The same look twice differs by 4.9 % (the frame's
+  3.3 % twice).
+- In the home flat's 64 development arenas, from where the robots start, at random headings: of the rays to walls 1.5 to
+  2 m away 69 % read none (the real camera: 201 of 256 frames, 79 %), of those to nearer walls 0.2 %.
+
+**Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
+
+- In the check arena, more of X0U3WKCRM's occupied cells lie 0.1 m or more from a true surface than X0U3WKCR's (5 % in
+  exp125's check): 80 %.
+- X0U3WKCRM loses to X0U3WKCR: 80 %.
+- X0U3WKCRM beats X0U3WKR: 65 %.
+- X0U3WKCRM keeps more than half of what the camera adds to the waiter (X0U3WKCRM − X0U3WKR above half of X0U3WKCR −
+  X0U3WKR): 40 %.
+- X0U3WF8DKCRM beats X0U3WKCRM: 40 %.
+- X0U3WKCRM strikes more often an episode than X0U3WKCR: 75 %.
+- X0U3WF8DKR beats X0U3WKR: 25 %.
+
+If the measured camera keeps more than half of the camera's gain, it goes on the robot as it is (SegFormer streamed to
+the Mac first, on the Pi 5 later), and the next pupils learn under it. If it pays but keeps less, the map trusts a
+single look too much: next, a map that takes the camera's walls only from nearer than 1.5 m, or weighs them less than
+the sonar's, and the detector's work where it erred (the radiator read too near, the dark wall missed). If it does not
+pay, the robot explores with the sonar alone for now, and the last item says which teacher then.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
