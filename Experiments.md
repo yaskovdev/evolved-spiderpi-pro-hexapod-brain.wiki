@@ -3030,6 +3030,90 @@ single look too much: next, a map that takes the camera's walls only from nearer
 the sonar's, and the detector's work where it erred (the radiator read too near, the dark wall missed). If it does not
 pay, the robot explores with the sonar alone for now, and the last item says which teacher then.
 
+## 129. A charger per 12 m² of rooms (2026-12-20, running)
+
+**Question.** Every flat has 4 chargers, whatever its size: from 8.4 m² of rooms per charger in flat 2 to 30.2 m² in
+flat 5; the home has 11.7 m². In exp125 the explorer (X0U3WF8DKCR) scored more than the waiter (X0U3WKCR) in the home
+and the five flats of about its density (8.4 to 13.4 m² a charger), by +0.37 to +0.96 batteries a cell, but less in
+flats 3, 4 and 5 (16.7 to 30.2 m²; −0.19 to −0.40), and in flat 7 (16.6 m²) it was not clearly ahead (+0.03 and
++0.24). Should the world be set so that exploring pays in any flat, whatever its plan, say with every two chargers at
+most some distance apart? A study of the world's set-up (the world audit, by a background agent; below) says yes to
+the aim but no to that rule: give every flat the home's density. With as many chargers as its floor needs, does
+exploring pay in the big flats too?
+
+Seen before this plan, from the world audit (its numbers checked against its files and exp125's tables):
+
+- The placement works as written: every plate is reachable, and `--apart` kept the tags out of each other's sight in
+  all 640 of exp125's arenas.
+- One plate cannot keep a robot: it refills 1.04 batteries an hour, and a robot lying uses 1.80. In the audit's model
+  a robot that knows only the plate nearest its start dies in 92–97 % of the arenas; knowing the two nearest, it still
+  scores below zero in every flat but flat 2, and it takes three to gain. So the picture of a desert with two oases,
+  where the best is to find the nearest and live by it, does not hold here: the robot has to know three.
+- Exploring loses in flats 3–5 mostly because its search succeeds too rarely. Among the arenas where both teachers
+  live the 2 hours, the explorer eats from more plates than the waiter in 37 %, 41 % and 22 % of them in flats 3, 4
+  and 5, against 73 % in the six small flats; to break even it needs 58–60 %. Had its search there succeeded as often
+  as in the small flats, Δ in flats 3–5 would be +0.21 instead of −0.33; had a find been worth as much, −0.15.
+- A rule like "every two chargers within 8 or 10 m of path of each other" bunches the chargers. In flats 4 and 5,
+  34–41 % of the floor then lies in spaces (rooms joined without a door) that hold no charger, against 29–30 % now,
+  and the start lies 4.0 to 5.5 m from the nearest plate (median), against 2.9 and 3.5 m now. And in exp125's own
+  compact arenas of flats 3 and 4 (a tour of the 4 plates under 20 m, as in the small flats) exploring still lost:
+  Δ −0.06 over 28 paired lives. Rejected.
+- Recommended: the home's density everywhere, N = max(4, round(rooms m² / 12)). The home and flats 1, 2, 6, 8 and 9
+  keep 4 chargers and their arenas; flats 3 and 7 get 6, flat 4 7, flat 5 10. The start then lies 1.7 to 2.3 m from
+  the nearest plate (median), and two predictors fitted on exp125's ten flats put Δ (explorer − waiter) in the four
+  changed flats at +0.33 to +0.65.
+- Touching costs even while the robot lies asleep: anything within 0.34 m of a wall counts, and a plate is 0.42 m from
+  its wall, while charging works up to 0.15 m off it. Lying, its servos released, the robot rubs nothing, so that cost
+  is invented. In the 37 of exp125's 640 arenas with a plate that touches at its centre, each teacher touched about
+  1100 s a life (1.1 batteries), at least 620 to 840 s of it not awake.
+- The memory had 4 slots for plates (`planner2d.TAG_LIMIT`): the fifth tag and later ones shared the fourth's slot.
+
+![exp125: exploring's gain by flat against the reachable floor per charger (green: each flat's with a charger per 12 m² of rooms), and against the model's worth of a 4th plate](images/exp129-gain-per-floor.png)
+
+My checks before the runs:
+
+- The code (branch `charger-density`, 9356c1b and fa120c6): the memory has 12 slots; score's tables get
+  `contact_awake`, the seconds touching while up and awake; `flat.arena` says so when no draw keeps the tags out of
+  each other's sight. With 4 chargers it gives master's rows exactly (the home, k0.5, the explorer, 8 arenas of 15
+  minutes); the 84 tests pass.
+- `--apart` holds at the new counts too: no tag draw fell back in the 64 development arenas of any flat, at 4 chargers
+  or at N.
+- A robot that walks into a wall and lies there (the new test, 2 minutes) touches 113 s, under 1 s of them awake; one
+  that keeps pressing on touches as long, all of it awake.
+- A smoke in flat 5 with 10 chargers, k0, 8 arenas of 30 minutes: the waiter +0.49 ± 0.14, the explorer +0.86 ± 0.15;
+  the explorer ate at 4 or 5 plates in 7 of the 8.
+
+**Setup.** `--foods N`, the chargers in the flat (4 by default): flats 3 and 7 with 6, flat 4 with 7, flat 5 with 10.
+exp125's two teachers with exp125's command and `--foods N`: k0 and k0.5, 2 hours, the 64 development arenas, nominal
+and robust; 16 runs on pc2, from a second clone at the branch. The other twelve cells stay exp125's, their arenas
+unchanged. Check: both teachers in the home at k0 with 4 chargers, on the Mac like exp125's: their rows must be
+exp125's but for the new column. `runs/exp129/exp129-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`; in each cell the explorer
+against the waiter, paired per arena (`spider.paired --cells`), and each teacher against itself in exp125, paired by
+seed (the same start, other chargers). The explorer still stops its fed search once it knows 4 plates. With more
+chargers the flat holds more charge, so both teachers should score more; Δ compares them in the same world.
+
+**Expected** (nominal; per cell; "beats" beyond twice the standard error):
+
+- The home check gives exp125's rows: 85 %.
+- The waiter scores more than in exp125 in all 8 changed cells: 85 %.
+- In flat 5 at k0 the waiter dies in under 25 % of the arenas (56 % in exp125): 75 %.
+- At k0 the explorer scores more than the waiter (Δ > 0): flat 3 70 %, flat 4 70 %, flat 5 65 %, flat 7 75 %.
+- At k0 the explorer beats the waiter in at least 3 of the 4 flats: 50 %.
+- Over the 8 changed cells Δ averages +0.2 to +0.7: 50 %.
+- In flat 5 at k0.5 (each plate known from the start with a chance of a half: 5 of the 10 on average) |Δ| < 0.2: 70 %.
+- In flat 5 at k0 the explorer eats from 4 plates or more in at least 60 % of the arenas (8 % in exp125): 85 %.
+- With exp125's twelve other cells, Δ averages more than exp125's +0.29 over the 20: 85 %.
+- Leaving out the touching asleep (the fitness plus 0.001 a second of `contact − contact_awake`) moves Δ by less than
+  0.1 in every changed cell: 70 %.
+
+If the waiter gains and exploring pays at k0 in 3 of the 4 flats, the density goes into the world for training:
+`flat.worlds` takes a count per flat (padding the tag arrays), the branch merges, and the next teachers and pupils
+learn in the denser world. If the waiter gains but exploring still loses, the search itself fails, not only for want of
+chargers: next, a teacher whose fed search gives up after a while, and `spider.map_diag` on where the failed searches
+go. If the waiter does not gain, something else is wrong: `map_diag` first. If the home check fails, find out why
+before reading the rest. If leaving out the touching asleep moves Δ by 0.1 or more anywhere, the score leaves it out
+from the next experiments on, in training and judging alike.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
