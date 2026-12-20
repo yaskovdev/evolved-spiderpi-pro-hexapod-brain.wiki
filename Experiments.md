@@ -15,7 +15,8 @@ its far end (`forage2d.barrier`).
 
 Experiments 1–50 are on [Experiments 1 to 50](Experiments-1-to-50), 51–100 on
 [Experiments 51 to 100](Experiments-51-to-100): GitHub shows only the first 512,000 bytes of a wiki page.
-`python -m spider.wiki_check WIKI --issues` finds a page near that and a link that no longer resolves.
+`python -m spider.wiki_check WIKI --issues` finds a page near that, a link that no longer resolves and, among the
+lines not pushed yet, one longer than 120 characters or a wrapped line that GitHub would show as a list item.
 
 ## 101. A wider margin for the way (2026-12-15)
 
