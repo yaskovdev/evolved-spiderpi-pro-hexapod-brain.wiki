@@ -3351,7 +3351,7 @@ both, with exp128's measured camera.
 - Before pooling cells, check that every arena runs what is measured: in flat 5 at k0.5 the explorer hardly ever
   searched, and its arenas made the pooled break-even look better than any search earned.
 
-## 130. The explorer's pupil in the adopted world (2026-12-20, running)
+## 130. The explorer's pupil in the adopted world (2026-12-20, done: it beats exp127's pupil; the new candidate)
 
 **Question.** Since exp128 and exp129 the world for training and judging has a charger per 12 m² of rooms
 (`--charger-area 12`), counts touching only while the robot is up and awake (`--touch-awake`) and gives the robot the
@@ -3404,6 +3404,55 @@ If the new pupil beats exp127's, it becomes the candidate for the robot's brain.
 candidate: distilling again in the new world does not pay by itself. If the new pupil does not beat the waiter, the
 exploring gets lost in the distilling under the measured camera; its distil_fit and the cells show where. Either way
 the next step is the missing lie-downs, which cost exp127's pupil about 0.35 batteries an episode.
+
+**Actual (17:20 on 20.12).** 7 of the 8 Expected hold; the one that fails was the long shot. Distilled in the adopted
+world, the explorer's pupil PWF8DKCRSM beats exp127's there by +0.077 ± 0.021 and becomes the candidate for the robot's
+brain. Like exp127's, it trails its teacher, by 0.14, lying down and eating less. Nominal, over the 20 cells, paired per
+arena; a pupil is the mean of its 3 seeds:
+
+| pair | fitness | cells won, lost | meals | lie-downs | batteries taken | lived |
+|---|---|---|---|---|---|---|
+| the explorer − the waiter | +0.471 ± 0.031 | 18, 0 | +2.263 ± 0.081 | +4.288 ± 0.081 | +1.080 ± 0.031 | −33 ± 11 s |
+| the new pupil − the waiter | +0.330 ± 0.028 | 13, 0 | +0.919 ± 0.097 | +2.881 ± 0.087 | +0.723 ± 0.038 | −26 ± 25 s |
+| the new pupil − exp127's | +0.077 ± 0.021 | 4, 0 | +0.235 ± 0.070 | −0.161 ± 0.061 | +0.087 ± 0.028 | +86 ± 21 s |
+| the new pupil − the explorer | −0.141 ± 0.031 | 0, 5 | −1.344 ± 0.102 | −1.407 ± 0.090 | −0.357 ± 0.040 | +7 ± 27 s |
+| exp127's − the explorer | −0.218 ± 0.032 | 0, 8 | −1.580 ± 0.106 | −1.246 ± 0.094 | −0.444 ± 0.042 | −79 ± 30 s |
+
+- The explorer beats the waiter (95 %): yes, by +0.471 ± 0.031. By +0.3 to +0.6 (65 %): yes.
+- At k0 it beats the waiter in each of flats 3, 4 and 5 (50 %): yes, by +0.421 ± 0.151, +0.806 ± 0.129 and
+  +0.378 ± 0.137.
+- The new pupil beats the waiter (85 %): yes, by +0.330 ± 0.028; each seed by +0.32 to +0.34.
+- The new pupil beats exp127's (55 %): yes, by +0.077 ± 0.021. Each new seed trails the teacher by less (0.129 to
+  0.148) than any of exp127's (0.161 to 0.263).
+- The new pupil comes within 0.1 of its teacher (25 %): no, −0.141 ± 0.031.
+- exp127's pupil falls further behind its teacher than −0.119 (70 %): yes, −0.218 ± 0.032.
+- At k0 the new pupil looks at as much floor as its teacher (80 %): yes, 0.839 and 0.836 (the waiter 0.728).
+- The new pupil lies down less often than its teacher by 0.5 an episode or more (80 %): yes, by 1.407 ± 0.090, 15.62
+  times an episode against 17.03.
+
+More:
+
+- The robust world agrees: the new pupil beats the waiter by +0.210 ± 0.029 and exp127's by +0.059 ± 0.023, and trails
+  its teacher by 0.129 ± 0.032.
+- The new pupil lives longer than exp127's: as long as its teacher (+7 ± 27 s), where exp127's dies sooner
+  (−79 ± 30 s).
+- With the pupil driving (`spider.distil_fit`), its commands are within 0.1 of the teacher's in 0.654 of the decisions
+  awake (exp127's, in the old world: 0.641) and 0.985 of those asleep after a charge (0.973). Before any charge s1 lies
+  on where the teacher would get up in 0.217 of those decisions (6.5 % of all); s2 and s3 do not, and s1 scores as
+  they do.
+- The explorer's gain over the waiter fell from +0.579 ± 0.032 in exp129 (the exact camera, touching charged asleep
+  too) to +0.471 ± 0.031, about what exp128's camera costs (0.25 to the explorer, 0.15 to the waiter) predict.
+
+![exp130: the new pupil against the waiter, exp127's pupil and its teacher, the explorer against the waiter and
+exp127's pupil against the teacher, by flat; distil_fit with the pupil driving; the floor looked at, at k0; the
+lie-downs an episode](images/exp130-pupils-in-the-adopted-world.png)
+
+**Lessons.**
+
+- A pupil should be distilled again in each new world: here that paid +0.077 and a longer life, though the teacher and
+  the pupil's inputs stayed the same.
+- What the pupil loses to its teacher did not change with the world: about 1.4 lie-downs and 1.3 meals an episode.
+  exp131 tests whether a teacher whose calls do not clash closes it.
 
 ## 131. The teacher holds its call to get up (2026-12-20, running)
 
