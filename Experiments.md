@@ -3578,6 +3578,58 @@ the memory of the brain its teacher is scored with, and the memory's two numbers
 first wait against the 600–1200 s an emptied charger takes to show again). If it does not, distil_fit's 32 episodes
 are too few to show the gap, and the next step is distil_fit with more of them.
 
+## 133. The memory's first wait and its growth (2026-12-20, running)
+
+**Question.** The memory holds a plate found dark regrow · e^(growth · misses) s (`fast_reflex.py`): a plate that
+runs out under the robot, or is found dark, gets a miss, and a lit tag seen there clears them. So a plate emptied once
+is held dark for its first wait, regrow · e^growth, and each miss more makes the wait e^growth times longer: the
+factor. exp93-memory's memory waits 1200 s at first, × 1.350 a miss more; the pupils' (from their `--init`) waits
+1335 s, × 1.499. Both were evolved in exp93 (1800 s episodes), where a charge that stops was no miss (no
+`--dark-when-emptied`): a plate's wait began only once the robot came back and found it dark. Here it begins when the
+plate runs out, and the charger shows again 600–1200 s later. exp132 shows that the score is steep in these numbers.
+Which first wait and which factor score best, for the teacher and for the pupil, and does the pupil follow its
+teacher?
+
+Seen before this plan (exp132's arms that have ended; its pupils s2 and s3 still run):
+
+- X0U3WF8DKCRMP (the teacher with the pupils' memory) − X0U3WF8DKCRM: −0.171 ± 0.018 over the 20 cells (won 0, lost
+  12); meals −1.24, sleeps −1.35, asleep +59 s an episode.
+- PWF8DKCRSMT s1 (exp130's pupil s1 with exp93-memory's memory) − PWF8DKCRSM s1: +0.154 ± 0.017 (won 9, lost 0);
+  meals +1.15. Against the teacher X0U3WF8DKCRM it scores +0.006 ± 0.038.
+- At a fixed first wait the factor changes only the waits after a plate is found still dark once its first wait is
+  over (a second miss).
+
+**Setup.** `spider.graft_memory` (with `--hold` and `--factor` since 568a99c) makes the brains from two:
+
+- the teacher: exp93-memory's brain, scored with `--teach` and the explorer's flags, as X0U3WF8DKCRM;
+- the pupil: PWF8DKCRSMT s1 (`runs/exp132-PWF8DKCRSMT-s1`).
+
+Each gets five memories, named `<brain>-m<first wait>x<100 × factor>`:
+
+- first wait 600, 900 and 1500 s at the factor 1.350 (`--hold` only; growth 0.300 kept): m600x135, m900x135,
+  m1500x135;
+- factor 1.0 and 1.8 at the first wait 1200 s (`--factor` only): m1200x100, m1200x180.
+
+Two memories are already scored: m1200x135 is X0U3WF8DKCRM (exp130) and PWF8DKCRSMT s1 (exp132), and m1335x150 is
+X0U3WF8DKCRMP (exp132) and PWF8DKCRSM s1 (exp130). The 10 brains are scored as in exp130 (its 20 cells, nominal and
+robust; `runs/exp133/exp133-<name>-<flat>-k<0|05>-s7200.{tsv,txt}`): the teacher's on pc2, the pupil's on pc1 and
+pc2. Each is paired per arena (`spider.paired --cells`) with m1200x135 of the same brain.
+
+**Expected** (nominal; over the 20 cells; "beats" beyond twice the standard error):
+
+- m1500x135 scores lower than m1200x135 for both brains: 90 %; loses for both: 75 %.
+- m1500x135 sleeps fewer and longer sleeps than m1200x135 for both brains: 85 %.
+- m900x135 scores higher than m1200x135, for the teacher: 50 %; for the pupil: 50 %.
+- m600x135 scores higher than m1200x135, for either brain: 30 %.
+- Of the four first waits at the factor 1.350, the best for the teacher is 900 or 1200 s: 75 %.
+- The factor matters little at the first wait 1200 s: m1200x100 and m1200x180 within 0.03 of m1200x135 for both
+  brains: 65 %.
+- The pupil follows its teacher: each of the five memories moves both brains the same way: 70 %.
+
+A memory that beats m1200x135 for the pupil and does not lose for the teacher is grafted into PWF8DKCRSMT s2 and s3 and
+scored; if the three seeds beat PWF8DKCRSMT, it is adopted, and the distil's `--init` takes it. If none beats it,
+exp93-memory's memory stays; the next memory to score is the best one's neighbour.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
