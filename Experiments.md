@@ -1787,31 +1787,34 @@ gain over X0U3's survivors in fitness + left is under half their gain in fitness
 (60 %); X0U3 wastes under 0.2 a battery more than PU after its first meal at a plate, on average (80 %); for every
 brain, most of the waste is before its first meal at a plate (90 %).
 
-**Rescore (actual).** X0U3, U3, PU-s2 and PU-s3 (`runs/waste`; PU-s1's four are still queued on pc2). Every arena's
-fitness comes out as in the first scores. The survivors, paired per arena where both live the 2 hours, pooled over the
-four flats and both seeds, nominal, ± the standard error ("touching" is what touching and blows cost):
+**Rescore (actual).** X0U3, U3 and PU-s1, s2 and s3 (`runs/waste`). PU-s1's four came in after this was first written
+with s2 and s3 alone: the numbers below have all three seeds (those with two end the next paragraph). Every arena's
+fitness comes out as in the first scores, but for 4 of PU-s1's 512, all where the robot dies, which move by up to 0.06.
+The survivors, paired per arena where both live the 2 hours, pooled over the four flats and the three seeds,
+nominal, ± the standard error ("touching" is what touching and blows cost):
 
 | PU − | arenas | fitness | fitness + left | taken | left | wasted | spent | touching |
 |---|---|---|---|---|---|---|---|---|
-| X0U3 | 301 | +0.35 ± 0.05 | −0.14 ± 0.05 | +0.36 ± 0.04 | −0.49 ± 0.01 | +0.13 ± 0.03 | −0.11 ± 0.02 | +0.12 ± 0.04 |
-| U3 | 258 | +0.59 ± 0.07 | +0.07 ± 0.06 | +0.75 ± 0.06 | −0.52 ± 0.01 | −0.24 ± 0.05 | +0.00 ± 0.02 | +0.17 ± 0.05 |
+| X0U3 | 453 | +0.39 ± 0.04 | −0.10 ± 0.04 | +0.34 ± 0.03 | −0.48 ± 0.01 | +0.15 ± 0.02 | −0.12 ± 0.01 | +0.07 ± 0.03 |
+| U3 | 388 | +0.62 ± 0.05 | +0.11 ± 0.05 | +0.73 ± 0.05 | −0.51 ± 0.01 | −0.22 ± 0.04 | 0.00 ± 0.02 | +0.12 ± 0.03 |
 
-What the plates held at the start and their refill is what was taken, wasted and left, and the fitness is what was
-taken less what was spent and what touching cost. So for a robot that lives the 2 hours, fitness + left is the plates'
-start and refill less what was wasted, spent and paid for touching: energy moved from the plates to the battery does
-not change it, and only what is lost for good lowers it. PU's survivors leave 0.49 less in the plates than X0U3's, and
-their plates waste 0.13 more (all after the first meal at a plate: 0.15 ± 0.01 after it, −0.01 ± 0.03 before), so they
-take 0.36 more. Their whole gain in fitness is the plates' store: counting what is still in the plates, X0U3's
-survivors are 0.14 ± 0.05 ahead (of PU-s2's by 0.04 ± 0.06, of PU-s3's by 0.24 ± 0.08). Over U3, PU's survivors find
-their plates sooner (0.37 ± 0.05 less wasted before the first meal at a plate) but lose 0.14 ± 0.01 more after it and
-pay 0.17 more for touching: +0.07 ± 0.06 in fitness + left. Robust, the same: PU − X0U3 +0.07 ± 0.07 in fitness and
-−0.40 ± 0.07 in fitness + left; PU − U3 +0.29 ± 0.08 and −0.21 ± 0.07.
+What the plates held at the start and their refill is what was taken, wasted and left, and the fitness is what was taken
+less what was spent and what touching cost. So for a robot that lives the 2 hours, fitness + left is the plates' start
+and refill less what was wasted, spent and paid for touching: energy moved from the plates to the battery does not
+change it, and only what is lost for good lowers it. PU's survivors leave 0.48 less in the plates than X0U3's, and their
+plates waste 0.15 more (all after the first meal at a plate: 0.14 ± 0.01 after it, 0.00 ± 0.02 before), so they take
+0.34 more. Their whole gain in fitness is the plates' store: counting what is still in the plates, X0U3's survivors are
+0.10 ± 0.04 ahead (of PU-s1's by 0.02 ± 0.06, of PU-s2's by 0.04 ± 0.06, of PU-s3's by 0.24 ± 0.08). Over U3, PU's
+survivors find their plates sooner (0.36 ± 0.04 less wasted before the first meal at a plate) but lose 0.14 ± 0.01 more
+after it and pay 0.12 more for touching: +0.11 ± 0.05 in fitness + left. Robust, the same: PU − X0U3 +0.15 ± 0.06 in
+fitness and −0.31 ± 0.05 in fitness + left; PU − U3 +0.37 ± 0.06 and −0.12 ± 0.05. With s2 and s3 alone, as first
+written, X0U3's survivors were 0.14 ± 0.05 ahead in fitness + left, and PU's 0.07 ± 0.06 ahead of U3's.
 
-- PU's survivors' gain over X0U3's in fitness + left is under half their gain in fitness: yes, −0.14 ± 0.05 against
-  their gain of 0.35 ± 0.05 (75 %).
-- The same over U3: yes, +0.07 ± 0.06 against 0.59 ± 0.07 (60 %).
-- X0U3 wastes under 0.2 more than PU after its first meal at a plate: yes, it wastes 0.15 ± 0.01 less where both live,
-  and as much over all arenas (0.00 ± 0.06) (80 %).
+- PU's survivors' gain over X0U3's in fitness + left is under half their gain in fitness: yes, −0.10 ± 0.04 against
+  their gain of 0.39 ± 0.04 (75 %).
+- The same over U3: yes, +0.11 ± 0.05 against 0.62 ± 0.05 (60 %).
+- X0U3 wastes under 0.2 more than PU after its first meal at a plate: yes, it wastes 0.14 ± 0.01 less where both live,
+  and as much over all arenas (+0.03 ± 0.05) (80 %).
 - For every brain, most of the waste is before its first meal at a plate: yes, 73–80 % of it over all arenas and
   85–94 % over the survivors (90 %).
 
@@ -1912,42 +1915,48 @@ PU-s2 and s3 where both live the 2 hours. Expected (nominal, the seeds pooled): 
 fitness + left is under half their gain in fitness (70 %); PX's survivors beat X0U3's in fitness + left (20 %); PX's
 survivors are within 0.15 of PU's in fitness + left (60 %).
 
-**Rescore (actual).** PX-s1, s2 and s3 (`runs/waste`, on pc2), paired with X0U3, U3 and PU-s2 and s3 as in exp117's
-rescore. PX-s1's and s3's fitness comes out as in their first scores (on pc1) in every arena. PX-s2's, first scored on
-the Mac, comes out the same in 505 of its 512: the Mac's ARM and pc2's x86 round differently, which moves 4 arenas by
-under 0.001 and 3 robust ones, where the robot dies, by up to 0.17 (nominal, one arena by 0.0004). The survivors,
-paired per arena where both live the 2 hours, pooled over the four flats and the seeds, nominal, ± the standard error:
+**Rescore (actual).** PX-s1, s2 and s3 (`runs/waste`, on pc2), paired with X0U3, U3 and PU-s1, s2 and s3 as in exp117's
+rescore (PU-s1's came in after this was first written with s2 and s3 alone; the numbers with two follow the table).
+PX-s1's and s3's fitness comes out as in their first scores (on pc1) in every arena. PX-s2's, first scored on the Mac,
+comes out the same in 505 of its 512: the Mac's ARM and pc2's x86 round differently, which moves 4 arenas by under 0.001
+and 3 robust ones, where the robot dies, by up to 0.17 (nominal, one arena by 0.0004). The survivors, paired per arena
+where both live the 2 hours, pooled over the four flats and the seeds, nominal, ± the standard error:
 
 | PX − | arenas | fitness | fitness + left | taken | left | wasted | spent | touching |
 |---|---|---|---|---|---|---|---|---|
 | X0U3 | 452 | +0.46 ± 0.04 | −0.04 ± 0.04 | +0.39 ± 0.03 | −0.50 ± 0.01 | +0.11 ± 0.02 | −0.09 ± 0.01 | +0.02 ± 0.03 |
-| PU | 946 | +0.12 ± 0.03 | +0.12 ± 0.03 | +0.03 ± 0.02 | −0.01 ± 0.01 | −0.03 ± 0.02 | +0.03 ± 0.01 | −0.12 ± 0.02 |
+| PU | 1442 | +0.08 ± 0.02 | +0.07 ± 0.02 | +0.05 ± 0.02 | −0.01 ± 0.00 | −0.03 ± 0.01 | +0.04 ± 0.01 | −0.07 ± 0.02 |
 | U3 | 385 | +0.74 ± 0.05 | +0.21 ± 0.05 | +0.80 ± 0.05 | −0.53 ± 0.01 | −0.28 ± 0.05 | +0.03 ± 0.02 | +0.04 ± 0.03 |
 
 PX's survivors leave 0.50 less in the plates than X0U3's, and their plates waste 0.11 more, all of it after the first
 meal at a plate (0.14 ± 0.01 after it), so they take 0.39 more. As with PU, their whole gain in fitness over X0U3 is the
 plates' store: counting what is left, X0U3's survivors are 0.04 ± 0.04 ahead (per arena, the seeds' mean, 0.05 ± 0.05).
-Over PU the gain is not the store: PX's survivors leave as much in the plates and pay 0.12 ± 0.02 less for touching, so
-they are 0.12 ± 0.03 ahead by both scores (per arena, the seeds' mean, 0.11 and 0.10 ± 0.04), each seed ahead in
-fitness + left (s1 +0.18, s2 +0.09 and s3 +0.08, ± 0.05). Robust, the same: PX − X0U3 +0.29 ± 0.05 in fitness and
-−0.18 ± 0.05 in fitness + left; PX − PU +0.21 ± 0.04 and +0.20 ± 0.04; PX − U3 +0.51 ± 0.05 and +0.01 ± 0.05.
+Over PU the gain is not the store: PX's survivors leave about as much in the plates and pay 0.07 ± 0.02 less for
+touching, so they are ahead by both scores, 0.08 ± 0.02 in fitness and 0.07 ± 0.02 in fitness + left. But the pairs
+share arenas: per arena (the seeds' mean) the gain is 0.06 and 0.05 ± 0.04, and by seed in fitness + left s1
++0.12 ± 0.04, s2 +0.04 ± 0.04 and s3 +0.03 ± 0.04. Robust: PX − X0U3 +0.29 ± 0.05 in fitness and −0.18 ± 0.05 in
+fitness + left; PX − PU +0.12 ± 0.03 in both (per arena +0.15 and +0.14 ± 0.05); PX − U3 +0.51 ± 0.05 and +0.01 ± 0.05.
+With PU-s2 and s3 alone, as first written, PX − PU was +0.12 ± 0.03 in both nominal (per arena +0.11 and +0.10 ± 0.04)
+and +0.21 and +0.20 ± 0.04 robust: PU-s1, the best of PU's seeds in these four flats, takes about half of that away.
 
-The pairing leaves out the arenas where only one of the two lives, and there PX is ahead of X0U3. Each seed lives the
-2 hours in 179 or 180 of the 256 arenas (X0U3 in 163, PU-s2 and s3 in 176 each, U3 in 138): it lives where X0U3 dies
-in 25–31 arenas, and X0U3 where it dies in 9–14. Against PU it is about even (15–24 arenas either way).
+The pairing leaves out the arenas where only one of the two lives, and there PX is ahead of X0U3. Each seed lives the 2
+hours in 179 or 180 of the 256 arenas (X0U3 in 163, PU-s1 in 185, PU-s2 and s3 in 176 each, U3 in 138): it lives where
+X0U3 dies in 25–31 arenas, and X0U3 where it dies in 9–14. Against PU it is about even (13–24 arenas either way).
 
 - PX's survivors' gain over X0U3's in fitness + left is under half their gain in fitness: yes, −0.04 ± 0.04 against
   +0.46 ± 0.04 (70 %).
 - PX's survivors beat X0U3's in fitness + left: no, −0.04 ± 0.04 (20 %).
-- PX's survivors are within 0.15 of PU's in fitness + left: yes, 0.12 ± 0.03 above them (60 %).
+- PX's survivors are within 0.15 of PU's in fitness + left: yes, 0.07 ± 0.02 above them (60 %).
 
 ![The rescore of PX: its survivors' gains over X0U3 and PU in fitness and in fitness + left, where the plates' energy goes, and who lives the 2 hours](images/exp118-rescore.png)
 
 **Conclusion (rescore).** As with PU, what PX's survivors gain over its teacher's is the plates' store: by
 fitness + left, X0U3's survivors are as good. What the store does not explain is that PX lives the 2 hours more often
-than X0U3 (180 arenas of 256 against 163). Over PU, PX's gain is real by both scores: it pays less for touching. So PX
-stays the best brain, by less than its fitness says: 0.12 over PU, not 0.46 over its teacher. How to stop paying a
-brain for emptying the store is [issue 54](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/54).
+than X0U3 (180 arenas of 256 against 163). Over PU, PX's gain is the same by both scores, as it pays less for touching,
+but small: 0.07 ± 0.02 in fitness + left (per arena 0.05 ± 0.04), as in its fitness at k0.5 over all ten flats
+(+0.07 ± 0.02, above). So PX stays the best brain, by less than its fitness says: under 0.1 over PU, not 0.46 over its
+teacher. How to stop paying a brain for emptying the store is
+[issue 54](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/54).
 
 ## 119. How low a battery the explorer explores on (2026-12-20, done: waiting pays at no battery)
 
@@ -2118,7 +2127,7 @@ hours, PU's and PX's seeds averaged per arena; "touching" is what touching and b
 | | arenas | fitness | fitness + left | taken | left | wasted | spent | touching |
 |---|---|---|---|---|---|---|---|---|
 | X0U3W − X0U3 | 163 | +0.27 ± 0.05 | +0.05 ± 0.04 | −0.08 ± 0.05 | −0.22 ± 0.03 | +0.29 ± 0.03 | −0.35 ± 0.02 | +0.01 ± 0.03 |
-| X0U3W − PU | 164 | −0.10 ± 0.07 | +0.18 ± 0.06 | −0.43 ± 0.06 | +0.28 ± 0.03 | +0.15 ± 0.04 | −0.22 ± 0.03 | −0.10 ± 0.05 |
+| X0U3W − PU | 166 | −0.14 ± 0.06 | +0.14 ± 0.06 | −0.41 ± 0.05 | +0.27 ± 0.03 | +0.14 ± 0.04 | −0.22 ± 0.02 | −0.06 ± 0.04 |
 | X0U3W − PX | 166 | −0.19 ± 0.07 | +0.10 ± 0.06 | −0.45 ± 0.06 | +0.29 ± 0.03 | +0.16 ± 0.04 | −0.26 ± 0.02 | −0.00 ± 0.04 |
 | X0U3WF8 − X0U3W | 161 | −0.50 ± 0.13 | −0.61 ± 0.12 | +0.62 ± 0.08 | −0.11 ± 0.04 | −0.51 ± 0.06 | +0.70 ± 0.04 | +0.42 ± 0.07 |
 | X0U3WF5 − X0U3W | 85 | +0.79 ± 0.09 | +0.62 ± 0.08 | +1.41 ± 0.11 | −0.17 ± 0.05 | −1.23 ± 0.09 | +0.49 ± 0.04 | +0.13 ± 0.03 |
@@ -2126,13 +2135,13 @@ hours, PU's and PX's seeds averaged per arena; "touching" is what touching and b
 X0U3W's survivors take no more than X0U3's and spend 0.35 less, lying on a plate rather than walking; but their plates
 lose 0.29 more of their refill while full, all of it after the robot's first meal there (+0.28 ± 0.03 after,
 +0.02 ± 0.02 before): while it waits on one plate, the plates it knows fill up. So by fitness + left X0U3W only ties
-X0U3. The pupils go the other way: PU and PX take 0.43–0.45 more than X0U3W and leave 0.28–0.29 less in the plates, so
-by fitness + left X0U3W is ahead of PU (+0.18 ± 0.06) and ties PX (+0.10 ± 0.06). The F arms' plates waste less only
+X0U3. The pupils go the other way: PU and PX take 0.41–0.45 more than X0U3W and leave 0.27–0.29 less in the plates, so
+by fitness + left X0U3W is ahead of PU (+0.14 ± 0.06) and ties PX (+0.10 ± 0.06). The F arms' plates waste less only
 before their first meal there (−0.51 ± 0.06 and −1.24 ± 0.09): they find plates sooner. Where X0U3WF8 lives, it takes
 0.62 more, but it spends 0.70 more and pays 0.42 more for touching. X0U3WF5 lives in 87 of the 256 arenas, against
-X0U3W's 171 (X0U3's 163, X0U3WF8's 161, PU's seeds' 176, PX's 179–180); in the 85 where both live it takes 1.41 more, a
-gain of 0.62 ± 0.08 in fitness + left. Those are the arenas where its exploring went well, so that is what exploring fed
-can bring, not what it brings.
+X0U3W's 171 (X0U3's 163, X0U3WF8's 161, PU's seeds' 176–185, PX's 179–180); in the 85 where both live it takes 1.41
+more, a gain of 0.62 ± 0.08 in fitness + left. Those are the arenas where its exploring went well, so that is what
+exploring fed can bring, not what it brings.
 
 - X0U3W beats X0U3 on average: yes, by 0.17 ± 0.01 (85 %).
 - X0U3W within 0.2 of PU on average, or above it: yes, −0.06 ± 0.03 (65 %).
