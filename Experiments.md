@@ -17,6 +17,9 @@ Experiments 1–50 are on [Experiments 1 to 50](Experiments-1-to-50), 51–100 o
 [Experiments 51 to 100](Experiments-51-to-100): GitHub shows only the first 512,000 bytes of a wiki page.
 `python -m spider.wiki_check WIKI --issues` finds a page near that, a link that no longer resolves and, among the
 lines not pushed yet, one longer than 120 characters or a wrapped line that GitHub would show as a list item.
+`python -m spider.paired --cells A-{}-s7200.tsv B-{}-s7200.tsv ...` pairs arms per arena in each cell (`{}`: the flat
+and k, home-k0 to 9-k05), then averages over the cells, with the cells each arm won and lost by twice their error
+(`--columns fitness,meals,...` for more than fitness and lived; seeds joined with `+` are one arm; 7ea26cd).
 
 ## 101. A wider margin for the way (2026-12-15)
 
@@ -2306,8 +2309,9 @@ lies down where it stands when no plate it knows is lit), so WF8K − WF8 still 
 
 ![exp122's checks: battery, offspring and plates of WK, WF8K and WF8DK](images/exp122-check-traces.png)
 
-**Actual (partial, 04:10 on 20.12: X0U3WK and X0U3WF8K done; X0U3WF8DK runs on pc2 till about 06:00).** Nominal, paired
-per arena, averaged over the 20 cells:
+**Actual (partial, 04:10 on 20.12: X0U3WK and X0U3WF8K done; X0U3WF8DK runs on pc2 till about 06:00).** As expected so
+far: X0U3WK beats X0U3W, if by the least that counts, and X0U3WF8K beats X0U3WF8; the rest waits for X0U3WF8DK. Nominal,
+paired per arena, averaged over the 20 cells (`spider.paired --cells`):
 
 - X0U3WK − X0U3W: +0.02 ± 0.01 (k0 +0.02 ± 0.01, k0.5 +0.03 ± 0.01; won 3 cells, lost none); robust +0.01 ± 0.01. It
   eats 0.20 ± 0.04 more meals and 0.14 ± 0.03 more blows and lives 0.5 ± 0.3 min longer; it eats at no more chargers and
