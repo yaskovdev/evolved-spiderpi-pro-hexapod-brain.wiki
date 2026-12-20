@@ -1946,7 +1946,7 @@ If an F arm also beats X0U3W, F goes into the teacher too. If F loses, exploring
 back to one it knows to wait there) or look where plates can be (the walls the camera has not faced), not at the
 nearest floor; that is the next rule to try.
 
-## 121. A teacher that explores fed and goes back to a plate as it gets hungry (2026-12-20, planned)
+## 121. A teacher that explores fed and goes back to a plate as it gets hungry (2026-12-20, withdrawn: see exp122)
 
 **Question.** Knowing every plate is worth more than anything tried since exp111: U3 that knows all four plates from the
 start (`--know-chargers 1`) beats U3 that knows half (k0.5) by 1.95 ± 0.16 at home and 1.66 ± 0.15 in flat 2, and by
@@ -1981,6 +1981,79 @@ If a D arm beats X0U3W, it is the next teacher: distil runs as exp118 with it (r
 as its teacher), and its pupil is scored as exp118's. If D beats F but not W, the fourth plate is found too seldom to
 pay for the walking: exploring has to aim where plates can be (the walls the camera has not faced) rather than at the
 nearest floor less than half looked at. If D does not beat F, the checks' traces show why.
+
+**Checks (after the plan).** In exp120's check arena (home 2000118, k0.5, nominal; `film --trace`, `runs/chk121`) all
+three die, while X0U3, X0U3W and X0U3WF8 live the 2 hours there:
+
+| arm | died at | meals |
+|---|---|---|
+| X0U3WF5 | 1318 s | 3 |
+| X0U3WF5D | 1249 s | 3 |
+| X0U3WF8D | 2524 s | 5 |
+
+Each eats at plates 1, 2 and 0 first; the charges stop at 88, 225 and 292 s, and the plates relight 1032, 1035 and 1131
+s later. The memory holds a plate whose charge stopped dark for 889·e^0.3 = 1200 s (the exp93 champion's regrow and
+growth, which the teacher uses): the longest a plate takes to relight (half of a refill of 1200–2400 s).
+
+- WF5 explores fed down to 0.50 and lies down in the open at 452 s. It gets up at 1295 s, for plate 1, with 0.07 left,
+  and dies 23 s later.
+- WF5D: D sends it back to plate 2 at 489 s with 0.38. Lying costs 0.0005/s, so it is empty at 1249 s, 11 s before
+  plate 2 relights. D cannot save F5: exploring down to 0.5 leaves too little to wait out a plate.
+- WF8D shows a fault in the memory. D sends it back to plate 0 at 381 s (0.73), where it lies facing the tag till 1295
+  s, when its memory guesses plate 1 relit. A plate is found dark when the robot is within 0.25 m of it, facing its
+  tag, and has not seen the tag for 4 decisions (`fast_reflex.step`), and each finding started the wait again: so it
+  left plate 0 holding it dark until 2495 s, 1200 s after it got up, though plate 0 relit at 1423 s. It eats at plate
+  1 (to 0.41) and plate 2 (to 0.48); then D keeps it on plate 2, the plate nearest, till plate 0's guess. It gets up
+  at 2499 s with 0.08 and dies 0.12 m short of plate 0 at 2524 s. WF8, which lay down in the open, held plate 0 dark
+  only until 1492 s.
+- W meets the same fault, more mildly: when it gets up from a plate it waited on (its battery at 0.3), its memory holds
+  that plate dark for 1200 s from then, not from the charge's end.
+
+![exp121's checks: the tracks of WF8, WF8D, WF5 and WF5D at home in arena 2000118](images/exp121-check-map.png)
+
+![exp121's checks: battery, offspring and plates of WF8, WF8D, WF5 and WF5D](images/exp121-check-traces.png)
+
+**Withdrawn.** None of the 40 runs ran: they were taken off the queues before any started. The memory's fix and the arms
+without F5 are exp122.
+
+## 122. The teachers with the memory's fault fixed (2026-12-20, planned)
+
+**Question.** exp121's checks found a fault in the memory: a plate found dark again started its wait for the plate to
+relight again, so a robot that had lain by a plate held it dark for 1200 s after it left. With it fixed, does W gain,
+does exploring fed (F8) pay, and does going back to a plate as the battery falls (D) pay?
+
+**Setup.** A new flag, `--keep-relight` (K; planner2d evolve, score, show and film; distil records it; commits d15200a
+and 97165a8): a plate found dark while the memory already holds it dark keeps the relight the memory expects; a charge
+that stops still starts the wait from its end. Off by default, so every brain before scores as it did. As a plate
+relights at most 1200 s after its charge stops, and the teacher's wait is 1200 s, with K the memory's guess is never
+early (for a robot alone). The arms: X0U3WK (exp120's X0U3W with K), X0U3WF8K (exp120's X0U3WF8 with K) and X0U3WF8DK
+(exp121's X0U3WF8D with K). F5 is dropped: exploring down to 0.5 leaves too little to wait out a plate, which K does not
+change. Everything else as exp120: all ten flats, k0 and k0.5, 2 hours, the 64 development arenas, nominal and robust.
+60 runs, X0U3WK on pc1, X0U3WF8K on the Mac and X0U3WF8DK on pc2, each after exp120's runs there:
+`runs/exp122/exp122-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena against exp120's arms, X0U3 (exp117) and
+each other.
+
+Seen before this plan: exp121's checks (above), and exp120's X0U3W in 4 of its 20 cells (home and flat 1, k0 and k0.5;
+nominal, X0U3W − X0U3 +0.21 ± 0.03 and X0U3W − PU −0.07 ± 0.07). Queued as checks: X0U3WK, X0U3WF8K and X0U3WF8DK in
+the check arena (`runs/chk121/chk121b-*`).
+
+**Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3WK beats X0U3W: 50 %.
+- X0U3WK loses to X0U3W: 5 %.
+- X0U3WF8K beats X0U3WF8: 55 %.
+- X0U3WF8DK beats X0U3WF8K: 60 %.
+- X0U3WF8DK beats X0U3WK: 30 %.
+- X0U3WF8DK eats at more chargers than X0U3WK: 75 %.
+- In the check arena, X0U3WF8DK lives the 2 hours: 80 %.
+- The best of the three: X0U3WK 55 %, X0U3WF8K 10 %, X0U3WF8DK 35 %.
+
+If X0U3WK does not lose to X0U3W, K goes into every later teacher and pupil (and exp120's distil, if X0U3W beats X0U3,
+runs with X0U3WK). If X0U3WF8DK beats X0U3WK, it is the next teacher: distil runs as exp118 with it (recording
+`dark_fed` and `keep_relight`, so the pupil senses and remembers as its teacher). If X0U3WF8DK beats X0U3WF8K but not
+X0U3WK, the fourth plate is found too seldom to pay for the walking: exploring has to aim where plates can be (the walls
+the camera has not faced) rather than at the nearest floor less than half looked at. If it does not beat X0U3WF8K, the
+checks' traces show why.
 
 ## What the literature says
 
