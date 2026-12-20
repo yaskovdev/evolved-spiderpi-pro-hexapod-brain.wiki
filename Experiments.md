@@ -4448,7 +4448,7 @@ stops at walls becomes the map of the explorers that follow, and no distil follo
 `--occlude-depth D` (3ac2ba1) lets the look go on D past a wall's first cell, so the wall's cells and those just
 behind it get looked at. exp139 tries it.
 
-## 139. The look that goes on past the wall (2026-12-20, running)
+## 139. The look that goes on past the wall (2026-12-20, done: ends the walls' line; the explorer still loses)
 
 **Question.** In exp138 the teacher that explores fed with no end, with the free frontier and the look that stops at
 walls (X0U3WF8DKCRMIFO), lost 0.956 ± 0.037 to X0U3WF8DKCRM: a look that stops at a wall's first cell never looks at
@@ -4507,6 +4507,114 @@ teacher's memory grafted after, as exp132), with the pupils' map under the same 
 lose to X0U3WF8DKCRMFO in either world, D = 0.5 joins the explorers' map. If X0U3WF8DKCRMIFOD5 still loses to
 X0U3WF8DKCRM, the split and the per flat means show where: a loss in the flats of 4 plates is what exploring a flat
 whose plates are all found costs, and the next question is when exploring fed should stop.
+
+**Actual (23:40 on 20.12).** The look past the wall does what it was for, and exploring fed still loses: with D = 0.5
+X0U3WF8DKCRMIFOD5 beats X0U3WF8DKCRMIFO by 0.285 ± 0.032 (nominal; 20 cells, 1280 arenas; 11 cells won, none lost),
+but it loses 0.671 ± 0.038 to X0U3WF8DKCRM, more than the 0.4 hoped for. X0U3WF8DKCRMFOD5 ties both X0U3WF8DKCRMFO
+and X0U3WF8DKCRM, in both worlds.
+
+| Pair (nominal; robust in brackets) | Score | Energy gained | Blows | Touching | Cells won / lost |
+|---|---|---|---|---|---|
+| X0U3WF8DKCRMIFOD5 − X0U3WF8DKCRMIFO | **+0.285 ± 0.032** (+0.310 ± 0.033) | +0.206 | +0.062 | +0.016 | 11 / 0 |
+| X0U3WF8DKCRMIFOD5 − X0U3WF8DKCRM | **−0.671 ± 0.038** (−0.586 ± 0.042) | −0.402 | −0.190 | −0.080 | 0 / 17 |
+| X0U3WF8DKCRMFOD5 − X0U3WF8DKCRMFO | +0.035 ± 0.036 (+0.041 ± 0.036) | +0.023 | +0.008 | +0.004 | 1 / 0 |
+| X0U3WF8DKCRMFOD5 − X0U3WF8DKCRM | −0.023 ± 0.035 (+0.009 ± 0.038) | −0.031 | +0.008 | −0.000 | 0 / 1 |
+
+(The blows' price is 0.1 a unit of their weight, touching's 0.001 a second awake; `spider.paired --columns`.)
+
+- X0U3WF8DKCRMIFOD5 scores higher than X0U3WF8DKCRMIFO (90 %) and beats it (75 %): yes to both, at k0 +0.330 ± 0.053
+  and at k0.5 +0.240 ± 0.037; robust +0.310 ± 0.033 (13 cells won, none lost).
+- X0U3WF8DKCRMIFOD5 scores higher than X0U3WF8DKCRM (15 %), beats it (5 %): no; loses to it (75 %): yes, −0.671 ±
+  0.038, at k0 −0.566 ± 0.062 and at k0.5 −0.776 ± 0.044. It loses less than 0.4 (40 %): no.
+- Its loss is for the most part energy gained (70 %): yes, −0.402 of the −0.671; the blows cost 0.190 (1.90 units of
+  weight more), touching 0.080 (80 s more).
+- At k0 in flats 3, 4, 5 and 7 it scores higher than X0U3WF8DKCRM on their mean (35 %): no, −0.263 (X0U3WF8DKCRMIFO
+  −0.416); only flat 5 is above, +0.230 ± 0.272.
+- X0U3WF8DKCRMFOD5 scores higher than X0U3WF8DKCRMFO (55 %): yes, +0.035 ± 0.036; it neither beats (15 %) nor loses
+  (15 %): a tie, robust +0.041 ± 0.036.
+- X0U3WF8DKCRMFOD5 scores higher than X0U3WF8DKCRM (45 %): no, −0.023 ± 0.035; it neither beats (10 %) nor loses
+  (15 %): a tie, robust +0.009 ± 0.038.
+- At k0 neither arm dies in more of the 640 arenas than its exp138 arm plus 10 (80 %): yes, X0U3WF8DKCRMFOD5 in 40
+  (X0U3WF8DKCRMFO 38), X0U3WF8DKCRMIFOD5 in 41 (X0U3WF8DKCRMIFO 43); X0U3WF8DKCRM in 32.
+- The robust world agrees on X0U3WF8DKCRMIFOD5 against X0U3WF8DKCRMIFO (85 %): yes, both beat.
+
+Where X0U3WF8DKCRMIFOD5 loses to X0U3WF8DKCRM, by flat group (nominal, the cells' arenas pooled; exp138's
+X0U3WF8DKCRMIFO for comparison):
+
+| Flats | Score | Energy gained | Blows | Touching | Plates | Meals | Awake (s) | X0U3WF8DKCRMIFO's score |
+|---|---|---|---|---|---|---|---|---|
+| 3, 4, 5, 7 (6 to 10 plates), k0 | −0.263 ± 0.120 | +0.131 | −0.276 | −0.118 | +1.30 | +4.09 | +605 | −0.416 ± 0.111 |
+| 3, 4, 5, 7, k0.5 | −0.555 ± 0.084 | −0.064 | −0.346 | −0.145 | +1.36 | +5.40 | +838 | −0.642 ± 0.082 |
+| the six of 4 plates, k0 | −0.769 ± 0.066 | −0.632 | −0.096 | −0.041 | −0.05 | −0.14 | +231 | −1.217 ± 0.066 |
+| the six of 4 plates, k0.5 | −0.924 ± 0.050 | −0.752 | −0.122 | −0.050 | −0.02 | +0.02 | +299 | −1.266 ± 0.053 |
+
+The pilot's films (the figure's bottom row) show the frontier's end: with D = 0.5 the explorer's frontier decisions
+at home all but stop after 40 minutes (28 later in one film, none in the other), but in flat 5 they go on to the end
+of the 2 hours. Its weak film there (arena 2000103,
+0.848 against D = 0's 2.946) is no fault of D: the map (`runs/dg139p`) shows that it went up to y = 4.6 m in its first
+20 minutes and charged at the top, so it never reached the lower corridor and its plates 4, 1 and 5; the frontier left
+at 2 hours is floor not yet seen (that corridor, and plate 6's room seen through a door).
+
+![exp139: each arm's score over X0U3WF8DKCRM per flat at k0 and at k0.5 (nominal, bars ±2 errors), the deaths at k0
+of 64 arenas, and the frontier decisions awake per 20 minutes in exp138's four film arenas at
+k0](images/exp139-look-past-wall.png)
+
+**Lessons.**
+
+- A look that goes 0.5 m past the wall ends the frontier on the walls' line: in the flats of 4 plates the explorer's
+  loss to X0U3WF8DKCRM falls from 1.24 to 0.85 (the 12 cells' mean), and at k0 its blows' price there halves.
+- What is left there is the walk itself: once the 4 plates are known X0U3WF8DKCRM stops, and the explorer walks the
+  rest of the flat (231 s more awake at k0) for plates that are not there. The map's looked cells are never forgotten
+  (forgetting is about the plates' regrowth), so this is paid once a life.
+- In the bigger flats the explorer finds 1.3 more plates and eats 4 to 5 more meals; at k0 that already pays in
+  energy (+0.131), but the blows and touching on the way (−0.394) eat it. In flat 5 it is slightly ahead (+0.230 ±
+  0.272 at k0), and its exploring there lasts past the 2 hours: the life ends before the exploring pays back.
+- The score prices a blow and a second of touching the same whatever the life's length (`--life 600` is the
+  battery's), and the energy it counts grows with the life. A cost paid once against gains that come at every meal
+  after is judged by how long the life is, and 2 hours may be too short for it.
+
+**Decision.** By the rule: no teacher beats X0U3WF8DKCRM, so no distil follows; X0U3WF8DKCRMFOD5 does not lose to
+X0U3WF8DKCRMFO in either world, so D = 0.5 joins the explorers' map (`--occlude --occlude-depth 0.5`). The explorer
+still loses, in the flats of 4 plates by what exploring a flat whose plates are all found costs. Before asking when
+exploring fed should stop, exp140 asks whether 2 hours is long enough to judge it.
+
+## 140. The teachers over 6 hours (2026-12-20, running)
+
+**Question.** In exp139 X0U3WF8DKCRMIFOD5, the teacher that explores fed with no end with the look 0.5 m past the wall,
+lost 0.671 ± 0.038 to X0U3WF8DKCRM over the standard 2 hours. Exploring costs once a life, and the plates it finds
+pay at every meal after; the score's prices of blows and touching do not grow with the life. Over a 6-hour life, does
+exploring fed pay?
+
+Seen before this plan: exp139's split by flat group (its Actual). In flats 3, 4, 5 and 7 at k0 the explorer gains
+0.131 more energy than X0U3WF8DKCRM in 2 hours at 1.30 more plates and loses it on blows and touching; in the flats
+of 4 plates it walks 231 s more for plates that are not there. In flat 5 it is slightly ahead already (within the
+error), and its exploring there goes on past 2 hours.
+
+**Setup.** exp139's cells with `--seconds 21600` instead of 7200 (`/tmp/x113/q140.sh`, diffed against exp139's
+queue): X0U3WF8DKCRM and X0U3WF8DKCRMIFOD5, 20 cells each (ten flats, k0 and k0.5), the same 64 arenas, nominal and
+robust, on pc2, pc1 and the Mac: `runs/exp140/exp140-<arm>-<flat>-k<0|05>-s21600.{tsv,txt}`. Paired per arena with
+`spider.paired --cells` and the split, over the 20 cells and apart for flats 3, 4, 5 and 7 (6 to 10 plates) and the
+six of 4 plates. A death is a life shorter than 21600 s.
+
+**Expected** (nominal; over the 20 cells unless said; "beats" beyond twice the standard error):
+
+- X0U3WF8DKCRMIFOD5 − X0U3WF8DKCRM is higher than at 2 hours (−0.671): 80 %.
+- X0U3WF8DKCRMIFOD5 scores higher than X0U3WF8DKCRM: 25 %; beats it: 15 %; loses to it: 55 %. The flats of 4 plates
+  are 12 of the 20 cells, and there the cost stays.
+- In flats 3, 4, 5 and 7 (8 cells) X0U3WF8DKCRMIFOD5 scores higher than X0U3WF8DKCRM on their mean: 65 %; at k0
+  (4 cells): 70 %.
+- In the flats of 4 plates (12 cells) it still scores lower than X0U3WF8DKCRM: 85 %; within 0.3 of the 2 hours'
+  −0.846 there: 55 %.
+- In flats 3, 4, 5 and 7 its energy gained over X0U3WF8DKCRM is positive at both k: 65 %.
+- At k0 X0U3WF8DKCRMIFOD5 dies in at most 15 more of the 640 arenas than X0U3WF8DKCRM: 70 %.
+- The robust world agrees with the nominal on whether X0U3WF8DKCRMIFOD5 beats, ties or loses to X0U3WF8DKCRM: 75 %.
+
+If X0U3WF8DKCRMIFOD5 beats X0U3WF8DKCRM over the 20 cells at 6 hours and does not lose in the robust world, the
+2-hour score hides what exploring is for: I propose to the user a longer standard life for scoring and training,
+weighed against its 3 times the computing, and do not change it alone. If it scores higher only in flats 3, 4, 5 and
+7, exploring pays where there are plates to find, and the next question is when exploring fed should stop. If it
+loses at 6 hours there too, exploring fed does not pay in these worlds even when its cost is paid once, and its cost
+comes next: the blows on the way and the frontier that issue #53 would end sooner.
 
 ## What the literature says
 
