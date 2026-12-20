@@ -2649,6 +2649,48 @@ sense worth most.
   stays up longer must find more than its blows cost, or strike less an hour.
 - A replay must run in the run's flat (`SPIDER_FLAT`): without it the checks' replay answered for another map.
 
+## 125. The frontier along the way (2026-12-20, running)
+
+**Question.** In exp124 the camera's ranges paid both teachers, yet with them the explorer (X0U3WF8DKC) only tied the
+waiter (X0U3WKC), +0.02 ± 0.03 batteries an episode, and struck 5.2 times an episode more. Its frontier was the nearest
+0.4 m block the camera had not looked at, as the crow flies: in the check arena it lay outside the flat in 50 % of the
+explorer's 949 s awake, and the explorer went into the bathroom for floor that is not there ([issue
+55](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/55)). Does a frontier the robot can walk to
+make exploring pay?
+
+**Setup.** `--frontier-reach` (6c90b34, `fast_reflex.reach`): the frontier is the unlooked cell, in a block less than
+half looked at, cheapest to walk to over the brain's own map, at the way's prices (`--unknown-cost 3`, `--way-margin
+2`), plus the turn cost (`--frontier-turn 1`). The flood never enters a cell the map holds as an obstacle, nor cuts a
+corner between two, except within the body's radius of where the robot stands. So floor behind a mapped wall, inside a
+mapped fixture or outside the flat's mapped walls is not frontier until the map shows a way to it; where the map is
+still open, the way may still lead out. Off, the code chooses as before: exp124's X0U3WF8DKC in flat 5 at k0, rerun,
+gives the same 128 rows. The arms: exp124's two with the flag, X0U3WKCR and X0U3WF8DKCR; all ten flats, k0 and k0.5, 2
+hours, the 64 development arenas, nominal and robust. 40 runs on the Mac, pc1 and pc2:
+`runs/exp125/exp125-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`, paired per arena against exp124's arms and each other
+(`spider.paired --cells`). Checks: the four teachers in exp124's check arena (home, arena 2000118, k0.5, nominal) with
+`spider.map_diag`, which now tallies where the frontier the teacher went for lay while it was awake (outside the flat,
+in a fixture, a wall or a closed door, or on the floor; `runs/chk125/`).
+
+Seen before this plan:
+
+- The rerun's arm with the flag (flat 5, k0): +0.04 ± 0.14 nominal (36 arenas won, 28 lost), +0.46 ± 0.12 robust; it
+- lives 3357 s an episode against 1783 s.
+- In a 400 s try in the check arena (a batch of 2, so other noise than score's) the explorer's frontier lay on the floor
+- 72 % of its awake time without the flag (outside the flat 17 %, in fixtures and walls 11 %), 99 % with it.
+
+**Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
+
+- In the check arena, X0U3WF8DKCR's frontier lies outside the flat under 10 % of its time awake: 80 %.
+- X0U3WF8DKCR beats X0U3WF8DKC: 65 %.
+- X0U3WKCR beats X0U3WKC: 55 %.
+- X0U3WF8DKCR beats X0U3WKCR: 40 %.
+- X0U3WF8DKCR strikes under 4.5 times an episode more than X0U3WKCR (exp124's pair: 5.2): 50 %.
+
+If both arms gain, the flag becomes the teachers' and the next pupil learns from them. If the explorer then beats the
+waiter, exploring pays once it goes for floor it can reach, and the next teacher explores fed; if not, exploring must
+also cost fewer blows (it strikes as often an hour as the waiter, but is up longer). If neither gains, the frontier's
+place was not what made exploring lose.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
