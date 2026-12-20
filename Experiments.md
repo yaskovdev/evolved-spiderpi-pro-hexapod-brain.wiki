@@ -3528,6 +3528,56 @@ flags. If it lies on as much, the calls also clash in the waits, beyond the 10 d
 pupil how long ago the charge stopped, or score a teacher that gets up during a wait when a plate elsewhere comes due.
 If it scores lower, its distil_fit shows where it rises where the teacher lies on.
 
+## 132. The pupil with its teacher's memory (2026-12-20, running)
+
+**Question.** exp130's pupil PWF8DKCRSM trails its teacher, the explorer X0U3WF8DKCRM, by 0.141 in the cells: about
+1.3 meals and 1.3 sleeps fewer an episode, its sleeps longer. In `spider.distil_fit` it eats nearly as much as the
+teacher there. The teacher scored in the cells drives exp93-memory's brain, so it remembers with that brain's
+forgetting params; in `spider.distil` and `spider.distil_fit` the teacher drives the pupil's own memory, whose
+forgetting params come from the pupil's `--init` (exp93-evolve-from-pupil-s1). The two memories differ: a plate found
+dark is held dark 889.0 s, × 1.350 a miss, in exp93-memory's, and 890.5 s, × 1.499 a miss, in the pupil's (growth
+0.300 against 0.405). A plate that runs out under the robot counts as a miss (`--dark-when-emptied`), so the
+teacher's memory holds it dark for 1200 s and the pupil's for 1335 s, while an emptied charger shows again after
+600–1200 s (half of its 1200–2400 s refill). Does the pupil given exp93-memory's memory catch up with its teacher, and
+does the teacher given the pupil's memory fall back to the pupil?
+
+Seen before this plan:
+
+- In distil_fit (32 episodes in flats 1–9 at k0.5, half of them robust; exp131's fits of exp130's pupils) the teacher
+  drives to 20.44 meals an episode, the pupils s1–s3 to 20.06, 20.09 and 20.19. In exp130's cells at k0.5, flats 1–9,
+  the mean of nominal and robust, the pupils eat 20.11, 20.09 and 20.08, as in distil_fit, but the teacher eats
+  21.59: 1.15 meals more than the teacher in distil_fit.
+- The two teachers differ only in the memory. They run the same rules with the same flags in the same world (the
+  distil's args.json against exp93-memory's and the cells' flags). The senses the distil's pupil has beyond
+  exp93-memory's (the plates known, the charge since it lay down) are inputs the rules do not read.
+- `spider.graft_memory` (a4312c4) writes a brain with another brain's forgetting params (its last two).
+
+**Setup.** On pc2, scored as in exp130 (its 20 cells, nominal and robust;
+`runs/exp132/exp132-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`):
+
+- PWF8DKCRSMT s1–s3: exp130's pupils with exp93-memory's forgetting params.
+- X0U3WF8DKCRMP: the explorer teacher of exp130 (`runs/exp93-memory/champion.npz --teach` with the explorer's flags)
+  on exp93-memory's brain with the pupils' forgetting params.
+- The controls are exp130's cells of PWF8DKCRSM s1–s3 and X0U3WF8DKCRM. The check: PWF8DKCRSM s1 and X0U3WF8DKCRM
+  scored again on flat 1 at k0.5.
+
+Paired per arena (`spider.paired --cells`); the pupils count as the mean of their 3 seeds.
+
+**Expected** (nominal; over the 20 cells; "beats" beyond twice the standard error):
+
+- The check gives exp130's tables: 95 %.
+- PWF8DKCRSMT eats more than PWF8DKCRSM: 85 %; by 0.7 meals an episode or more: 60 %.
+- Its sleeps are shorter (asleep over sleeps) than PWF8DKCRSM's: 75 %.
+- PWF8DKCRSMT scores higher than PWF8DKCRSM: 85 %; beats it: 65 %.
+- X0U3WF8DKCRMP scores lower than X0U3WF8DKCRM: 85 %; loses to it: 65 %.
+- With the same memory the pupil trails its teacher by less than half of exp130's 0.141 (PWF8DKCRSMT − X0U3WF8DKCRM
+  and PWF8DKCRSM − X0U3WF8DKCRMP both above −0.07): 55 %.
+
+If PWF8DKCRSMT beats PWF8DKCRSM, the memory was most of the gap: PWF8DKCRSMT becomes the candidate, the distil takes
+the memory of the brain its teacher is scored with, and the memory's two numbers can be tuned for this world (the
+first wait against the 600–1200 s an emptied charger takes to show again). If it does not, distil_fit's 32 episodes
+are too few to show the gap, and the next step is distil_fit with more of them.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
