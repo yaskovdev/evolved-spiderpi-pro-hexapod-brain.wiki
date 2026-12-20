@@ -2734,6 +2734,51 @@ the gap lies elsewhere: awake, where PWK's commands were within 0.1 of the teach
 If it does not copy the waiting either, the training is at fault (the window of 50 decisions, the rounds), not the
 sense.
 
+## 127. The pupils of the explorer and the waiter in the camera's world (2026-12-20, running)
+
+**Question.** In exp125 the frontier along the way paid both teachers, and in the camera's world the explorer
+X0U3WF8DKCR scores 1.47 batteries an episode, more than any brain so far; PX, the best pupil (of X0U3, without the
+camera), scores 0.55. But the robot will run a pupil, not the planner. Can a pupil, with exp126's sense of the charge
+since it lay down, copy the explorer? Does it beat PX in the same world, and the pupil of the waiter X0U3WKCR?
+
+**Setup.** The distils are exp126's with each teacher's flags, among them the camera's ranges and blind zone
+(`--camera-walls --camera-near`, which distil takes since 20f4387 and records in args.json, so score reads them) and the
+frontier along the way; `--sense-charged` in both. Two pupils, with exp126's seeds: PWF8DKCRS, of the explorer (seed 1
+on pc1, 2 on the Mac, 3 on pc2), and PWKCRS, of the waiter (seeds 1 and 3 on pc2, 2 on the Mac):
+`runs/exp127-<pupil>-sS`. The control PXCR is exp118's PX scored with the camera and the frontier along the way: what a
+pupil gains from the camera's world without learning in it. Each champion is scored as exp125's teachers: all ten flats,
+k0 and k0.5, 2 hours, the 64 development arenas, nominal and robust. 180 runs, each pupil's after its distil on the same
+machine, PXCR's on pc2: `runs/exp127/exp127-<arm>-sS-<flat>-k<0|05>-s7200.{tsv,txt}`. `spider.distil_fit` after each
+distil, 16 episodes for each driver: `runs/distil_fit-exp127-<pupil>-sS.txt`. Paired per arena (the seeds' mean) against
+each other, PX (exp118) and the teachers (exp125).
+
+Seen before this plan:
+
+- exp125 with 14 of the waiter's 20 cells: X0U3WF8DKCR − X0U3WKCR +0.22 ± 0.04 nominal (8 cells won, 5 lost); it strikes
+  4.2 times an episode more and looks at 12 points more of the floor. At k0, over all 20 cells, X0U3WF8DKCR looks at 92
+  % of the floor; without the camera X0U3 looks at 70 % and PX at 72 %.
+- The camera's ranges paid the waiter: X0U3WKC − X0U3WK +0.56 ± 0.04 nominal (exp124 against exp122; 17 cells won, 0
+  lost).
+- exp126's first seed, 7 cells: PWKS-s1 − PWK-s1 +0.43 ± 0.07 nominal (5 won, 0 lost), − X0U3WK −0.17 ± 0.06, − PX-s1
+  −0.41 ± 0.06. With itself driving, asleep and not charging after a charge (77.8 % of the decisions), its sleep command
+  is its teacher's in 0.999 of them; awake, its commands are within 0.1 of the teacher's in only 0.56.
+- A one-round distil (4 episodes of 600 s) with the explorer's flags records the camera's, the frontier's and the
+  sense's flags.
+
+**Expected** (nominal, the seeds' mean, averages over the 20 cells; "beats" beyond twice the standard error):
+
+- PXCR beats PX: 65 %.
+- PWF8DKCRS beats PXCR: 45 %.
+- PWF8DKCRS beats PWKCRS: 40 %.
+- PWF8DKCRS within 0.1 of its teacher, or above: 15 %.
+- At k0, PWF8DKCRS looks at 87 % of the floor or more (its teacher 92 %): 35 %.
+
+If the explorer's pupil beats both PXCR and the waiter's pupil, it is the brain to take to the robot once the floor
+detector gives the camera's ranges; the next step is to check it against the measured camera's errors. If it beats PXCR
+but not the waiter's pupil, the camera's world and the sense pay a pupil, but exploring does not yet. If it loses to
+PXCR, distil_fit shows which decisions it fails to copy: most likely the awake ones, where the explorer spends more of
+its time than the waiter.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
