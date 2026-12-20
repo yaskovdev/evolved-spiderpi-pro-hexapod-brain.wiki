@@ -1786,6 +1786,44 @@ gain over X0U3's survivors in fitness + left is under half their gain in fitness
 (60 %); X0U3 wastes under 0.2 a battery more than PU after its first meal at a plate, on average (80 %); for every
 brain, most of the waste is before its first meal at a plate (90 %).
 
+**Rescore (actual).** X0U3, U3, PU-s2 and PU-s3 (`runs/waste`; PU-s1's four are still queued on pc2). Every arena's
+fitness comes out as in the first scores. The survivors, paired per arena where both live the 2 hours, pooled over the
+four flats and both seeds, nominal, ± the standard error ("touching" is what touching and blows cost):
+
+| PU − | arenas | fitness | fitness + left | taken | left | wasted | spent | touching |
+|---|---|---|---|---|---|---|---|---|
+| X0U3 | 301 | +0.35 ± 0.05 | −0.14 ± 0.05 | +0.36 ± 0.04 | −0.49 ± 0.01 | +0.13 ± 0.03 | −0.11 ± 0.02 | +0.12 ± 0.04 |
+| U3 | 258 | +0.59 ± 0.07 | +0.07 ± 0.06 | +0.75 ± 0.06 | −0.52 ± 0.01 | −0.24 ± 0.05 | +0.00 ± 0.02 | +0.17 ± 0.05 |
+
+What the plates held at the start and their refill is what was taken, wasted and left, and the fitness is what was
+taken less what was spent and what touching cost. So for a robot that lives the 2 hours, fitness + left is the plates'
+start and refill less what was wasted, spent and paid for touching: energy moved from the plates to the battery does
+not change it, and only what is lost for good lowers it. PU's survivors leave 0.49 less in the plates than X0U3's, and
+their plates waste 0.13 more (all after the first meal at a plate: 0.15 ± 0.01 after it, −0.01 ± 0.03 before), so they
+take 0.36 more. Their whole gain in fitness is the plates' store: counting what is still in the plates, X0U3's
+survivors are 0.14 ± 0.05 ahead (of PU-s2's by 0.04 ± 0.06, of PU-s3's by 0.24 ± 0.08). Over U3, PU's survivors find
+their plates sooner (0.37 ± 0.05 less wasted before the first meal at a plate) but lose 0.14 ± 0.01 more after it and
+pay 0.17 more for touching: +0.07 ± 0.06 in fitness + left. Robust, the same: PU − X0U3 +0.07 ± 0.07 in fitness and
+−0.40 ± 0.07 in fitness + left; PU − U3 +0.29 ± 0.08 and −0.21 ± 0.07.
+
+- PU's survivors' gain over X0U3's in fitness + left is under half their gain in fitness: yes, −0.14 ± 0.05 against
+  their gain of 0.35 ± 0.05 (75 %).
+- The same over U3: yes, +0.07 ± 0.06 against 0.59 ± 0.07 (60 %).
+- X0U3 wastes under 0.2 more than PU after its first meal at a plate: yes, it wastes 0.15 ± 0.01 less where both live,
+  and as much over all arenas (0.00 ± 0.06) (80 %).
+- For every brain, most of the waste is before its first meal at a plate: yes, 73–80 % of it over all arenas and
+  85–94 % over the survivors (90 %).
+
+![The rescore: PU's survivors' gains over X0U3 and U3 in fitness and in fitness + left, and where the plates' energy goes](images/exp117-rescore.png)
+
+**Conclusion (rescore).** Within 2 hours the energy score pays a brain for emptying the plates' store, which a robot
+that lives on would eat later anyway. For a survivor, fitness + left counts only what is lost for good: by it PU's
+waiting gains nothing over X0U3, as PU's survivors lose more to full plates after their first meal and to touching.
+PX's gain over X0U3 may be the same; its tables (exp118) are older than these stats, so it is rescored as here (exp118,
+below). exp120's and exp122's tables have them, so their Actuals give fitness + left beside the fitness. Plain
+fitness + left cannot be the score: after a robot dies its plates refill, so dying would pay. What to train and judge
+by instead is [issue 54](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/54).
+
 ## 118. A pupil of the teacher that explores while hungry (2026-12-19, done: it beats its teacher and PU)
 
 **Question.** exp117's first cells say the teacher that explores at any battery until it knows three plates (X0U3)
@@ -1853,7 +1891,7 @@ its teacher, it gains nothing in the biggest flats as a newcomer: at k0 in flats
 The plan said to look, before trusting a big gain, for another difference between the senses of the teacher and of the
 pupil. There is none to find in the settings: distil recorded `dark_below` 0 (neither senses dark plates) and the same
 flags as the teacher's. The likeliest cause is PU's: it lies on the plate it emptied until the plate relights (exp117's
-traces), and the re-score (exp117, above) finds that PU's gain over X0U3 is nearly all the energy X0U3 leaves in its
+traces), and the rescore (exp117, above) finds that PU's gain over X0U3 is all from the store X0U3 leaves in its
 plates. A trace of PX-s1 in exp120's check arena (`runs/trace/trace-PX-s1-home-a2000118.csv`) cannot show it: that arena
 is one of PX's losses. PX starts 0.7 m from plate 3, facing away, eats at plates 2 and 0 by 204 s, then explores on a
 full battery through the bedroom and the bathroom and takes 12 blows; at 504 s, with 0.10 left, it heads east across the
@@ -1866,6 +1904,12 @@ is the best brain so far: CMA-ES evolves it next (as exp114, once pc2 is free), 
 teacher itself.
 
 ![PX-s1 at home in arena 2000118: it eats at plates 2 and 0, explores the bedroom and the bathroom and dies 0.32 m short of plate 3](images/exp118-trace-PX-s1-home-2000118.png)
+
+**Rescore (plan, 2026-12-20).** exp117's rescore finds PU's gain over X0U3 all from the plates' store. PX-s1, s2 and
+s3 are rescored as there (k0.5, home and flats 2, 4 and 5; `runs/waste`, on pc2), paired per arena with X0U3 and with
+PU-s2 and s3 where both live the 2 hours. Expected (nominal, the seeds pooled): PX's survivors' gain over X0U3's in
+fitness + left is under half their gain in fitness (70 %); PX's survivors beat X0U3's in fitness + left (20 %); PX's
+survivors are within 0.15 of PU's in fitness + left (60 %).
 
 ## 119. How low a battery the explorer explores on (2026-12-20, planned)
 
@@ -2063,6 +2107,41 @@ runs with X0U3WK). If X0U3WF8DK beats X0U3WK, it is the next teacher: distil run
 X0U3WK, the fourth plate is found too seldom to pay for the walking: exploring has to aim where plates can be (the walls
 the camera has not faced) rather than at the nearest floor less than half looked at. If it does not beat X0U3WF8K, the
 checks' traces show why.
+
+**Checks (after the plan).** In the check arena (`runs/chk121/chk121b-*`; X0U3 lives the 2 hours there with a
+fitness of −0.27 and PU-s2 with +0.53, `runs/trace`):
+
+| arm | lived | meals | fitness | touching |
+|---|---|---|---|---|
+| X0U3WK | 2 hours | 18 | +0.43 | 46 s |
+| X0U3WF8K | 2 hours | 16 | −1.39 | 1023 s |
+| X0U3WF8DK | 5208 s | 12 | −0.65 | 61 s |
+
+K does what it should: after plate 2's charge stops at 1701 s, WF8DK goes on to plate 0 (lit since 1423 s) and eats
+there at 1734 s, where WF8D waited on plate 2 and died. All three then eat at plates 1, 2 and 0 in rounds of
+1220–1440 s and waste nothing at them. What is wasted is plate 3's 2.37 batteries (1.70 till WF8DK dies), 0.7 m east of
+the start, which none of them finds, nor X0U3, PU-s2 or PX-s1. A round's three meals take what the plates refilled
+(0.80–0.87 a battery an hour each), however full the battery, and pay for little more than the round's lying and
+walking: so a battery starts each round about as low as it started the first.
+
+- WK lies on the plate it emptied last until it relights, then eats at all three in about 200 s. It starts every round
+  at 0.44–0.49 and ends it full, the rest going to the offspring (0.58 by the end).
+- WF8K explores fed after its first round, from 0.99 down to 0.80, and lies down where that leaves it: in the bathroom
+  against the toilet (0.27 m from its edge; the body's radius is 0.28 m), from 359 to 1292 s. That is 933 s of its
+  1023 s touching. It starts every later round at 0.13–0.16.
+- WF8DK spends as much exploring, and D takes it back to plate 0 (0.73 at 381 s). It starts its rounds at 0.13, 0.13
+  and 0.06, and dies 0.55 m short of plate 1 at 5208 s.
+
+Judged now:
+
+- In the check arena, X0U3WF8DK lives the 2 hours: no, it dies at 5208 s, 2684 s later than WF8D (80 %).
+
+The 60 runs are queued as planned. WF8K and WF8DK lie down where exploring fed stops, as exp120's WF8 does (the teacher
+lies down where it stands when no plate it knows is lit), so WF8K − WF8 still measures K alone.
+
+![exp122's checks: the tracks of WK, WF8K and WF8DK at home in arena 2000118](images/exp122-check-map.png)
+
+![exp122's checks: battery, offspring and plates of WK, WF8K and WF8DK](images/exp122-check-traces.png)
 
 ## What the literature says
 
