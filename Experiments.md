@@ -3798,7 +3798,7 @@ grafted into PWF8DKCRSMT s2 and s3; it is not. Its +0.002 is 1/70 of what this m
 and the factor 1.0 would drop the growth a charger dark for long needs. Nor is a neighbour scored: the base's are
 900 s and 1335 s, both scored and both lose, and the world's own numbers put the best at 1200 s.
 
-## 134. The pupil distilled with its teacher's memory (2026-12-20, running)
+## 134. The pupil distilled with its teacher's memory (2026-12-20, done: no better pupil; one seed of three worse)
 
 **Question.** exp132's candidate PWF8DKCRSMT is exp130's pupil PWF8DKCRSM given exp93-memory's memory (m1200x135 in
 exp133's names) after its distil. In the distil its teacher drove the pupil's own memory, from the `--init`
@@ -3844,6 +3844,52 @@ the same net with the same seed), and the mean of the 3 seeds.
 If PWF8DKCRSMI scores higher than PWF8DKCRSMT and does not lose to the teacher, it becomes the candidate: a pupil made
 the way it is scored. Unless it loses to PWF8DKCRSMT, the distils from now on take an `--init` with the memory of the
 brain their teacher is scored with.
+
+**Actual (21:55 on 20.12).** Two of the eight Expected happen, one of them the 10 % one: PWF8DKCRSMI loses to
+PWF8DKCRSMT, by 0.114 ± 0.022 (the means of the 3 seeds, nominal; 1 cell won, 5 lost), and to the teacher, by
+0.093 ± 0.032 (3 cells lost). Most of it is one seed: s2 loses 0.274 ± 0.038 to its control, while s1 and s3 tie
+theirs. Per seed, paired per arena over the 20 cells, and distil_fit's meals an episode with the pupil driving
+(PWF8DKCRSMT's in brackets; the teacher's are 22.59 in every fit):
+
+| seed | − PWF8DKCRSMT, nominal | robust | − the teacher, nominal | robust | distil_fit meals |
+|---|---|---|---|---|---|
+| s1 | −0.006 ± 0.036 | −0.007 ± 0.038 | −0.000 ± 0.038 | +0.041 ± 0.039 | 22.50 (21.47) |
+| s2 | −0.274 ± 0.038 | −0.226 ± 0.041 | −0.252 ± 0.040 | −0.224 ± 0.042 | 20.47 (21.88) |
+| s3 | −0.063 ± 0.038 | +0.071 ± 0.038 | −0.026 ± 0.039 | +0.098 ± 0.039 | 20.50 (21.66) |
+| mean | −0.114 ± 0.022 | −0.054 ± 0.022 | −0.093 ± 0.032 | −0.028 ± 0.033 | 21.16 (21.67) |
+
+- In distil_fit the teacher drives as in PWF8DKCRSMT's fits (80 %): yes, the same lines in all six (22.59 meals and
+  18.69 lie-downs an episode).
+- PWF8DKCRSMI eats more than PWF8DKCRSMT of the same seed for at least 2 of the 3 seeds (75 %): no, only for s1. On
+  the mean of the 3 it eats within 0.5 meals of its teacher (55 %): no, 1.43 fewer.
+- It scores higher than PWF8DKCRSMT (55 %), beats it (15 %): no; loses to it (10 %): yes, robust too.
+- It ties the teacher (75 %): no, it loses nominal (robust it ties); beats it (10 %): no.
+
+More:
+
+- The means of the 20 cells, nominal: the teacher 2.250 (20.92 meals), PWF8DKCRSMT 2.272 (20.79), PWF8DKCRSMI 2.157
+  (20.56).
+- In distil_fit s2's pupil lies down without charging 0.97 times an episode (its teacher 0.38, the other five pupils
+  0.28 to 0.62), and its outputs are within 0.1 of the teacher's in 65.7 % of the awake decisions the teacher drives
+  (the others 68.8 to 73.2 %). Its distil ended with the lowest test loss of the six (1.52; the others 1.63 to 1.94).
+- distil_fit's meals did not foretell the cells: s3's pupil ate 1.16 meals fewer than its control there, as s2's did
+  1.41, yet ties its control in the cells.
+
+![exp134: per cell, the pupil distilled with its teacher's memory (the mean of 3 seeds) against the pupil given that
+memory after its distil and against the teacher; over the 20 cells per seed and the means, nominal and robust; and
+distil_fit's meals an episode per seed](images/exp134-distilled-with-memory.png)
+
+**Lessons.**
+
+- Distilling with the memory the pupil is scored with made no better pupil: two seeds tie their controls and one is
+  worse. The pupil that learnt from a teacher holding plates dark 135 s longer, and got the memory after, ties the
+  teacher, so the mismatch exp132 found costs nothing measurable.
+- Seeds of one distil differ by more (0.27 here) than most changes the distils are tested for, and neither the test
+  loss nor distil_fit's 32 episodes tells the bad seed from the good: a change to the distil needs all 3 seeds'
+  cells, as here.
+
+**Decision.** By the rule PWF8DKCRSMT stays the candidate, and the distils keep exp130's `--init`, the memory grafted
+after them (as PWF8DKCRSMT's).
 
 ## 135. What finding the plates costs (2026-12-20, done: knowing every plate doubles the store; the stop at 4 first)
 
