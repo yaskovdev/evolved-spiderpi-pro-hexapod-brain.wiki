@@ -4121,7 +4121,7 @@ flat](images/exp136-home-frontier.png)
 **Decision.** By the rule, flat 5's traces (and home's) show why: the frontier leads out of the flat. X0U3WF8DKCRM
 stays the teacher. exp137 gives both teachers the frontier over the floor seen free (`--frontier-free`).
 
-## 137. The frontier over the floor seen free (2026-12-20, running)
+## 137. The frontier over the floor seen free (2026-12-20, done: it no longer leads out of the flat, but runs out)
 
 **Question.** In exp136 the teacher that goes on exploring fed lost 0.98, and its films show where its time went:
 at home, 268 of its 453 decisions awake that went for the frontier went for places outside the flat. The frontier
@@ -4183,6 +4183,89 @@ the flats of 4 plates, the free frontier has stopped the waste and what is left 
 found after an hour or more pay little: that goes to the user as a question about the episode's length (knowing every
 plate, k1, is the steady state of a robot that lives in its flat). If neither arm scores higher, the films show why
 before anything else, and the free frontier is not adopted.
+
+**Actual (22:40 on 20.12).** Five of the twelve Expected hold, none of those that decide: neither arm scores higher
+than X0U3WF8DKCRM. The free frontier no longer leads out of the flat, but on its own it runs out early and the robot
+starves: X0U3WF8DKCRMF loses 0.230 ± 0.039 to X0U3WF8DKCRM (nominal; 20 cells, 1280 arenas; no cell won, 5 lost),
+nearly all of it at k0, where it dies in 106 of the 640 arenas against 32.
+
+- X0U3WF8DKCRMIF scores higher than X0U3WF8DKCRMI (90 %) and beats it (85 %): yes, +0.411 ± 0.039 (13 cells won, 0
+  lost), with 11.3 ± 0.4 blows fewer; robust +0.540 ± 0.042 (16 won, 0 lost).
+- X0U3WF8DKCRMIF scores higher than X0U3WF8DKCRM (50 %), beats it (30 %): no, −0.572 ± 0.042 (0 won, 15 lost).
+- X0U3WF8DKCRMF scores higher than X0U3WF8DKCRM (55 %), beats it (25 %): no; loses to it (20 %): yes, −0.230 ± 0.039.
+- In the flats of 4 plates X0U3WF8DKCRMIF loses less than 0.3 to X0U3WF8DKCRM (60 %): no, 0.763 on the means of
+  their 12 cells (exp136: 1.317).
+- At k0 in flats 3, 4, 5 and 7 X0U3WF8DKCRMIF scores higher than X0U3WF8DKCRM on their mean (55 %): no, −0.209
+  (exp136: −0.322).
+- At k0 in flat 5 X0U3WF8DKCRMIF eats at 5 different plates or more (65 %): yes, 5.38 (X0U3WF8DKCRM 3.72). Flat 5
+  is the only flat where it scores higher: k0 +0.525 ± 0.331, k0.5 +0.034 ± 0.203.
+- In the home film at most 27 of X0U3WF8DKCRMIF's frontier decisions awake go for places outside (70 %): no, 30 of
+  its 228, but none beyond 0.27 m of the flat's outline (X0U3WF8DKCRMI's 268 reach 1.87 m).
+- The robust world agrees in sign for X0U3WF8DKCRMIF against X0U3WF8DKCRM (75 %): yes, −0.527 ± 0.044 (0 won, 13
+  lost).
+
+More:
+
+- Deaths (lived less than 2 hours) at k0, of the 640 nominal arenas: X0U3WF8DKCRM 32, X0U3WF8DKCRMI 34,
+  X0U3WF8DKCRMF and X0U3WF8DKCRMIF 106 each, in the same arenas and at the same moments (the two differ only once fed
+  with 4 plates known); at k0.5: 14, 14, 24 and 25. In the robust world at k0: 61, 80, 142 and 144.
+- X0U3WF8DKCRMF − X0U3WF8DKCRM at k0: −0.397 ± 0.067, living 598 ± 85 s less and eating at 0.44 ± 0.04 plates
+  fewer; in the flats of 4 plates it looks at 84 to 95 % of the floor against 94 to 97 %. At k0.5: −0.064 ± 0.039
+  (robust +0.052 ± 0.043). Over the 20 cells it takes 2.1 ± 0.2 blows fewer.
+- X0U3WF8DKCRMIF − X0U3WF8DKCRMF: −0.342 ± 0.025 (1 won, 15 lost): exploring fed still costs more than it finds,
+  1.43 meals and 0.44 plates more for 7.0 ± 0.2 blows more.
+
+![exp137: per flat, ordered by its plates, the frontier over the floor seen free: the score over the teacher
+that stops at 4 plates (X0U3WF8DKCRM), the deaths and the plates eaten at k0, and in exp136's three film arenas
+the frontier decisions awake, split by where their places lie](images/exp137-free-frontier.png)
+
+The films (`runs/chk137`, k0, nominal; each reproduces its arena's row of the score; the places outside counted by
+`spider.trace_plot aims`) next to exp136's:
+
+| arena | teacher | score | plates eaten at | blows | frontier decisions | for places outside | the farthest |
+|---|---|---|---|---|---|---|---|
+| home 2000143 | X0U3WF8DKCRM | 1.484 | 4 | 10 | 179 | 22 | 1.07 m |
+|  | X0U3WF8DKCRMI | −0.008 | 4 | 31 | 453 | 268 | 1.87 m |
+|  | X0U3WF8DKCRMF | 1.499 | 4 | 11 | 203 | 16 | 0.27 m |
+|  | X0U3WF8DKCRMIF | 1.095 | 4 | 12 | 228 | 30 | 0.27 m |
+| flat 5 2000103 | X0U3WF8DKCRM | 3.262 | 5 | 27 | 327 | 40 | 0.53 m |
+|  | X0U3WF8DKCRMI | 2.854 | 10 | 65 | 1040 | 358 | 1.70 m |
+|  | X0U3WF8DKCRMF | 3.987 | 5 | 7 | 234 | 4 | 0.27 m |
+|  | X0U3WF8DKCRMIF | 4.127 | 6 | 23 | 498 | 139 | 0.27 m |
+| flat 5 2000120 | X0U3WF8DKCRM | 2.500 | 4 | 6 | 159 | 8 | 0.38 m |
+|  | X0U3WF8DKCRMI | 2.616 | 7 | 31 | 725 | 80 | 1.18 m |
+|  | X0U3WF8DKCRMF | 3.387 | 4 | 5 | 191 | 15 | 0.17 m |
+|  | X0U3WF8DKCRMIF | 2.178 | 6 | 21 | 697 | 68 | 0.36 m |
+
+With `--frontier-free` the frontier cell itself may be unknown, so the places outside it still goes for are the cells
+of the walls (or just past them) that border the free floor before the camera has ranged them: on the walls' line,
+within 0.36 m of the outline. Where the robot lives the 2 hours, the free frontier mostly pays: X0U3WF8DKCRMF ends 0.73
+and 0.89 higher than X0U3WF8DKCRM in flat 5's two films, with 7 and 5 blows against 27 and 6.
+
+The deaths are a stall. In home arena 2000134 X0U3WF8DKCRMF and X0U3WF8DKCRMIF die at 1329 s (X0U3WF8DKCRM lives the
+2 hours: 3.51, 22 dockings). The film (`runs/chk137`): it charges at a plate at 88–122 s and goes for the frontier.
+At 155 s, with 44 % of the floor looked at, it has no frontier left that it can walk to over the free floor; it lies
+down 2.4 m from the plate with its battery at 0.60, wakes at 1323 s at 0.017 and dies at 1329 s on its way back. The
+camera's look (the cells the frontier counts as looked at) passes walls, while the floor the map holds free stops at
+them: the rooms beyond are looked at through the walls but never held free, so the frontier it may walk to runs out
+with most of the flat unseen. The same teacher with the look that stops at walls (`--occlude`, X0U3WF8DKCRMFO) lives
+the 2 hours there: 3.18, 21 dockings, 9 blows.
+
+**Lessons.**
+
+- The frontier over the free floor ends the walks out of the flat: every place outside it goes for lies on the walls'
+  line, and exploring fed takes 11.3 blows fewer with it. But a frontier is the border of what is seen, and the look
+  and the floor held free must agree on what that is: with a look that passes walls, the free frontier runs out early
+  and the robot, with nothing left to explore and its plate empty, lies down until it is too late.
+- Where the robot lives, the walks it no longer takes are a gain (flat 5's films: +0.73 and +0.89); the deaths hide
+  it in the means. Counting deaths per arm belongs in every analysis of a change to the map.
+- Exploring fed still costs more than it finds in these flats and 2 hours (−0.342 against the teacher that stops at
+  4 plates with the same frontier), even without the walks outside.
+
+**Decision.** By the rule, neither arm scores higher, so the films show why: the frontier it may walk to runs out
+because the look passes walls. The free frontier is not adopted alone, and X0U3WF8DKCRM stays the teacher. exp138
+gives it the look that stops at walls (`--occlude`). `spider.trace_plot aims` (new) counts a film's decisions by what
+they went for and the places outside the flat with their distance beyond its outline.
 
 ## 138. The look that stops at walls (2026-12-20, running)
 
