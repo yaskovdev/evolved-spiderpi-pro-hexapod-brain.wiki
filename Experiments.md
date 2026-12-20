@@ -2012,9 +2012,8 @@ k0 (by 0.02–0.10) but not U3 (−0.01 to +0.06).
 
 By fitness + left (exp117's rescore; k0.5 at home and in flats 2, 4 and 5, paired per arena where both live the 2
 hours), the order holds: X6U3 − X0U3 is −0.073 ± 0.030 over 147 arenas against −0.080 ± 0.032 by fitness (it wastes
-0.11 ± 0.04 more of the plates' store; robust −0.053 ± 0.029 and −0.057 ± 0.031), and X4U3 − X0U3 is
-+0.000 ± 0.002 over 154. 17 of X2U3's 20 tables were made before the scorer wrote the plates' columns, so it is not
-in this check.
+0.11 ± 0.04 more of the plates' store; robust −0.053 ± 0.029 and −0.057 ± 0.031), and X4U3 − X0U3 is +0.000 ± 0.002
+over 154. 17 of X2U3's 20 tables were made before the scorer wrote the plates' columns, so it is not in this check.
 
 - Every arm beats U3 on average: yes, by 0.37, 0.29 and 0.17.
 - Some arm beats X0U3 on average: no. X2U3 ties it; X4U3 and X6U3 lose.
@@ -2030,7 +2029,7 @@ few plates to wait on (X0U3 finds 1.7 and 1.3 chargers at k0 in flats 4 and 5, 2
 it explores may matter more there than when it stops
 ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
 
-## 120. A teacher that waits on its plate and looks for the fourth (2026-12-20, planned)
+## 120. A teacher that waits on its plate and looks for the fourth (2026-12-20, done: waiting pays, exploring fed loses)
 
 **Question.** exp117's traces show where the pupil PU gains over its teacher X0U3. Between rounds PU lies on the plate
 it emptied last until that plate relights, so each round it eats at all three plates it knows; X0U3 gets up as soon as
@@ -2084,6 +2083,75 @@ If X0U3W beats X0U3, it is the next teacher: exp118's distil runs again with it,
 If an F arm also beats X0U3W, F goes into the teacher too. If F loses, exploring fed has to end on a plate (walking
 back to one it knows to wait there) or look where plates can be (the walls the camera has not faced), not at the
 nearest floor; that is the next rule to try.
+
+**Actual.** All 60 runs (`runs/exp120`). Paired per arena against X0U3 (exp117), U3 (exp111, exp112) and the means of
+PU's three seeds (exp113, exp115) and of PX's (exp118), averaged over the ten flats, nominal, ± the standard error; *
+beyond twice it:
+
+| Arm | − X0U3, k0 | − X0U3, k0.5 | − X0U3 | − U3 | − PU | − PX | − X0U3W |
+|---|---|---|---|---|---|---|---|
+| X0U3W | +0.13 ± 0.02* | +0.20 ± 0.02* | +0.17 ± 0.01* | +0.54 ± 0.03* | −0.06 ± 0.03 | −0.16 ± 0.03* | — |
+| X0U3WF8 | −0.23 ± 0.05* | −0.22 ± 0.05* | −0.22 ± 0.04* | +0.15 ± 0.04* | −0.45 ± 0.04* | −0.56 ± 0.04* | −0.39 ± 0.04* |
+| X0U3WF5 | −0.13 ± 0.06* | −0.19 ± 0.06* | −0.16 ± 0.04* | +0.22 ± 0.04* | −0.38 ± 0.04* | −0.49 ± 0.04* | −0.33 ± 0.04* |
+
+Robust, the same: X0U3W beats X0U3 by 0.12 ± 0.02 and U3 by 0.38 ± 0.03, ties PU (−0.04 ± 0.03) and loses to PX by
+0.16 ± 0.03; X0U3WF8 and X0U3WF5 lose to X0U3W by 0.30 ± 0.03 and 0.24 ± 0.04.
+
+![exp120: the teachers that wait (W) and explore fed (F8, F5) against X0U3 by flat, their life at k0, and the survivors by fitness + left](images/exp120-waiting-and-exploring-fed.png)
+
+X0U3W wins 13 of the 20 cells against X0U3 and loses none. Against PU it ties at k0 (+0.00 ± 0.05) and loses at k0.5
+(−0.12 ± 0.04, one cell lost); against PX it loses 4 cells and wins none. Over X0U3 it eats 0.13 ± 0.06 more meals,
+takes 0.61 ± 0.07 fewer blows and lives 1.2 ± 0.3 minutes longer. It is awake 1.1–1.4 minutes less and lies down 1.3–1.6
+fewer times, so it spends 0.14–0.18 of a battery less, and it takes as much from the plates (−0.02 ± 0.03 at k0,
++0.01 ± 0.03 at k0.5).
+
+Exploring fed finds more plates: both F arms eat at 0.23 ± 0.01 more chargers than X0U3W. X0U3WF8 eats as often
+(+0.01 ± 0.09 meals) and lives nearly as long (2.1 ± 0.4 minutes less), but it takes 3.6 ± 0.2 more blows and touches
+things 3.6 minutes (217 ± 16 s) longer; at k0 it takes 0.35 ± 0.04 more from the plates and spends 0.40 ± 0.03 more. It
+loses 16 cells to X0U3W and wins none. X0U3WF5 dies sooner: it lives 27.6 ± 1.2 minutes less and eats 2.8 ± 0.2 fewer
+meals; at k0 it lives 10–36 minutes less than X0U3W in every flat, about half as long in flats 4 and 5. It loses 9 cells
+and wins none.
+
+By fitness + left (exp117's rescore; k0.5 at home and in flats 2, 4 and 5, paired per arena where both live the 2
+hours, PU's and PX's seeds averaged per arena; "touching" is what touching and blows cost):
+
+| | arenas | fitness | fitness + left | taken | left | wasted | spent | touching |
+|---|---|---|---|---|---|---|---|---|
+| X0U3W − X0U3 | 163 | +0.27 ± 0.05 | +0.05 ± 0.04 | −0.08 ± 0.05 | −0.22 ± 0.03 | +0.29 ± 0.03 | −0.35 ± 0.02 | +0.01 ± 0.03 |
+| X0U3W − PU | 164 | −0.10 ± 0.07 | +0.18 ± 0.06 | −0.43 ± 0.06 | +0.28 ± 0.03 | +0.15 ± 0.04 | −0.22 ± 0.03 | −0.10 ± 0.05 |
+| X0U3W − PX | 166 | −0.19 ± 0.07 | +0.10 ± 0.06 | −0.45 ± 0.06 | +0.29 ± 0.03 | +0.16 ± 0.04 | −0.26 ± 0.02 | −0.00 ± 0.04 |
+| X0U3WF8 − X0U3W | 161 | −0.50 ± 0.13 | −0.61 ± 0.12 | +0.62 ± 0.08 | −0.11 ± 0.04 | −0.51 ± 0.06 | +0.70 ± 0.04 | +0.42 ± 0.07 |
+| X0U3WF5 − X0U3W | 85 | +0.79 ± 0.09 | +0.62 ± 0.08 | +1.41 ± 0.11 | −0.17 ± 0.05 | −1.23 ± 0.09 | +0.49 ± 0.04 | +0.13 ± 0.03 |
+
+X0U3W's survivors take no more than X0U3's and spend 0.35 less, lying on a plate rather than walking; but their plates
+lose 0.29 more of their refill while full, all of it after the robot's first meal there (+0.28 ± 0.03 after,
++0.02 ± 0.02 before): while it waits on one plate, the plates it knows fill up. So by fitness + left X0U3W only ties
+X0U3. The pupils go the other way: PU and PX take 0.43–0.45 more than X0U3W and leave 0.28–0.29 less in the plates, so
+by fitness + left X0U3W is ahead of PU (+0.18 ± 0.06) and ties PX (+0.10 ± 0.06). The F arms' plates waste less only
+before their first meal there (−0.51 ± 0.06 and −1.24 ± 0.09): they find plates sooner. Where X0U3WF8 lives, it takes
+0.62 more, but it spends 0.70 more and pays 0.42 more for touching. X0U3WF5 lives in 87 of the 256 arenas, against
+X0U3W's 171 (X0U3's 163, X0U3WF8's 161, PU's seeds' 176, PX's 179–180); in the 85 where both live it takes 1.41 more, a
+gain of 0.62 ± 0.08 in fitness + left. Those are the arenas where its exploring went well, so that is what exploring fed
+can bring, not what it brings.
+
+- X0U3W beats X0U3 on average: yes, by 0.17 ± 0.01 (85 %).
+- X0U3W within 0.2 of PU on average, or above it: yes, −0.06 ± 0.03 (65 %).
+- X0U3W beats PU on average: no, it ties it (30 %).
+- X0U3WF8 beats X0U3W on average: no, it loses by 0.39 ± 0.04 (15 %).
+- X0U3WF5 beats X0U3W on average: no, it loses by 0.33 ± 0.04 (25 %).
+- X0U3WF5 eats at more chargers than X0U3W on average: yes, at 0.23 ± 0.01 more (80 %).
+- X0U3WF5 takes more blows than X0U3W on average: yes, 2.36 ± 0.12 more (70 %).
+
+**Conclusion.** Waiting on its plate makes a better teacher by fitness: X0U3W beats X0U3 by 0.17 (13 cells won, none
+lost) and ties PU, as it lies rather than walks. By fitness + left it only ties X0U3, as the plates it knows overflow
+while it waits, and it is ahead of PU and level with PX; which teacher is best by a score that does not pay for emptying
+the plates is [issue 54](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/54). By the plan's rule
+W goes into the teacher: exp123 distils it with the memory's fault fixed (X0U3WK, exp122). Exploring fed, as tried here,
+loses: both arms find more plates, but X0U3WF8 pays more for the walking and the blows than its plates give, and X0U3WF5
+dies in half the arenas X0U3W lives through. Where X0U3WF5 lives, finding plates sooner gains 0.62 by fitness + left, so
+exploring is worth it when the way back is safe: the next rules are going back to a plate as the battery falls (D,
+exp122) and looking where plates can be, at the walls the camera has not faced
+([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
 
 ## 121. A teacher that explores fed and goes back to a plate as it gets hungry (2026-12-20, withdrawn: see exp122)
 
