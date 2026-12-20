@@ -60,7 +60,10 @@ too old for it.
   group GROUP (default `default`), labelled LABEL or the run's name, and starts when a slot is free and its threads fit
   the machine (see Cores), and with `-a` once the task ID there has ended well (pueue's `--after`); runs already going
   are not touched. To go on with a run that will reach its `--generations`, queue the same command with more after it
-  (`-a`), so it resumes by itself. It prints the threads the run takes. Queue scores this way too, their
+  (`-a`), so it resumes by itself. It prints the threads the run takes, then how busy the machine is (`pc/busy.sh
+  GROUP`: the threads busy, the runs waiting for theirs and the runs queued in the group), so a machine whose runs
+  would wait shows when they are queued: on 20.12 pc2's four evolutions took 60 of its 64 threads, so exp120's scores
+  queued there ran one at a time with seven waiting, while pc1 stood idle. Queue scores this way too, their
   output into FILE (from the repo; else the log) and the parts of a score split into parts labelled `<job>-<number>`
   (see Watch), e.g. `pc/submit.sh pc2 -g oracle -l exp92-seen-2-0 -o runs/exp92/seen-2-0.txt
   SPIDER_FLAT=worlds/train/2.json spider.planner2d score oracle-seen ... --threads 1 --first 0`. The machine's clone
