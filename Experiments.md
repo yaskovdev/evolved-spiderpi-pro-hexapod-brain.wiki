@@ -1456,7 +1456,7 @@ plate lit, its teacher senses the plates it holds dark and lies down by the near
 hungry with its plates dark, senses no plate and explores. Given them (exp116) it copies U3 as a newcomer, within 0.06
 on average over the ten flats; with half the chargers known it still beats U3 by 0.25, without exploring more.
 
-## 114. Evolving the explorer's pupil while it forgets the chargers (2026-12-19, planned)
+## 114. Evolving the explorer's pupil while it forgets the chargers (2026-12-19, done: evolution gains nothing)
 
 **Question.** exp113's pupil PU explores as a newcomer. Can CMA-ES improve it as a newcomer (k0), and does it help to
 start where it knows half the chargers and forget them gradually, as a robot that lives in the flat?
@@ -1489,6 +1489,52 @@ pupil's: the pupil itself tests at −0.12 in the same test (16 arenas, 2 hours,
 with half known). Generation 0 tests at 0.58, 0.28, 0.05 and 0.04 (R-s1, R-s2, Z-s1, Z-s2). The test is noisy: its
 arenas' standard deviation is 1.56, so its standard error is 0.39, and the champion is picked nearly by luck among
 brains within the noise. The first prediction therefore says little; the scores on the 64 development arenas decide.
+
+**Actual (14:30 on 20.12).** Evolution gains nothing: after 300 generations neither champion beats the pupil it started
+from, as a newcomer (k0) or with half the plates known (k0.5), and neither loses to it either. Paired per arena with
+PU-s2 (its exp113 tables: exp117's rescore reproduced the k0.5 ones, and the commits since add flags only), the two
+seeds' mean, averaged over home and flats 2, 4 and 5 (`spider.paired --cells`):
+
+| arms | nominal, k0 | nominal, k0.5 | robust, k0 | robust, k0.5 |
+|---|---|---|---|---|
+| Z − PU-s2 | −0.031 ± 0.067 | −0.026 ± 0.063 | +0.118 ± 0.068 | +0.102 ± 0.062 |
+| R − PU-s2 | −0.037 ± 0.068 | −0.024 ± 0.059 | +0.062 ± 0.067 | +0.148 ± 0.060 |
+| R − Z | −0.006 ± 0.051 | +0.002 ± 0.043 | −0.057 ± 0.050 | +0.046 ± 0.052 |
+
+- Per seed (nominal, against PU-s2, k0 and k0.5): Z-s1 −0.107 ± 0.077 and −0.175 ± 0.072, Z-s2 +0.045 ± 0.076 and +0.122
+  ± 0.072, R-s1 −0.077 ± 0.077 and −0.126 ± 0.070, R-s2 +0.002 ± 0.078 and +0.078 ± 0.067. Only Z-s1 at k0.5 differs
+  beyond twice its error (it loses), and seed 2 is ahead of seed 1 in both arms.
+- Evolution judged its brains half in the robust world (`robust 0.5` in args.json), and the robust world is where the
+  champions lean ahead (+0.06 to +0.15; R at k0.5 beyond twice its error); in the nominal one they lean behind.
+- At k0 the champions eat 0.5–0.6 fewer meals (Z −0.53 ± 0.44, R −0.62 ± 0.42) and strike fewer blows (Z −1.36 ± 0.52, R
+  −0.68 ± 0.41) than the pupil; Z-s2 strikes 2.6 ± 0.4 fewer.
+- The tests (the figure's left; 16 arenas, none known): generation 0 tested 0.58, 0.28, 0.05 and 0.04 (R-s1, R-s2, Z-s1,
+  Z-s2), the champions, each run's best test of 31, 0.66 (generation 299), 0.88 (40), 0.80 (200) and 1.09 (260). The
+  pupil tests at −0.12, yet on the 64 development arenas no champion is above it: as the note while it ran foresaw, a
+  test with a standard error of 0.39 picked each champion by luck.
+
+Judged now:
+
+- The champion's test rises above generation 0's in at least three of the four runs: yes, in all four (65 %); but the
+  best of 31 noisy tests would rise anyway.
+- Z beats the pupil at k0: no, −0.031 ± 0.067 (40 %).
+- R beats the pupil at k0: no, −0.037 ± 0.068 (45 %).
+- R beats Z at k0: no, −0.006 ± 0.051 (40 %).
+- Neither loses to the pupil by more than 0.1 at k0.5: yes, −0.026 and −0.024 (60 %).
+
+By the plan's rule evolution does not gain, so the pupil is already near what this network can do in this world, and the
+next gain is in its senses. Experiments since bear it out: PU's gain over its teachers was its senses (exp116), and one
+more sense, the charge since it lay down, gave a pupil +0.30 (exp126).
+
+![exp114: the tests while evolving the explorer's pupil, and the champions paired per arena against the pupil](images/exp114-evolving-the-pupil.png)
+
+**Lessons.**
+
+- 300 generations of CMA-ES (76,800 two-hour lives a run) did not move a distilled pupil: in this world the network's
+  gains came from what it senses and from the teacher it copies, not from tuning its weights by evolution.
+- A champion is only as good as the test that picks it: with a standard error of 0.39, the pick among brains within 0.1
+  of each other is luck. Telling 0.1 apart takes hundreds of arenas: the scores' 256 at each k still give ± 0.06.
+- Forgetting the plates gradually (R) neither helped nor hurt against knowing none from the start (Z).
 
 ## 115. The explorer's pupil in the six other flats (2026-12-19, done: it beats both teachers there)
 
@@ -2750,7 +2796,32 @@ Next: the pupils of both teachers (exp127, running), and the teachers under the 
   trips find too few more plates to pay for themselves. A plain battery threshold did not save X0U3 in the big flats
   (exp119); what might is a bound on how far it goes from the plates it knows.
 
-## 126. A pupil that senses the charge since it lay down (2026-12-20, running)
+**Diagnosis (13:20 on 20.12): why exploring loses in the big flats.** `spider.map_diag` on the arena of flat 4 and of
+flat 5 where X0U3WF8DKCR loses most to X0U3WKCR (nominal, 2 hours; `runs/dg125/`):
+
+| arena | brain | fitness | touching | blows | meals |
+|---|---|---|---|---|---|
+| flat 4, k0.5, 2000157 | X0U3WF8DKCR, the explorer | 0.061 | 151 s | 28 | 16 |
+| flat 4, k0.5, 2000157 | X0U3WKCR, the waiter | 2.432 | 48 s | 10 | 19 |
+| flat 5, k0, 2000110 | X0U3WF8DKCR, the explorer | −1.492 | 1488 s | 17 | 17 |
+| flat 5, k0, 2000110 | X0U3WKCR, the waiter | 1.245 | 81 s | 11 | 19 |
+
+- Neither brain finds the fourth plate: in flat 4 plate 3 at (3.25, 1.83), in flat 5 plate 1 at (−0.12, −12.01). So the
+  explorer, which explores fed till it knows four plates (F8), goes on fed trips all its life. In flat 4 its frontier
+  while awake lies on the floor 77 % of the time, on the kitchen counter 10 %, the toilet 8 % and outside the flat 5 %.
+- Both teachers lie on a plate that has charged them since they lay down, as W tells them, while others relight out of
+  sight: in flat 4 the explorer lies on plate 0 from 480 to 1830 s, its battery falling from 0.72 to 0.32 (the plate
+  relights once, at 1020 s), while plates 2 and 1 relight at 720 and 1170 s.
+- In flat 5 it lies so on plate 0 from 2190 to 3540 s, touching all the while: 1350 s of touching, which costs 1.35 of
+  its 2.74 loss to the waiter. The touching counts asleep too (`forage2d.run`: `touched = discs.move(command) & alive`;
+  the blows leave out a robot that lies still), so a robot that lies against something pays as if it pushed it.
+- Over exp125's lives (nominal) the waiter touches 141 s a life on average and the explorer 186 s (medians 61 and 90 s);
+  3.3 and 5.2 % of the lives touch over 500 s.
+
+Whether touching should count while the robot lies still, and whether the plates lie so that exploring can pay in any
+flat, is what the world's audit checks.
+
+## 126. A pupil that senses the charge since it lay down (2026-12-20, done: it copies the waiting; still short of PX)
 
 **Question.** exp123's pupil of X0U3WK (PWK) could not copy its teacher's waiting. Asleep and not charging, the teacher
 lies on if its plate has charged it since it lay down, which the pupil did not sense; the pupil lost to X0U3 by 0.17 and
@@ -2792,6 +2863,75 @@ and the next pupil learns with it from exp125's best teacher. If it copies the w
 the gap lies elsewhere: awake, where PWK's commands were within 0.1 of the teacher's in only 0.38–0.56 of the decisions.
 If it does not copy the waiting either, the training is at fault (the window of 50 decisions, the rounds), not the
 sense.
+
+**Actual (14:30 on 20.12).** The sense was what the pupil lacked to copy the waiting: with it PWKS's sleep command is
+its teacher's in 0.999 of the decisions after a charge and 0.997 before any, in every seed, and it beats PWK by 0.30 and
+X0U3 by 0.13. It still loses to its teacher by 0.07 and to PX by 0.21. Paired per arena (PWKS the 3 seeds' mean,
+averaged over the 20 cells, `spider.paired --cells`):
+
+| arms | nominal | cells won, lost | robust | cells won, lost |
+|---|---|---|---|---|
+| PWKS − PWK (exp123, the 3 seeds' mean) | +0.296 ± 0.020 | 17, 0 | +0.200 ± 0.021 | 8, 0 |
+| PWKS − X0U3 (exp117) | +0.126 ± 0.027 | 4, 0 | +0.041 ± 0.029 | 4, 0 |
+| PWKS − X0U3WK (exp122, its teacher) | −0.065 ± 0.028 | 1, 1 | −0.088 ± 0.031 | 2, 4 |
+| PWKS − PX (exp118, the 3 seeds' mean) | −0.207 ± 0.021 | 0, 12 | −0.239 ± 0.021 | 0, 11 |
+
+- Per seed (nominal; against PWK's and PX's same seed), against PWK, X0U3, X0U3WK and PX: seed 1 +0.376 ± 0.034, +0.101
+  ± 0.033, −0.090 ± 0.034 and −0.303 ± 0.034; seed 2 +0.410 ± 0.033, +0.139 ± 0.033, −0.052 ± 0.034 and −0.188 ± 0.036;
+  seed 3 +0.103 ± 0.033, +0.137 ± 0.032, −0.054 ± 0.034 and −0.131 ± 0.034. Seed 3 gains least over its PWK, which of
+  the three had copied the waiting best (exp123); in the robust world it loses to it (−0.114 ± 0.036) and to its teacher
+  (−0.194 ± 0.039).
+- Per arm (nominal, the 1280 arenas): PWKS 0.346 (seeds 0.322, 0.359 and 0.357), PWK 0.050, X0U3 0.220, X0U3WK 0.411, PX
+  0.553.
+- Against PWK, PWKS eats 1.39 ± 0.12 more meals, at 0.15 ± 0.02 more plates, gives 0.26 ± 0.01 more batteries to
+  offspring and lives 348 ± 52 s longer an episode, all of it asleep.
+- Against its teacher it lives 316 ± 73 s longer, all of it asleep (awake −3 ± 5 s), yet eats 0.24 ± 0.18 fewer meals
+  and gives 0.081 ± 0.018 batteries less to offspring (its battery ends 0.016 ± 0.009 fuller). Its 66 ± 9 s more
+  touching (−0.066) and 0.66 ± 0.04 fewer hits (+0.066) cancel: the gap is the energy it takes, not the blows.
+- Against PX it finds as many plates (−0.01 ± 0.02) but eats 1.14 ± 0.13 fewer meals, lies down 2.10 ± 0.09 fewer times
+  and is awake 99 ± 4 s less; it gives 0.114 ± 0.014 less to offspring and ends 0.110 ± 0.007 emptier.
+
+`spider.distil_fit` with the pupil driving (16 episodes of 2 hours a seed; the seeds' mean, each seed in brackets where
+they differ much). Asleep and charging, both copy their teacher in every decision.
+
+| decisions | PWK: sleep as the teacher | PWKS | PWK: every command within 0.1 | PWKS |
+|---|---|---|---|---|
+| awake | 0.834 (0.696, 0.843, 0.964) | 0.994 | 0.428 (0.326, 0.430, 0.529) | 0.588 (0.564, 0.599, 0.602) |
+| asleep, not charging, after a charge | 0.992 | 0.999 | 0.906 | 0.993 |
+| asleep, not charging, before any charge | 0.633 (0.785, 0.149, 0.966) | 0.997 | 0.370 (0.105, 0.124, 0.881) | 0.980 |
+
+Of PWK's sleep commands that differ from its teacher's asleep and not charging, only 61 % come after a charge (the seeds
+pooled; 77 %, 56 % and 97 %; 58–63 % if the printed shares are off by their rounding). The rest come before any charge:
+its teacher gets up from a plate that has not charged it, and PWK lies on (seed 2 in 0.81 of those decisions). The sense
+fixed both.
+
+Judged now:
+
+- PWK's sleep commands that differ from its teacher's asleep and not charging come after a charge in at least 80 % of
+  cases: no, 61 % (75 %).
+- With itself driving, PWKS's sleep command is its teacher's after a charge in at least 0.99 of those decisions, in
+  every seed: yes, 0.999 in each (60 %).
+- PWKS beats PWK: yes, +0.296 ± 0.020 (75 %).
+- PWKS beats X0U3: yes, +0.126 ± 0.027 (50 %).
+- PWKS within 0.1 of X0U3WK, or above it: yes, −0.065 ± 0.028 (40 %).
+- PWKS beats PX: no, −0.207 ± 0.021 (10 %).
+
+By the plan's rule PWKS copies the waiting yet still loses to its teacher (−0.065 ± 0.028, just beyond twice the error),
+so the gap lies elsewhere: awake, where its commands are within 0.1 of the teacher's in 0.56–0.60 of the decisions, and
+in the energy it takes there. The sense stays: exp127's pupils learn with it from exp125's teachers.
+
+![exp126: PWKS paired per arena against PWK, X0U3, its teacher and PX, by flat; distil_fit's agreement by state](images/exp126-sense-charged.png)
+
+Next: exp127's pupils (running), with the sense, of the explorer and the waiter with the frontier along the way.
+
+**Lessons.**
+
+- A pupil cannot copy a rule that turns on what it does not sense: one input, whether the plate has charged it since it
+  lay down, took its sleep agreement before any charge from 0.63 to 0.997 and its fitness up by 0.30.
+- The plan looked for the fault after a charge; 39 % of it was before any. Splitting the decisions by the hidden state
+  (distil_fit) showed where the pupil failed before guessing at the cure.
+- Copying the sleep closed most of the gap to its teacher (−0.36 to −0.07), but not the gap to PX (−0.21), which eats
+  more often at as many plates. What is left is awake.
 
 ## 127. The pupils of the explorer and the waiter in the camera's world (2026-12-20, running)
 
