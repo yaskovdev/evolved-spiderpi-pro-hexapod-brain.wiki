@@ -19,6 +19,19 @@ gets up, the tag still putting its pose right
     python robot/fake_body.py --port 5917 --tag 7 &
     python robot/live_brain.py runs/exp132-PWF8DKCRSMT-s1/champion.npz --robot 127.0.0.1 --port 5917 --seconds 100
 
+A brain that learnt with the camera's wall ranges (`camera_walls`) gets them from the robot's camera: with each
+decision, once a second, `live_brain.py` asks the body for its latest frame (a JPEG of about 35 kB) and finds the floor
+on the Mac (SegFormer-b0 with the colour model near the claws, as
+[tested](#the-learned-floor-on-the-films-it-has-not-seen-2026-12-20); 0.03 s a frame), leaving the Pi's gait loop
+alone. `fake_body.py --film` sends a film's frames instead: on stop-1.5-turned the brain's middle ray reads 1.51 m (the
+wall 1.48 m), each of the seven rays' medians within 1 cm of the film's own (`eyes_video.rays` on all its frames). The
+ranges were measured with the arm at `session.CAMERA_POSE` (the camera 0.39 m high, 16.9° down), so the body must hold
+it there: `body_server.py gaits/omni5.npz arm=550:91:450` (without it only the wrist moves, to 260). Whether the
+plate's tag then stays in view as the robot docks is for the next session on the robot.
+
+    python robot/fake_body.py --port 5918 --film robot/captures/ranges-20261219/stop-1.5-turned.npz &
+    python robot/live_brain.py runs/exp132-PWF8DKCRSMT-s1/champion.npz --robot 127.0.0.1 --port 5918 --seconds 30
+
 ## On the robot
 
     robot/deploy.sh pi@<robot's address>        # the scripts, spider/ and the gaits into ~/brain
@@ -526,6 +539,8 @@ Lessons:
 that long, and often nothing).
 
 ![The films it had not seen as the colour model (left) and SegFormer-b0 (right) see them, the rest tinted red, the rays green (a wall, m) or grey (nothing within 2 m): the boxes, stop-1.5-turned, walk-to-1.5 at 1.65 m (where SegFormer reads nothing) and the open room](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/robot/captures/ranges-20261219/floor-held-out.jpg)
+
+Since then the frames go to the Mac, where the brain runs ([Before](#before-check-it-in-the-model)).
 
 ## Servo temperatures (both sessions)
 
