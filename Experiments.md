@@ -3988,6 +3988,69 @@ If it beats X0U3WF8DKCRM and does not lose in the robust world, it becomes the t
 flats of 4, the next plan stops it by what is left to look at rather than by a count, before adopting it. If it does
 not score higher, flat 5's traces show why before anything else.
 
+## 137. The frontier over the floor seen free (2026-12-20, running)
+
+**Question.** In exp136 the teacher that goes on exploring fed lost 0.98, and its films show where its time went:
+at home, 268 of its 453 decisions awake that went for the frontier went for places outside the flat. The frontier
+along the way (`--frontier-reach`, issue 55) walks through cells the map has no evidence of (at `--unknown-cost` 3 a
+step), so a gap in a wall the map does not hold yet leads out of the flat, where nothing is ever looked at. If the way
+to the frontier goes on only from cells the map holds free (`--frontier-free`), so that the frontier borders the free
+floor seen (Yamauchi's frontier, 1997), does the explorer stop going outside, and does exploring fed then pay?
+
+Seen before this plan:
+
+- exp136: X0U3WF8DKCRMI (fed, it explores while there is frontier) against X0U3WF8DKCRM (fed, until it knows 4
+  plates): −0.984 ± 0.030 (0 cells won, 18 lost); −1.317 on the means of the 12 cells of the flats of 4 plates, −0.483
+  on the 8 of the others; flat 5 ties (k0 +0.205 ± 0.225).
+- exp136's films (`runs/chk136`, k0, nominal, each reproducing its arena's score; `trace_plot map`):
+  - Home, arena 2000143: both go for the frontier alike for the first 20 minutes. Then X0U3WF8DKCRM never does
+    again, while X0U3WF8DKCRMI does in 3 of the 5 later 20-minute spells, 246 of its 274 decisions there for places
+    outside; 15 of its 31 blows came going for them (X0U3WF8DKCRM: 10 blows).
+  - Flat 5, arena 2000103: X0U3WF8DKCRMI eats at all 10 plates (X0U3WF8DKCRM at 5), 34 meals against 24, yet ends
+    0.41 lower: 65 blows against 27. It finds plates 6 to 10 at 64 to 114 minutes; 358 of its 1040 frontier decisions
+    go for places outside, 272 of them in the last 40 minutes.
+  - Flat 5, arena 2000120: it eats at 7 plates (4), the 3 new ones first at 96, 98 and 119 minutes, and ends 0.12
+    higher; 80 of its 725 frontier decisions go for places outside.
+  - X0U3WF8DKCRM too goes for places outside: 22 of its 179 frontier decisions at home, 40 of 327 and 8 of 159 in
+    flat 5's two arenas, all in the first 20 minutes.
+- The camera's look (the cells the frontier counts as looked at) passes walls; its range (`--camera-walls`) stops at
+  them. So the map holds free only the floor the camera saw on the robot's side of a wall or through a door.
+
+**Setup.** `--frontier-free` (commit 95a2d2c): with `--frontier-reach`, `fast_reflex.reach` goes on only from cells the
+map holds free (below 0), but within the body's radius of where the robot stands; the frontier cell itself may be
+unknown. A test checks that a gap the map holds unknown leads nowhere with it and a door held free leads through; off,
+the full tests' pinned scores are unchanged. Two arms, the teachers of exp130 and exp136 with `--frontier-free` the
+only change (their flags diffed against those queues):
+
+- X0U3WF8DKCRMF: X0U3WF8DKCRM with `--frontier-free`.
+- X0U3WF8DKCRMIF: X0U3WF8DKCRMI with `--frontier-free`.
+
+Scored as exp130: 20 cells (ten flats, k0 and k0.5), 64 arenas, nominal and robust, 2 hours, on pc2's oracle group and
+pc1: `runs/exp137/exp137-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena with `spider.paired --cells`, each arm
+against X0U3WF8DKCRM (exp130), X0U3WF8DKCRMIF also against X0U3WF8DKCRMI (exp136). Films of both arms in exp136's
+three arenas (`runs/chk137`) count the places outside.
+
+**Expected** (nominal; over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3WF8DKCRMIF scores higher than X0U3WF8DKCRMI: 90 %; beats it: 85 %.
+- X0U3WF8DKCRMIF scores higher than X0U3WF8DKCRM: 50 %; beats it: 30 %.
+- X0U3WF8DKCRMF scores higher than X0U3WF8DKCRM: 55 %; beats it: 25 %; loses to it: 20 %.
+- In the flats of 4 plates X0U3WF8DKCRMIF loses less than 0.3 to X0U3WF8DKCRM on the means of their 12 cells (exp136:
+  1.317): 60 %.
+- At k0 in flats 3, 4, 5 and 7 X0U3WF8DKCRMIF scores higher than X0U3WF8DKCRM on their mean (exp136: −0.322): 55 %.
+- At k0 in flat 5 X0U3WF8DKCRMIF eats at 5 different plates or more (X0U3WF8DKCRM 3.72, X0U3WF8DKCRMI 5.62): 65 %.
+- In the home film at most 27 of X0U3WF8DKCRMIF's frontier decisions awake go for places outside (a tenth of
+  X0U3WF8DKCRMI's 268): 70 %.
+- The robust world agrees in sign for X0U3WF8DKCRMIF against X0U3WF8DKCRM: 75 %.
+
+If X0U3WF8DKCRMIF beats X0U3WF8DKCRM and does not lose in the robust world, it becomes the teacher: the next distil
+learns from it (with or without the teacher's memory in `--init`, as exp134 decides). Else, if X0U3WF8DKCRMF beats
+X0U3WF8DKCRM and does not lose robust, it does. If X0U3WF8DKCRMIF does not score higher but loses less than 0.3 in
+the flats of 4 plates, the free frontier has stopped the waste and what is left is the 2-hour life, in which plates
+found after an hour or more pay little: that goes to the user as a question about the episode's length (knowing every
+plate, k1, is the steady state of a robot that lives in its flat). If neither arm scores higher, the films show why
+before anything else, and the free frontier is not adopted.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
