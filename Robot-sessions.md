@@ -10,6 +10,15 @@ Hiwonder board (servos, IMU, battery) and a fake I2C bus with the sonar, in an a
     python robot/sim_robot.py robot/wander_robot.py gaits/wander1.npz gaits/omni3.npz 30
     yes '' | python robot/session.py --sim --only wall-1,forward-to-wall,wander-1
 
+`robot/live_brain.py` runs a flat world's brain on the Mac and drives the robot's body (`robot/body_server.py`) over
+TCP. `robot/fake_body.py` stands in for the body: it stands still with one tag straight ahead, its plate under the
+robot. A brain that learnt with chargers that run dry lies down and charges until the plate empties and goes dark, then
+gets up, the tag still putting its pose right
+([#56](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/56)):
+
+    python robot/fake_body.py --port 5917 --tag 7 &
+    python robot/live_brain.py runs/exp132-PWF8DKCRSMT-s1/champion.npz --robot 127.0.0.1 --port 5917 --seconds 100
+
 ## On the robot
 
     robot/deploy.sh pi@<robot's address>        # the scripts, spider/ and the gaits into ~/brain
