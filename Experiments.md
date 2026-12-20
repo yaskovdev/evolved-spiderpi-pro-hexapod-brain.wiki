@@ -3946,7 +3946,7 @@ k1](images/exp135-knowing-every-plate.png)
 the wrong places; so the stop goes first, as exp136, and #53 second, for the flats of 4 plates. This departs from the
 rule's letter.
 
-## 136. The teacher that goes on exploring fed (2026-12-20, running)
+## 136. The teacher that goes on exploring fed (2026-12-20, done: it loses 0.98; its frontier leads out of the flat)
 
 **Question.** Fed (its battery above 0.8) and with no plate it knows lit, the teacher X0U3WF8DKCRM explores only while
 it knows fewer than 4 plates (`--teach-explore-fed-until 4`). In the flats of 6 to 10 plates that leaves plates
@@ -3987,6 +3987,93 @@ If it beats X0U3WF8DKCRM and does not lose in the robust world, it becomes the t
 (with the candidate's `--init`), and #53's frontier is tried on it. If it gains in the big flats but loses in the
 flats of 4, the next plan stops it by what is left to look at rather than by a count, before adopting it. If it does
 not score higher, flat 5's traces show why before anything else.
+
+**Actual (21:45 on 20.12).** Five of the twelve Expected hold, none of those that decide: X0U3WF8DKCRMI loses to
+X0U3WF8DKCRM by 0.984 ± 0.030 (nominal; 20 cells, 1280 arenas; no cell won, 18 lost), in every flat but flat 5, where
+it ties. Per flat at k0 (64 arenas each, paired per arena, nominal): the score gained, split into its shares (more
+energy taken from the plates, more spent walking, standing up and lying, and the price of more blows and touching),
+and the means of the teacher that stops at 4 plates → the one that goes on:
+
+| flat (plates) | score | energy taken | spent | blows and touching | plates eaten at | floor looked at | awake, s | blows |
+|---|---|---|---|---|---|---|---|---|
+| home (4) | −1.30 | +0.09 | −1.00 | −0.39 | 3.78 → 3.78 | 97 → 99 % | 688 → 1070 | 13.2 → 27.2 |
+| 1 (4) | −1.31 | +0.13 | −1.11 | −0.34 | 3.83 → 3.83 | 94 → 100 % | 678 → 1105 | 11.9 → 24.5 |
+| 2 (4) | −1.45 | +0.15 | −1.13 | −0.47 | 3.83 → 3.83 | 97 → 100 % | 593 → 1027 | 14.3 → 31.6 |
+| 6 (4) | −1.40 | −0.08 | −1.03 | −0.29 | 3.83 → 3.83 | 95 → 99 % | 715 → 1109 | 12.6 → 22.9 |
+| 8 (4) | −1.18 | +0.04 | −0.94 | −0.28 | 3.73 → 3.73 | 96 → 99 % | 742 → 1103 | 13.7 → 23.3 |
+| 9 (4) | −1.11 | +0.08 | −0.93 | −0.26 | 3.75 → 3.75 | 96 → 99 % | 752 → 1105 | 14.0 → 23.7 |
+| 3 (6) | −0.41 | +1.77 | −1.67 | −0.51 | 3.84 → 4.91 | 74 → 90 % | 743 → 1378 | 16.0 → 35.3 |
+| 7 (6) | −0.66 | +1.68 | −1.84 | −0.49 | 4.03 → 5.05 | 78 → 96 % | 743 → 1441 | 14.2 → 33.8 |
+| 4 (7) | −0.42 | +2.39 | −2.19 | −0.62 | 4.00 → 5.53 | 62 → 89 % | 713 → 1541 | 15.2 → 39.9 |
+| 5 (10) | +0.21 | +2.59 | −1.93 | −0.45 | 3.72 → 5.62 | 48 → 72 % | 721 → 1467 | 13.3 → 31.9 |
+
+- It scores higher than X0U3WF8DKCRM (80 %), beats it (65 %), by +0.3 or more (50 %): no, −0.984 ± 0.030.
+- It beats it at k0 in flat 5 (90 %): no, it ties, +0.205 ± 0.225; in each of flats 3, 4, 5 and 7 at k0 (50 %): no,
+  it loses in flats 3, 4 and 7.
+- It gains more in flats 3, 4, 5 and 7 than in the flats of 4 plates (90 %): yes, but only as a smaller loss, −0.483
+  against −1.317 on the means of their cells.
+- In the flats of 4 plates it scores lower (65 %), by 0.1 or more (35 %): yes, by 1.317, losing all 12 cells.
+- At k0 in flat 5 it eats at 6 different plates or more (55 %): no, 5.62 (from 3.72); it looks at 65 % of the floor
+  or more (65 %): yes, 72 % (from 48 %).
+- At k0 in flats 3, 4, 5 and 7 it wins at least a quarter of what knowing every plate wins there (45 %): no, it loses
+  0.322 on their mean.
+- The robust world agrees in sign (80 %): yes, −1.066 ± 0.033, no cell won, 18 lost.
+
+More:
+
+- Over the 20 cells it eats 2.24 ± 0.11 meals more, is awake 568 ± 11 s longer, takes 16.2 ± 0.4 more blows and
+  touches things 103 ± 9 s longer.
+- In the flats of 4 plates it eats at the same plates (3.73 to 3.83 of the 4 at k0) and takes no more energy from them
+  (−0.08 to +0.15); it looks at 99–100 % of the floor instead of 94–97 %. All the loss there is spending: awake 353 to
+  434 s longer and 9.6 to 17.3 more blows.
+- In flats 3, 4, 5 and 7 at k0 it eats at 1.0 to 1.9 plates more and takes 1.68 to 2.59 more energy from them, but
+  spends 1.67 to 2.19 more and pays 0.45 to 0.62 more for blows and touching.
+
+![exp136: per flat, ordered by its plates, the teacher that goes on exploring fed against the one that stops at 4 known
+plates: the score gained at k0 and k0.5 next to what knowing every plate wins (exp135), where the k0 gain came from,
+the plates eaten at and the floor looked at](images/exp136-exploring-fed-on.png)
+
+The films, `runs/chk136` (k0, nominal; each reproduces its arena's row of the score exactly), show where the spending
+goes:
+
+- Home, arena 2000143: the two are the same for the first 42 minutes, and both go for the frontier only in the first
+  20 (179 decisions awake, 22 of them for places outside the flat). Then X0U3WF8DKCRM never does again, while
+  X0U3WF8DKCRMI goes on, fed after its charges (its battery 0.90 at the median of the decisions for places outside):
+  in 3 of the 5 later 20-minute spells, 246 of its 274 decisions there for places outside. Both eat at the same 4
+  plates, 19 meals each; X0U3WF8DKCRMI ends at −0.008 against 1.484, with 31 blows against 10, 15 of them going for
+  places outside.
+- Flat 5, arena 2000103: X0U3WF8DKCRMI eats at all 10 plates (X0U3WF8DKCRM at 5), 34 meals against 24, yet ends 0.41
+  lower (2.854 against 3.262). It first eats at its 6th and 7th plates at 64 and 66 minutes and at its 8th to 10th at
+  111 to 114, and takes 65 blows against 27 (going for the frontier: 22 against 8 inside the flat, 16 against none
+  outside). 358 of its 1040 frontier decisions go for places outside, 272 of them in the last 40 minutes.
+- Flat 5, arena 2000120: it eats at 7 plates (4), the 3 new ones first at 96, 98 and 119 minutes, 27 meals against
+  19, and ends 0.12 higher (2.616 against 2.500) despite 31 blows against 6 (going for the frontier inside: 18 against
+  1); 80 of its 725 frontier decisions go for places outside.
+
+Why outside: the frontier along the way (`--frontier-reach`) searches through every cell the map does not hold
+blocked, crossing the cells it has no evidence of at `--unknown-cost` 3 a step. Wherever the map has not seen a
+stretch of wall, the way passes out of the flat to the floor beyond, which nothing ever looks at, and the robot walks
+there until the camera maps the wall, taking blows on the way.
+
+![exp136's home film (arena 2000143, k0): the tracks of the teacher that stops at 4 plates (red) and of the one that
+goes on exploring fed (green), and the places each went for as frontier (crosses; the red ones lie under the green, as
+the two are the same for the first 42 minutes). 268 of the green one's 453 such decisions went for places outside the
+flat](images/exp136-home-frontier.png)
+
+**Lessons.**
+
+- Exploring fed finds what exp135 priced (in the big flats 1 to 2 more plates and 1.7 to 2.6 more energy from them)
+  but pays more for it. Much of the cost is where the frontier leads once the flat's floor is looked at: outside the
+  flat, through stretches of wall the map has not seen, so each time the robot is fed again it walks to the walls and
+  bumps them. A frontier should border the floor seen free, as Yamauchi's does, not the unknown.
+- The plates found fed come late, after one to two hours, and a 2-hour life charges their finding in full but pays
+  for little of it. A robot that lives in its flat keeps the plates it has found, so knowing every plate (k1) is its
+  steady state, and the 2-hour score undervalues exploring.
+- Two films found what 1280 scored arenas could show only as a loss. A plan whose rule names traces should have them
+  queued with its scores.
+
+**Decision.** By the rule, flat 5's traces (and home's) show why: the frontier leads out of the flat. X0U3WF8DKCRM
+stays the teacher. exp137 gives both teachers the frontier over the floor seen free (`--frontier-free`).
 
 ## 137. The frontier over the floor seen free (2026-12-20, running)
 
