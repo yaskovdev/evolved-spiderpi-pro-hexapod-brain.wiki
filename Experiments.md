@@ -2406,7 +2406,9 @@ sessions](Robot-sessions)). So this asks what a good map is worth to exploring, 
 
 Seen before this plan: exp122's X0U3WF8DK in 8 of its 20 cells (home and flats 1 to 3, k0 and k0.5), against X0U3WK
 −0.06 ± 0.05 (as above). In the check arena 2 of its 9 blows fall while it explores (at 312 and 358 s); 7 fall within
-0.6 m of one point about 1 m south of plate 2, mostly on its later rounds, where X0U3WK takes all 5 of its own.
+0.6 m of one point about 1 m south of plate 2, mostly on its later rounds, where X0U3WK takes all 5 of its own. Per hour
+awake the three teachers strike about as often (74 to 77 blows in those cells): X0U3WF8DK strikes more because it is
+awake longer, 685 s an episode against 475 s, not because exploring strikes more often.
 
 **Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
 
