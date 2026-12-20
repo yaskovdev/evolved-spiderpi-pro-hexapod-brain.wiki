@@ -432,10 +432,11 @@ things, and sometimes see no wall at all.
 column from the claws by its running colour: 33–46 % (wood grain and the frame's dark corners stop it). SegFormer-b0
 (`nvidia/segformer-b0-finetuned-ade-512-512`, 3.7 M parameters, ADE20K's "floor" and "rug"): 25 %; with the colour
 model's floor added only nearer than 0.8 m (SegFormer misses the overexposed floor by the claws) and gaps up to 8 px
-bridged, 16.5 % (15 % at 256 px), 0.18 s a frame on the Mac (0.11 s at 256 px). The middle rays: −1 to +16 % at 1–1.5 m.
-Left: the frame's edges (the ±36.5° rays lie beyond the pinhole frame's ±32.4°, F = 505, and the lens bends the wall's
-foot up there: +11 to +20 % at 1 m), a reflection on the floor under the radiator, and the desk's legs at 1.5 m. The
-three knobs were set on these same films, so fresh films must confirm it. Not yet timed on the robot's Raspberry Pi.
+bridged, 16.5 % (15 % at 256 px; every 8th frame, on all frames 16.1 %: see below), 0.18 s a frame on the Mac (0.11 s at
+256 px). The middle rays: −1 to +16 % at 1–1.5 m. Left: the frame's edges (the ±36.5° rays lie beyond the pinhole
+frame's ±32.4°, F = 505, and the lens bends the wall's foot up there: +11 to +20 % at 1 m), a reflection on the floor
+under the radiator, and the desk's legs at 1.5 m. The three knobs were set on these same films, so fresh films must
+confirm it. Not yet timed on the robot's Raspberry Pi.
 
 ![The floor as the colour model (left) and SegFormer-b0 with the colour near the claws (right) see it, and the rays (green, m): wall-1, wall-1.5, lit-1, wall-1-at-30](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/robot/captures/ranges-20261219/floor-masks.jpg)
 
@@ -469,6 +470,53 @@ Expected:
 - The open room: the middle ray nothing within 2 m in at least 80 % of the frames: 65 %.
 
 Not timed on the Pi 5 (the robot is off); the brain runs on the Mac, which gets only the Pi's tags, not its frames.
+
+**Actual.** As planned (c1c7932): all frames, tilt on, against the colour model. Changed in the tool since the plan: the
+middle ray is counted as the brain's map takes it, a ray reading nothing as reading 2 m (`WALL_REACH`: free up to there)
+and a truth beyond 2 m as 2 m. The plan did not say how to count a ray reading nothing; the tool then left those frames
+out (below, where it matters). The middle ray against its truth, in the frames with a sonar reading (the open room: all
+59):
+
+| Film | Truth | Colour model: median error; frames within 20 % | SegFormer | SegFormer: nothing within 2 m |
+|---|---|---|---|---|
+| box-0.93 | 0.94 m | +112 % (nothing); 0 % | +1 %; 100 % | 0 % |
+| walk-to-2.0 at 1.5–2 m (all at 1.8–2) | the sonar | −22 %; 32 % | +1 %; 99 % | 98 % |
+| walk-to-1.5 at 1–1.5 m | the sonar | −14 %; 89 % | +8 %; 89 % | 2 % |
+| walk-to-1.5 at 1.5–2 m | the sonar | −31 %; 16 % | +11 %; 60 % | 62 % |
+| stop-2-turned | 1.99 m | −27 %; 21 % | +0 %; 99 % | 99 % |
+| stop-1.5-turned | 1.48 m | −42 %; 0 % | +2 %; 100 % | 0 % |
+| open | 3.41 m: nothing | nothing in 75 % of the frames | nothing in 92 % | |
+
+Against the Expected:
+
+- the boxes within 20 % in at least half the frames (60 %): yes, in all of them (median +1 %); the colour model takes
+  the floor-coloured cardboard for floor;
+- the walks nearer zero than the colour model in all three (55 %): yes, +1, +8 and +11 % against −22, −14 and −31 %;
+  within 15 % in all three (35 %): yes, but at 1.5–2 m walk-to-1.5's middle ray reads nothing in 62 % of the frames, its
+  90th percentile error 58 %. Leaving out the frames that read nothing, as the tool did when the plan was written,
+  walk-to-2.0 at 1.5–2 m keeps 2 of its 98 frames (−30 %);
+- the stops within 20 % in at least half the frames, both (45 %): yes, 99 and 100 %; but stop-2-turned's wall at 1.99 m
+  stands at the rays' reach, where reading nothing is right to the centimetre (as for walk-to-2.0's frames, all at 1.8–2
+  m): it tests only that no nearer wall is made up;
+- the open room, nothing within 2 m in at least 80 % of the frames (65 %): yes, 92 % (the colour model 75 %). Its other
+  six rays read nothing in 90–100 % of the frames too, where the colour model read 1.38–1.61 m on the three left ones
+  (chairs and a table, not measured): not judged.
+
+Lessons:
+
+- On every film with a truth that it had not seen, SegFormer is the better floor: the middle ray within 20 % in 89–100 %
+  of the frames at 0.94–1.5 m, where the colour model reads 14–42 % short or misses the boxes.
+- Its weak spot is the dark wall under the desk from 1.5 m on: its floor runs about 20 px past the wall's foot
+  (wall-1.5's middle ray ends at row 195, the foot by eye at 215), so +20 % at 1.5 m standing and nothing within 2 m in
+  62 % of the walk's frames at 1.5–2 m. Far away a few pixels are many centimetres.
+- The session had few truths at 1.5–1.9 m and none in dim light, at a door or under the sofa: the next ranges session
+  should film them, with walls at 1.5–1.9 m.
+- Before the robot can use it, decide where it runs: on the Pi 5 (onnxruntime has wheels for it; untimed) or with the
+  frames streamed to the Mac, where the brain runs. Then the flat world's camera (5 % noise) should copy this camera's
+  errors by distance (the median within 10 % to 1.5 m, but −32 % on lit-1's floor reflecting the radiator; beyond
+that long, and often nothing).
+
+![The films it had not seen as the colour model (left) and SegFormer-b0 (right) see them, the rest tinted red, the rays green (a wall, m) or grey (nothing within 2 m): the boxes, stop-1.5-turned, walk-to-1.5 at 1.65 m (where SegFormer reads nothing) and the open room](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/robot/captures/ranges-20261219/floor-held-out.jpg)
 
 ## Servo temperatures (both sessions)
 
