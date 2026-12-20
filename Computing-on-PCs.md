@@ -100,6 +100,10 @@ too old for it.
   `pc/pack.py` on the PC tars them, leaving out the files of the runs not ended (each queued or running task's `-o`,
   `--each`, `--png` and `--run`), so a file half written is not taken for a finished one: on 20.12 a tar taken by hand
   brought a `distil_fit` output still being written.
+- **Send files**: `pc/send.sh HOST PATH...` on the Mac is the other way (since 20.12): it tars the repo's PATHs
+  (directories go whole), copies the tar to the PC's Windows home, and `pc/unpack.py` there unpacks it into WSL's clone
+  and deletes it. For a start brain, or a run that ended on another machine (`pc/fetch.sh` it first) to be scored on
+  this one, e.g. `pc/send.sh pc2 runs/exp134-PWF8DKCRSMI-s2`. Send only runs that have ended.
 - **Cores**: a queued run starts only when its threads fit the machine's budget (`pc/gate.py`, since 14.12,
   [#47](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/47)): its physical cores (pc2 64, pc1 8,
   the Mac 14) or the number in `~/.spider-threads` (a lower one where an evolution's speed matters most). A run takes
@@ -119,8 +123,9 @@ too old for it.
 - **Memory**: the Mac has 36 GB. On 12.12 nine 1024-arena scores at once (12 to 27 GB each before `score` ran the arenas
   in batches) ran it out of memory and a watchdog panic rebooted it. Bound what runs at once by the queue's slots, and
   keep results under `runs/`, not `/tmp` (cleared at reboot).
-- Start brains and results are not in git: copy start brains with `scp` (a tar of `runs/<name>`, via
-  `C:/Users/<user>/spider/`) and unpack in WSL's clone; results come back with `pc/fetch.sh` (see Running).
+- Start brains and results are not in git: send start brains with `pc/send.sh` (before 20.12: `scp` a tar of
+  `runs/<name>` via `C:/Users/<user>/spider/` and unpack it in WSL's clone); results come back with `pc/fetch.sh` (see
+  Running).
 - `%USERPROFILE%\spider` holds only `install.ps1` and `setup.sh`; the old runner's files (args.txt, run.sh, launch
   scripts) were moved to its `old-runner` folder on 12.12.
 - To update the scripts: `git pull` in WSL's clone; runs already going keep the code they started with. After a

@@ -3783,6 +3783,45 @@ If PWF8DKCRSMI scores higher than PWF8DKCRSMT and does not lose to the teacher, 
 the way it is scored. Unless it loses to PWF8DKCRSMT, the distils from now on take an `--init` with the memory of the
 brain their teacher is scored with.
 
+## 135. What finding the plates costs (2026-12-20, running)
+
+**Question.** How much more would the robot store if it knew every plate from the start (`--know-chargers 1`, k1)? No
+way of finding plates sooner, such as looking at the walls first
+([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)), can win more than k1 wins over
+k0, so this is the prize of exploring better, flat by flat. It is also where a plan that starts with the plates on the
+map and forgets them step by step would begin.
+
+Seen before this plan:
+
+- In exp130's and exp132's cells, knowing each plate with a chance of 0.5 (k0.5) against none (k0) is worth
+  +0.624 ± 0.071 to the teacher X0U3WF8DKCRM (4 cells won, 0 lost) and +0.615 ± 0.072 to the candidate PWF8DKCRSMT s1
+  (nominal; robust +0.455 and +0.547). The teacher gains most in the big flats: flat 5 +2.49, flat 4 +1.19, flat 3
+  +0.92; at home and in flats 1, 2, 6 and 8 it gains less than 0.35. At k0.5 it eats 2.3 meals more, is awake 53 s
+  longer, takes 4.4 more blows and looks at 5.6 points less of the floor.
+- With a charger per 12 m² of rooms (exp129) the flats have 4 plates (home, flats 1, 2, 6, 8 and 9), 6 (flats 3 and
+  7), 7 (flat 4) and 10 (flat 5). The teacher explores until it knows 3 plates, and while its battery is above 0.8
+  until it knows 4: at k1 it never explores.
+- exp111, in the old world (four plates in every flat): U3 at k1 beat U3 at k0.5 by 1.95 ± 0.16 at home and
+  1.66 ± 0.15 in flat 2, by 0.44 and 0.28 in flats 4 and 5.
+
+**Setup.** The teacher X0U3WF8DKCRM (exp93-memory's brain with `--teach` and the explorer's flags) and the candidate
+PWF8DKCRSMT s1, scored in exp130's 10 flats with `--know-chargers 1` and exp130's score otherwise (64 arenas, nominal
+and robust, 2 hours): `runs/exp135/exp135-<arm>-<flat>-k1-s7200.{tsv,txt}`, on pc2's oracle group. Each is paired per
+arena against its own k0 and k0.5 cells (exp130, exp132) with `spider.paired --cells`, the cell being the flat.
+
+**Expected** (nominal; over the 10 flats; "beats" beyond twice the standard error):
+
+- The teacher at k1 beats itself at k0: 95 %; its gain is +0.8 to +1.6: 55 %.
+- It beats itself at k0.5: 85 %; by +0.2 or more: 75 %.
+- Its gain over k0 is larger in the flats of 6 to 10 plates (3, 4, 5 and 7) than in those of 4, on their means: 85 %;
+  largest in flat 5: 70 %.
+- At k1 it eats at least 3 meals more than at k0: 60 %.
+- The candidate PWF8DKCRSMT s1 gains within 0.3 of the teacher's gain: 65 %; at k1 it ties the teacher: 70 %.
+
+If the teacher gains +0.8 or more, finding plates is where most is left to win: "What next" puts #53's faced-wall
+frontier first, tried first in the flats that gain most. If it gains less, the plates the robot finds by itself are
+nearly as good as knowing them all, and "What next" puts other weaknesses first.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
