@@ -2235,7 +2235,7 @@ growth, which the teacher uses): the longest a plate takes to relight (half of a
 **Withdrawn.** None of the 40 runs ran: they were taken off the queues before any started. The memory's fix and the arms
 without F5 are exp122.
 
-## 122. The teachers with the memory's fault fixed (2026-12-20, running: K pays a little, most for the explorer)
+## 122. The teachers with the memory's fault fixed (2026-12-20, done: K pays a little, D more; exploring still loses)
 
 **Question.** exp121's checks found a fault in the memory: a plate found dark again started its wait for the plate to
 relight again, so a robot that had lain by a plate held it dark for 1200 s after it left. With it fixed, does W gain,
@@ -2342,7 +2342,56 @@ tag at 452 s; of all the traces only PX-s1 reads it, in the last 10 s before it 
 
 ![exp122: K paired per arena by flat, WK − W and WF8K − WF8](images/exp122-k-paired.png)
 
-## 123. A pupil of the teacher that waits on its plate (2026-12-20, planned)
+**Actual (complete, 05:34 on 20.12).** Partly as expected: D pays the explorer, but exploring still loses to waiting, so
+by the plan's rule exploring has to aim where plates can be. Worse than the plan knew, it does not even aim at the
+floor: its frontier is the nearest of all the map's 0.4 m blocks less than half looked at, inside the flat or not
+([issue 55](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/55)). Nominal, paired per arena,
+averaged over the 20 cells (`spider.paired --cells`):
+
+- X0U3WF8DK − X0U3WF8K: +0.18 ± 0.03 (won 10 cells, lost none); robust +0.14 ± 0.03 (won 6). D takes it back to a plate
+  as its battery falls, instead of lying down where exploring stops: it touches 164 ± 14 s less, eats 0.26 ± 0.06 more
+  meals and takes 0.25 ± 0.12 fewer blows. It eats at no more chargers (+0.01 ± 0.01) and is awake as long (+4 ± 3 s).
+- X0U3WF8DK − X0U3WK: −0.16 ± 0.03 (won 1, lost 9); robust −0.13 ± 0.03 (lost 7). It eats at 0.27 ± 0.01 more chargers
+  and 0.61 ± 0.07 more meals, so it takes 0.38 ± 0.03 batteries more from the plates; but it is awake 182 ± 6 s longer
+  and spends 0.43 ± 0.02 more. So its energy is −0.05 ± 0.02, its 0.87 ± 0.04 more hits cost 0.09 and its 26 ± 9 s more
+  touching 0.03 (the figure's right), and it dies 105 ± 19 s sooner.
+- X0U3WF8DK − X0U3: +0.03 ± 0.03 (won 3, lost 3).
+- Per awake hour all three take as many blows (74–76); what differs is how long they are awake: X0U3WK 478 s on average,
+  X0U3WF8K 656 s, X0U3WF8DK 660 s.
+- Where exploring finds plates, it pays: at home and in flats 1 and 2, X0U3WF8DK eats at 0.30–0.64 more chargers than
+  X0U3WK and ends 0.10–0.40 batteries richer. In flats 3, 4 and 5 it finds 0.02–0.11 more and ends 0.10–0.30 poorer; in
+  flats 6 to 9, 0.13–0.38 more, and still ends poorer, by up to 0.23 (but in flat 9 at k0.5, +0.07).
+
+Judged now:
+
+- X0U3WF8DK beats X0U3WF8K: yes, +0.18 ± 0.03 (60 %).
+- X0U3WF8DK beats X0U3WK: no, −0.16 ± 0.03 (30 %).
+- X0U3WF8DK eats at more chargers than X0U3WK: yes, +0.27 ± 0.01 (75 %).
+- The best of the three is X0U3WK (55 %): by 0.16 over X0U3WF8DK and 0.34 over X0U3WF8K.
+
+By the plan's rule K goes into every later teacher (exp123's and exp124's have it), and the fourth plate is found too
+seldom to pay for the walking. Where the explorer walks, map_diag's drawing of the teacher's last decision showed in
+exp124's checks: the camera's rays pass through walls (without `--occlude`), so blocks behind a wall or inside a fixture
+are never looked at, and the digest teacher never gives one up. With the nearest unlooked block at every awake second of
+exp122's check traces (`runs/chk121/chk121b-*`) placed in `worlds/flat.json`: it lies outside the flat in 23 % of
+X0U3WF8DK's awake seconds (22 % of X0U3WF8K's, 12 % of X0U3WK's), and inside a fixture (mostly the bath) or a wall in
+another 5 % (11 % of X0U3WK's). The next step is a frontier of only the blocks the robot can reach, behind a flag (issue
+55); then exploring aimed at the walls the camera has not faced ([issue
+53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
+
+![exp122 (20 cells): K, D and exploring paired per arena by flat; X0U3WF8DK − X0U3WK split into its parts](images/exp122-full.png)
+
+**Lessons.**
+
+- Read a rule's target from the code, not from its intent: the plan said "the nearest floor less than half looked at",
+  while the code takes any block, beyond the walls too. Drawing the rule's target on the map (map_diag) showed it at
+  once.
+- Split a difference into its parts: the explorer's extra plates do pay (0.38 batteries), but walking to them costs more
+  (0.43), so a frontier that wastes less walking may turn the sign.
+- The memory's fault (K) cost the teachers little (+0.02 waiting, +0.08 exploring fed): the explorer's losses come from
+  where it walks.
+
+## 123. A pupil of the teacher that waits on its plate (2026-12-20, done: it cannot copy the waiting, and loses)
 
 **Question.** exp120's teacher that lies on the plate it emptied till it relights (X0U3W) beats X0U3 and ties PU, but
 loses to X0U3's pupil PX, which beat its own teacher by 0.33 (exp118). The likeliest cause of that gain was the waiting
@@ -2385,7 +2434,76 @@ walls the camera has not faced ([issue 53](https://github.com/yaskovdev/evolved-
 If it loses to PX, its fits and films show what it misses of its teacher. If its gain over X0U3 is in fitness and not in
 fitness + left, it is the store again (issue 54).
 
-## 124. Whether exploring pays with a good map (2026-12-20, planned)
+**Actual (05:55 on 20.12).** Worse than every expectation: the seeds' mean loses to X0U3, to its teacher X0U3WK and to
+PX, and the best seed only ties X0U3. Paired per arena, averaged over the 20 cells (`spider.paired --cells`; the three
+seeds' mean in each arena):
+
+| PWK − | nominal | cells won, lost | robust | cells won, lost |
+|---|---|---|---|---|
+| X0U3 (exp117) | −0.17 ± 0.03 | 0, 7 | −0.16 ± 0.03 | 1, 8 |
+| X0U3WK, its teacher (exp122) | −0.36 ± 0.03 | 0, 14 | −0.29 ± 0.03 | 0, 10 |
+| PU (exp113, exp115) | −0.39 ± 0.02 | 0, 18 | −0.32 ± 0.02 | 0, 14 |
+| PX (exp118) | −0.50 ± 0.02 | 0, 18 | −0.44 ± 0.02 | 0, 18 |
+
+- By seed (nominal), against X0U3, X0U3WK and PX: seed 1 −0.27 ± 0.03, −0.47 ± 0.04 and −0.61 ± 0.03; seed 2 −0.27 ±
+  0.03, −0.46 ± 0.03 and −0.60 ± 0.03; seed 3 +0.03 ± 0.03, −0.16 ± 0.03 and −0.30 ± 0.03.
+- Against its teacher, the seeds' mean sleeps 1.10 ± 0.12 times fewer, eats 1.63 ± 0.18 fewer meals (at 0.07 ± 0.02
+  fewer chargers) and takes 0.58 ± 0.07 batteries less from the plates; it touches 44 ± 9 s more, is awake as long (+9 ±
+  5 s) and lives as long (−32 ± 75 s).
+- In fitness + left (k0.5 at home and in flats 2, 4 and 5, where both live the 2 hours; the seeds pooled): − X0U3 −0.16
+  ± 0.05 (in fitness −0.02 ± 0.05, as it leaves 0.14 ± 0.02 less on the plates), − X0U3WK −0.21 ± 0.05, − PX −0.10 ±
+  0.03, − PU −0.02 ± 0.03. Seed 3 alone, − X0U3: +0.02 ± 0.06.
+- In the check arena (home, arena 2000118, k0.5; `runs/chk123/`), where X0U3WK lives the 2 hours with +0.43: seed 3
+  lives them with +1.38 (20 dockings); seeds 1 and 2 die at 1776 and 1746 s (−2.01, touching for 1285 s, and −0.99);
+  PX-s1 dies at 536 s.
+
+Judged now:
+
+- PWK beats X0U3: no, −0.17 ± 0.03 (85 %).
+- PWK beats X0U3WK: no, −0.36 ± 0.03 (45 %).
+- PWK within 0.1 of PX: no, −0.50 ± 0.02 (55 %).
+- PWK beats PX: no (25 %).
+- In fitness + left, PWK within 0.1 of X0U3: no, −0.16 ± 0.05 (60 %).
+
+By the plan's rule its fits show what it misses of its teacher. distil's fit (`fit*.json`: the share of decisions with
+every command within 0.1 of the teacher's, over all the rounds' episodes) falls as the pupil drives more: seed 1's from
+0.91 to 0.75–0.83, seed 2's from 0.95 to 0.71–0.79 after round 3, seed 3's from 0.94 to 0.87–0.91; PX's rises from
+0.92–0.95 to 0.96 (the figure's right). On the held-out episodes, which the teacher alone drives and the pupil is never
+trained on, seed 1's falls too, from 0.92 to 0.82. The champions are from rounds 6, 4 and 7 (tests 0.24, 0.34, 0.64).
+
+`spider.distil_fit` (new) shows where they part. It records distil's episodes twice, once with the teacher driving and
+once with the pupil, and sets the pupil's sleep command (output 3 above 0) against the teacher's by what the robot is
+doing (`runs/distil_fit-exp123*.txt`). Asleep and not charging, three quarters or more of the decisions, PX agrees with
+X0U3 in every one whoever drives, and awake in 99.5 % or more (16 episodes each). With its teacher driving, seed 1 would
+get up where W lies on in 5.6 % of those decisions (32 episodes), seed 3 in 2.0 % (16). Driving itself, seed 1 lies on
+where W would get up in 5.2 % of them and stays up where W would lie down in 22 % of its awake decisions; seed 3 in 0.3
+% and 3.4 %. Errors both ways in the same state are what one expects of a label read from something the pupil does not
+sense; seed 3, the best, errs least.
+
+Why: the teacher's waiting reads what the pupil does not sense. Asleep with its battery above 0.3 (`--teach-wait 0.3`,
+`fast_reflex.teach`), on a plate that has charged it since it lay down, W gets up (for a plate its memory holds lit, or
+to explore) only at the decision a charge stops, and else lies on till the plate relights; on one that has not charged
+it, it gets up for a lit plate at once. The pupil senses whether it is asleep and whether it is charging now, but not
+whether it has charged since it lay down, which may be thousands of decisions back, while distil trains its hidden units
+through windows of 50 decisions (`--window 50`). So asleep and not charging, with a lit plate known elsewhere, the same
+inputs get both labels. X0U3, PX's teacher, reads nothing the pupil does not sense, and PX's own waiting (exp118) grew
+from what it senses.
+
+![exp123: PWK paired per arena by flat against X0U3, X0U3WK and PX; distil's fit by round, PX and PWK](images/exp123-pupil.png)
+
+Next: give the pupil what W reads, "charged since it lay down" (a body sense the robot has: its battery has risen since
+it lay down), as a third sleep input behind a flag, and distil again; or let W wait on what the pupil senses.
+
+**Lessons.**
+
+- A teacher's rule must read only what its pupil senses, or what the pupil can carry within distil's window: W's
+  "charged since it lay down" is neither.
+- A fit that falls round by round as the pupil drives more flags such a rule: read `fit*.json` before scoring a pupil in
+  60 cells (here it fell from round 1, before any score ran). `spider.distil_fit` shows where the pupil and its teacher
+  part.
+- One check arena misleads: seed 3 beat its teacher there by 0.95, and over the 20 cells it loses to it by 0.16.
+
+## 124. Whether exploring pays with a good map (2026-12-20, done: the map pays both; with it exploring ties waiting)
 
 **Question.** In exp122's first 8 cells the teacher that explores fed and goes back to a plate as its battery falls
 (X0U3WF8DK) gains more energy than the one that waits on its plate (X0U3WK), +0.09 ± 0.04 batteries an episode, but pays
@@ -2467,6 +2585,69 @@ minute, not after they ended as "checks first" meant; nothing in the checks argu
 ![exp124's checks: the four teachers' tracks at home in arena 2000118](images/exp124-check-map.png)
 
 ![exp124's checks: the four teachers' battery, offspring and plates](images/exp124-check-traces.png)
+
+**Actual (06:10 on 20.12).** Mostly as expected, but larger: the camera's ranges pay both teachers, +0.56 and +0.74
+batteries an episode, more than the teachers' changes of exp120 to exp122 did (+0.02 to +0.18), and the explorer more
+than the waiter; yet with them exploring only ties waiting, and its excess blows grow. Paired per arena, averaged over
+the 20 cells (`spider.paired --cells`; X0U3WK and X0U3WF8DK from exp122):
+
+| arms | nominal | cells won, lost | robust | cells won, lost |
+|---|---|---|---|---|
+| X0U3WKC − X0U3WK (C, waiting) | +0.56 ± 0.03 | 17, 0 | +0.72 ± 0.04 | 17, 0 |
+| X0U3WF8DKC − X0U3WF8DK (C, exploring) | +0.74 ± 0.04 | 18, 0 | +0.82 ± 0.05 | 18, 0 |
+| X0U3WF8DKC − X0U3WKC (exploring − waiting, with C) | +0.02 ± 0.03 | 5, 6 | −0.04 ± 0.03 | 3, 8 |
+| X0U3WF8DK − X0U3WK (exploring − waiting, without) | −0.16 ± 0.03 | 1, 9 | −0.13 ± 0.03 | 0, 7 |
+| (X0U3WF8DKC − X0U3WKC) − (X0U3WF8DK − X0U3WK) | +0.18 ± 0.04 | 6, 0 | +0.10 ± 0.04 | 3, 2 |
+
+- Per arm (nominal, the 1280 arenas): X0U3WKC lives 6279 s an episode against X0U3WK's 4802 s, X0U3WF8DKC 6181 s against
+  X0U3WF8DK's 4697 s. With the camera's ranges both find more plates (2.94 and 3.39 chargers against 2.56 and 2.83) and
+  eat more (15.3 and 16.7 meals against 11.8 and 12.4). Per episode the waiter strikes a little less (9.6 blows against
+  10.0) and the explorer, up longer (713 s against 660 s), a little more (14.9 against 13.6), but both more lightly
+  (their hits weigh 1.64 and 2.63 against 2.28 and 3.15); they touch longer (135 and 179 s against 107 and 133 s).
+- Exploring − waiting in parts (the figure's right): with the camera's ranges the explorer gains 0.16 ± 0.03 batteries
+  more energy than the waiter (without them −0.05 ± 0.02), as it finds 0.45 ± 0.01 more chargers (0.27 ± 0.01 without).
+  Its blows take that back: it strikes 5.2 ± 0.2 times more an episode (3.6 ± 0.2 without), which costs 0.099 ± 0.004,
+  and its touching costs 0.045 ± 0.010.
+- Per hour awake all four strike 72 to 75 times; the explorer is awake 713 s an episode, the waiter 479 s. As in exp122,
+  it strikes more because it is up longer, and the camera's ranges do not change that.
+- By flat (the figure's left): with the camera's ranges exploring beats waiting at home and in flats 1 and 9 (+0.26 to
+  +0.39), is ahead in flat 2 (+0.23 ± 0.12), ties in flats 6 and 8 and loses in flats 3, 4, 5 and 7 (−0.20 to −0.37).
+  Without them it beats waiting in no flat, is ahead in flat 2 (+0.19 ± 0.11) and loses in flats 3 to 9.
+
+Judged now:
+
+- X0U3WKC beats X0U3WK: yes, +0.56 ± 0.03 (85 %).
+- X0U3WF8DKC beats X0U3WF8DK: yes, +0.74 ± 0.04 (85 %).
+- X0U3WF8DKC − X0U3WKC above X0U3WF8DK − X0U3WK: yes, by 0.18 ± 0.04 (50 %); robust by 0.10 ± 0.04.
+- X0U3WF8DKC beats X0U3WKC: no, +0.02 ± 0.03 (30 %).
+- X0U3WF8DKC's blows over X0U3WKC's under half of X0U3WF8DK's over X0U3WK's: no, 5.2 ± 0.2 against 3.6 ± 0.2 (40 %).
+
+By the plan's rule, the explorer gains more from the map than the waiter but does not beat it: the thin map is part of
+exploring's cost but not all of it. With a good map exploring pays for its walking in energy; it loses what it gains to
+the blows of the time it is up.
+
+The checks, corrected. Their replay of the camera's looks, which put the nearest unlooked floor 5 to 6 m east, ran
+without the flat (no `SPIDER_FLAT`: a map reaching 2.8 m from the start) and was wrong. `spider.map_diag` (9979974)
+shows what X0U3WF8DKC went for in the check arena: at 169 s a frontier block inside the bath, at 2189 s one 0.92 m
+beyond the bathroom's west wall, outside the flat. The frontier is any 0.4 m block the camera has not looked at, behind
+walls and inside fixtures too ([issue 55](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/55)).
+In the check arena X0U3WF8DKC's frontier lies outside the flat in 50 % of its 949 s awake, and in a fixture or a wall in
+3 %; X0U3WKC's in 32 % and 5 %. So it goes into the bathroom for floor that is not there. The 40 runs ran on pc1, pc2
+and the Mac, not on pc2 alone, and ended at 06:04.
+
+![exp124: the camera's ranges paired per arena by flat; exploring − waiting in parts, without and with them](images/exp124-camera.png)
+
+Next: a frontier of the blocks the robot can reach inside the flat (issue 55, behind a flag), then X0U3WF8DKC against
+X0U3WKC again; and the camera's ranges on the robot (the floor detector, [Robot sessions](Robot-sessions)), now the
+sense worth most.
+
+**Lessons.**
+
+- A sense can be worth more than the choice of teacher: the camera's ranges add 0.56 and 0.74 an episode to the two
+  teachers, while exploring instead of waiting moves the score by −0.16 without them and by +0.02 with them.
+- Blows go with the time awake: per hour awake every teacher strikes about as often, whatever it does. A teacher that
+  stays up longer must find more than its blows cost, or strike less an hour.
+- A replay must run in the run's flat (`SPIDER_FLAT`): without it the checks' replay answered for another map.
 
 ## What the literature says
 
