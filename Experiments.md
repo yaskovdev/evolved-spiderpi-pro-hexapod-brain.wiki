@@ -4696,6 +4696,66 @@ comes first: `--occlude-known` (599c68f) stops the look past the wall at the fir
 exp141 scores the explorer with it against X0U3WF8DKCRM over 6 hours and over 2. The standard life stays 2 hours
 until the user decides.
 
+**Also measured (01:00 on 21.12): what knowing every plate is worth over 6 hours.** X0U3WF8DKCRM at k1 against itself
+at k0 over 6 hours (pc1, `runs/exp140/exp140-X0U3WF8DKCRM-<flat>-k1-s21600`): +5.904 ± 0.158, all ten cells won (2
+hours, exp135: +2.424 ± 0.062); it stores 12.791 at k1 and 6.887 at k0. The prize grows with the life where there are
+plates to find: +12.02 in flats 3, 4, 5 and 7 (2 hours: +4.30), +1.83 in the flats of 4 plates (+1.17). Of the big
+flats' 12.02 the explorer wins +2.085 at k0: most of what exploring could win there is still to win.
+
+![exp140: per flat, X0U3WF8DKCRM at k1 against itself at k0 over 2 hours (exp135 against exp130) and over 6 hours, and X0U3WF8DKCRMIFOD5 against X0U3WF8DKCRM at k0 over 6 hours, nominal, paired per arena; the bars are the standard errors](images/exp140-k1-prize.png)
+
+## 141. The look past the wall that stops at the unknown (2026-12-21, running)
+
+**Question.** In exp140 the explorer X0U3WF8DKCRMIFOD5 tied X0U3WF8DKCRM over 6 hours: it won in flats 3, 4, 5 and 7
+and lost more in the flats of 4 plates, partly because its look 0.5 m past a wall marks the room behind a door as
+looked at. With `--occlude-known` (599c68f; the letter K) the look past the wall goes on only over cells the map knows
+and stops at the first it knows nothing of. Does the explorer with it beat X0U3WF8DKCRM over 6 hours, and over the
+standard 2?
+
+**Seen before this plan**, the pilot (map_diag, `runs/dg141p`). Expected at 00:45, before it ran: in flat 9's seven
+arenas where X0U3WF8DKCRMIFOD5 died within 24 minutes, X0U3WF8DKCRMIFOD5K lives the 30 minutes in at least 5, looks at
+no more than 600 unknown cells and keeps at least 30 frontier cells; in the four film arenas over 2 hours it leaves at
+most 25 frontier cells in home's 2000134, and its mean score is within 0.3 of X0U3WF8DKCRMIFOD5's 1.705. Three of the
+five held.
+
+- In flat 9 it lives the 30 minutes in 6 of the 7 arenas, with 61 to 178 frontier cells (X0U3WF8DKCRMIFOD5 at its
+  death: 3 to 66), but it looks at 511 to 745 unknown cells, more than 600 in 4. In the seventh, 2000140, it dies at
+  483 s: with both plates it knows dark, it goes for frontier cells by the shower and the washbasin for 112 s.
+- Over 2 hours it leaves 10 frontier cells in home's 2000134 (X0U3WF8DKCRMIFOD5: 1; X0U3WF8DKCRMIFO: 71), but its mean
+  score is 1.266, 0.439 below X0U3WF8DKCRMIFOD5's: −1.03 and −1.11 in home's two arenas, +0.82 and −0.43 in flat 5's.
+  It goes for frontier outside the flat for 2260 s in the four (X0U3WF8DKCRMIFOD5: 763 s): past an outer wall the
+  look now stops one cell out, so part of the walls' line is back. It also finds more: in flat 5's 2000103 its map
+  holds 11155 cells of floor (6688), and it makes 44 meals (20), in rooms X0U3WF8DKCRMIFOD5 never entered (figure).
+
+![exp141's pilot: map_diag's maps over 2 hours of X0U3WF8DKCRMIFOD5 (top) and of X0U3WF8DKCRMIFOD5K (bottom) in home's arena 2000134 and flat 5's 2000103: blue to red the path, black where it touches, orange squares the frontier, lavender the unknown cells looked at](images/exp141-pilot.png)
+
+**Setup.** exp140's cells with the arm X0U3WF8DKCRMIFOD5K, X0U3WF8DKCRMIFOD5 with `--occlude-known`
+(`/tmp/x113/q141.sh`, q140.sh with the letter K; queued as pc2 freed, before the pilot's second part ended): 20 cells
+(ten flats, k0 and k0.5) of 64 arenas, nominal and robust, over 21600 s and over 7200 s, on pc2:
+`runs/exp141/exp141-X0U3WF8DKCRMIFOD5K-<flat>-k<0|05>-s<21600|7200>.{tsv,txt}`. Paired per arena with
+`spider.paired --cells`: over 6 hours with exp140's X0U3WF8DKCRM and X0U3WF8DKCRMIFOD5, over 2 hours with exp130's
+X0U3WF8DKCRM and exp139's X0U3WF8DKCRMIFOD5 (`/tmp/x113/an141.sh`); the flat groups as in exp140
+(`/tmp/x113/groups141.py`). Films over 6 hours in the four film arenas (`runs/chk141`).
+
+**Expected** (nominal, over the 20 cells unless said; "beats" means by more than twice the standard error):
+
+- Over 6 hours it scores higher than X0U3WF8DKCRMIFOD5: 50 %; beats it: 25 %; loses to it: 20 %.
+- Over 6 hours it scores higher than X0U3WF8DKCRM: 45 %; beats it: 15 %; loses to it: 20 %.
+- Over 2 hours it scores higher than X0U3WF8DKCRMIFOD5: 35 %; it loses to X0U3WF8DKCRM: 95 %.
+- At k0 over 6 hours it dies in fewer of the 640 arenas than X0U3WF8DKCRMIFOD5 (51): 70 %; in at most 3 of flat 9's
+  64 (X0U3WF8DKCRMIFOD5: 8): 65 %.
+- Over 6 hours in flats 3, 4, 5 and 7 its lead over X0U3WF8DKCRM is above X0U3WF8DKCRMIFOD5's (+1.841): 60 %. In the
+  flats of 4 plates its loss is smaller than X0U3WF8DKCRMIFOD5's (−1.302): 40 %; it still loses there: 95 %.
+- In the flats of 4 plates over 6 hours it is awake longer than X0U3WF8DKCRMIFOD5: 75 %.
+- The robust world agrees with the nominal on whether it beats, ties or loses to X0U3WF8DKCRM over 6 hours: 75 %.
+
+If it beats X0U3WF8DKCRM over 6 hours and does not lose to it in the robust world, it is the best teacher over 6
+hours: I ask the user whether to make the standard life longer, with the 2-hour result beside it. If it ties or beats
+X0U3WF8DKCRMIFOD5 over 6 hours without beating X0U3WF8DKCRM, K stays in the explorer's look, and the walls' line it
+brings back is the next fault to end: a look that sees a wall's far side without looking into the room behind a door.
+If it loses to X0U3WF8DKCRMIFOD5, the walls' line costs more than the rooms it finds: K is dropped, and the next look
+must do both.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
