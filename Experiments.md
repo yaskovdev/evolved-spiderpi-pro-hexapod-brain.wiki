@@ -2649,7 +2649,7 @@ sense worth most.
   stays up longer must find more than its blows cost, or strike less an hour.
 - A replay must run in the run's flat (`SPIDER_FLAT`): without it the checks' replay answered for another map.
 
-## 125. The frontier along the way (2026-12-20, running)
+## 125. The frontier along the way (2026-12-20, done: it pays both; with it exploring beats waiting)
 
 **Question.** In exp124 the camera's ranges paid both teachers, yet with them the explorer (X0U3WF8DKC) only tied the
 waiter (X0U3WKC), +0.02 ± 0.03 batteries an episode, and struck 5.2 times an episode more. Its frontier was the nearest
@@ -2690,6 +2690,60 @@ If both arms gain, the flag becomes the teachers' and the next pupil learns from
 waiter, exploring pays once it goes for floor it can reach, and the next teacher explores fed; if not, exploring must
 also cost fewer blows (it strikes as often an hour as the waiter, but is up longer). If neither gains, the frontier's
 place was not what made exploring lose.
+
+**Actual (12:30 on 20.12).** Every expectation came true: the frontier along the way pays both teachers, the explorer
+(+0.48 batteries an episode) more than the waiter (+0.21), and with it exploring beats waiting by +0.29 ± 0.03, where
+with the frontier as the crow flies it tied (+0.02 ± 0.03, exp124). Paired per arena, averaged over the 20 cells
+(`spider.paired --cells`; X0U3WKC and X0U3WF8DKC from exp124):
+
+| arms | nominal | cells won, lost | robust | cells won, lost |
+|---|---|---|---|---|
+| X0U3WKCR − X0U3WKC (R, waiting) | +0.21 ± 0.02 | 6, 0 | +0.28 ± 0.03 | 8, 0 |
+| X0U3WF8DKCR − X0U3WF8DKC (R, exploring) | +0.48 ± 0.04 | 13, 0 | +0.53 ± 0.04 | 16, 0 |
+| X0U3WF8DKCR − X0U3WKCR (exploring − waiting, with R) | +0.29 ± 0.03 | 12, 5 | +0.21 ± 0.03 | 11, 2 |
+| X0U3WF8DKC − X0U3WKC (exploring − waiting, without; exp124) | +0.02 ± 0.03 | 5, 6 | −0.04 ± 0.03 | 3, 8 |
+
+- Per arm (nominal, the 1280 arenas): with R the waiter lives 6755 s an episode against 6279 s, the explorer 6631 s
+  against 6181 s. Both find more plates (3.05 and 3.61 chargers against 2.94 and 3.39), eat more (16.5 and 18.3 meals
+  against 15.3 and 16.7) and strike less (8.4 and 12.6 blows against 9.6 and 14.9), awake as long as before (481 and 706
+  s against 479 and 713 s). Per hour awake they strike 62.8 and 64.1 times against 72.5 and 75.0: a frontier behind a
+  wall had sent them into it.
+- What they look at: at k0 the explorer sees 0.918 of the floor against 0.875 without R, the waiter 0.814 against 0.788.
+- Exploring − waiting in parts (the figure's bottom right): with R the explorer gains 0.40 ± 0.03 batteries more energy
+  than the waiter (0.16 ± 0.03 without), as it finds 0.56 ± 0.01 more chargers (0.45 ± 0.01 without). Its 4.2 ± 0.1 more
+  blows an episode cost 0.062 ± 0.002 (without R 5.2 cost 0.099), its touching 0.045 ± 0.012, as before.
+- By flat (the figure's bottom left, k0 and k0.5 averaged): with R exploring beats waiting at home and in flats 1, 2, 6,
+  8 and 9 (+0.43 to +0.74), ties in flat 7 (+0.13) and loses in flats 3, 4 and 5 (−0.29 to −0.35), where it lost without
+  R too.
+- The check arena (home, arena 2000118, k0.5, nominal; `runs/chk125/`): X0U3WF8DKCR's frontier lies on the floor 97 % of
+  its 616 s awake, outside the flat 3 % (50 % without R); it scores 2.72 against −0.74, with 16 blows against 41 and 22
+  meals against 17. X0U3WKCR's lies outside 4 % of its 454 s awake (32 % without), and it scores 1.16 against 0.87.
+
+Judged now:
+
+- In the check arena, X0U3WF8DKCR's frontier lies outside the flat under 10 % of its time awake: yes, 3 % (80 %).
+- X0U3WF8DKCR beats X0U3WF8DKC: yes, +0.48 ± 0.04 (65 %).
+- X0U3WKCR beats X0U3WKC: yes, +0.21 ± 0.02 (55 %).
+- X0U3WF8DKCR beats X0U3WKCR: yes, +0.29 ± 0.03 (40 %).
+- X0U3WF8DKCR strikes under 4.5 times an episode more than X0U3WKCR: yes, 4.18 ± 0.14 (50 %).
+
+By the plan's rule both arms gain, so the flag becomes the teachers', and the explorer beats the waiter, so exploring
+pays once it goes for floor it can reach and the next teacher explores fed: exp127's pupils learn from X0U3WF8DKCR and
+X0U3WKCR.
+
+![exp125: the frontier along the way, in the check arena and paired per arena](images/exp125-frontier-along-the-way.png)
+
+Next: the pupils of both teachers (exp127, running), and the teachers under the camera's measured errors instead of a 5
+% noise (exp128).
+
+**Lessons.**
+
+- Where the explorer goes matters as much as whether it explores: the same teacher went from tying the waiter to beating
+  it by 0.29 once its frontier was floor it could walk to.
+- A goal the robot cannot reach costs blows, not only time: going for floor behind walls, both teachers struck about 10
+  times more an hour awake.
+- Flats 3, 4 and 5 stay exploring's losses with either frontier: what makes it lose there is something else, still to
+  find.
 
 ## 126. A pupil that senses the charge since it lay down (2026-12-20, running)
 
