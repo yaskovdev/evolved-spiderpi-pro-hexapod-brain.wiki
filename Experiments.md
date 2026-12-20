@@ -3684,7 +3684,7 @@ arm](images/exp132-pupil-with-teachers-memory.png)
   factor cost 0.17. They were evolved in another world (exp93's), so they are tuned for this one next (exp133); a
   distil's `--init` takes the memory of the brain its teacher is scored with.
 
-## 133. The memory's first wait and its growth (2026-12-20, running)
+## 133. The memory's first wait and its growth (2026-12-20, done: exp93's memory stays; 1200 s is the slowest return)
 
 **Question.** The memory holds a plate found dark regrow · e^(growth · misses) s (`fast_reflex.py`): a plate that
 runs out under the robot, or is found dark, gets a miss, and a lit tag seen there clears them. So a plate emptied once
@@ -3735,6 +3735,68 @@ pc2. Each is paired per arena (`spider.paired --cells`) with m1200x135 of the sa
 A memory that beats m1200x135 for the pupil and does not lose for the teacher is grafted into PWF8DKCRSMT s2 and s3 and
 scored; if the three seeds beat PWF8DKCRSMT, it is adopted, and the distil's `--init` takes it. If none beats it,
 exp93-memory's memory stays; the next memory to score is the best one's neighbour.
+
+**Actual (20:55 on 20.12).** Six of the seven Expected hold; m900x135 does not score higher for either brain. No
+memory tried scores higher than exp93-memory's, bar one pupil's +0.002: its first wait of 1200 s is the best of five,
+and at 1200 s the factor changes almost nothing. Nominal, over the 20 cells, each memory paired per arena against
+m1200x135 of the same brain (in the base's row its mean score); the lie-downs and the mean sleep are the teacher's,
+then the pupil's:
+
+| memory | the teacher | won, lost | the pupil PWF8DKCRSMT s1 | won, lost | lie-downs | mean sleep |
+|---|---|---|---|---|---|---|
+| m600x135 | −0.341 ± 0.032 | 0, 10 | −0.426 ± 0.033 | 0, 15 | 19.7, 18.8 | 269 s, 270 s |
+| m900x135 | −0.067 ± 0.022 | 0, 1 | −0.047 ± 0.022 | 0, 2 | 19.7, 19.5 | 302 s, 303 s |
+| m1200x135 (the base) | 2.250 | | 2.256 | | 17.0, 16.9 | 370 s, 371 s |
+| m1335x150 (exp132, exp130) | −0.171 ± 0.018 | 0, 12 | −0.154 ± 0.017 | 0, 9 | 15.7, 15.6 | 405 s, 405 s |
+| m1500x135 | −0.414 ± 0.021 | 0, 20 | −0.398 ± 0.020 | 0, 20 | 14.4, 14.4 | 444 s, 444 s |
+| m1200x100 | the same tables | 0, 0 | +0.002 ± 0.001 | 0, 0 | 17.0, 16.9 | 370 s, 371 s |
+| m1200x180 | the same tables | 0, 0 | −0.001 ± 0.001 | 0, 0 | 17.0, 16.9 | 370 s, 371 s |
+
+- m1500x135 scores lower than m1200x135 for both brains (90 %) and loses for both (75 %): yes, in all 20 cells each.
+- It sleeps fewer and longer sleeps for both (85 %): yes, 14.4 lie-downs an episode of 444 s against 17.0 of 370 s.
+- m900x135 scores higher, for the teacher (50 %) and for the pupil (50 %): no, for neither; it loses to the base by
+  just over twice the error.
+- m600x135 scores higher for either brain (30 %): no; it is the teacher's second worst and the pupil's worst.
+- Of the first waits at the factor 1.350 the teacher's best is 900 or 1200 s (75 %): yes, 1200 s.
+- m1200x100 and m1200x180 within 0.03 of m1200x135 for both brains (65 %): yes. The teacher's 20 tables are the same
+  files byte for byte as exp130's, with either factor.
+- The pupil follows its teacher, each memory moving both the same way (70 %): yes; the three first waits lower both
+  by about as much, and the factor moves neither.
+
+More:
+
+- The robust world agrees: for m600x135, m900x135, m1500x135 and m1335x150 the teacher −0.381, −0.098, −0.373 and
+  −0.151, the pupil −0.343, −0.059, −0.370 and −0.161.
+- m900x135 (the teacher) eats 1.31 meals more and empties 1.32 chargers more; it lies down 2.7 times more for 336 s
+  less asleep, is awake 84 s longer, takes 1.66 more blows and lives 252 s less of the 7200. The pupil alike.
+- m600x135 lives 950 s less (the pupil 1115 s). m1500x135 eats 2.50 meals fewer, is awake 88 s less, takes 1.94
+  blows fewer and lives 25 s longer.
+- The pupil's m1200x100 passes the bar on paper: +0.0022 ± 0.0010, 2.2 errors (robust +0.0049 ± 0.0022). But only 11
+  of its 1280 nominal arenas change, 8 up and 3 down (a sign test: p = 0.23; robust 23 of 35 up, p = 0.09).
+
+![exp133: each memory's wait after each miss in a row, against the 600–1200 s an emptied charger takes to show again;
+the score against the first wait and against the factor, minus the base's, for the teacher and the pupil; the
+lie-downs and the mean sleep of each memory and brain](images/exp133-memory-sweep.png)
+
+**Lessons.**
+
+- The best first wait is the chargers' slowest return. An emptied charger shows again once it has refilled half its
+  reserve (`forage2d.REAPPEAR`), 600–1200 s after it ran out with `--refill 1200 2400`. Waiting longer holds lit
+  plates dark: about 0.13 lost for each 100 s past 1200 s. Waiting less sends the robot back to plates that may still
+  be dark or have only just come back: m900x135 eats more but empties as many more chargers, sleeps in shorter
+  pieces, hits more and dies sooner. exp93's memory, evolved in another world, landed on this world's best value; a
+  world with other refill times would want another wait.
+- With the first wait at the slowest return no plate is found dark twice, so the factor never acts: the teacher never
+  meets a second miss, the pupil in 11 arenas of 1280. The factor is for a charger that stays dark much longer
+  (unplugged, say), which this world does not have.
+- The pupil and its teacher react to a memory alike (exp132 showed it for one memory, here for five), so a memory
+  tuned on either holds for the other.
+
+**Decision.** m1200x135 stays, in the teacher and the candidate. By the plan the pupil's m1200x100 would now be
+grafted into PWF8DKCRSMT s2 and s3; it is not. Its +0.002 is 1/70 of what this memory gained over the pupils'
+(+0.154), it rests on 11 arenas whose signs a sign test does not tell from chance, the teacher's tables do not change,
+and the factor 1.0 would drop the growth a charger dark for long needs. Nor is a neighbour scored: the base's are
+900 s and 1335 s, both scored and both lose, and the world's own numbers put the best at 1200 s.
 
 ## 134. The pupil distilled with its teacher's memory (2026-12-20, running)
 
