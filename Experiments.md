@@ -1786,7 +1786,7 @@ gain over X0U3's survivors in fitness + left is under half their gain in fitness
 (60 %); X0U3 wastes under 0.2 a battery more than PU after its first meal at a plate, on average (80 %); for every
 brain, most of the waste is before its first meal at a plate (90 %).
 
-## 118. A pupil of the teacher that explores while hungry (2026-12-19, planned)
+## 118. A pupil of the teacher that explores while hungry (2026-12-19, done: it beats its teacher and PU)
 
 **Question.** exp117's first cells say the teacher that explores at any battery until it knows three plates (X0U3)
 gains over U3 nearly as much as the pupil PU did. Its pupil learns with the senses it is scored with: it never senses
@@ -1822,6 +1822,41 @@ If PX copies X0U3, the explorer has a pupil whose senses are the same when it le
 CMA-ES evolves it next (as exp114, on pc2 once exp114 ends). If it falls short of X0U3, the network misses some of the
 rule, and its fits and films show what. If it beats X0U3 by much, look for another difference between the senses of
 the teacher and of the pupil before trusting the gain.
+
+**Actual.** All 60 runs (`runs/exp118`; the distils `runs/exp118-PX-s{1,2,3}`). The seeds' mean, paired per arena,
+averaged over the ten flats, nominal, ± the standard error; * beyond twice it:
+
+| Known | PX − X0U3 | PX − U3 | PX − PU | X0U3 − U3 (exp117) |
+|---|---|---|---|---|
+| k0 | +0.27 ± 0.04* | +0.81 ± 0.04* | +0.15 ± 0.03* | +0.53 ± 0.04* |
+| k0.5 | +0.39 ± 0.03* | +0.61 ± 0.04* | +0.07 ± 0.02* | +0.22 ± 0.03* |
+| All 20 cells | +0.33 ± 0.03* | +0.71 ± 0.03* | +0.11 ± 0.02* | +0.38 ± 0.02* |
+
+Robust, the same signs: +0.28, +0.54, +0.12 and +0.26 over the 20 cells. Each seed beats X0U3 on its own: s1 by +0.40,
+s2 by +0.33 and s3 by +0.27 (± 0.03 each).
+
+![exp118: the pupil PX against its teacher X0U3, U3 and PU](images/exp118-pupil-of-the-teacher-that-explores-while-hungry.png)
+
+The pupil beats its teacher, as PU beat U3 (exp113). PX beats X0U3 beyond twice the error in 14 of the 20 cells (9 of
+the 10 at k0.5) and loses in none. At k0.5 it lives longer than X0U3 in all ten flats, by 3–16 minutes, and eats more
+(e.g. 17.1 meals against 15.8 at home), at as many chargers (2.2–3.2 against 1.9–3.2) and seeing as much of the floor.
+PX also beats PU, the best brain till now, by 0.11: in 5 of the 20 cells beyond twice the error, losing in none. Like
+its teacher, it gains nothing in the biggest flats as a newcomer: at k0 in flats 4 and 5 it is within the noise of U3
+(+0.17 ± 0.09 and +0.06 ± 0.06) and dies sooner (34.1 and 21.3 minutes against U3's 51.5 and 45.0).
+
+- PX within 0.3 of X0U3 on average: no, it is 0.33 ± 0.03 above, one standard error past (75 %).
+- PX beats U3 on average: yes, +0.71 ± 0.03 (80 %).
+- PX within 0.3 of PU on average: yes, +0.11 ± 0.02 (60 %).
+- PX beats X0U3 on average: yes (20 %).
+- PX beats U3 at home, k0, in every seed: yes, +1.41, +1.32 and +1.43, each beyond twice the error (80 %).
+
+The plan said to look, before trusting a big gain, for another difference between the senses of the teacher and of the
+pupil. There is none to find in the settings: distil recorded `dark_below` 0 (neither senses dark plates) and the same
+flags as the teacher's. The likeliest cause is PU's: it lies on the plate it emptied until the plate relights (exp117's
+traces), and the re-score below finds that PU's gain over X0U3 is nearly all the energy X0U3 leaves in its plates. A
+trace of PX-s1 in exp120's check arena (`runs/trace/trace-PX-s1-home-a2000118.csv`) is queued to see it. PX is the best
+brain so far: CMA-ES evolves it next (as exp114, once pc2 is free), and exp120's W tries the waiting in the teacher
+itself.
 
 ## 119. How low a battery the explorer explores on (2026-12-20, planned)
 
