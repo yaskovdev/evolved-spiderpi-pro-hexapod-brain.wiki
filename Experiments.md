@@ -2674,9 +2674,9 @@ in a fixture, a wall or a closed door, or on the floor; `runs/chk125/`).
 Seen before this plan:
 
 - The rerun's arm with the flag (flat 5, k0): +0.04 ± 0.14 nominal (36 arenas won, 28 lost), +0.46 ± 0.12 robust; it
-- lives 3357 s an episode against 1783 s.
+  lives 3357 s an episode against 1783 s.
 - In a 400 s try in the check arena (a batch of 2, so other noise than score's) the explorer's frontier lay on the floor
-- 72 % of its awake time without the flag (outside the flat 17 %, in fixtures and walls 11 %), 99 % with it.
+  72 % of its awake time without the flag (outside the flat 17 %, in fixtures and walls 11 %), 99 % with it.
 
 **Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
 
@@ -2690,6 +2690,49 @@ If both arms gain, the flag becomes the teachers' and the next pupil learns from
 waiter, exploring pays once it goes for floor it can reach, and the next teacher explores fed; if not, exploring must
 also cost fewer blows (it strikes as often an hour as the waiter, but is up longer). If neither gains, the frontier's
 place was not what made exploring lose.
+
+## 126. A pupil that senses the charge since it lay down (2026-12-20, running)
+
+**Question.** exp123's pupil of X0U3WK (PWK) could not copy its teacher's waiting. Asleep and not charging, the teacher
+lies on if its plate has charged it since it lay down, which the pupil did not sense; the pupil lost to X0U3 by 0.17 and
+to its teacher by 0.36. Given that sense, does the pupil copy the waiting, and does it then beat X0U3, tie its teacher,
+or even beat PX, as PX beat its own teacher?
+
+**Setup.** `--sense-charged` (c5bcbef): the pupil senses whether its plate has charged it since it lay down, as the
+teacher keeps it (`fast_reflex.teach`'s state[9]): 1 from the first charge asleep till it gets up (`CHARGED_INPUTS`, the
+last input, after the plates known). distil and evolve record it in args.json, so score reads it; the init's params get
+zero weights from it, so a grown brain behaves as before. The distils are exp123's with the flag and the same seeds:
+`runs/exp126-PWKS-sS`, seed 1 on pc1 after exp125's cells there, seeds 2 and 3 on pc2 after exp114. Each champion is
+scored as exp123's: all ten flats, k0 and k0.5, 2 hours, the 64 development arenas, nominal and robust. 60 runs, each
+after its distil on the same machine: `runs/exp126/exp126-PWKS-sS-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena
+against PWK (exp123), X0U3WK (exp122), X0U3 (exp117) and PX (exp118). `spider.distil_fit` now splits the decisions
+asleep and not charging by whether the plate has charged the robot since it lay down; it runs on PWK's three seeds (the
+Mac) and on PWKS's (after each distil), 16 episodes for each driver: `runs/distil_fit-exp126-<pupil>-sS.txt`.
+
+Seen before this plan:
+
+- PWK, the seeds' mean (nominal, 20 cells): − X0U3 −0.17 ± 0.03, − X0U3WK −0.36 ± 0.03, − PX −0.50 ± 0.02; its best seed
+  (3) − X0U3 +0.03 ± 0.03.
+- `spider.distil_fit` (exp123): asleep and not charging, 74–81 % of the decisions, PWK's sleep command is its teacher's
+  in 0.943 (seed 1, its teacher driving) to 0.997 of them (seed 3, itself driving); PX's in all of them.
+- A 2-round distil with the flag (4 episodes of 600 s) records it, scores and runs in distil_fit.
+
+**Expected** (nominal, the seeds' mean, averages over the 20 cells; "beats" beyond twice the standard error):
+
+- PWK's sleep commands that differ from its teacher's while asleep and not charging (distil_fit, itself driving, the
+  seeds pooled) come after a charge in at least 80 % of cases: 75 %.
+- With itself driving, PWKS's sleep command is its teacher's after a charge in at least 0.99 of those decisions, in
+  every seed: 60 %.
+- PWKS beats PWK: 75 %.
+- PWKS beats X0U3: 50 %.
+- PWKS within 0.1 of X0U3WK, or above it: 40 %.
+- PWKS beats PX: 10 %.
+
+If PWKS copies the waiting (after a charge as PX does) and ties or beats X0U3WK, the sense was what the pupil lacked,
+and the next pupil learns with it from exp125's best teacher. If it copies the waiting yet still loses to its teacher,
+the gap lies elsewhere: awake, where PWK's commands were within 0.1 of the teacher's in only 0.38–0.56 of the decisions.
+If it does not copy the waiting either, the training is at fault (the window of 50 decisions, the rounds), not the
+sense.
 
 ## What the literature says
 
