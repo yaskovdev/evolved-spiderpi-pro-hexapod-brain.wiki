@@ -2191,6 +2191,49 @@ lies down where it stands when no plate it knows is lit), so WF8K − WF8 still 
 
 ![exp122's checks: battery, offspring and plates of WK, WF8K and WF8DK](images/exp122-check-traces.png)
 
+## 123. A pupil of the teacher that waits on its plate (2026-12-20, planned)
+
+**Question.** exp120's teacher that lies on the plate it emptied till it relights (X0U3W) beats X0U3 and ties PU, but
+loses to X0U3's pupil PX, which beat its own teacher by 0.33 (exp118). The likeliest cause of that gain was the waiting
+(exp118), which W now does by rule. Does a pupil of X0U3WK (W with exp122's fix of the memory) still gain over its
+teacher, and so beat PX? Or was the waiting all PX had found, so that it only ties PX?
+
+**Setup.** As exp118, with X0U3WK as the teacher: `--teach-explore 0 --teach-explore-until 3 --teach-wait 0.3
+--keep-relight`. distil records `keep_relight`, so the pupil's memory keeps a plate's relight as its teacher's does, in
+the distil and in the scores (`teach_wait` is the teacher's alone). Seed 1 on pc1 after exp122's X0U3WK, seeds 2 and 3
+on the Mac after X0U3WF8K: `runs/exp123-PWK-sS`. Each champion is scored as exp118: all ten flats, k0 and k0.5, 2 hours,
+the 64 development arenas, nominal and robust. 60 runs, each after its distil on the same machine:
+`runs/exp123/exp123-PWK-sS-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena against X0U3WK (exp122), X0U3 (exp117), PX
+(exp118) and PU (exp113, exp115). The tables hold what the plates have left at the end, so fitness + left is compared
+too: at k0.5 at home and in flats 2, 4 and 5, against `runs/waste` (X0U3, PU, PX), where both live the 2 hours.
+
+Queued before exp122's results, to keep the machines busy: exp122's rule puts K into the next distil unless X0U3WK
+loses to X0U3W (5 %). If it does, or if X0U3WF8DK beats X0U3WK, these pupils stay as a check and the distil runs again
+with the teacher exp122 names.
+
+Seen before this plan:
+
+- exp120's X0U3W in all 20 cells (nominal): − X0U3 +0.17 ± 0.01*, − PU −0.06 ± 0.03, − PX −0.16 ± 0.03* (robust
+  +0.12*, −0.04, −0.16*). Where both live the 2 hours (k0.5; home, flats 2, 4 and 5), its gain over X0U3 is
+  +0.27 ± 0.05 in fitness but +0.05 ± 0.04 in fitness + left: mostly the store it empties
+  ([issue 54](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/54)).
+- exp118's rescore, seeds 1 and 3 (the same cells, both alive): PX − X0U3 +0.46 ± 0.05 in fitness and −0.04 ± 0.05 in
+  fitness + left; PX − PU +0.13 ± 0.04 in both.
+
+**Expected** (nominal, the seeds' mean, averages over the 20 cells; "beats" beyond twice the standard error):
+
+- PWK beats X0U3: 85 %.
+- PWK beats X0U3WK: 45 %.
+- PWK within 0.1 of PX: 55 %.
+- PWK beats PX: 25 %.
+- In fitness + left (the seeds pooled, both alive), PWK within 0.1 of X0U3: 60 %.
+
+If PWK beats PX, it is the best brain so far and CMA-ES evolves it next (as exp114). If it ties PX, the waiting was
+what PX had already learnt, and the next gain has to come from the teacher's exploring: aimed where plates can be, the
+walls the camera has not faced ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
+If it loses to PX, its fits and films show what it misses of its teacher. If its gain over X0U3 is in fitness and not in
+fitness + left, it is the store again (issue 54).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
