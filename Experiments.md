@@ -4448,6 +4448,66 @@ stops at walls becomes the map of the explorers that follow, and no distil follo
 `--occlude-depth D` (3ac2ba1) lets the look go on D past a wall's first cell, so the wall's cells and those just
 behind it get looked at. exp139 tries it.
 
+## 139. The look that goes on past the wall (2026-12-20, running)
+
+**Question.** In exp138 the teacher that explores fed with no end, with the free frontier and the look that stops at
+walls (X0U3WF8DKCRMIFO), lost 0.956 ± 0.037 to X0U3WF8DKCRM: a look that stops at a wall's first cell never looks at
+the wall's line, so the cells there that border the floor held free stay frontier for good, and once the rooms are
+seen it walks the walls until the 2 hours end. With `--occlude-depth D` the look goes on D past the first wall cell
+the map holds, so the wall's own cells and those just behind it get looked at. Does the frontier then end once the
+rooms are seen, and does exploring fed then pay?
+
+Seen before this plan (the pilot that chose D, `runs/chk139p` and `runs/dg139p`, k0, nominal, in exp138's four film
+arenas; X0U3WF8DKCRMIFO with D = 0.2, 0.3 and 0.5, X0U3WF8DKCRMFO with D = 0.3):
+
+| D | score, the 4 films' mean | the blows' weight, summed | frontier decisions for places outside | frontier cells left in home 2000134 at 2 hours |
+|---|---|---|---|---|
+| 0 (exp138) | 1.320 | 26.68 | 672 | 71 |
+| 0.2 | 0.963 | 20.27 | 639 | 25 |
+| 0.3 | 1.708 | 22.20 | 559 | 8 |
+| 0.5 | 1.705 | 16.17 | 347 | 1 |
+
+- In the home films with D = 0.5 the frontier decisions all but end after 40 minutes: in 20-minute spells 221, 65,
+  0, 28, 0 and 0 in arena 2000134 and 180, 97, 0, 0, 0 and 0 in 2000143 (D = 0: 237, 64, 0, 63, 101 and 112; 144,
+  133, 0, 64, 120 and 0). With D = 0.3, 115 of them still come in 2000143's last spell, and 34 of that film's go
+  for places just beyond 0.5 m outside the flat (the farthest 0.52 m). D = 0.5 is chosen.
+- The single films vary a lot: with D = 0.5 X0U3WF8DKCRMIFO scores 2.860 in home arena 2000134 (D = 0: 1.004,
+  X0U3WF8DKCRM 3.506) but 0.848 in flat 5's 2000103 (D = 0: 2.946). X0U3WF8DKCRM's mean over the four is 2.688,
+  X0U3WF8DKCRMFO's 2.190, and with D = 0.3 2.558.
+
+**Setup.** `--occlude-depth D` (3ac2ba1): with `--occlude`, a camera ray that meets a cell the map holds as an
+obstacle goes on D further, then stops (depth 0 is exp138's look, pinned by the tests). Two arms, exp138's with
+`--occlude-depth 0.5` added (`/tmp/x113/q139.sh`, diffed against exp138's queue):
+
+- X0U3WF8DKCRMFOD5: X0U3WF8DKCRMFO, the teacher that stops exploring fed at 4 plates.
+- X0U3WF8DKCRMIFOD5: X0U3WF8DKCRMIFO, the one that explores fed with no end.
+
+Scored as exp138: 20 cells (ten flats, k0 and k0.5), 64 arenas, nominal and robust, 2 hours, on pc2, pc1 and the Mac:
+`runs/exp139/exp139-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena with `spider.paired --cells` (with the
+split into energy gained, blows and touching) against X0U3WF8DKCRM (exp130) and the same arm with D = 0 (exp138).
+Films in exp138's four arenas: the pilot's (`runs/chk139p`, run with the same flags).
+
+**Expected** (nominal; over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3WF8DKCRMIFOD5 scores higher than X0U3WF8DKCRMIFO: 90 %; beats it: 75 %.
+- X0U3WF8DKCRMIFOD5 scores higher than X0U3WF8DKCRM: 15 %; beats it: 5 %; loses to it: 75 %. Exploring the rest of a
+  flat of 4 plates after its 4 plates are found still costs, now once.
+- X0U3WF8DKCRMIFOD5 loses less than 0.4 to X0U3WF8DKCRM: 40 %.
+- X0U3WF8DKCRMIFOD5's loss to X0U3WF8DKCRM is for the most part energy gained, not blows and touching: 70 %.
+- At k0 in flats 3, 4, 5 and 7 X0U3WF8DKCRMIFOD5 scores higher than X0U3WF8DKCRM on their mean (X0U3WF8DKCRMIFO:
+  −0.416): 35 %.
+- X0U3WF8DKCRMFOD5 scores higher than X0U3WF8DKCRMFO: 55 %; beats it: 15 %; loses to it: 15 %.
+- X0U3WF8DKCRMFOD5 scores higher than X0U3WF8DKCRM: 45 %; beats it: 10 %; loses to it: 15 %.
+- At k0 neither arm dies in more of the 640 arenas than its exp138 arm (38 and 43) plus 10: 80 %.
+- The robust world agrees with the nominal on whether X0U3WF8DKCRMIFOD5 beats, ties or loses to X0U3WF8DKCRMIFO: 85 %.
+
+If X0U3WF8DKCRMIFOD5 or X0U3WF8DKCRMFOD5 beats X0U3WF8DKCRM and does not lose in the robust world, it becomes the
+teacher (X0U3WF8DKCRMIFOD5 first if both do): the next distil learns from it (3 seeds, exp130's `--init` with the
+teacher's memory grafted after, as exp132), with the pupils' map under the same flags. If X0U3WF8DKCRMFOD5 does not
+lose to X0U3WF8DKCRMFO in either world, D = 0.5 joins the explorers' map. If X0U3WF8DKCRMIFOD5 still loses to
+X0U3WF8DKCRM, the split and the per flat means show where: a loss in the flats of 4 plates is what exploring a flat
+whose plates are all found costs, and the next question is when exploring fed should stop.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
