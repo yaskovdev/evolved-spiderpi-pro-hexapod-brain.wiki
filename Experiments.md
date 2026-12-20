@@ -3528,7 +3528,7 @@ flags. If it lies on as much, the calls also clash in the waits, beyond the 10 d
 pupil how long ago the charge stopped, or score a teacher that gets up during a wait when a plate elsewhere comes due.
 If it scores lower, its distil_fit shows where it rises where the teacher lies on.
 
-**Actual (20:25 on 20.12).** Most of the Expected fail. The hold makes the pupils lie on more after a stop, not less,
+**Actual (20:10 on 20.12).** Most of the Expected fail. The hold makes the pupils lie on more after a stop, not less,
 and they score a little lower. The hold does not join the distil's flags. The control seldom got up late to begin
 with: 0.08 times an episode in this world, so there was little to win here.
 
@@ -3735,6 +3735,53 @@ pc2. Each is paired per arena (`spider.paired --cells`) with m1200x135 of the sa
 A memory that beats m1200x135 for the pupil and does not lose for the teacher is grafted into PWF8DKCRSMT s2 and s3 and
 scored; if the three seeds beat PWF8DKCRSMT, it is adopted, and the distil's `--init` takes it. If none beats it,
 exp93-memory's memory stays; the next memory to score is the best one's neighbour.
+
+## 134. The pupil distilled with its teacher's memory (2026-12-20, running)
+
+**Question.** exp132's candidate PWF8DKCRSMT is exp130's pupil PWF8DKCRSM given exp93-memory's memory (m1200x135 in
+exp133's names) after its distil. In the distil its teacher drove the pupil's own memory, from the `--init`
+(m1335x150), so the pupil copied a teacher 0.171 weaker than the one it is scored against (exp132): it learnt from the
+states of a robot that held an emptied plate dark 135 s longer. Distilled from an `--init` that holds m1200x135, the
+pupil learns from the teacher it is judged against. Does it do better than the pupil given that memory only after its
+distil?
+
+Seen before this plan:
+
+- distil_fit of PWF8DKCRSMT s1 (32 episodes in flats 1–9 at k0.5, half of them robust): the teacher, now driving
+  m1200x135, eats 22.59 meals an episode and lies down 18.69 times, against 20.44 and 16.69 with m1335x150 (exp131's
+  fit of PWF8DKCRSM s1). The pupil eats 21.47 (PWF8DKCRSM s1: 20.06), so there it trails its teacher by 1.12 meals,
+  where PWF8DKCRSM trailed its own by 0.38. In the cells, though, PWF8DKCRSMT ties the teacher: +0.022 ± 0.031, meals
+  −0.130 ± 0.098 (exp132).
+- exp133 (the pupil's last cells still run): for the teacher no memory tried scores higher than m1200x135. A first
+  wait of 900 s scores −0.067 ± 0.022, 600 s −0.341 ± 0.032 and 1500 s −0.414 ± 0.021; at 1200 s the factor (1.0 or
+  1.8) changes no table.
+
+**Setup.**
+
+- The init: `spider.graft_memory runs/exp93-evolve-from-pupil-s1/champion.npz runs/exp93-memory/champion.npz
+  runs/exp134-init` on each machine, exp130's `--init` with exp93-memory's forgetting params (1335 s at first, × 1.499
+  a miss more, becomes 1200 s, × 1.350).
+- PWF8DKCRSMI s1–s3 ("I": the init holds the memory): exp130's distil with the same flags and seeds, but `--init
+  runs/exp134-init/champion.npz`; s1 on the Mac, s2 on pc1, s3 on pc2. Each gets its distil_fit `--events` (32
+  episodes) and its 20 cells as in exp130 (`runs/exp134/exp134-PWF8DKCRSMI-s<seed>-<flat>-k<0|05>-s7200.{tsv,txt}`);
+  s2's flats 5–9 are scored on pc2.
+- The controls: PWF8DKCRSMT s1–s3 (exp132's cells, and their distil_fit `--events`) and the teacher X0U3WF8DKCRM
+  (exp130's cells).
+
+Paired per arena (`spider.paired --cells`): seed by seed (PWF8DKCRSMI s1 against PWF8DKCRSMT s1, which started from
+the same net with the same seed), and the mean of the 3 seeds.
+
+**Expected** (nominal; over the 20 cells; "beats" beyond twice the standard error):
+
+- In distil_fit the teacher drives as in PWF8DKCRSMT's fit of the same seed (the same meals and lie-downs): 80 %.
+- In distil_fit PWF8DKCRSMI eats more than PWF8DKCRSMT of the same seed, for at least 2 of the 3 seeds: 75 %. On the
+  mean of the 3 seeds it eats within 0.5 meals of its teacher: 55 %.
+- PWF8DKCRSMI (the mean of its 3 seeds) scores higher than PWF8DKCRSMT: 55 %; beats it: 15 %; loses to it: 10 %.
+- It ties the teacher X0U3WF8DKCRM (within twice the standard error): 75 %; beats it: 10 %.
+
+If PWF8DKCRSMI scores higher than PWF8DKCRSMT and does not lose to the teacher, it becomes the candidate: a pupil made
+the way it is scored. Unless it loses to PWF8DKCRSMT, the distils from now on take an `--init` with the memory of the
+brain their teacher is scored with.
 
 ## What the literature says
 
