@@ -3528,7 +3528,7 @@ flags. If it lies on as much, the calls also clash in the waits, beyond the 10 d
 pupil how long ago the charge stopped, or score a teacher that gets up during a wait when a plate elsewhere comes due.
 If it scores lower, its distil_fit shows where it rises where the teacher lies on.
 
-## 132. The pupil with its teacher's memory (2026-12-20, running)
+## 132. The pupil with its teacher's memory (2026-12-20, done: it ties its teacher; the new candidate)
 
 **Question.** exp130's pupil PWF8DKCRSM trails its teacher, the explorer X0U3WF8DKCRM, by 0.141 in the cells: about
 1.3 meals and 1.3 sleeps fewer an episode, its sleeps longer. In `spider.distil_fit` it eats nearly as much as the
@@ -3577,6 +3577,54 @@ If PWF8DKCRSMT beats PWF8DKCRSM, the memory was most of the gap: PWF8DKCRSMT bec
 the memory of the brain its teacher is scored with, and the memory's two numbers can be tuned for this world (the
 first wait against the 600–1200 s an emptied charger takes to show again). If it does not, distil_fit's 32 episodes
 are too few to show the gap, and the next step is distil_fit with more of them.
+
+**Actual (18:55 on 20.12).** All the Expected hold. The memory was the whole gap: with exp93-memory's forgetting
+params each pupil gains 0.15–0.17 and ties its teacher, and the teacher given the pupils' memory falls back by as much.
+PWF8DKCRSMT becomes the candidate. Nominal, over the 20 cells, paired per arena; the pupils are the mean of their 3
+seeds. The memories are named as in exp133: m1200x135 is exp93-memory's (1200 s at first, × 1.350 a miss more),
+m1335x150 the pupils' (1335 s, × 1.499):
+
+| pair | memories | fitness | cells won, lost | meals | lie-downs |
+|---|---|---|---|---|---|
+| PWF8DKCRSMT − PWF8DKCRSM | m1200x135 − m1335x150 | +0.163 ± 0.013 | 15, 0 | +1.215 ± 0.048 | +1.353 ± 0.049 |
+| X0U3WF8DKCRMP − X0U3WF8DKCRM | m1335x150 − m1200x135 | −0.171 ± 0.018 | 0, 12 | −1.241 ± 0.064 | −1.352 ± 0.062 |
+| PWF8DKCRSMT − X0U3WF8DKCRM | both m1200x135 | +0.022 ± 0.031 | 1, 0 | −0.130 ± 0.098 | −0.054 ± 0.084 |
+| PWF8DKCRSM − X0U3WF8DKCRMP | both m1335x150 | +0.030 ± 0.028 | 1, 1 | −0.103 ± 0.090 | −0.055 ± 0.077 |
+| PWF8DKCRSM − X0U3WF8DKCRM (exp130) | m1335x150 − m1200x135 | −0.141 ± 0.031 | 0, 5 | −1.344 ± 0.102 | −1.407 ± 0.090 |
+
+- The check gives exp130's tables (95 %): yes, both tables are the same files byte for byte.
+- PWF8DKCRSMT eats more than PWF8DKCRSM (85 %): yes, by 1.215 ± 0.048 meals an episode; by 0.7 or more (60 %): yes.
+- Its sleeps are shorter (75 %): yes, 369 s a lie-down against 405 s.
+- PWF8DKCRSMT scores higher than PWF8DKCRSM (85 %) and beats it (65 %): yes, by +0.163 ± 0.013; each seed by
+  +0.154 ± 0.017, +0.168 ± 0.018 and +0.166 ± 0.018 (cells won 9, 11 and 13, lost none).
+- X0U3WF8DKCRMP scores lower than X0U3WF8DKCRM (85 %) and loses to it (65 %): yes, by −0.171 ± 0.018.
+- With the same memory the pupil trails its teacher by less than 0.07 (55 %): yes, it does not trail at all:
+  +0.022 ± 0.031 with exp93-memory's memory and +0.030 ± 0.028 with the pupils'.
+
+More:
+
+- The robust world agrees: +0.155 ± 0.012 (won 15, lost 0) and −0.151 ± 0.018 (0, 8); with the same memory the pupil
+  against its teacher +0.026 ± 0.032 and +0.023 ± 0.030.
+- The means (nominal): PWF8DKCRSMT scores 2.272 against its teacher's 2.250, with 20.79 meals against 20.92 and 16.98
+  lie-downs against 17.03. Either brain with the pupils' memory lies down for 405 s a time, with exp93-memory's for
+  369–370 s.
+- With the same memory the pupil hits things less often than its teacher: 0.80 ± 0.16 blows an episode fewer.
+
+![exp132: the wait the two memories hold a plate dark after each miss in a row, against the time an emptied charger
+takes to show again; each brain with the other's memory against itself, and the pupil against its teacher with
+different and with the same memories, per seed and the mean; the meals, lie-downs and the mean sleep of each
+arm](images/exp132-pupil-with-teachers-memory.png)
+
+**Lessons.**
+
+- The pupil copies its teacher as it drove in the distil, and there the teacher drove the pupil's own memory, a
+  teacher 0.171 weaker than the one scored alone. Compare the teacher in `spider.distil` with the teacher scored, not
+  only the pupil with the teacher scored.
+- The hint was in distil_fit: the teacher ate 1.15 meals an episode fewer there than in the cells. A gap between the
+  two teachers is worth chasing before the pupil.
+- The memory's two numbers matter as much as all else the pupil missed: a first wait 135 s longer with a steeper
+  factor cost 0.17. They were evolved in another world (exp93's), so they are tuned for this one next (exp133); a
+  distil's `--init` takes the memory of the brain its teacher is scored with.
 
 ## 133. The memory's first wait and its growth (2026-12-20, running)
 
