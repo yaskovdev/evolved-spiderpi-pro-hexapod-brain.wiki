@@ -4267,7 +4267,7 @@ because the look passes walls. The free frontier is not adopted alone, and X0U3W
 gives it the look that stops at walls (`--occlude`). `spider.trace_plot aims` (new) counts a film's decisions by what
 they went for and the places outside the flat with their distance beyond its outline.
 
-## 138. The look that stops at walls (2026-12-20, running)
+## 138. The look that stops at walls (2026-12-20, done: the free frontier ties the teacher; adopted as the map)
 
 **Question.** In exp137 the teacher that walks to the frontier over the floor seen free stopped going out of the flat,
 but lost 0.23 to X0U3WF8DKCRM, nearly all of it at k0, where it died in 106 of the 640 nominal arenas (X0U3WF8DKCRM in
@@ -4332,6 +4332,121 @@ under the same two flags. Else, if X0U3WF8DKCRMIFO does, it does. If X0U3WF8DKCR
 X0U3WF8DKCRM in both worlds, the free frontier with the look that stops at walls becomes the map of the explorers that
 follow (issue 53's faced walls, exploring fed), as it sends the robot nowhere outside the flat at no cost, but no
 distil follows. If it loses, the films show why before anything else.
+
+**Actual (23:30 on 20.12).** Six of the fifteen Expected hold, the tie among them: X0U3WF8DKCRMFO neither beats nor
+loses to X0U3WF8DKCRM, −0.058 ± 0.037 (nominal; 20 cells, 1280 arenas; no cell won, 2 lost), and the robust world
+agrees. The look that stops at walls ends exp137's deaths: at k0 X0U3WF8DKCRMFO dies in 38 of the 640 arenas,
+X0U3WF8DKCRMF in 106. But the teacher that goes on exploring fed loses 0.956 ± 0.037 with it: once the rooms are
+seen, its frontier lies on the walls' line, and it walks the walls until the 2 hours end.
+
+- X0U3WF8DKCRMFO scores higher than X0U3WF8DKCRMF (85 %) and beats it (75 %): yes, +0.172 ± 0.041 (5 cells won, 0
+  lost); at k0 +0.317 ± 0.071, living 572 ± 86 s more, at k0.5 +0.026 ± 0.042. Robust +0.179 ± 0.041 (5 won, 0 lost).
+- At k0 X0U3WF8DKCRMFO dies in at most 50 of the 640 arenas (65 %): yes, in 38.
+- X0U3WF8DKCRMFO scores higher than X0U3WF8DKCRM (50 %), beats it (15 %), loses to it (25 %): no to all three, it
+  ties: −0.058 ± 0.037 (0 won; 2 lost, 1-k0.5 −0.268 ± 0.112 and 4-k0 −0.495 ± 0.221).
+- X0U3WF8DKCRMO scores lower than X0U3WF8DKCRM (70 %): yes, −0.094 ± 0.037 (0 won, 1 lost: 8-k0.5 −0.350 ± 0.154);
+  robust it ties, −0.027 ± 0.037. In its home 2000143 film more than 6 of its frontier decisions go for places beyond
+  0.5 m outside the flat (60 %): no, 2 of its 138. Its loss is not the walks the Expected gave, but energy (below).
+- X0U3WF8DKCRMIFO scores higher than X0U3WF8DKCRMIF (65 %), beats it (45 %): no, −0.384 ± 0.038 (0 won, 11 lost);
+  robust −0.370 ± 0.039 (0 won, 14 lost).
+- X0U3WF8DKCRMIFO scores higher than X0U3WF8DKCRM (10 %), beats it (5 %): no, −0.956 ± 0.037 (0 won, 18 lost);
+  robust −0.896 ± 0.039 (0 won, 17 lost).
+- At k0 in flat 5 X0U3WF8DKCRMIFO scores higher than X0U3WF8DKCRM (65 %): no, −0.077 ± 0.265.
+- None of X0U3WF8DKCRMFO's and X0U3WF8DKCRMIFO's frontier decisions in the films goes for a place beyond 0.5 m
+  outside the flat (75 %): yes, the farthest lies 0.42 m beyond the outline.
+- The robust world agrees on whether X0U3WF8DKCRMFO beats, ties or loses to X0U3WF8DKCRM (70 %): yes, it ties in
+  both: robust −0.033 ± 0.037 (0 won, 1 lost: 2-k0 −0.443 ± 0.150).
+
+Deaths (lived less than 2 hours), of the 640 arenas of each column:
+
+| teacher | nominal k0 | nominal k0.5 | robust k0 | robust k0.5 |
+|---|---|---|---|---|
+| X0U3WF8DKCRM | 32 | 14 | 61 | 51 |
+| X0U3WF8DKCRMI (exp136) | 34 | 14 | 80 | 73 |
+| X0U3WF8DKCRMF (exp137) | 106 | 24 | 142 | 48 |
+| X0U3WF8DKCRMIF (exp137) | 106 | 25 | 144 | 59 |
+| X0U3WF8DKCRMO | 29 | 23 | 58 | 48 |
+| X0U3WF8DKCRMFO | 38 | 17 | 72 | 47 |
+| X0U3WF8DKCRMIFO | 43 | 18 | 77 | 59 |
+
+Where the differences come from, with `spider.paired --cells --columns fitness,gained,hits,contact_awake` (gained,
+the energy gained, offspring + end − start, is new: b0ac4ba). At life 600 the blows cost 0.1 × hits, their weight,
+not their number, and the touching 0.001 × contact_awake in seconds (nominal, over the 20 cells):
+
+| pair | fitness | energy gained | the blows | the touching |
+|---|---|---|---|---|
+| X0U3WF8DKCRMO − X0U3WF8DKCRM | −0.094 ± 0.037 | −0.069 ± 0.035 | −0.018 ± 0.004 | −0.007 ± 0.001 |
+| X0U3WF8DKCRMFO − X0U3WF8DKCRM | −0.058 ± 0.037 | −0.054 ± 0.035 | −0.000 ± 0.004 | −0.004 ± 0.001 |
+| X0U3WF8DKCRMFO − X0U3WF8DKCRMF | +0.172 ± 0.041 | +0.231 ± 0.041 | −0.041 ± 0.003 | −0.018 ± 0.001 |
+| X0U3WF8DKCRMIFO − X0U3WF8DKCRMIF | −0.384 ± 0.038 | −0.149 ± 0.041 | −0.174 ± 0.007 | −0.061 ± 0.002 |
+| X0U3WF8DKCRMIFO − X0U3WF8DKCRM | −0.956 ± 0.037 | −0.608 ± 0.037 | −0.252 ± 0.007 | −0.096 ± 0.002 |
+
+X0U3WF8DKCRMO takes 1.0 ± 0.2 blows more than X0U3WF8DKCRM, which cost 0.018: its loss is in the energy gained, and
+in the robust world it gains as much (+0.002 ± 0.035). X0U3WF8DKCRMIFO is awake 535 ± 11 s more and asleep 570 ± 30 s
+less, eats 1.96 ± 0.15 meals more at 0.52 ± 0.03 plates more, and takes 14.1 ± 0.3 blows more: its walking costs
+0.61 more energy than its meals bring, and its blows and touching 0.35. Per flat at k0, in the six flats of 4 plates
+it looks at 97 to 100 % of the floor (X0U3WF8DKCRM 94 to 97 %), eats at as many plates (3.70 to 3.91 against 3.73 to
+3.83) and loses 0.99 to 1.42; in flats 3, 4, 5 and 7 it looks at 69 to 93 % (X0U3WF8DKCRM 48 to 78 %), eats at 0.9
+to 1.6 plates more and loses 0.08 to 0.64.
+
+![exp138: per flat, ordered by its plates, the look that stops at walls: the score over the teacher that stops at 4
+plates (X0U3WF8DKCRM), the deaths and the plates eaten at k0, and in the four film arenas the frontier decisions awake,
+split by where their places lie](images/exp138-look-stops-at-walls.png)
+
+The films (`runs/chk138`, k0, nominal; each reproduces its arena's row of the score; the places outside counted by
+`spider.trace_plot aims`), X0U3WF8DKCRM's from exp136 and exp137:
+
+| arena | teacher | score | dockings | blows (their weight) | frontier decisions | for places outside | the farthest |
+|---|---|---|---|---|---|---|---|
+| home 2000134 | X0U3WF8DKCRM | 3.506 | 22 | 7 (1.06) | 152 | 23 | 0.23 m |
+|  | X0U3WF8DKCRMO | 3.156 | 21 | 9 (2.00) | 202 | 36 | 0.38 m |
+|  | X0U3WF8DKCRMFO | 3.178 | 21 | 9 (3.01) | 171 | 26 | 0.38 m |
+|  | X0U3WF8DKCRMIFO | 1.004 | 23 | 35 (10.59) | 577 | 290 | 0.42 m |
+| home 2000143 | X0U3WF8DKCRM | 1.484 | 19 | 10 (1.82) | 179 | 22 | 1.07 m |
+|  | X0U3WF8DKCRMO | 1.834 | 21 | 11 (1.88) | 138 | 5 | 0.57 m |
+|  | X0U3WF8DKCRMFO | 1.676 | 20 | 9 (1.79) | 155 | 6 | 0.22 m |
+|  | X0U3WF8DKCRMIFO | 0.292 | 20 | 18 (4.16) | 461 | 187 | 0.27 m |
+| flat 5 2000103 | X0U3WF8DKCRM | 3.262 | 24 | 27 (5.47) | 327 | 40 | 0.53 m |
+|  | X0U3WF8DKCRMO | 2.114 | 19 | 11 (2.39) | 275 | 75 | 0.53 m |
+|  | X0U3WF8DKCRMFO | 1.391 | 18 | 15 (2.51) | 277 | 17 | 0.17 m |
+|  | X0U3WF8DKCRMIFO | 2.946 | 28 | 37 (7.69) | 679 | 78 | 0.27 m |
+| flat 5 2000120 | X0U3WF8DKCRM | 2.500 | 19 | 6 (1.04) | 159 | 8 | 0.38 m |
+|  | X0U3WF8DKCRMO | 2.514 | 19 | 5 (0.85) | 167 | 12 | 0.07 m |
+|  | X0U3WF8DKCRMFO | 2.517 | 20 | 5 (0.69) | 198 | 39 | 0.26 m |
+|  | X0U3WF8DKCRMIFO | 1.039 | 22 | 28 (4.24) | 595 | 117 | 0.36 m |
+
+X0U3WF8DKCRMIFO's frontier decisions in 20-minute spells, in home arena 2000134: 237, 64, 0, 63, 101 and 112, of them
+for places outside the flat 37, 24, 0, 37, 101 and 91; in 2000143: 144, 133, 0, 64, 120 and 0 (outside 6, 33, 0,
+28, 120 and 0). X0U3WF8DKCRMFO in 2000134 makes all its 171 in the first 20 minutes, and then has 4 plates. Once the
+rooms are seen, nearly all of X0U3WF8DKCRMIFO's frontier lies on the walls' line: `spider.map_diag` after 2 hours in
+2000134 finds 71 frontier cells, 65 % within 0.1 m of a true surface and 32 % at 0.1 to 0.3 m (97 at 1.5 hours); in
+2000143 143 (55 % and 41 %). The look stops at the first cell of a wall the map holds, so the cells on and just past
+the wall's line that border the floor held free (between the wall's marks, and where the range's noise held the floor
+free past them) are never looked at. A block of 4 × 4 cells stays a candidate while fewer than half its cells are
+looked at, and the hand gives one up only on arriving, crossing it or a near echo of the sonar: a walk per stretch
+of wall. The teacher that stops at 4 plates leaves them (183 frontier cells at 2 hours in 2000134, 73 % within 0.1 m
+of a true surface); the one that explores fed with no end walks them.
+
+![exp138: X0U3WF8DKCRMIFO's map after 2 hours in home arena 2000134 (k0, nominal): the cells looked at (light blue),
+free but not looked at (yellow), that may hold an obstacle (pink) and occupied (red), its 71 frontier cells (orange
+outlines) on the walls' line, the true walls (grey), its touches (black dots), the plates (circles, orange lit) and
+where it ended (cross)](images/exp138-frontier-on-the-walls.png)
+
+**Lessons.**
+
+- The look and the floor held free agree once the look stops at walls: the free frontier then no longer runs out
+  early (the deaths at k0 fall from 106 to 38) and sends the robot nowhere far outside (no decision in the films
+  beyond 0.42 m of the outline), and the teacher that stops at 4 plates ties X0U3WF8DKCRM with it in both worlds.
+- A frontier needs an end. A look that stops at the wall's first cell never looks at the wall's line, so the cells
+  there that border the floor held free stay frontier for good, and the teacher that explores fed with no end walks
+  the walls for the rest of the 2 hours (−0.956, its walks costing energy, blows and touching).
+- Split a difference before naming its cause: X0U3WF8DKCRMO's 1.0 blows more cost 0.018, as the fitness prices blows
+  by their weight, and its loss was in the energy gained. `spider.paired` gives the split now (b0ac4ba).
+
+**Decision.** By the rule, X0U3WF8DKCRMFO ties X0U3WF8DKCRM in both worlds: the free frontier with the look that
+stops at walls becomes the map of the explorers that follow, and no distil follows. The walls' line comes first:
+`--occlude-depth D` (3ac2ba1) lets the look go on D past a wall's first cell, so the wall's cells and those just
+behind it get looked at. exp139 tries it.
 
 ## What the literature says
 
