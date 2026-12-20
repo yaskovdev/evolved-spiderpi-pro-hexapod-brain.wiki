@@ -2232,7 +2232,7 @@ growth, which the teacher uses): the longest a plate takes to relight (half of a
 **Withdrawn.** None of the 40 runs ran: they were taken off the queues before any started. The memory's fix and the arms
 without F5 are exp122.
 
-## 122. The teachers with the memory's fault fixed (2026-12-20, planned)
+## 122. The teachers with the memory's fault fixed (2026-12-20, running: K pays a little, most for the explorer)
 
 **Question.** exp121's checks found a fault in the memory: a plate found dark again started its wait for the plate to
 relight again, so a robot that had lain by a plate held it dark for 1200 s after it left. With it fixed, does W gain,
@@ -2305,6 +2305,38 @@ lies down where it stands when no plate it knows is lit), so WF8K − WF8 still 
 ![exp122's checks: the tracks of WK, WF8K and WF8DK at home in arena 2000118](images/exp122-check-map.png)
 
 ![exp122's checks: battery, offspring and plates of WK, WF8K and WF8DK](images/exp122-check-traces.png)
+
+**Actual (partial, 04:30 on 20.12: X0U3WK and X0U3WF8K done; X0U3WF8DK runs on pc2 till about 06:00).** Nominal, paired
+per arena, averaged over the 20 cells:
+
+- X0U3WK − X0U3W: +0.02 ± 0.01 (k0 +0.02 ± 0.01, k0.5 +0.03 ± 0.01; won 3 cells, lost none); robust +0.01 ± 0.01. It
+  eats 0.20 ± 0.04 more meals and 0.14 ± 0.03 more blows and lives 0.5 ± 0.3 min longer; it eats at no more chargers and
+  touches no more (+1 ± 2 s).
+- X0U3WK − X0U3: +0.19 ± 0.01 (won 15, lost 0); − PU: −0.03 ± 0.03; − PX: −0.14 ± 0.03 (lost 2).
+- X0U3WF8K − X0U3WF8: +0.08 ± 0.02 (won 2, lost 0); robust +0.04 ± 0.02. It eats 0.53 ± 0.07 more meals, lives 0.9 ± 0.4
+  min longer and touches 26 ± 13 s less.
+- X0U3WF8K − X0U3WK: −0.34 ± 0.03 (lost 14 cells), about as exp120's WF8 − W (−0.39 ± 0.04).
+
+Judged now:
+
+- X0U3WK beats X0U3W: yes, by the least that counts, +0.02 ± 0.01 (50 %).
+- X0U3WK loses to X0U3W: no (5 %).
+- X0U3WF8K beats X0U3WF8: yes, +0.08 ± 0.02 (55 %).
+- The best of the three is not X0U3WF8K (10 %): it loses to X0U3WK by 0.34.
+
+So the memory's fault cost the teacher that waits little, as it would if W seldom finds a plate dark again before it
+relights, and the one that explores fed more. By the plan's rule K goes into every later teacher and pupil, as exp123's
+pupils of X0U3WK already have it. With K, exploring fed still loses to waiting by about as much as in exp120, so the
+fault was not why F lost. X0U3WF8DK is judged when pc2 finishes.
+
+Why none of them finds plate 3 in the check arena is in
+[issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53), from their traces with
+`SPIDER_FLAT=worlds/flat.json python -m spider.plate_sight SEED TRACE.csv ...` (when a trace could read each plate's
+tag, echo its wall and look at the floor in front of it): the teachers stop exploring before they face its wall (at
+three plates known, or with too little battery). Of the teachers, exp121's WF5 and WF5D come nearest, 2.13 m from its
+tag at 452 s; of all the traces only PX-s1 reads it, in the last 10 s before it dies.
+
+![exp122: K paired per arena by flat, WK − W and WF8K − WF8](images/exp122-k-paired.png)
 
 ## 123. A pupil of the teacher that waits on its plate (2026-12-20, planned)
 
