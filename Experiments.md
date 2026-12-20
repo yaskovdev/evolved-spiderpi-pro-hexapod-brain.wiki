@@ -3454,7 +3454,7 @@ lie-downs an episode](images/exp130-pupils-in-the-adopted-world.png)
 - What the pupil loses to its teacher did not change with the world: about 1.4 lie-downs and 1.3 meals an episode.
   exp131 tests whether a teacher whose calls do not clash closes it.
 
-## 131. The teacher holds its call to get up (2026-12-20, running)
+## 131. The teacher holds its call to get up (2026-12-20, done: the pupil lies on more, not less; dropped)
 
 **Question.** exp127's explorer's pupils sometimes lie on after a charge stops where their teacher gets up to go to
 a plate lit elsewhere, and then lie there for a quarter of an hour. The teacher calls to get up only at the decision
@@ -3527,6 +3527,64 @@ If PWF8DKCRSMH lies on less after a stop and does not score lower than the contr
 flags. If it lies on as much, the calls also clash in the waits, beyond the 10 decisions; the next try would tell the
 pupil how long ago the charge stopped, or score a teacher that gets up during a wait when a plate elsewhere comes due.
 If it scores lower, its distil_fit shows where it rises where the teacher lies on.
+
+**Actual (20:25 on 20.12).** Most of the Expected fail. The hold makes the pupils lie on more after a stop, not less,
+and they score a little lower. The hold does not join the distil's flags. The control seldom got up late to begin
+with: 0.08 times an episode in this world, so there was little to win here.
+
+`spider.distil_fit --events`, the pupil driving, 32 episodes of 2 hours in the training flats; the mean of the 6 seeds
+(the teacher, driving the same episodes, is the same in all 12 runs):
+
+| an episode | teacher | PWF8DKCRSM (the control) | PWF8DKCRSMH |
+|---|---|---|---|
+| meals | 20.44 | 20.61 | 19.71 |
+| lie-downs | 16.69 | 17.07 | 16.80 |
+| got up late as a charge stops | — | 0.08 | 0.31 |
+| lying on after late get-ups (s) | — | 50 | 183 |
+| rises where the teacher lies on | 0 | 0.46 | 1.02 |
+| lies down where the teacher stays up | 0 | 2.27 | 3.95 |
+
+The seconds lain on after late get-ups, per seed s1–s6: the control 79, 0, 17, 32, 120 and 50; PWF8DKCRSMH 84, 180,
+45, 0, 415 and 374.
+
+The scores, over the 20 cells, paired per arena; the arms are the mean of their 6 seeds:
+
+| pair | nominal | cells won, lost | robust | meals | lived (s) |
+|---|---|---|---|---|---|
+| PWF8DKCRSMH − PWF8DKCRSM | −0.032 ± 0.015 | 1, 2 | +0.007 ± 0.015 | −0.161 ± 0.050 | −45 ± 14 |
+| PWF8DKCRSMH − X0U3WF8DKCRM | −0.188 ± 0.030 | 0, 8 | −0.117 ± 0.031 | −1.552 ± 0.096 | −53 ± 24 |
+| PWF8DKCRSM − X0U3WF8DKCRM | −0.156 ± 0.030 | 0, 6 | −0.124 ± 0.031 | −1.391 ± 0.098 | −8 ± 25 |
+
+Per seed, PWF8DKCRSMH − PWF8DKCRSM (nominal) is −0.047, −0.017, −0.046, +0.035, +0.026 and −0.143 (each ± 0.035 to
+0.038; s6 lost 5 cells, the others at most one). So the seeds spread more than the arenas: over the seeds the mean is
+−0.032 ± 0.026.
+
+- The hold leaves the teacher's driving as it was (95 %): yes. The check's two tables are the same, and so are the
+  teacher's lines in all 12 distil_fits, on three machines.
+- The control lies on for 100 s an episode or more in at least half its seeds (60 %): no, in one of six (s5, 120 s).
+  exp127's pupils lay on for up to 465 s an episode, but in the old world with 4 chargers.
+- PWF8DKCRSMH lies on for 60 s an episode or less in every seed (50 %): no, in two of six.
+- PWF8DKCRSMH lies on less than the control (80 %): no, 183 s against 50 s; it gets up late 0.31 times an episode
+  against 0.08.
+- PWF8DKCRSMH rises where its teacher lies on more often than the control, by 0.5 an episode or more (25 %): yes,
+  1.02 against 0.46.
+- PWF8DKCRSMH eats more in distil_fit (65 %): no, 19.71 meals against 20.61.
+- PWF8DKCRSMH scores higher than the control (65 %): no; beats it (20 %): no; loses to it (10 %): yes, nominal, by
+  −0.032 ± 0.015, 2.2 errors (over the seeds, 1.2). The robust world ties.
+
+![exp131: per seed, the pupil whose teacher held its call to get up against the control and each against the explorer;
+the difference by flat; in distil_fit, the late get-ups as a charge stops and the seconds lain on after them, per seed;
+the lie-downs and meals in the cells](images/exp131-the-teacher-holds-its-call.png)
+
+**Lessons.**
+
+- Measure a loss on the control, in the world the experiment runs in, before aiming a fix at it. The late get-ups were
+  measured on exp127's pupils in the old world; exp130's pupils, in the adopted world, seldom get up late. The gap to
+  the teacher was in the memory (exp132).
+- In DAgger the pupil also drives, and the teacher labels what it would do. A pupil that lies on past a stop is then
+  told "get up" for 10 decisions and "lie on" from the 11th, with the same inputs. It cannot tell the two apart,
+  and likely learns a call between them: it rises more where the teacher lies on, and gets up late more. A hold needs
+  an input that tells how long the call has held.
 
 ## 132. The pupil with its teacher's memory (2026-12-20, done: it ties its teacher; the new candidate)
 
