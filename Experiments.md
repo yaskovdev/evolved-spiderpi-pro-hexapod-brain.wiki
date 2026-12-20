@@ -3055,7 +3055,7 @@ down on them about once an episode less, and in the robust world it costs them t
 - Never move a clone's branch while it has tasks queued: a task runs whatever commit its clone holds when it starts.
   Six cells here needed an identity check to stand.
 
-## 128. The teachers under the camera's measured errors (2026-12-20, running)
+## 128. The teachers under the camera's measured errors (2026-12-20, done: it keeps about three quarters of the gain)
 
 **Question.** The camera's ranges are the sense worth most so far: +0.56 batteries an episode to the waiter (exp124),
 and with the frontier along the way the explorer X0U3WF8DKCR scores 1.47, the best brain yet (exp125). But the simulated
@@ -3107,7 +3107,80 @@ single look too much: next, a map that takes the camera's walls only from nearer
 the sonar's, and the detector's work where it erred (the radiator read too near, the dark wall missed). If it does not
 pay, the robot explores with the sonar alone for now, and the last item says which teacher then.
 
-## 129. A charger per 12 m² of rooms (2026-12-20, running)
+**Actual (16:00 on 20.12).** 6 of the 7 Expected hold. The measured camera costs the waiter 0.15 and the explorer 0.25
+batteries an episode, yet it keeps about three quarters of what the camera adds: +0.46 of +0.62 to the waiter (75 %),
++0.65 of +0.90 to the explorer (72 %). Under it the explorer still beats the waiter, by +0.19 (+0.29 with the exact
+camera), losing in flats 3–5. The one miss: without the camera, exploring gains nothing. Paired per arena, averaged
+over the 20 cells (`spider.paired --cells`; C the exact camera, M the measured one, R none):
+
+| arms | nominal | cells won, lost | robust | cells won, lost |
+|---|---|---|---|---|
+| the waiter, M − C (X0U3WKCRM − X0U3WKCR) | −0.154 ± 0.022 | 0, 7 | −0.218 ± 0.025 | 0, 13 |
+| the explorer, M − C (X0U3WF8DKCRM − X0U3WF8DKCR) | −0.254 ± 0.036 | 0, 7 | −0.319 ± 0.036 | 0, 11 |
+| the waiter, M − R | +0.464 ± 0.031 | 17, 0 | +0.597 ± 0.035 | 18, 0 |
+| the explorer, M − R | +0.646 ± 0.041 | 18, 0 | +0.805 ± 0.044 | 17, 0 |
+| the waiter, C − R | +0.618 ± 0.032 | 19, 0 | +0.815 ± 0.035 | 19, 0 |
+| the explorer, C − R | +0.900 ± 0.042 | 19, 0 | +1.124 ± 0.044 | 20, 0 |
+| the waiter, M − (C + R)/2 | +0.155 ± 0.022 | 9, 0 | +0.190 ± 0.025 | 7, 0 |
+| the explorer, M − (C + R)/2 | +0.196 ± 0.033 | 5, 0 | +0.243 ± 0.033 | 10, 0 |
+| explorer − waiter, M | +0.194 ± 0.033 | 10, 4 | +0.114 ± 0.033 | 7, 5 |
+| explorer − waiter, R | +0.012 ± 0.028 | 2, 4 | −0.094 ± 0.026 | 2, 6 |
+
+| arm (means over the 20 cells) | fitness | robust | lived (s) | blows | floor looked at |
+|---|---|---|---|---|---|
+| X0U3WKR | 0.560 | 0.262 | 5098 | 8.32 | 0.679 |
+| X0U3WKCR (exp125) | 1.179 | 1.077 | 6755 | 8.39 | 0.741 |
+| X0U3WKCRM | 1.024 | 0.859 | 6484 | 10.24 | 0.728 |
+| X0U3WF8DKR | 0.572 | 0.168 | 4987 | 10.48 | 0.758 |
+| X0U3WF8DKCR (exp125) | 1.472 | 1.292 | 6631 | 12.57 | 0.871 |
+| X0U3WF8DKCRM | 1.218 | 0.973 | 6358 | 15.08 | 0.849 |
+
+- The waiter's loss to M, 0.154, is 0.097 ± 0.020 less energy (it eats at 0.063 ± 0.016 fewer chargers and lives
+  271 ± 48 s less), 0.051 ± 0.003 in blows (1.85 ± 0.15 more an episode) and 0.006 in touching. The explorer loses
+  more: 2.51 ± 0.20 more blows, 0.10 ± 0.02 fewer chargers, 2.2 ± 0.3 points less of the floor looked at.
+- By cell, the waiter loses nothing to M in the home (+0.00 at k0, −0.03 at k0.5) and in flats 8 and 9 at k0.5
+  (+0.02, +0.00), and most in flat 3 (−0.47 at k0, −0.40 at k0.5). The explorer loses 0.05 to 0.55 in every cell but
+  flat 1 at k0.5 (+0.16).
+- Under M the explorer loses to the waiter in flats 3 (−0.19 at k0, −0.26 at k0.5), 4 (−0.26, −0.33) and 5 (−0.25,
+  −0.43), as with the exact camera in exp125, and a little in flat 7 at k0.5 (−0.09); exp129 gives flats 3–5 more
+  chargers. It finds 0.52 ± 0.01 more plates and strikes 4.84 ± 0.17 more blows.
+- Without the camera the explorer finds 0.33 ± 0.01 more plates than the waiter but strikes 2.16 ± 0.12 more blows,
+  and gains +0.012 ± 0.028 (robust −0.094 ± 0.026).
+- The check (the home, arena 2000118, k0.5, nominal; `runs/chk128`): with the exact camera the waiter's map holds 352
+  occupied cells, 5 % of them 0.1 m or more from a true surface (score 1.160, exp125's check's); with the measured
+  camera 301 cells, 15 % (14 % at 0.1 to 0.3 m, 1 % at 0.3 to 0.6 m), score 1.092. Its walls blur and the right
+  room's lower wall is mostly missing (from beyond 1.5 m the measured camera misses half of the places, at every
+  look), but it eats at the same plates by the same route. Awake, its frontier lay on the floor 93 % of the time (96 %
+  with the exact camera).
+
+Judged now:
+
+- In the check arena more of X0U3WKCRM's occupied cells lie 0.1 m or more from a true surface: yes, 15 % against 5 %
+  (80 %).
+- X0U3WKCRM loses to X0U3WKCR: yes, −0.154 ± 0.022 (80 %).
+- X0U3WKCRM beats X0U3WKR: yes, +0.464 ± 0.031 (65 %).
+- X0U3WKCRM keeps more than half of what the camera adds to the waiter: yes, three quarters (+0.464 of +0.618; M −
+  (C + R)/2 +0.155 ± 0.022) (40 %).
+- X0U3WF8DKCRM beats X0U3WKCRM: yes, +0.194 ± 0.033 (40 %).
+- X0U3WKCRM strikes more often an episode than X0U3WKCR: yes, 1.85 ± 0.15 more blows (75 %).
+- X0U3WF8DKR beats X0U3WKR: no, +0.012 ± 0.028 (25 %).
+
+By the plan's rule the measured camera, keeping more than half of the camera's gain, goes on the robot as it is
+(SegFormer streamed to the Mac first, on the Pi 5 later), and the next pupils learn under it: from exp130 on,
+`--camera-measured` is part of the world, with exp129's chargers.
+
+![exp128: what the exact and the measured camera add over none, by flat, for the waiter and the explorer; each arm's fitness and blows](images/exp128-measured-camera.png)
+
+![exp128's check: the waiter's map in the home's arena 2000118 with the exact and with the measured camera (red: the map's occupied cells; grey: the true surfaces)](images/exp128-measured-camera-map.png)
+
+**Lessons.**
+
+- The map stands a camera whose errors do not average out better than I expected (40 % on keeping half of its gain;
+  it kept about three quarters). The errors cost life (the waiter lives 271 s less) and blows; the plates found fall
+  by only 0.06 to 0.10 an episode.
+- Exploring pays through the camera: without it the explorer finds a third of a plate more and gains nothing.
+
+## 129. A charger per 12 m² of rooms (2026-12-20, done: exploring pays in every flat; adopted)
 
 **Question.** Every flat has 4 chargers, whatever its size: from 8.4 m² of rooms per charger in flat 2 to 30.2 m² in
 flat 5; the home has 11.7 m². In exp125 the explorer (X0U3WF8DKCR) scored more than the waiter (X0U3WKCR) in the home
@@ -3190,6 +3263,93 @@ chargers: next, a teacher whose fed search gives up after a while, and `spider.m
 go. If the waiter does not gain, something else is wrong: `map_diag` first. If the home check fails, find out why
 before reading the rest. If leaving out the touching asleep moves Δ by 0.1 or more anywhere, the score leaves it out
 from the next experiments on, in training and judging alike.
+
+**Actual (16:05 on 20.12).** 9 of the 10 Expected hold. With a charger per 12 m² of rooms exploring pays in all four
+big flats: at k0 the explorer beats the waiter in each, by +0.63 to +0.82, where in exp125 it lost or tied. Over the 8
+changed cells Δ goes from −0.21 ± 0.05 to +0.50 ± 0.05, and over all 20 cells from +0.29 to +0.58 ± 0.03. Both teachers
+gain, the explorer more, and in flat 5 at k0 the waiter dies in 9 % of the arenas instead of 56 %. The one miss: in
+flat 3 at k0, leaving out the touching asleep moves Δ by −0.104 ± 0.068, just past the 0.1 the plan set. The explorer
+against the waiter, paired per arena:
+
+| cell | chargers | Δ, exp125 | Δ, exp129 | robust, exp129 | the explorer at 4 plates or more, exp125 → exp129 |
+|---|---|---|---|---|---|
+| 3 k0 | 6 | −0.38 ± 0.12 | +0.65 ± 0.20 | +0.82 ± 0.17 | 45 → 77 % |
+| 3 k0.5 | 6 | −0.29 ± 0.14 | +0.25 ± 0.09 | +0.42 ± 0.11 | 56 → 94 % |
+| 4 k0 | 7 | −0.19 ± 0.13 | +0.63 ± 0.16 | +0.60 ± 0.16 | 41 → 81 % |
+| 4 k0.5 | 7 | −0.40 ± 0.12 | +0.45 ± 0.12 | +0.37 ± 0.09 | 45 → 97 % |
+| 5 k0 | 10 | −0.39 ± 0.09 | +0.75 ± 0.14 | +0.64 ± 0.16 | 8 → 78 % |
+| 5 k0.5 | 10 | −0.31 ± 0.12 | −0.04 ± 0.03 | −0.06 ± 0.06 | 25 → 94 % |
+| 7 k0 | 6 | +0.03 ± 0.16 | +0.82 ± 0.14 | +0.86 ± 0.15 | 53 → 84 % |
+| 7 k0.5 | 6 | +0.24 ± 0.17 | +0.51 ± 0.13 | +0.46 ± 0.14 | 64 → 94 % |
+| the 8 cells | | −0.21 ± 0.05 | +0.50 ± 0.05 | +0.51 ± 0.05 | |
+| the 20 cells (12 unchanged) | | +0.29 ± 0.03 | +0.58 ± 0.03 | +0.50 ± 0.03 | |
+
+Each teacher against itself in exp125 (nominal means; the gain paired by seed: the same start, other chargers):
+
+| cell | the waiter | it died | the explorer | it died |
+|---|---|---|---|---|
+| 3 k0 | 1.06 → 1.31, +0.26 ± 0.16 | 9 → 2 % | 0.67 → 1.96, +1.29 ± 0.27 | 16 → 2 % |
+| 3 k0.5 | 1.31 → 2.51, +1.21 ± 0.21 | 5 → 0 % | 1.01 → 2.76, +1.74 ± 0.26 | 12 → 3 % |
+| 4 k0 | 0.49 → 1.34, +0.86 ± 0.21 | 20 → 3 % | 0.30 → 1.98, +1.68 ± 0.26 | 27 → 8 % |
+| 4 k0.5 | 0.92 → 3.00, +2.08 ± 0.28 | 12 → 3 % | 0.52 → 3.44, +2.92 ± 0.24 | 20 → 2 % |
+| 5 k0 | −0.28 → 1.14, +1.42 ± 0.16 | 56 → 9 % | −0.67 → 1.89, +2.56 ± 0.20 | 67 → 12 % |
+| 5 k0.5 | 0.37 → 4.50, +4.13 ± 0.33 | 27 → 3 % | 0.06 → 4.46, +4.41 ± 0.35 | 39 → 5 % |
+| 7 k0 | 0.79 → 1.44, +0.66 ± 0.17 | 14 → 2 % | 0.81 → 2.27, +1.45 ± 0.31 | 17 → 3 % |
+| 7 k0.5 | 1.11 → 2.39, +1.29 ± 0.24 | 5 → 2 % | 1.34 → 2.90, +1.56 ± 0.23 | 9 → 2 % |
+
+- Why the search pays now, in the world audit's terms (arenas where both teachers live the 2 hours): at k0 it succeeds
+  (the explorer eats from more plates than the waiter) in 65, 73, 79 and 82 % of them in flats 3, 4, 5 and 7, against
+  35, 49, 19 and 55 % in exp125. A success is worth +1.2 to +1.4 batteries (+0.04 to +0.96 before), and a failure
+  costs 0.56 to 0.78 (0.89 to 1.02). So the share it must reach to break even falls from 0.52–0.96 to 0.30–0.39, and
+  it clears it by 0.3 to 0.45. Pooled with k0.5, as the audit pooled, that share falls from 0.47–0.60 to 0.09–0.18,
+  but partly for a dull reason: at k0.5 the explorer often knows 4 plates from the start and does not search, and an
+  arena without a search counts as a failure that costs nothing.
+- So in flat 5 at k0.5 (5 of its 10 plates known from the start, on average) the explorer's rows equal the waiter's in
+  60 of the 64 arenas (59 robust): its fed search stops at 4 plates. Δ ≈ 0 there says nothing of exploring.
+- Pooled over k0 and k0.5, Δ is +0.45 in flat 3, +0.54 in flat 4, +0.35 in flat 5 and +0.66 in flat 7; the audit's
+  two predictors gave +0.37 to +0.65, +0.33 to +0.57, +0.37 to +0.46 and +0.36 to +0.65. The four flats now sit among
+  the six small ones (right of the figure).
+- Leaving out the touching asleep (`contact − contact_awake`) raises the waiter's score by 0.02 to 0.22 a cell and the
+  explorer's by 0.02 to 0.14. Δ moves by −0.104 ± 0.068 in flat 3 at k0 and by less than 0.07 in the other cells
+  (robust: +0.100 ± 0.075 in flat 4 at k0, less than 0.07 elsewhere).
+- The home check (the Mac, the branch's code, 4 chargers): each teacher's 128 rows (64 arenas, nominal and robust) are
+  exp125's on all 27 of its columns; only the new `contact_awake` is added.
+
+Judged now:
+
+- The home check gives exp125's rows: yes, 128 of 128 for each teacher (85 %).
+- The waiter scores more than in exp125 in all 8 changed cells: yes, by +0.26 ± 0.16 (flat 3, k0) to +4.13 ± 0.33
+  (flat 5, k0.5) (85 %).
+- In flat 5 at k0 the waiter dies in under 25 % of the arenas: yes, 9 % (75 %).
+- At k0 the explorer scores more than the waiter: yes in all four, flat 3 +0.65 (70 %), flat 4 +0.63 (70 %), flat 5
+  +0.75 (65 %), flat 7 +0.82 (75 %).
+- At k0 the explorer beats the waiter in at least 3 of the 4 flats: yes, in all 4, by 3.2 to 5.7 standard errors
+  (50 %).
+- Over the 8 changed cells Δ averages +0.2 to +0.7: yes, +0.50 ± 0.05 (50 %).
+- In flat 5 at k0.5 |Δ| < 0.2: yes, −0.04 ± 0.03, but only because the explorer seldom searches there (70 %).
+- In flat 5 at k0 the explorer eats from 4 plates or more in at least 60 % of the arenas: yes, 78 % (85 %).
+- With exp125's twelve other cells, Δ averages more than exp125's +0.29 over the 20: yes, +0.58 ± 0.03 (85 %).
+- Leaving out the touching asleep moves Δ by less than 0.1 in every changed cell: no, −0.104 ± 0.068 in flat 3 at k0
+  (70 %).
+
+By the plan's rules both changes go into the world, in b7684df (merged into master): `--charger-area 12` gives a flat
+max(4, round(its rooms' m² / 12)) chargers (the home and flats 1, 2, 6, 8 and 9 keep 4; flats 3 and 7 get 6, flat 4 7,
+flat 5 10; `flat.worlds` pads a batch's tag arrays with absent tags, never known and holding no charge), and
+`--touch-awake` charges the touching only while the robot is up. Both are flags, so the old commands give their old
+rows: flat 3 with `--charger-area 12` gives `--foods 6`'s rows byte for byte. From exp130 on, training and judging use
+both, with exp128's measured camera.
+
+![exp129: exploring's gain in the four big flats with 4 chargers and with a charger per 12 m² of rooms; each teacher's score; the gain against the reachable floor per charger](images/exp129-charger-density.png)
+
+**Lessons.**
+
+- The audit's numbers found the fix, not its picture: a desert with two oases suggested living by the nearest plate,
+  but one plate refills 1.04 batteries an hour and a robot lying uses 1.80, so it takes three plates to gain.
+- A break-even has two sides. In the big flats the search did not only fail too often: a find was worth too little.
+  More chargers raised both, at k0 the share of searches that succeed from 0.19–0.55 to 0.65–0.82 and what a success
+  is worth from +0.04–0.96 to +1.2–1.4.
+- Before pooling cells, check that every arena runs what is measured: in flat 5 at k0.5 the explorer hardly ever
+  searched, and its arenas made the pooled break-even look better than any search earned.
 
 ## 130. The explorer's pupil in the adopted world (2026-12-20, running)
 
