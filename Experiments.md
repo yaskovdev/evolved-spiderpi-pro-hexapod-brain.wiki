@@ -1853,10 +1853,19 @@ its teacher, it gains nothing in the biggest flats as a newcomer: at k0 in flats
 The plan said to look, before trusting a big gain, for another difference between the senses of the teacher and of the
 pupil. There is none to find in the settings: distil recorded `dark_below` 0 (neither senses dark plates) and the same
 flags as the teacher's. The likeliest cause is PU's: it lies on the plate it emptied until the plate relights (exp117's
-traces), and the re-score below finds that PU's gain over X0U3 is nearly all the energy X0U3 leaves in its plates. A
-trace of PX-s1 in exp120's check arena (`runs/trace/trace-PX-s1-home-a2000118.csv`) is queued to see it. PX is the best
-brain so far: CMA-ES evolves it next (as exp114, once pc2 is free), and exp120's W tries the waiting in the teacher
-itself.
+traces), and the re-score (exp117, above) finds that PU's gain over X0U3 is nearly all the energy X0U3 leaves in its
+plates. A trace of PX-s1 in exp120's check arena (`runs/trace/trace-PX-s1-home-a2000118.csv`) cannot show it: that arena
+is one of PX's losses. PX starts 0.7 m from plate 3, facing away, eats at plates 2 and 0 by 204 s, then explores on a
+full battery through the bedroom and the bathroom and takes 12 blows; at 504 s, with 0.10 left, it heads east across the
+living room and dies 0.32 m short of plate 3 at 536 s (fitness −0.98, as in its score; X0U3 and PU-s2 live the 2 hours
+there). Over all its arenas (three seeds, 20 cells, nominal) PX lives the 2 hours more often than any brain before it:
+58 % of them at k0 (X0U3 54 %, PU 55 %, U3 26 %) and 75 % at k0.5 (68 %, 74 %, 60 %); its survivors score 0.29 more than
+X0U3's at both and eat 0.5 meals more (17.8 against 17.3 at k0). They lie as long (6540–6560 s of the 7200) and as often
+(13.6–14.1 times) as X0U3's and PU's, but those means cannot tell waiting on a plate from lying down at the next one. PX
+is the best brain so far: CMA-ES evolves it next (as exp114, once pc2 is free), and exp120's W tries the waiting in the
+teacher itself.
+
+![PX-s1 at home in arena 2000118: it eats at plates 2 and 0, explores the bedroom and the bathroom and dies 0.32 m short of plate 3](images/exp118-trace-PX-s1-home-2000118.png)
 
 ## 119. How low a battery the explorer explores on (2026-12-20, planned)
 
