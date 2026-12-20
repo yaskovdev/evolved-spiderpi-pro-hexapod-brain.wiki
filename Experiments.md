@@ -4184,6 +4184,72 @@ found after an hour or more pay little: that goes to the user as a question abou
 plate, k1, is the steady state of a robot that lives in its flat). If neither arm scores higher, the films show why
 before anything else, and the free frontier is not adopted.
 
+## 138. The look that stops at walls (2026-12-20, running)
+
+**Question.** In exp137 the teacher that walks to the frontier over the floor seen free stopped going out of the flat,
+but lost 0.23 to X0U3WF8DKCRM, nearly all of it at k0, where it died in 106 of the 640 nominal arenas (X0U3WF8DKCRM in
+32). The camera's look (the cells the frontier counts as looked at) passes walls, while the floor the map holds free
+stops at them: the rooms beyond get looked at through the walls but never held free, so the frontier it may walk to
+runs out while much of the flat is unseen, and it lies down off the plates until it starves. With `--occlude` the look
+stops where the map holds a wall, so the floor beyond stays frontier until the camera sees it through a door. Does the
+free frontier with the look that stops at walls end the deaths, and does it then pay, for the teacher that stops
+exploring fed at 4 plates and for the one that goes on?
+
+Seen before this plan:
+
+- exp137 (`spider.paired --cells`, nominal, 20 cells, 1280 arenas):
+  - X0U3WF8DKCRMF − X0U3WF8DKCRM: −0.230 ± 0.039 (0 cells won, 5 lost); k0 −0.397 ± 0.067 (lived −598 s, plates
+    eaten at −0.44), k0.5 −0.064 ± 0.039; robust −0.212 ± 0.040.
+  - X0U3WF8DKCRMIF − X0U3WF8DKCRM: −0.572 ± 0.042 (0 won, 15 lost). Against X0U3WF8DKCRMI: +0.411 ± 0.039 (13 won, 0
+    lost). Against X0U3WF8DKCRMF: −0.342 ± 0.025, with 7.0 blows and 1.4 meals more.
+  - Deaths (lived less than 2 hours) at k0, of the 640 nominal arenas: X0U3WF8DKCRM 32, X0U3WF8DKCRMI 34,
+    X0U3WF8DKCRMF and X0U3WF8DKCRMIF 106 each, in the same arenas; at k0.5: 14, 14, 24 and 25.
+- Films (k0, nominal; `runs/chk137`):
+  - Home, arena 2000134: X0U3WF8DKCRMF charges at a plate at 88–122 s. At 155 s, with 44 % of the floor looked at,
+    it has no frontier it can walk to over the free floor; it lies down with its battery at 0.60 and dies at 1329 s
+    on its way back to the plate. The same teacher with `--occlude` lives the 2 hours: 3.18, 21 dockings, 9 blows
+    weighing 3.01 (X0U3WF8DKCRM: 3.51, 22 dockings, 7 blows weighing 1.06).
+  - The free frontier's places outside the flat lie on the walls' line. In the 6 films of X0U3WF8DKCRMF and
+    X0U3WF8DKCRMIF in exp136's arenas none of the frontier decisions for places outside lies beyond 0.38 m of the
+    flat's outline; X0U3WF8DKCRMI's three films of exp136 have 167, 203 and 45 beyond 0.5 m, X0U3WF8DKCRM's 6, 8
+    and 0.
+
+**Setup.** `--occlude` is an old flag of evolve's: in `fast_reflex.step` a camera ray that marks the floor looked at
+stops at the first cell the map holds as an obstacle (its torch twin is pinned by the tests). Score and film now take
+it on the command line (commit 5a874be). Three arms, X0U3WF8DKCRM (exp130) with flags added (diffed against exp137's
+queue):
+
+- X0U3WF8DKCRMO: `--occlude`.
+- X0U3WF8DKCRMFO: `--frontier-free --occlude`.
+- X0U3WF8DKCRMIFO: X0U3WF8DKCRMI (exp136, exploring fed until inf) with `--frontier-free --occlude`.
+
+Scored as exp137: 20 cells (ten flats, k0 and k0.5), 64 arenas, nominal and robust, 2 hours, on pc2's oracle group and
+pc1: `runs/exp138/exp138-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena with `spider.paired --cells` against
+X0U3WF8DKCRM (exp130) and against the same arm without `--occlude` (X0U3WF8DKCRMF and X0U3WF8DKCRMIF, exp137). Films of
+the three arms in home arenas 2000134 and 2000143 and flat 5's 2000103 and 2000120 (`runs/chk138`, k0, nominal).
+
+**Expected** (nominal; over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3WF8DKCRMFO scores higher than X0U3WF8DKCRMF: 85 %; beats it: 75 %.
+- At k0 X0U3WF8DKCRMFO dies in at most 50 of the 640 arenas (X0U3WF8DKCRMF 106, X0U3WF8DKCRM 32): 65 %.
+- X0U3WF8DKCRMFO scores higher than X0U3WF8DKCRM: 50 %; beats it: 15 %; loses to it: 25 %.
+- X0U3WF8DKCRMO scores lower than X0U3WF8DKCRM: 70 %: without the free frontier the floor beyond every wall, the
+  outside too, stays frontier, which it walks to through the gaps between the walls' marks. In its film in home arena
+  2000143 more than 6 of its frontier decisions go for places beyond 0.5 m outside the flat: 60 %.
+- X0U3WF8DKCRMIFO scores higher than X0U3WF8DKCRMIF: 65 %; beats it: 45 %.
+- X0U3WF8DKCRMIFO scores higher than X0U3WF8DKCRM: 10 %; beats it: 5 %.
+- At k0 in flat 5 X0U3WF8DKCRMIFO scores higher than X0U3WF8DKCRM (X0U3WF8DKCRMIF: +0.525 ± 0.331): 65 %.
+- None of X0U3WF8DKCRMFO's and X0U3WF8DKCRMIFO's frontier decisions in the films goes for a place beyond 0.5 m outside
+  the flat: 75 %.
+- The robust world agrees with the nominal on whether X0U3WF8DKCRMFO beats, ties or loses to X0U3WF8DKCRM: 70 %.
+
+If X0U3WF8DKCRMFO beats X0U3WF8DKCRM and does not lose in the robust world, it becomes the teacher: the next distil
+learns from it (3 seeds, exp130's `--init` with the teacher's memory grafted after, as exp132), with the pupils' map
+under the same two flags. Else, if X0U3WF8DKCRMIFO does, it does. If X0U3WF8DKCRMFO neither beats nor loses to
+X0U3WF8DKCRM in both worlds, the free frontier with the look that stops at walls becomes the map of the explorers that
+follow (issue 53's faced walls, exploring fed), as it sends the robot nowhere outside the flat at no cost, but no
+distil follows. If it loses, the films show why before anything else.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
