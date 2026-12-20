@@ -2306,7 +2306,7 @@ lies down where it stands when no plate it knows is lit), so WF8K − WF8 still 
 
 ![exp122's checks: battery, offspring and plates of WK, WF8K and WF8DK](images/exp122-check-traces.png)
 
-**Actual (partial, 04:30 on 20.12: X0U3WK and X0U3WF8K done; X0U3WF8DK runs on pc2 till about 06:00).** Nominal, paired
+**Actual (partial, 04:10 on 20.12: X0U3WK and X0U3WF8K done; X0U3WF8DK runs on pc2 till about 06:00).** Nominal, paired
 per arena, averaged over the 20 cells:
 
 - X0U3WK − X0U3W: +0.02 ± 0.01 (k0 +0.02 ± 0.01, k0.5 +0.03 ± 0.01; won 3 cells, lost none); robust +0.01 ± 0.01. It
