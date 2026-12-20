@@ -439,6 +439,37 @@ three knobs were set on these same films, so fresh films must confirm it. Not ye
 
 ![The floor as the colour model (left) and SegFormer-b0 with the colour near the claws (right) see it, and the rays (green, m): wall-1, wall-1.5, lit-1, wall-1-at-30](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/robot/captures/ranges-20261219/floor-masks.jpg)
 
+## The learned floor on the films it has not seen (2026-12-20)
+
+Why: SegFormer's 15 % above is the bench on every 8th frame of the six films its three knobs were set on (the colour
+model's floor nearer than 0.8 m, gaps up to 8 px, 256 px). Before it goes into the robot's brain (`live_brain.py`) and
+the flat world's camera, test it on the films of the session it has not seen: the boxes, the two walks to the wall, the
+stops after them and the open room. Re-run on all the frames, with the pitch following the body's (`tilt`, as the brain
+would have it), the tuning bench reads 15.6 % (the colour model 37.1 %); every 8th frame without tilt 14.9 %, all frames
+without tilt 16.1 %: the 15 % leaned on its sample (wall-1.5's +12.2° ray and wall-0.75's edge rays flip between
+frames).
+
+How: `robot/floor_seg.py` (new) runs SegFormer-b0 as ONNX (onnxruntime): its floor agrees with PyTorch's on at least
+99.96 % of the pixels; 0.021 s a frame at 256 px on 4 threads of the Mac under full load (0.055 s on one), PyTorch
+0.11 s. `camera_ranges.py robot/captures/ranges-20261219 detector=seg` against the colour model, all frames, tilt on.
+New in it: still films get the middle ray against the sonar (+ SONAR_X − CAMERA_X) too, the truth where the sonar meets
+what the ray does. The truth: the boxes 0.94 m from the lens (sonar 0.93 m); the walks and the stops the sonar, which
+for a wall turned 10–20° reads up to 6 % nearer than along the ray (it returns the nearest point in its beam); the open
+room 3.4 m free ahead, nothing within 2 m. The colour model on them: the boxes' middle ray within 20 % in none of the
+frames with a sonar; the walks −22 % (walk-to-2.0 at 1.5–2 m), −14 % and −31 % (walk-to-1.5 at 1–1.5 and 1.5–2 m),
+median; the stops within 20 % in 21 % and 0 % of the frames (median −27 % and −42 %); the open room's middle ray nothing
+within 2 m in 75 % of the frames.
+
+Expected:
+
+- The boxes: SegFormer's middle ray within 20 % of 0.94 m in at least half the frames: 60 %.
+- The walks: its median error at 1–2 m nearer zero than the colour model's in all three: 55 %; within 15 % in all three:
+  35 % (on the tuning films its middle ray reads +20 % at 1.5 m and +6 % at 1 m on this same dark wall).
+- The stops: within 20 % of the sonar in at least half the frames, both: 45 %.
+- The open room: the middle ray nothing within 2 m in at least 80 % of the frames: 65 %.
+
+Not timed on the Pi 5 (the robot is off); the brain runs on the Mac, which gets only the Pi's tags, not its frames.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
