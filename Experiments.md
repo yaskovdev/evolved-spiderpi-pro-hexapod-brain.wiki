@@ -2933,7 +2933,7 @@ Next: exp127's pupils (running), with the sense, of the explorer and the waiter 
 - Copying the sleep closed most of the gap to its teacher (−0.36 to −0.07), but not the gap to PX (−0.21), which eats
   more often at as many plates. What is left is awake.
 
-## 127. The pupils of the explorer and the waiter in the camera's world (2026-12-20, running)
+## 127. The pupils of the explorer and the waiter in the camera's world (2026-12-20, done: the explorer's pupil wins)
 
 **Question.** In exp125 the frontier along the way paid both teachers, and in the camera's world the explorer
 X0U3WF8DKCR scores 1.47 batteries an episode, more than any brain so far; PX, the best pupil (of X0U3, without the
@@ -2977,6 +2977,83 @@ detector gives the camera's ranges; the next step is to check it against the mea
 but not the waiter's pupil, the camera's world and the sense pay a pupil, but exploring does not yet. If it loses to
 PXCR, distil_fit shows which decisions it fails to copy: most likely the awake ones, where the explorer spends more of
 its time than the waiter.
+
+**Actual (15:40 on 20.12).** The explorer's pupil copies the exploring: at k0 it looks at 91.6 % of the floor (its
+teacher 91.8 %), finds as many plates as its teacher, and beats PXCR by 0.30 and the waiter's pupil by 0.34. It falls
+0.12 short of its teacher, just beyond the 0.1 hoped for: like the waiter's pupil, it lies down about once an episode
+less than its teacher and takes 0.35 batteries less from the plates. Paired per arena (the pupils, PXCR and PX the 3
+seeds' mean; averaged over the 20 cells, `spider.paired --cells`):
+
+| arms | nominal | cells won, lost | robust | cells won, lost |
+|---|---|---|---|---|
+| PXCR − PX (exp118) | +0.505 ± 0.022 | 18, 0 | +0.537 ± 0.025 | 19, 0 |
+| PWF8DKCRS − PXCR | +0.295 ± 0.025 | 12, 2 | +0.304 ± 0.027 | 12, 2 |
+| PWF8DKCRS − PWKCRS | +0.342 ± 0.025 | 12, 3 | +0.334 ± 0.027 | 12, 3 |
+| PWF8DKCRS − X0U3WF8DKCR (exp125, its teacher) | −0.119 ± 0.031 | 0, 1 | −0.223 ± 0.030 | 0, 9 |
+| PWF8DKCRS − X0U3WKCR (exp125, the waiter) | +0.175 ± 0.028 | 12, 5 | −0.008 ± 0.030 | 4, 6 |
+| PWF8DKCRS − PX | +0.801 ± 0.030 | 19, 0 | +0.841 ± 0.031 | 19, 0 |
+| PWKCRS − PXCR | −0.047 ± 0.018 | 0, 1 | −0.029 ± 0.019 | 0, 2 |
+| PWKCRS − X0U3WKCR (its teacher) | −0.167 ± 0.020 | 0, 12 | −0.342 ± 0.025 | 0, 18 |
+
+- Per arm (nominal, the 1280 arenas): PWF8DKCRS 1.354 (seeds 1.365, 1.360 and 1.335), PWKCRS 1.011 (0.983, 1.032 and
+  1.019), PXCR 1.058 (1.157, 1.180 and 0.838), X0U3WF8DKCR 1.472, X0U3WKCR 1.179, PX 0.553.
+- Per seed (nominal), PWF8DKCRS against PXCR's same seed, its teacher and the waiter: seed 1 +0.209 ± 0.034, −0.107 ±
+  0.036 and +0.187 ± 0.034; seed 2 +0.180 ± 0.034, −0.112 ± 0.036 and +0.181 ± 0.035; seed 3 +0.497 ± 0.037, −0.137 ±
+  0.036 and +0.157 ± 0.035. The three copy their teacher alike; seed 3 gains most over PXCR because PXCR's seed 3 is
+  the weakest. PWKCRS against PXCR's same seed: −0.174 ± 0.025, −0.148 ± 0.024 and +0.181 ± 0.029.
+- By flat (k0 and k0.5 averaged), PWF8DKCRS − PXCR: the home +0.65, flat 1 +0.43, 2 +0.61, 3 −0.09, 4 −0.16, 5 −0.32,
+  6 +0.55, 7 +0.16, 8 +0.52, 9 +0.60. Like its teacher against the waiter in exp125, the pupil loses in the big flats
+  3–5, the ones exp129 gives more chargers.
+- Against PXCR the explorer's pupil finds 0.60 ± 0.01 more plates, looks at 0.139 ± 0.004 more of the floor and eats
+  0.79 ± 0.10 more meals; it is awake 104 ± 5 s longer, strikes 0.98 ± 0.13 more blows and lives 136 ± 31 s less.
+- Against its teacher it finds as many plates (−0.002 ± 0.014) and looks at as much floor (+0.001 ± 0.002), but lies
+  down 1.15 ± 0.10 fewer times, eats 1.26 ± 0.11 fewer meals and takes 0.35 ± 0.04 batteries less from the plates
+  (spending 0.19 ± 0.03 less): 0.129 ± 0.025 less to offspring and 0.027 ± 0.006 less in the battery at the end; its
+  0.96 ± 0.14 fewer blows give back 0.025. The waiter's pupil against its teacher misses the same: 1.39 ± 0.10 fewer
+  meals, 0.91 ± 0.07 fewer lie-downs and 0.35 ± 0.04 less taken, with as many plates (−0.009 ± 0.011).
+- In the robust world (each episode its own sonar, speeds and lag; half of distil's episodes are such) both pupils lose
+  about twice as much to their teachers: −0.223 and −0.342 against −0.119 and −0.167 nominal. In exp126 PWKS lost
+  0.065 and 0.088.
+- Six of PWKCRS seed 2's cells (flats 5–7, k0 and k0.5) ran from the Mac's clone while it stood at the branch
+  `charger-density` (exp129's code). With 4 chargers that code gives master's rows: the pupil in flat 7, k0.5, 8 arenas
+  of 30 minutes, gave the same 16 rows on both. The cells stand.
+
+`spider.distil_fit` with the pupil driving (16 episodes of 2 hours a seed; the seeds' mean, each seed in brackets where
+they differ much). Asleep and charging, both copy their teacher in every decision.
+
+| decisions | PWKCRS: sleep as the teacher | PWF8DKCRS | PWKCRS: every command within 0.1 | PWF8DKCRS |
+|---|---|---|---|---|
+| awake | 0.993 | 0.981 (0.991, 0.992, 0.959) | 0.714 | 0.641 |
+| asleep, not charging, after a charge | 0.997 | 0.991 | 0.991 | 0.973 |
+| asleep, not charging, before any charge | 0.953 (1.000, 0.860, 1.000) | 0.973 | 0.781 (0.981, 0.382, 0.981) | 0.962 |
+
+The explorer's pupil is awake in 11.4 % of its decisions and lies before any charge in 12.1 % (its teacher driving,
+11.2 % and 9.7 %); the waiter's pupil in 7.6 % and 0.3 %. Awake, the waiter's pupil copies more of its teacher's
+commands with the camera than exp126's PWKS did without it (0.714 against 0.588).
+
+Judged now:
+
+- PXCR beats PX: yes, +0.505 ± 0.022 (65 %).
+- PWF8DKCRS beats PXCR: yes, +0.295 ± 0.025 (45 %).
+- PWF8DKCRS beats PWKCRS: yes, +0.342 ± 0.025 (40 %).
+- PWF8DKCRS within 0.1 of its teacher, or above: no, −0.119 ± 0.031 (15 %).
+- At k0, PWF8DKCRS looks at 87 % of the floor or more: yes, 91.6 %, its teacher 91.8 % (35 %).
+
+By the plan's rule the explorer's pupil, which beats both PXCR and the waiter's pupil, is the brain to take to the robot
+once the floor detector gives the camera's ranges, and the next step is to check it against the measured camera's
+errors (exp128 does so for the teachers). Both pupils miss the same thing: they find their teachers' plates but lie
+down on them about once an episode less, and in the robust world it costs them twice as much.
+
+![exp127: the pupils paired per arena against PXCR, each other and their teachers by flat; distil_fit's agreement; the floor looked at at k0](images/exp127-camera-pupils.png)
+
+**Lessons.**
+
+- With the camera's ranges, the frontier along the way and the sense of the charge, a pupil copies exploring: it looks
+  at as much floor and finds as many plates as its teacher. What both pupils fail to copy is how often to lie down.
+- A control in the new world is worth its runs: of the explorer's pupil's +0.80 over PX, +0.51 is PX's own gain in the
+  camera's world (PXCR).
+- Never move a clone's branch while it has tasks queued: a task runs whatever commit its clone holds when it starts.
+  Six cells here needed an identity check to stand.
 
 ## 128. The teachers under the camera's measured errors (2026-12-20, running)
 
