@@ -95,6 +95,11 @@ too old for it.
   number. (Until 14.12 each part ended the watch: 128 times for exp91.) Likewise `-b exp102-` makes the tasks whose
   labels start with `exp102-` one batch (an experiment's scores), reported as `<highest id>:exp102-*` once all of them
   have ended on that machine, a failed one at once. (Until 15.12 each of a batch's runs ended the watch.)
+- **Fetch results**: `pc/fetch.sh HOST PATH...` on the Mac copies results from a PC into the repo, e.g. `pc/fetch.sh
+  pc2 runs/exp127 'runs/exp127-*/fitness.csv'` (globs quoted, so that the PC expands them; directories go whole).
+  `pc/pack.py` on the PC tars them, leaving out the files of the runs not ended (each queued or running task's `-o`,
+  `--each`, `--png` and `--run`), so a file half written is not taken for a finished one: on 20.12 a tar taken by hand
+  brought a `distil_fit` output still being written.
 - **Cores**: a queued run starts only when its threads fit the machine's budget (`pc/gate.py`, since 14.12,
   [#47](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/47)): its physical cores (pc2 64, pc1 8,
   the Mac 14) or the number in `~/.spider-threads` (a lower one where an evolution's speed matters most). A run takes
@@ -114,8 +119,8 @@ too old for it.
 - **Memory**: the Mac has 36 GB. On 12.12 nine 1024-arena scores at once (12 to 27 GB each before `score` ran the arenas
   in batches) ran it out of memory and a watchdog panic rebooted it. Bound what runs at once by the queue's slots, and
   keep results under `runs/`, not `/tmp` (cleared at reboot).
-- Start brains and results are not in git: copy them with `scp` (a tar of `runs/<name>`, via
-  `C:/Users/<user>/spider/`) and unpack in WSL's clone.
+- Start brains and results are not in git: copy start brains with `scp` (a tar of `runs/<name>`, via
+  `C:/Users/<user>/spider/`) and unpack in WSL's clone; results come back with `pc/fetch.sh` (see Running).
 - `%USERPROFILE%\spider` holds only `install.ps1` and `setup.sh`; the old runner's files (args.txt, run.sh, launch
   scripts) were moved to its `old-runner` folder on 12.12.
 - To update the scripts: `git pull` in WSL's clone; runs already going keep the code they started with. After a
