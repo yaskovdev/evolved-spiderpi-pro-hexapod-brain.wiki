@@ -3211,9 +3211,9 @@ Seen before this plan:
 - In exp129 (the exact camera) the explorer beat the waiter by +0.579 ± 0.032 over the 20 cells with a charger per
   12 m².
 - The code (master at b7684df): exp127's pupil gives the same rows there as at 546ff11, before the change (flat 7,
-  k0.5, 4 chargers, 2 arenas of 2 hours). A pupil's row in an arena depends on the batch it runs in, though: the same
-  arena gives other rows in a batch of 2 than in one of 4. So such a check must repeat the batch; exp127's rows came
-  from batches of 64, and every arm here runs in those.
+  k0.5, 4 chargers, 2 arenas of 2 hours). An arena's row depends on the batch it runs in, though, since the noise comes
+  from one generator per batch: the same arena gives other rows in a batch of 2 than in one of 4. So such a check must
+  repeat the batch; exp127's rows came from batches of 64, and every arm here runs in those.
 - A short distil in the training flats with the three flags runs, and its arguments record them.
 
 **Setup.** Every arm scored in the new world: exp127's scoring command with `--charger-area 12 --touch-awake
