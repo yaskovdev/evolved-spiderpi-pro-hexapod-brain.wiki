@@ -1946,6 +1946,42 @@ If an F arm also beats X0U3W, F goes into the teacher too. If F loses, exploring
 back to one it knows to wait there) or look where plates can be (the walls the camera has not faced), not at the
 nearest floor; that is the next rule to try.
 
+## 121. A teacher that explores fed and goes back to a plate as it gets hungry (2026-12-20, planned)
+
+**Question.** Knowing every plate is worth more than anything tried since exp111: U3 that knows all four plates from the
+start (`--know-chargers 1`) beats U3 that knows half (k0.5) by 1.95 ± 0.16 at home and 1.66 ± 0.15 in flat 2, and by
+0.44 ± 0.16 and 0.28 ± 0.15 in the big flats 4 and 5 (nominal, 64 arenas, `runs/exp111`). exp120's F explores while fed
+to find the fourth plate, but in its check arena it lay down where its exploring ended, far from any plate, and its
+rounds never came together again. Does F pay if, as its battery falls, it goes back to the nearest plate it knows and
+waits there?
+
+**Setup.** A new flag, `--dark-fed B N` (planner2d evolve, score, show and film; distil records it; commit c9b1030):
+below battery B, once the memory knows N plates, the senses show the plates the memory holds dark, as `--dark-below`
+does below its battery (exp116). With no plate it knows lit, the digest teacher then walks to the nearest plate it knows
+and lies on it till it relights, rather than lying down where it is; a plate it knows lit still comes first. The arms
+(D): X0U3WF8D, exp120's X0U3WF8 with `--dark-fed 0.8 3`, and X0U3WF5D, X0U3WF5 with `--dark-fed 0.5 3`. Above B, knowing
+fewer than four plates and none lit, they explore; below B they go back to a plate. While they know fewer than three
+plates, X0's exploring at any battery is unchanged. Everything else as exp120: all ten flats, k0 and k0.5, 2 hours, the
+64 development arenas, nominal and robust. 40 runs, X0U3WF8D on the Mac and X0U3WF5D on pc1, after exp120's runs there:
+`runs/exp121/exp121-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena against exp120's arms and X0U3 (exp117).
+
+Seen before this plan: exp120's check (above) and the ceiling; nothing of exp120's results or of these arms. Queued as
+checks: WF5, WF5D and WF8D in exp120's check arena (home 2000118, k0.5, nominal; `runs/chk121`).
+
+**Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3WF8D beats X0U3WF8: 75 %.
+- X0U3WF5D beats X0U3WF5: 65 %.
+- X0U3WF8D or X0U3WF5D beats X0U3W: 35 %.
+- X0U3WF8D or X0U3WF5D beats X0U3: 70 %.
+- X0U3WF8D eats at more chargers than X0U3W: 80 %.
+- The best of X0U3W, X0U3WF8D and X0U3WF5D: X0U3W 55 %, X0U3WF8D 20 %, X0U3WF5D 25 %.
+
+If a D arm beats X0U3W, it is the next teacher: distil runs as exp118 with it (recording `dark_fed`, so the pupil senses
+as its teacher), and its pupil is scored as exp118's. If D beats F but not W, the fourth plate is found too seldom to
+pay for the walking: exploring has to aim where plates can be (the walls the camera has not faced) rather than at the
+nearest floor less than half looked at. If D does not beat F, the checks' traces show why.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
