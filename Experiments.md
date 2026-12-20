@@ -1925,9 +1925,9 @@ paired per arena where both live the 2 hours, pooled over the four flats and the
 
 PX's survivors leave 0.50 less in the plates than X0U3's, and their plates waste 0.11 more, all of it after the first
 meal at a plate (0.14 ± 0.01 after it), so they take 0.39 more. As with PU, their whole gain in fitness over X0U3 is the
-plates' store: counting what is left, X0U3's survivors are 0.04 ± 0.04 ahead (per arena, the seeds' mean,
-0.05 ± 0.05). Over PU the gain is not the store: PX's survivors leave as much in the plates and pay 0.12 ± 0.02 less for
-touching, so they are 0.12 ± 0.03 ahead by both scores (per arena, the seeds' mean, 0.11 and 0.10 ± 0.04), each seed ahead in
+plates' store: counting what is left, X0U3's survivors are 0.04 ± 0.04 ahead (per arena, the seeds' mean, 0.05 ± 0.05).
+Over PU the gain is not the store: PX's survivors leave as much in the plates and pay 0.12 ± 0.02 less for touching, so
+they are 0.12 ± 0.03 ahead by both scores (per arena, the seeds' mean, 0.11 and 0.10 ± 0.04), each seed ahead in
 fitness + left (s1 +0.18, s2 +0.09 and s3 +0.08, ± 0.05). Robust, the same: PX − X0U3 +0.29 ± 0.05 in fitness and
 −0.18 ± 0.05 in fitness + left; PX − PU +0.21 ± 0.04 and +0.20 ± 0.04; PX − U3 +0.51 ± 0.05 and +0.01 ± 0.05.
 
