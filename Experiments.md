@@ -765,7 +765,7 @@ its teacher commands where it lies down (exp159). If they are rarer, they are wh
 `--robust 1` is the first test, and a weight on them the next. If its step there is at least half its teacher's on
 average, the stand comes from few states the mean hides, and films of them with the network's state come next.
 
-**Actual (14:41 on 21.12).** Mostly as expected: the pupils stand past their plate in states their data hold, so what
+**Actual (14:35 on 21.12).** Mostly as expected: the pupils stand past their plate in states their data hold, so what
 they are taught by the plate is to change (exp159, already running). Of the Expected 5 of 6 ✓: with the plate behind
 within 0.10 to 0.15 m the pupil spends 0.32 % of its decisions ✓ (0.43, 0.15 and 0.37 % for s1 to s3); its step
 towards the plate's centre there is 0.007 m against its teacher's 0.109 ✓; it stands there in 81 % of the decisions ✓
@@ -811,7 +811,7 @@ under 0.02 m and its teacher's over 0.05 m. Beyond 0.25 m the pupil follows its 
    both. The share of decisions does not tell how long each stand lasts; something in the robust world keeps it
    there longer, and these runs do not tell what.
 
-**Decision (14:41).** As set: the states are in the pupil's data and its step there is under half its teacher's, so
+**Decision (14:35).** As set: the states are in the pupil's data and its step there is under half its teacher's, so
 what it is taught by the plate changes first: exp159 (the motion untaught where the teacher lies down), already
 running. If exp159 does not stop the stand, the stands' lengths in each world, with films of the network's state,
 come next.
