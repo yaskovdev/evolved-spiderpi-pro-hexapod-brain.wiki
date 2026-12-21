@@ -5398,7 +5398,7 @@ and B50's on the Mac (exp146) had not started. Of the broken runs only the error
 The commonest class of X0U3WF8DKCRMIFOD5KG35's deaths is the next fault of the teacher to cut, after exp145's and
 exp146's results.
 
-## 148. Senses that weigh the walk (2026-12-21, running: the pilot)
+## 148. Senses that weigh the walk (2026-12-21, running: L05's cells)
 
 **Question.** Two of the teacher's ways to die cost the walk nothing. Lying on its plate, now dark, it gets up for a
 plate held lit however far it is and whatever its battery: in 2000107 X0U3WF8DKCRMIFOD5KG35 set out with 0.10 for plate
@@ -5466,6 +5466,80 @@ at 07:53, before any of the pilot's results:
 
 An arm joins the teacher if it scores higher than X0U3WF8DKCRMIFOD5KG35 over 6 hours and loses to it neither over 6
 hours nor over 2 (of the passing arms, the one scoring highest over 6 hours); else it is dropped.
+
+**Actual (the pilot, 08:15 on 21.12).** Mostly as expected; B50's death was not. The pilot had ended at 07:50 on pc2's
+clock, but none of it was read before the Expected was written (07:53). Of the Expected:
+
+- X0U3WF8DKCRMIFOD5KG35 in 2000144 is exp142's map_diag at all 47 rows ✓ (only the map's summary lines differ: 488
+  cells held occupied against 491, and the teacher's state prints 2 more slots since b83d34f); in 2000100 it lives
+  and B50 dies at 1315 s ✓. B50 dies lying on a dark plate it came back to ✗: it came back to dark plate 2 and lay
+  there 750 s, but it died walking (below).
+- L05 stays on plate 1 in both arenas ✓; it lives in 2000107 ✓ and in 2000144 ✓; it scores above
+  X0U3WF8DKCRMIFOD5KG35 in 2000144 ✓; at home it is X0U3WF8DKCRMIFOD5KG35 at every row ✓.
+- N05 is X0U3WF8DKCRMIFOD5KG35 in 2000107 to 1260 s ✓ (to its death at 1301 s); it lives at home ✓; in 2000144 it
+  lies on more plates ✗ (the same 3) and lives ✗ (it dies at 1335 s).
+- N05L05 lives in 2000144 ✓ and in all three arenas ✓.
+- By the rule L05 goes to the cells ✓; N05 and N05L05 do not (both lose at home), as the 25 % and 45 % leaned.
+
+| arena | arm | score | lived | blows | touching | lying off a plate | meals | lay on plates (first by) | battery at the end |
+|---|---|---|---|---|---|---|---|---|---|
+| 2000100 | X0U3WF8DKCRMIFOD5KG35 = L05 | 0.431 | 2400 s | 7 | 29.3 s | 0 s | 8 | 0 (60 s), 1 (150 s), 2 (180 s), 3 (1920 s) | 0.468 |
+| 2000100 | B50 | −0.516 | 1315 s | 7 | 47.9 s | 0 s | 4 | 0 (60 s), 1 (150 s), 2 (180 s), 3 (330 s) | 0 |
+| 2000100 | N05 | −0.392 | 2400 s | 11 | 826.4 s | 720 s | 8 | 0, 1, 2, 3 (330 s) | 0.353 |
+| 2000100 | N05L05 | −0.005 | 2400 s | 12 | 577.6 s | 480 s | 8 | 0, 1, 2, 3 (330 s) | 0.470 |
+| 2000107 | X0U3WF8DKCRMIFOD5KG35 = B50 = N05 | −0.605 | 1301 s | 4 | 38.9 s | 0 s | 3 | 3 (150 s), 1 (510 s) | 0 |
+| 2000107 | L05 | −0.220 | 2400 s | 4 | 38.9 s | 0 s | 6 | 3, 1, 0 (1470 s) | 0.399 |
+| 2000107 | N05L05 | −0.160 | 2400 s | 5 | 53.6 s | 570 s | 7 | 3, 1, 0 (1470 s), 2 (1680 s) | 0.377 |
+| 2000144 | X0U3WF8DKCRMIFOD5KG35 | −0.168 | 1369 s | 1 | 14.0 s | 0 s | 3 | 4 (30 s), 5 (150 s), 1 (270 s) | 0 |
+| 2000144 | B50 | 0.987 | 2400 s | 17 | 185.5 s | 0 s | 14 | 4, 5, 1, 2 (510 s), 3 (660 s), 6 (750 s), 0 (2280 s) | 0.861 |
+| 2000144 | L05 | 0.206 | 2400 s | 3 | 29.0 s | 0 s | 6 | 4, 5, 1 | 0.424 |
+| 2000144 | N05 | −0.145 | 1335 s | 0 | 6.5 s | 0 s | 3 | 4, 5, 1 | 0 |
+| 2000144 | N05L05 | 1.121 | 2400 s | 6 | 143.9 s | 0 s | 10 | 4, 5, 1, 6 (1800 s), 3 (1920 s), 2 (2070 s), 0 (2220 s) | 0.670 |
+
+B50 in 2000107 and 2000144 is exp146's pilot. The touching is map_diag's, lying included (the score, with
+`--touch-awake`, prices only the touching awake); "lying off a plate": the rows (every 30 s) it lay more than 0.3 m
+from every plate; "lay on" and "first by" as in exp146's pilot (`/tmp/x113/pilot148.py`).
+
+- L05 stays on plate 1 at 1290 s in both arenas, where X0U3WF8DKCRMIFOD5KG35 got up. In 2000107 plate 1 relights
+  between 1350 and 1380 s, with 0.057 left; in 2000144 between 1410 and 1440 s, with 0.208. At home L never hid a
+  plate: L05 is X0U3WF8DKCRMIFOD5KG35 at every row.
+- B50 at home came back at 540 s with 0.441 to plate 2, which had run out under it at about 225 s, and lay there.
+  At about 1290 s, with 0.066, its memory let plate 0 count as lit (run out by 90 s, held dark 1200 s), and it got up
+  for it, 4.68 m off (234 s of lying at 50 s a metre against the 132 s left): it died 1.98 m short at 1315 s. Plate
+  1, 2.2 m from plate 2, had relit at about 1020 s, unseen. So B50's death here is L's case, not a missing reserve.
+- N05 and N05L05 part from X0U3WF8DKCRMIFOD5KG35 at home at 300 s, as B50 does: above their line they explore on with
+  0.758. Both lie on plate 3 at 330 s, explore, and come back to it, now dark, at 510 s with 0.561, just below the
+  line (the wait to the relight its memory expects, at about 1545 s, is 0.518). At 1290 s N05 gets up for plate 0,
+  5.0 m off, with 0.171, and makes it (0.085 at 1320 s, 1.9 m short); N05L05 stays (342 s of lying against 250 s
+  of walk and 100 s to spare), and plate 3 relights between 1530 and 1560 s, at its memory's latest, with 0.051 left.
+- N's flaw: with nothing to explore and the battery above its line, the teacher lies down where it is ("not food and
+  not roam"). N05 at home, with 0.836 from plate 3 at 1590 s, bumps a wall for a minute and lies 1.5 m from it from
+  1680 s to the end, touching the wall (unpriced, lying); N05L05 in 2000107 lies 0.6 m short of plate 0 from 1830 s.
+  Lying drains the battery and the line alike, so it never gets hungry again and misses the relights (plate 1 at
+  home relit at 2310 s). X0U3WF8DKCRMIFOD5KG35 does so only above 0.8.
+- In 2000144 N05 and N05L05 part from X0U3WF8DKCRMIFOD5KG35 at 390 s and lie on plate 1 from 450 s with 0.578. N05
+  gets up by 1290 s for plate 5, 7.5 m off, as X0U3WF8DKCRMIFOD5KG35 did for plate 4, and dies 0.73 m short. N05L05
+  stays, as L05 does, till plate 1 relights (between 1440 and 1470 s); then, from plates 5 and 4, it explores above
+  its line and finds plates 6, 3, 2 and 0 between 1800 and 2220 s, all 7, with 6 blows: 1.121, above B50's 0.987
+  with 17.
+
+![exp148's pilot: battery of X0U3WF8DKCRMIFOD5KG35, L05, N05, N05L05 and B50 in arenas 2000100, 2000107 and 2000144](images/exp148-pilot.png)
+
+Lessons:
+
+- L does what it was built for and nothing else: in the pilot it changed only the two walks to death. Both saves
+  came close (0.057 and 0.208 at the relight): L stops the fatal walk, but the relight still has to come in time.
+- N's line brings the explorer back in time (plate 3 at home: 0.051 left at the relight its memory expects), but its
+  fed state has no use once there is nothing to explore, and then the teacher lies anywhere. Explorer and waiter
+  need a rule for "fed and nothing left to find": go to a plate and wait.
+- N needs L: alone it dies of the far walk where X0U3WF8DKCRMIFOD5KG35 does. Together they scored 1.121 in 2000144,
+  above B50's 0.987, with about a third of its blows.
+- B50's home death is the far walk too, so B50 with L may keep its finds without some of its deaths.
+
+**Decision (08:15).** L05's cells run: the 20 over 6 hours on pc2 (`-g probe`, tasks 2519 to 2538, queued 07:58),
+the 20 over 2 hours on the Mac (1080 to 1099, moved there at 08:01). N05 and N05L05 are dropped. Next, a sense for
+N's idle flaw (with no frontier the senses show the plates held dark at any battery, so the teacher goes back to a
+plate to wait) and a pilot of N05L05 with it, under its own Expected; B50 with L waits for exp146's Actual.
 
 ## What the literature says
 
