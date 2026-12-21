@@ -2422,7 +2422,7 @@ Lessons:
 nor over 2, and it loses both. `--dark-relight` stays in the code, unused. The teacher stays
 X0U3WF8DKCRMIFOD5KG35; its films (`runs/chk145`) finish only for the record.
 
-## 146. A teacher that explores fed on a lower battery (2026-12-21)
+## 146. A teacher that explores fed on a lower battery (2026-12-21, done: B50 joins, the teacher)
 
 **Question.** The big loss in exp145's pilot and in X0U3WF8DKCRMIFOD5KG35's map_diag is plates never found (exp145's
 Lessons): in flat 1's arena 2000107 plate 2, 1.9 m from plate 1, stays lit all 2400 s; in flat 4's 2000144 plates 0,
@@ -2597,7 +2597,7 @@ its walks over the first four hours in flat 5 (675, 188 and 376 s; 314, 252, 292
 
 ![exp146's films: the battery over 6 hours of B50 and X0U3WF8DKCRMIFOD5KG35 in exp138's four arenas; the ticks below, awake and going for the frontier](images/exp146-films.png)
 
-## 147. Why the explorer dies (2026-12-21)
+## 147. Why the explorer dies (2026-12-21, done: astray, on its last walk; L prices that walk)
 
 **Question.** exp143's rule sends X0U3WF8DKCRMIFOD5KG35's deaths back to map_diag, which so far has traced four (in
 flats 1 and 4; exp143's Question): two late ones, where it lay on its last plate, now dark, and got up for a far plate

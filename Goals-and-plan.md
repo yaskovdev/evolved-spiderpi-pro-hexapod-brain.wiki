@@ -118,43 +118,57 @@ walking brain needs MuJoCo.
 
 ## Where we are
 
-By the four points of the goal. The tests that drive the work now are on the [Experiments](Experiments) page.
+By the four points of the goal, as of 2026-12-21. The tests that drive the work are on the [Experiments](Experiments)
+page.
 
-**The main aim now (2026-12-12): homeostasis in the flat world.** In the mixed world with its changes, the robot finds
-the chargers and docks on its own and lives longer than standing still. The score, the same for training and judging
-(Lessons 22): minutes lived, minus a minute of life for every blow and 0.01 for every second at a wall, so care gives a
-small edge and surviving the main one ([Experiments](Experiments-51-to-100) 62). The other points of the goal wait for
-this one.
+**The main aim now: a brain that lives in a flat on the plates it finds.** The robot lives in the flat world: ten flats
+(home and nine more), a charging plate per 12 m² of rooms (exp129) whose charge runs out and comes back, the camera with
+the errors measured on the robot (exp128), and a robust world where each episode has its own sonar, speeds and lag. The
+score, the same for training and judging, is the energy it stores: what it takes from the plates minus what it spends,
+the battery at the end and the offspring the overflow makes, less a price for blows
+([#45](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/45), exp88). Evolution from a blank slate
+seems to have reached its limits (exp72: far below the teacher; exp89: it camps on one plate). The way now: a teacher
+written as flags on the planner, each flag kept only if, paired over the ten flats, it scores higher over 6 hours and
+loses neither over 6 nor over 2 hours (exp149's rule); then the teacher is distilled into the brain on the brain's own
+inputs (exp93, [#42](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/42)). CMA-ES after the
+distilling lifts the pupil a little, then stalls (exp93, exp114).
 
 **1. Looking after itself**
 
-- Done: the battery and tag food ([Foraging](Foraging)). The servos' heat was measured on the robot and modelled
-  (Foraging, "Fatigue").
-- Now: evolving a forager that lies down to cool.
-- Next:
-  - lying down to cool on the robot;
-  - a dock: the tag as a real charger.
+- Done: the battery, plates that run dry and relight, sleeping on a plate to charge (exp64; [Foraging](Foraging)). The
+  servos' heat was measured on the robot and modelled (Foraging, "Fatigue").
+- Now: the teacher X0U3WF8DKCRMIFOD5KG35B50L05 (exp149) dies mostly asleep, waiting on a dark plate for a relight
+  (exp150). Not waiting for a relight its battery would not last passed no test (exp152). Patience (exp153: giving up
+  the frontier after 30 m walked for it with no new plate) saves lives in its pilot: 11 of 96 runs die asleep
+  against 15. Its cells are running.
+- Next: the brain's waits as good as the teacher's (exp123, exp126: a pupil copies the waiting only once it senses the
+  charge since it lay down).
 
 **2. Making the room its territory**
 
-- Done: the map and the food memory ([Planner](Planner)).
-- Now: the frontier, a sense of where it has not looked (experiment 5b).
-- Next:
-  - forgetting, and paths over the map (experiments 6–7);
-  - habits and routes;
-  - the map on the robot: odometry from the walking brain's model, corrected by the sonar and the tags.
+- Done ([Planner](Planner)): the map from the sonar and the camera, the plate memory (lit, dark, when it may relight),
+  the way over the map with a price on walls and on the unseen (exp97 to exp104), the frontier along the way (exp125),
+  the frontier over the floor seen free and a look that stops at walls (exp137, exp138), a margin on the camera's range
+  (exp142).
+- Now: exploring on its own initiative. The teacher explores while hungry until it knows 3 plates (exp117) and while
+  fed, above half a battery (exp146); once nothing is left to find it goes back to a plate
+  (exp149), and with patience it stops looking sooner (exp153). The pupil of an earlier teacher (X0U3WF8DKCRMIFOD5KG35)
+  is being scored over 6 hours (exp144).
+- Next: the newest teacher's pupil; walls the camera has not faced, where plates can be
+  ([#53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53); exp151 lost: nothing said when to
+  stop); the map's false walls that close doorways
+  ([#48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48),
+  [#57](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/57)); the map on the robot: odometry from
+  the walking brain's model, corrected by the sonar and the tags.
 
 **3. Adapting**
 
-- Done: experiments 1–4. The brain fails in worlds it never met; its weak points are false memories, no search and
-  no way round.
-- Now: evolving in a changing world (experiment 5).
-- Next:
-  - experiments 6–9, with a hand-written baseline and held-out tests;
-  - if the baseline matches the evolved brains, harder worlds (open-ended, as in POET,
-    [arXiv:1901.01753](https://arxiv.org/abs/1901.01753));
-  - for the body: rough ground (done in part), getting up after a fall, adapting its gait as in "Robots that can adapt
-    like animals" ([arXiv:1407.3501](https://arxiv.org/abs/1407.3501)).
+- Done: held-out flats (the explorer's pupil beats both teachers in six flats it never met, exp115) and the robust world
+  in every test.
+- Now: lives of 2 and 6 hours both counted (since exp140; exp142: a teacher can win one and lose the other).
+- Next: furniture moved and plates taken away; harder worlds if the teacher stops gaining (open-ended, as in POET,
+  [arXiv:1901.01753](https://arxiv.org/abs/1901.01753)); for the body, rough ground (done in part), getting up after a
+  fall and adapting its gait ([arXiv:1407.3501](https://arxiv.org/abs/1407.3501)).
 
 **4. Reacting to the living**
 
@@ -169,10 +183,13 @@ this one.
 
 - Walking on command: done in the model (omni1–omni5).
 - On the robot:
-  - Done: overhead and side cameras, servo steps, the heat sessions ([Robot sessions](Robot-sessions)).
-  - Prepared, not yet run: the sonar and foraging sessions.
-  - The gap between model and robot: [#11](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/11),
-    a learned servo model [#12](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/12)
+  - Done: overhead and side cameras, servo steps, the heat sessions, the claw camera as a range finder and its rays
+    against the truth, the learned floor ([Robot sessions](Robot-sessions)).
+  - Open: the robot's driver gives the brain neither the camera's wall ranges nor plates that run dry
+    ([#56](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/56)); a dock, the tag as a real
+    charger; lying down to cool.
+  - The gap between model and robot: [#11](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/11), a
+    learned servo model [#12](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/12)
     ([arXiv:1901.08652](https://arxiv.org/abs/1901.08652)).
 - To live for days: the bench supply ([Power supply](Power-supply),
   [#2](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/2)). The arm and the claw camera
