@@ -1273,7 +1273,7 @@ seeds, with fewer astray deaths, so the weight's one gain (stands that no longer
 weight is kept as `distil --dock-weight` and not tried further now; it comes back only if exp165's pupils (the flag
 alone, the newest teacher) die stuck again.
 
-## 162. The motion taught only where it moves the robot (2026-12-21, distil running)
+## 162. The motion taught only where it moves the robot (2026-12-21, done: lies down short of its plate; not kept)
 
 **Question.** exp159 leaves the motion untaught where the robot is awake and its teacher lies down. The robot does not
 move while it senses itself asleep either (forage2d zeroes the motion commands while it lies and gets up, but for the
@@ -1324,6 +1324,53 @@ nominal world at most 30 times: should exp159's s1 pass too and die stuck about 
 alone is kept (the simpler); else both flags become distil's, tried on seeds 2 and 3 and on the newest teacher's
 pupil next. If it backs onto its plate but dies stuck as often, its deaths say what else holds it. If it stands past
 its plate as exp144's pupils, the nothing taught by the plate is not why, and exp161's weight comes next.
+
+**Actual** (the deaths ended at 20:40 on pc2; `spider.deaths_compare` against exp144's s1 and exp159's s1, the fits
+`runs/fit162-PWF8DKCRSMIFOD5KG35UAT-s<1|2|3>-r1.txt`; written at 20:50): 2 of the 6 items as expected.
+
+- Item 1 ✓: in the robust world it dies stuck twice (exp144's s1 32).
+- Item 2 ✗: in the robust world it dies 69 times, against exp144's s1's 63 (exp159's s1 35).
+- Item 3 ✗: in the nominal world it dies 44 times (exp144's s1 24, exp159's s1 35).
+- Item 4 ✗: in the robust world, the pupil driving, with the plate behind within 0.10 to 0.15 m it steps 0.044 m
+  towards the plate's centre against its teacher's 0.095 m (46 %; exp159's s1 0.035 of 0.094).
+- Item 5 ✗: in the robust world it dies stuck twice, exp159's s1 never.
+- Item 6 ✓: its awake decisions with every command within 0.1 of the teacher's are 0.717 (exp159's s1 0.757).
+
+![exp162's deaths by kind: exp144's s1, exp159's s1 and exp162 in flats 1, 3, 4 and 5](images/exp162-deaths.png)
+
+The stuck deaths stay mended, but the deaths asleep rise: robust 31 (exp159's s1 8, exp144's s1 4), nominal 17 (9
+and 5). They are of one kind: 46 of the 48 lie on near a plate, 42 of them by a lit one, and 36 of the 48 lie down
+0.10 to 0.30 m from it (median 0.15 m; exp159's s1 lay that near none of its 17), where the robot does not charge,
+late in the episode (median 5440 s lived, after 14 meals). The robust fit shows it on its way: the pupil driving lies
+down where its teacher stays up 19.4 times an episode, all within 0.4 m of its plate (exp159's s1 9.0); 0.10 to
+0.15 m short of the plate it lies down in 21 % of the decisions ahead and 26 % behind (exp159's s1 9 % and 11 %,
+the teacher never), and it gets up late as a charge stops 1.34 times an episode (0.25). Its energy, paired by arena
+with exp144's s1, falls: robust −1.05 ± 0.45 (exp159's s1 +0.82 ± 0.46), nominal −1.47 ± 0.45 (−0.49 ± 0.40), both
+−1.26 ± 0.32 (+0.16 ± 0.31).
+
+Over 3 seeds, the robust fits with the pupil driving (its step towards the plate's centre, 0.10 to 0.15 m behind,
+against its teacher's; stands past its plate an episode; awake decisions within 0.1):
+
+| seed | exp162 step | exp162 stands | exp162 within 0.1 | exp159 step | exp159 stands | exp159 within 0.1 |
+|---|---|---|---|---|---|---|
+| s1 | 0.044 of 0.095 | 0.75 | 0.717 | 0.035 of 0.094 | 2.06 | 0.757 |
+| s2 | 0.081 of 0.092 | 0.09 | 0.791 | 0.042 of 0.100 | 0.62 | — |
+| s3 | 0.060 of 0.094 | 0.19 | 0.746 | 0.049 of 0.097 | 0.31 | — |
+
+Lessons:
+
+- Leaving the motion untaught while the robot lies does what was asked of it: in all 3 seeds the pupil steps
+  towards its plate's centre more (s2 almost as its teacher) and stands past it less.
+- But the nothing taught while the robot lies was not dead weight. Without it the lying-down itself gets worse by the
+  plate: the pupil lies down short of the plate's charging reach twice as often, gets up late, and in 6 hours that
+  is a death asleep beside a lit plate. Likely the zero motion taught there made the 16 hidden units tell lying from
+  standing by the plate, which the lie output used too; that reading is a guess the fit does not test.
+- An item list that watched only the motion missed the lying: the fit had shown "lies down where the teacher stays
+  up" doubled before the deaths came in.
+
+**Decision** (by the plan's): exp162 dies more often in both worlds, so its flag is not kept; exp159's flag alone
+stays distil's (as exp165's pupils have it). s2's and s3's deaths are not run. `distil --skip-asleep-motion` stays as
+an option, not used.
 
 ## 163. exp159's pupil over 6 hours (2026-12-21, s1 nears its teacher; s2 and s3 running)
 
@@ -1605,6 +1652,52 @@ at them from `spider.deaths_known` (4dbdf4f). In by about 23:30.
 but deaths astray rise by more than 10, the spare does not cover the way back: it is to count the walk from the
 frontier back to the nearest lit plate too. If deaths asleep do not fall, the films and the plates known at death say
 why (no frontier left, none within the spare's reach, or the plates dark on the way back).
+
+## 168. A frontier at the border of a closed block (2026-12-21, queued)
+
+**Question.** The teacher's frontier is an unlooked cell in an open block (a block of 4 by 4 cells with fewer than half
+of them unknown). A doorway seen half from its room fills its block with unknown cells, the block closes, and the room
+behind it is walled off for good: with nothing left to look for and no lit plate known, the teacher lies down where it
+stands. Of B50L05's 26 deaths asleep in home and flat 1 (exp166f, with the death snapshots), 7 had no frontier left
+(5 of them away from a plate). Does a teacher that also takes a closed block's unlooked cells beside an open block for
+frontier (issue [58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)) die less often?
+
+![Three of B50L05's deaths with no frontier left (exp166f): the brain's map, its closed blocks, the true walls, and the
+nearest frontier --frontier-border finds](images/exp168-plan.png)
+
+**Seen before this plan** (20:53 on 21.12): the rule replayed on death snapshots (`/tmp/x113/probe58.py`, which sorts
+each frontier found by the true walls into the robot's floor, a wall beside it, outside the flat or an enclosed
+hollow): of B50L05's 7 deaths with no frontier left, all 7 gain one, none outside the flat (of the 5 away from a
+plate: 3 on its floor, 2 on a wall beside it); of R's 190 in 6 flats (exp166d), 73 do (49 on its floor, 24 on a wall
+beside it, none outside). exp167's Z60 deaths in home and 1 exist but are not seen.
+
+**Setup.** `--frontier-border` (ea1d3df; arm letter Y): an unlooked cell in a closed block is frontier too when one of
+its 4 neighbours lies in an open block; `spider.deaths` counts the frontier left at a death by the same rule.
+Arms: B50L05Y against B50L05 (exp166d's runs; exp166f's re-run of home and 1 matches them in all 256 arenas), and
+Z60Y against exp167's Z60, in the 6 flats home, 1, 3, 4, 5 and 8: spider.deaths at k0, the 64 arenas from 2000100
+over 21600 s in both worlds, exp150's arguments (`/tmp/x113/q164.sh`, Y added), on pc2 at pueue priority 3 (the
+first started at 20:53). And B50L05Y's nominal films of home's arena 2000113 and flat 1's 2000153 (1800 s, on the
+Mac), where B50L05 lay down for good at 337 s and 378 s with no frontier left and died at 846 s and 1195 s. The deaths
+by class and energy from `spider.deaths_compare`; in by about 01:00 on 22.12.
+
+**Expected** (B50L05 in the 6 flats: 140 deaths, 87 asleep, 9 of them away from a plate, 49 astray; mean energy
+nominal 10.443, robust 9.423), written at 20:53:
+
+- B50L05Y's deaths asleep away from a plate fall from 9 to 4 or fewer: 55 %.
+- Its deaths asleep fall by 7 or more (to 80 or fewer): 40 %.
+- It dies no more often than B50L05 (140 deaths at most, both worlds together): 60 %.
+- Its deaths astray rise by 10 or fewer (to 59 or fewer): 70 %.
+- Its energy, paired by arena, is not below B50L05's by more than twice the error: 75 %.
+- In home and 1, its deaths asleep with no frontier left (by its own rule) are 3 or fewer (B50L05's 7): 70 %.
+- In both films it lives past B50L05's death (846 s and 1195 s): 55 %.
+- Z60Y dies no more often than Z60, and no more often asleep away from a plate: 55 %.
+
+**Decision** (set now). If B50L05Y's deaths asleep fall, it dies no more often and scores no less, `--frontier-border`
+joins the teacher (with Z60 too if exp167 takes Z60 and Z60Y passes the last item), and the next pupil is distilled
+from that teacher. If its deaths asleep away from a plate fall but its deaths astray rise by more than 10, the border
+leads it onto walls (a third of R's new frontiers lay on a wall beside the floor): the frontier is then to be only
+the border cells that a free cell borders. If its deaths do not change, the cut deaths are too few to matter (7 of 26
+in home and 1), and the deaths asleep on a plate with a frontier left (19 of the 26) are Z60's to mend.
 
 ## What the literature says
 
