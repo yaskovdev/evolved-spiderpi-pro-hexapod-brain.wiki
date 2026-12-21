@@ -5316,8 +5316,9 @@ traces; nothing of `spider.deaths` on X0U3WF8DKCRMIFOD5KG35.
 
 **Setup.** `/tmp/x113/q147.sh`: `spider.deaths runs/exp147/X0U3WF8DKCR<arm>-<flat>-k0` with exp142's cells' arguments
 (q145.sh's) at k0 over 21600 s, X0U3WF8DKCRMIFOD5KG35 in flats 1, 3, 4 and 5 (38 of its 57 deaths) and
-X0U3WF8DKCRMIFOD5KG35S30 in flats 3 and 5 (24 deaths, 11 where X0U3WF8DKCRMIFOD5KG35 lives), on pc2: a deaths.tsv
-each and a picture of each death's way from its last wake.
+X0U3WF8DKCRMIFOD5KG35S30 in flats 3 and 5 (24 deaths, 11 where X0U3WF8DKCRMIFOD5KG35 lives), on pc1 after exp144's
+control cells: a deaths.tsv each and a picture of each death's way from its last wake. A smoke test first: flat 5 over
+700 s on the Mac (`runs/exp147/smoke-5-k0`), whose deaths must come when the cell's do.
 
 **Expected** (nominal unless said):
 
