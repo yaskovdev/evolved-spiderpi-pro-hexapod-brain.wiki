@@ -380,6 +380,44 @@ robust world as a check.
   it finds the rest after longer walks, so patience gives up on more of them.
 - Q30 joins by the rule: 70 %. Then the teacher is X0U3WF8DKCRMIFOD5KG35B50L05Q30.
 
+## 154. Where the explorer's pupil dies in the robust world (2026-12-21, running)
+
+**Question.** exp144's pupil PWF8DKCRSMIFOD5KG35T trails its teacher X0U3WF8DKCRMIFOD5KG35 by 0.35 over 6 hours in
+the nominal world but by 1.26 in the robust one (each episode its own sonar, speeds and lag), where at k0 it dies in
+150 of the 640 arenas (the mean of its seeds) against its teacher's 84. What kills it there that does not kill its
+teacher?
+
+**Why.** exp144's Decision: where the pupil departs from its teacher comes before any new teacher's pupil, which would
+likely carry the same weakness.
+
+**Seen before this plan.** exp144's cells (their deaths per flat at k0 over 6 hours, from the tables) and exp147's
+traces of the teacher's deaths in flats 1, 3, 4 and 5 (`runs/exp147/X0U3WF8DKCRMIFOD5KG35-<flat>-k0`). In these four
+flats, robust, the teacher dies in 6, 8, 11 and 14 arenas of 64 (39: 32 astray, 4 asleep, 1 out of reach, 2 stuck)
+and the pupil s1 in 15, 15, 17 and 16 (63); nominal the teacher in 7, 7, 12 and 12 (38), s1 in 5, 1, 6 and 12 (24).
+distil_fit's departures (exp144's Actual): the pupil lies down where its teacher would stay up, near its plate, and
+sometimes lies on after a charge stops.
+
+**Setup.** `/tmp/x113/q154d.sh pc2 "" 1 3 4 5`: `spider.deaths runs/exp154/PWF8DKCRSMIFOD5KG35T-s1-<flat>-k0
+runs/exp144-PWF8DKCRSMIFOD5KG35T-s1/champion.npz` with the arguments of exp144's cells (`--seconds 21600
+--know-chargers 0`), both worlds, 64 arenas each. s1 is the seed with the best score. Its deaths' kinds are set
+against its teacher's in the same arenas (exp147), the arenas where the pupil dies and its teacher lives first.
+
+**Expected** (robust, the four flats, unless said):
+
+- Each run equals s1's cell arena by arena, fitness and life, in both worlds: 90 %.
+- The commonest kind of the pupil's deaths is astray: 55 %; asleep: 35 %; stuck or out of reach: 10 %.
+- The kind that adds most deaths over its teacher's (the pupil's count minus the teacher's) is astray: 45 %; asleep:
+  40 %; stuck: 10 %; out of reach: 5 %.
+- In more than 80 % of the arenas where the pupil dies and its teacher lives, a lit plate was within the pupil's reach
+  at its last wake (it did not die out of reach): 75 %.
+- The pupil's astray deaths walked further after their last wake than its teacher's (the medians): 55 %.
+
+**Decision** (set now). The kind that adds most deaths over the teacher's is the next fault to cut in the pupil:
+asleep, its lying down and getting up (where distil_fit already shows it departs); astray, films of three of its
+robust deaths beside its teacher's lives in the same arenas, to see what of the robust world takes it off its way;
+stuck, its blows at walls in the robust world. If no kind adds more than half the excess, films of the arenas where
+the pupil dies and its teacher lives come next.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
