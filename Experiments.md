@@ -1841,6 +1841,9 @@ exp160's s1 (6 threads, 21600 s, `--skip-lying-motion`), grafted (…Z60UT-s1), 
 each world (`runs/fit169-…-r<1|0>.txt`) and `spider.deaths` at k0 over 6 hours in flats 1, 3, 4 and 5
 (`runs/exp169d`). Compared by arena with Z60's deaths in exp167 and UT s1's in exp160 (`spider.deaths_compare`), the
 plates known at the deaths with `spider.deaths_known`. The distil should end by about 00:30, the deaths by about 02:30.
+Z60's own 20 cells over 6 hours (the teacher's, for the Decision's cells; none existed) were queued ahead at 23:50 with
+`/tmp/x113/q164.sh cells` (exp149's score of the teacher with `--each` tables, to
+`runs/exp169/exp169-X0U3WF8DKCR…Z60-…`): k0 on pc1 (tasks 83 to 92) and k0.5 on the Mac (1303 to 1312, after exp170's).
 
 **Expected** (in flats 1, 3, 4 and 5: Z60 dies 45 times robust and 23 nominal, 64 of them knowing fewer than every
 plate; UT s1 54 and 42, 82; Z60's energy over both worlds 0.64 ± 0.36 above UT s1's), written at 21:31:
