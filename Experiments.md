@@ -858,6 +858,15 @@ Added at 14:17 (the 3 seeds' deaths against exp144's 3 seeds' in the 4 flats, no
 - In the robust world the 3 seeds die stuck fewer than half as often as exp144's 3: 45 %.
 - In the robust world the 3 seeds die fewer times than exp144's 3: 60 %.
 
+Added at 15:01, before any of its results: `distil_fit --dock` also gives the driver's stands near its plate (moving
+under 0.02 m a decision, not lying down) as spells, by whether each began past its plate: how many, how long, how many
+end in its death (a0317ce). The fits here and exp160's give them, and exp144's s1's fit of exp158 runs again with them
+on the Mac, on the same episodes (`runs/fit144stands-PWF8DKCRSMIFOD5KG35T-s1-r<1|0>.txt`), as their baseline. In the
+robust world, the pupil driving:
+
+- At least half of exp144's s1's deaths in the fit (9 in exp158) end a stand past its plate: 65 %.
+- s1's stands past its plate end in its death fewer times than exp144's s1's: 60 %.
+
 **Decision** (set now). If in the robust world it dies stuck fewer than 16 times and dies fewer times in all, and in
 the nominal world at most 30 times, `--skip-lying-motion` becomes distil's: the 3 seeds' cells over 6 hours against
 exp144's pupils come next, and the newest teacher's pupil is distilled with it. If it dies stuck less but more in
