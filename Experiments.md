@@ -118,6 +118,10 @@ Where the loss comes from (means of the 48 runs against B50L05; batteries):
   the wall it faces) changing 249 and 220 times among 200 and 179 places; it is awake 1464 and 1384 s against 384 and
   535 s, and ends with 1.24 and 0.21 stored against 2.78 and 1.50. It goes for a viewpoint until 7147 and 6734 s: in
   2 hours the viewpoints of the 4-room home do not run out.
+- In flat 5's nominal 2000103 and 2000120 (the same films, added at 11:37) WI parts from B50L05 later, at 3544 and
+  4609 s. From there it walks 113 and 91 m to viewpoints against B50L05's 26 and 0 m of floor frontier, and is
+  awake 2313 and 1630 s against 887 and 488 s, with 31 and 33 blows against 23 and 9. It eats more over the film (52
+  and 49 meals against 43 and 41), yet ends with 4.41 and 6.26 stored against 4.88 and 6.74.
 
 Lessons:
 
