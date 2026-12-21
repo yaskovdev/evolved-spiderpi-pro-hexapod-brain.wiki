@@ -667,6 +667,17 @@ where its teacher stays up 18.0 times an episode robust (exp144's s1 11.6, its 3
 and its awake commands are within 0.1 of its teacher's in 70 % of the decisions in both worlds (exp144's s1 72 and
 74 %). So the last Expected item leans ✗ (it is the 3 seeds' mean: s2's and s3's come with their `--dock` fits).
 
+**s1's deaths** (the last flat ended at 16:59; `spider.deaths_compare`, figure): the first item added at 13:48 ✓, so
+both added items ✓. In the robust world this pupil dies 58 times in the 4 flats' 256 arenas (exp144's s1 63, their
+teacher 39): stuck 12 times against exp144's s1's 32, but astray 36 times against 26 (asleep 6, out of reach 4). In
+the nominal world, which it never met while distilled, it dies 36 times against exp144's s1's 24 (their teacher 38),
+9 of them stuck (exp144's s1 2, the teacher none). In flats 1, 3 and 4, exp159's pupil (both worlds, the lying motion
+untaught) dies 24 times robust, none stuck, where this one dies 37 times, 7 stuck. So `--robust 1` cuts the robust
+stuck deaths by more than half, but the deaths it saves there go astray, and it gets stuck in the nominal world
+instead: exp159's flag mends the stand better, in both worlds.
+
+![exp156 s1's deaths by kind in flats 1, 3, 4 and 5 against exp144's s1's and their teacher's](images/exp156-deaths.png)
+
 ## 157. The walls the camera has not faced, over 6 hours (2026-12-21, done: neither passes; W stays off)
 
 **Question.** exp151's teacher that faces the walls its camera has not (W, issue 53) lost over 2 hours: a plate found
@@ -977,6 +988,54 @@ from the plates.
 
 ![exp159 s1's films in exp154's five stand arenas, and flat 5's 2000113 in detail](images/exp159-films.png)
 
+**s1's deaths** (the last flat ended at 17:11; `spider.deaths_compare`, figure): 2 of the 3 deaths items as expected.
+In the robust world it dies 35 times in the 4 flats' 256 arenas (exp144's s1 63, its 3 seeds 217; their teacher 39),
+none of them stuck (exp144's s1 32, the teacher 2): items 1 and 2 ✓. It lives in 45 of the arenas where exp144's s1
+dies, 29 of them its stuck deaths. In the nominal world it dies 35 times (exp144's s1 24, s2 44, s3 41; the teacher
+38), stuck once: item 3 ✗. Against exp144's s1 its extra nominal deaths are asleep (9 against 5), out of reach (4
+against 2) and astray (21 against 15). Of its 17 deaths asleep in both worlds (exp144's seeds 8, 9 and 9, the teacher
+9), 8 lie on a plate and die there in the dark, and 9 lie down 1.9 to 4.2 m from any plate and never get up (exp144's
+seeds 6, 5 and 4 such deaths, the teacher 3). 6 of those 9 woke with 0.8 to 1.0 of the battery on a plate run dark in
+the first 3 minutes and lay down 2 to 4 minutes later; so do 2 of the teacher's 3 (nominal flat 1's 2000153, where
+both die so, and flat 3's 2000159: lying down 3.9 and 2.1 m from a dark plate at 378 and 358 s), as its rule has it
+once it holds no plate lit and has nothing left to explore (below).
+
+![exp159 s1's deaths by kind, against exp144's s1, exp156's s1 and their teacher](images/exp159-deaths.png)
+
+**Lessons.** Leaving the motion untaught where the teacher lies down ends the stand by the plate: not one stuck death
+in the robust world, where exp144's 3 seeds die stuck 96 times, and fewer deaths there than its teacher's. In the
+nominal world it dies as often as exp144's 3 seeds on average (36) and its teacher: the bar of 30 came from s1, the
+best of those seeds. What is left are its teacher's kinds of death (astray; lying down to wait for a relight the
+battery does not last), with somewhat more lying down away from the plate.
+
+**Decision** (by the plan's): it dies stuck less, and in the nominal world more than exp144's s1 in other ways, so
+those deaths come first: the 3 seeds' deaths (in by about 21:00) tell whether the nominal excess is s1's alone (if
+the 3 seeds die no more there than exp144's 3, 109), and the lying down away from the plate is filmed (below). The
+cells run meanwhile on machines otherwise idle (experiment 163), to be weighed once the deaths are told.
+
+**The lying down away from a plate, filmed** (planned 17:16). Each of those 9 deaths saw no tag at all from its
+waking to its death, though a lit plate came within 1.5 to 2.3 m. The teacher explores at any battery while it knows
+fewer than 3 plates and a frontier is left (`--teach-explore 0 --teach-explore-until 3`), and is shown the plates it
+holds dark only once it knows 3: so lying down away from any plate, making for none, with a full battery, it must
+have had no frontier left. Is that so for the pupil too, or does it lie down where its teacher would explore?
+`/tmp/x113/qfilm.sh` (now with `WHO="pupil teacher"`, the teacher being exp147's) films s1 and its teacher over 1200 s
+in the 4 nominal arenas where s1 dies so (the teacher in 1 of them): flat 1's 2000102, 2000136 and 2000153, and flat
+3's 2000153 (where s1, never fed, lies down at 89 s with 0.61 of the battery, 2.6 m from a lit plate), on pc1.
+
+**Expected** (written at 17:16):
+
+- In at least 3 of the pupil's 4 films, as it lies down for the last time the trace's aim (its teacher's, from the
+  same senses) is none: no frontier left and no plate held lit, as its teacher would lie down there: 50 %.
+- The teacher in flat 1's 2000153 lies down so too (aim none), its tag never seen, 4 m by the true way from plate 1
+  lit: 70 %.
+- Where the teacher lives (3 arenas), it eats again before 600 s, before the battery runs low: 60 %.
+
+**Decision.** If the first holds, these are the teacher's deaths, its map run out of frontier before its camera saw
+the tags: the remedy is the teacher's (to look for tags where its map holds floor it has not seen face on,
+[issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53), or back to a plate rather than
+lie down where it is, as exp149's newest teacher), tried as exp147 to exp149 were. If the first fails, they are the
+pupil's: it lies down where its teacher would explore, so the distil must teach that walk better.
+
 ## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, distils running)
 
 **Question.** The newest teacher (X0U3WF8DKCRMIFOD5KG35B50L05, exp149) has no pupil yet: it waited for the stand past
@@ -1109,6 +1168,38 @@ nominal world at most 30 times: should exp159's s1 pass too and die stuck about 
 alone is kept (the simpler); else both flags become distil's, tried on seeds 2 and 3 and on the newest teacher's
 pupil next. If it backs onto its plate but dies stuck as often, its deaths say what else holds it. If it stands past
 its plate as exp144's pupils, the nothing taught by the plate is not why, and exp161's weight comes next.
+
+## 163. exp159's pupil over 6 hours (2026-12-21, cells queued)
+
+**Question.** exp159's pupil (`--skip-lying-motion`) no longer dies stuck, and its s1 dies in the robust world less
+often than its teacher, in the nominal world as often as exp144's 3 seeds. Does it then score more energy than
+exp144's pupils in the robust world over 6 hours, without scoring less in the nominal world? The deaths count the
+lives lost; the energy score, the cells', is the judge.
+
+**Seen before this plan** (17:19 on 21.12): exp159's s1 fits, films and deaths (all 4 flats); none of its s2's and
+s3's fits or deaths, none of exp160's to exp162's results.
+
+**Setup.** `/tmp/x113/qcells.sh` (new: qpupil.sh's CELLS for a brain already grafted): each seed's 20 cells (home and
+flats 1 to 9, k0 and k0.5) over 21600 s as exp144's, to `runs/exp163/exp163-PWF8DKCRSMIFOD5KG35UT-s<seed>-…`, on
+threads otherwise idle: s1's home and flats 1 to 4 on pc1 after exp159's films, its flats 5 to 9 on pc2, s2's and
+s3's on pc2 after their grafts (2758, 2766), pc2's at pueue priority 1, after exp159's to exp162's runs and before
+exp156's cells. Compared by arena with exp144's 3 seeds (`spider.paired`) and with their teacher's cells (exp142's).
+s1's cells should be in by about 21:00, s2's and s3's in the night. A check, not a guess: s1's robust k0 deaths in
+flats 1, 3, 4 and 5 are its deaths run's 35 (the same arenas).
+
+**Expected** (the 3 seeds' mean over the 20 cells; exp144's pupils: robust 6.589, nominal 8.298; their teacher 7.850
+and 8.651), written at 17:19:
+
+- Robust: it beats exp144's pupils (the paired difference over twice its error): 65 %.
+- Nominal: it does not lose to them (the paired difference not below minus twice its error): 55 %.
+- Robust: its gap to the teacher is under half exp144's pupils' (1.261): 35 %.
+- It dies in fewer than 120 of the 640 robust k0 arenas, a seed on average (exp144's seeds 141, 137 and 171; the
+  teacher 84): 65 %.
+
+**Decision** (set now). If it beats exp144's pupils in the robust world and does not lose in the nominal world,
+`--skip-lying-motion` joins every distil from then on. If it wins robust but loses nominal, the flag stays and the
+nominal deaths come first (exp159's films: lying down away from a plate). If it does not win robust, its fewer
+deaths have not bought energy, and its fits say what it does instead.
 
 ## What the literature says
 
