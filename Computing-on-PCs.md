@@ -119,7 +119,7 @@ too old for it.
   count too, but do not wait (but `spider.population_mean`, which takes none: with `--at` it may wait for hours). Runs
   are let in in the order they came, so small ones do not starve a big one, and one
   bigger than the budget runs alone. The groups' slots
-  (`pueue parallel N -g GROUP`) now bound only how many runs start, and so the memory: on pc2 `default` 16 (the
+  (`pueue parallel N -g GROUP`) now bound only how many runs start: on pc2 `default` 16 (the
   evolutions), `oracle` 32 and `probe` 16 scores. Before the gate the slots alone bounded the threads, up to 144 on
   pc2's 64 cores, and beyond 64 an evolution slows several times, though it still gets all its CPU time:
   on 14.12 exp90's generations took 27 s with only the two evolutions (8 threads each) going, about the same beside
@@ -127,10 +127,17 @@ too old for it.
   beside 64 of `oracle-seen` and 270 s beside exp88's and exp90's 65 scores. The scores lose less: 64 at
   once finished 36 a minute (89 s each), 32 at once 27 (58 s each), one alone 1.7 (36 s).
 - **Memory**: the Mac has 36 GB. On 12.12 nine 1024-arena scores at once (12 to 27 GB each before `score` ran the arenas
-  in batches) ran it out of memory and a watchdog panic rebooted it. Bound what runs at once by the queue's slots, and
-  keep results under `runs/`, not `/tmp` (cleared at reboot). The gate counts threads, not memory. Till 0579345 (21.12)
-  a run's record (`spider.deaths`, scores) was held twice at its end: a deaths run of 64 six-hour episodes in a flat
-  took up to 9.7 GB on pc2; 16 one-hour episodes in flat 5 peak at 0.88 GB since, 1.97 GB before.
+  in batches) ran it out of memory and a watchdog panic rebooted it. Keep results under `runs/`, not `/tmp` (cleared at
+  reboot). Till 0579345 (21.12) a run's record (`spider.deaths`, scores) was held twice at its end: a deaths run of 64
+  six-hour episodes in a flat took up to 9.7 GB on pc2; 16 one-hour episodes in flat 5 peak at 0.88 GB since, 1.97 GB
+  before. Since 23a2329 (21.12) the gate bounds the memory too, as it does the threads: a run starts only when its
+  memory fits the machine's budget, 3/4 of its memory (pc2 94 GB, pc1 23, the Mac 27) or the GB in `~/.spider-memory`.
+  A run takes `-m GB` (its peak) if given, else its module's (`spider.deaths` and `spider.distil` 8 GB: a deaths run
+  takes one thread, so the Mac's 7 slots alone would let in 7 at once). Held is what each run let in and each other
+  `python -m spider.*` process holds now (resident, with the processes under it), or its peak if more: one that grows
+  past its peak keeps the next runs out, but runs let in together are bounded only by their peaks, so give a bigger one
+  `-m`. `pc/status.sh` prints the memory held. On 21.12 a distil took 2 GB in its round 1 and 3 GB in round 4 on pc2,
+  6.4 GB in round 4 on the Mac.
 - Start brains and results are not in git: send start brains with `pc/send.sh` (before 20.12: `scp` a tar of
   `runs/<name>` via `C:/Users/<user>/spider/` and unpack it in WSL's clone); results come back with `pc/fetch.sh` (see
   Running).
