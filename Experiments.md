@@ -1497,19 +1497,18 @@ astray rise by more than 5, the fallback's frontier leads nowhere (outer corners
 (a cell not looked at in a closed block beside one in an open block stays frontier). If those deaths do not fall, the
 film and the probe's maps say why.
 
-**Actual** (the deaths in flats home, 1, 3, 4 and 8 ended by 20:15 on pc1 and pc2, R's in flat 5 still runs;
-`spider.deaths_compare`, `/tmp/x113/away166.py`, the films and the probe; written at 20:30): 2 of the 6 items as
-expected. In the 5 flats R dies asleep away from a plate 0 times against B50L05's 7 (item 1 ✓), but it dies 317 times
-against 107 (robust 175 against 61, nominal 142 against 46; item 2 ✗) and astray 74 times against 36 (item 3 ✗). Its
-energy, paired by arena, is 9.58 ± 0.45 below B50L05's (robust −9.51 ± 0.69, nominal −9.65 ± 0.56; item 4 ✗). In flat
-1's arena 2000153 it lives the film's 1800 s, with 7 dockings (item 5 ✓; exp164's film figure). In the probe, exp147's
-teacher with R lives in 2000153, but in 2000138 it dies astray at 649 s after walking 40 m for a frontier 4.6 m off over
-floor not held free (item 6 ✗; 5 deaths against probe159b's 6).
+**Actual** (the deaths ended by 20:27 on pc1 and pc2; `spider.deaths_compare`, `/tmp/x113/away166.py`, the films and
+the probe; written at 20:30): 2 of the 6 items as expected. R dies asleep away from a plate 0 times against B50L05's
+9 (item 1 ✓), but it dies 352 times against 140 (robust 196 against 80, nominal 156 against 60; item 2 ✗) and astray
+87 times against 49 (item 3 ✗). Its energy, paired by arena, is 9.38 ± 0.40 below B50L05's (robust −9.22 ± 0.61,
+nominal −9.54 ± 0.51; item 4 ✗). In flat 1's arena 2000153 it lives the film's 1800 s, with 7 dockings (item 5 ✓;
+exp164's film figure). In the probe, exp147's teacher with R lives in 2000153, but in 2000138 it dies astray at 649 s
+after walking 40 m for a frontier 4.6 m off over floor not held free (item 6 ✗; 5 deaths against probe159b's 6).
 
-![exp166's deaths by kind: B50L05 and R in flats home, 1, 3, 4 and 8](images/exp166-deaths.png)
+![exp166's deaths by kind: B50L05 and R in flats home, 1, 3, 4, 5 and 8](images/exp166-deaths.png)
 
-R dies asleep 201 times against 69, always on a plate, and at all but 2 of them a frontier over the free floor was
-still left. It dies in 216 arenas where B50L05 lives, and lives in 6 where B50L05 dies. Two films where it dies and
+R dies asleep 220 times against 87, always on a plate, and at all but 2 of them a frontier over the free floor was
+still left. It dies in 220 arenas where B50L05 lives, and lives in 8 where B50L05 dies. Two films where it dies and
 B50L05 lives the 3000 s (figure; nominal, flat 1's arena 2000120 and home's 2000100): it walks to frontiers B50L05 has
 not got, ends up holding every plate it knows dark, lies down on one with 0.45 and 0.36 of its battery, and dies at 2537
 and 2544 s, before the relights its memory expects (2806 and 2835 s).
