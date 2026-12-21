@@ -5045,6 +5045,61 @@ candidate for a life of 6 hours, PWF8DKCRSMT stays the candidate for 2 hours unl
 and the user decides which life is the standard (exp142's question). If it ties, where it departs from its teacher
 (distil_fit's events, films) is the next fault to cut. If it loses, the same comes first, before any new teacher.
 
+## 145. A hungry teacher that goes for the dark plate cheapest to eat from (2026-12-21, running)
+
+**Question.** In exp143's pilot (`runs/dg143p`) `--teach-stay 0.3` kept X0U3WF8DKCRMIFOD5KG35 alive in flat 1's arena
+2000107, but only just: its plate 1 ran out under it at 540 s with 0.46 of a battery, and it lay there till the plate
+relit near 1350 s, its battery down to 0.07, while plate 0, 4.3 m off, had relit near 840 s. A hungry teacher that
+holds every plate it knows dark is shown the nearest, most often the one just run out under it, which its memory holds
+dark the longest (1200 s for a plate run out once: exp93-memory's forgetting, regrow 889 s and growth 0.3). A new flag,
+`--dark-relight WALK` (commit 1348a79; planner2d evolve, score, show and film, distil; the letter E50 for WALK = 50): of
+the plates its memory holds dark, the senses show the one cheapest to eat from, WALK seconds of lying a metre walked to
+it as the crow flies plus the wait its memory has left on arrival, at `fast_reflex.PACE`, 8 s a metre. Both numbers
+are from exp142's films (`runs/chk142`; `spider.walk_cost`, commit ad59ac8): in 198 walks to a plate longer than a
+metre, a metre cost the battery of 50.2 s lying (quartiles 46.1 and 55.9) and took 8.1 s (7.5 and 9.0). Without the
+flag the senses show the nearest, as before (a test). Does E50 raise the score of X0U3WF8DKCRMIFOD5KG35S30 and of
+X0U3WF8DKCRMIFOD5KG35 and cut their deaths?
+
+**Seen before this plan.** exp143's pilot (S30 lived the 2400 s in both arenas; its traces, above) and exp142's films;
+none of exp143's or exp144's results. Nothing of E.
+
+**Pilot.** map_diag `--targets` of X0U3WF8DKCRMIFOD5KG35S30E50 and X0U3WF8DKCRMIFOD5KG35E50 (S30E50 and E50 here) in
+2000107 and flat 4's 2000144 at k0 over 2400 s, as exp143's (`runs/dg145p`). From the memory (in 2000107 plate 0 held
+dark since about 100 s, plate 3 since about 150 s): in 2000107 at 540 s plate 0 costs about 940, plate 3 about 1043 and
+its own plate 1200, so it walks to plate 0 and waits there; in 2000144 at 420 s its own plate costs 1200, plate 5 1305
+and plate 4 1356, so it stays, as S30 did. Expected (written at 04:17, before any of its results):
+
+- S30E50 in 2000107 gets up from plate 1 within 60 s of its charge stopping and lies down on plate 0: 75 %.
+- S30E50 in 2000107: its lowest battery from 600 s to 2400 s (map_diag's 60-s rows) is above S30's 0.072: 75 %; its
+  score is above S30's −0.220: 65 %.
+- S30E50 in 2000144 is where S30 was at every 60-s row up to 1440 s: 65 %.
+- E50 lives the 2400 s in 2000107 (X0U3WF8DKCRMIFOD5KG35 died at 1301 s): 70 %; in 2000144 (it died at 1369 s):
+  25 %: there it should lie on plate 1 as before and get up at its memory's wait for plate 4, held lit 11.6 m off.
+
+**Setup.** exp143's cells (`/tmp/x113/q145.sh`, q143.sh with exp145's names) with two arms:
+X0U3WF8DKCRMIFOD5KG35S30E50 and X0U3WF8DKCRMIFOD5KG35E50. 20 cells each (ten flats, k0 and k0.5) of 64 arenas,
+nominal and robust, over 21600 s and over 7200 s, on the Mac, pc1 and pc2:
+`runs/exp145/exp145-X0U3WF8DKCR<arm>-<flat>-k<0|05>-s<21600|7200>.{tsv,txt}`. Each is paired per arena
+(`spider.paired --cells`) with its arm without E: X0U3WF8DKCRMIFOD5KG35S30 (exp143's cells) and X0U3WF8DKCRMIFOD5KG35
+(exp142's). Films of X0U3WF8DKCRMIFOD5KG35S30E50 in exp138's four arenas over 21600 s (`runs/chk145`).
+
+**Expected** (nominal, over the 20 cells unless said; "beats" means by more than twice the standard error):
+
+- Over 6 hours X0U3WF8DKCRMIFOD5KG35S30E50 scores higher than X0U3WF8DKCRMIFOD5KG35S30: 70 %; beats it: 40 %;
+  loses to it: 10 %.
+- Over 2 hours it scores higher than X0U3WF8DKCRMIFOD5KG35S30: 55 %; loses to it: 10 %.
+- At k0 over 6 hours it dies in fewer of the 640 arenas than X0U3WF8DKCRMIFOD5KG35S30: 65 %.
+- Over 6 hours X0U3WF8DKCRMIFOD5KG35E50 scores higher than X0U3WF8DKCRMIFOD5KG35: 70 %; beats it: 40 %; loses to
+  it: 10 %.
+- At k0 over 6 hours X0U3WF8DKCRMIFOD5KG35E50 dies in fewer of the 640 arenas than X0U3WF8DKCRMIFOD5KG35's 57: 65 %.
+- Over 6 hours E's gain is larger with S30 than without: 45 %.
+- The robust world agrees with the nominal on whether X0U3WF8DKCRMIFOD5KG35S30E50 beats, ties or loses to
+  X0U3WF8DKCRMIFOD5KG35S30 over 6 hours: 70 %.
+
+If, with E, the teacher exp143's rule keeps (X0U3WF8DKCRMIFOD5KG35S30 if S joins, else X0U3WF8DKCRMIFOD5KG35)
+scores higher than without it over 6 hours and loses to it neither over 6 hours nor over 2, E joins the teacher, and
+the next distil is from it. Else E is dropped, and the deaths go back to map_diag.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
