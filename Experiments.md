@@ -954,6 +954,54 @@ onto its plate (the step) but dies stuck as often, its deaths say what else hold
 the stands, the teacher's commands there come next: one choice, or several the pupil cannot tell apart (exp60's
 turns), which no weight mends.
 
+## 162. The motion taught only where it moves the robot (2026-12-21, distil running)
+
+**Question.** exp159 leaves the motion untaught where the robot is awake and its teacher lies down. The robot does not
+move while it senses itself asleep either (forage2d zeroes the motion commands while it lies and gets up, but for the
+last decision of getting up), and there its teacher commands nothing too: about four fifths of the decisions (82 %,
+the teacher driving in the robust world, in exp144's s1's fit run again for exp159's note at 15:01). Does a pupil
+taught the motion only where the motion moves the robot stop standing past its plate and die less in the robust
+world, more surely than with exp159's flag alone?
+
+**Why.** The pupil's 16 hidden units fit all four commands at once. The nothing taught while the robot lies is no
+behaviour of the robot's, yet it is most of the fit's motion targets, and most of them by its plate (the teacher lies
+down on its plate 64 times an episode in that fit, elsewhere under once), where the near inputs are those of its
+docking: the fit must tell lying from standing awake there by the asleep sense alone, and what it cannot tell apart
+it averages towards nothing, as the pupil stands awake past its plate (exp158). Left untaught, the motion outputs
+answer to the awake decisions alone. The teacher's own commands by the plate are one choice, not several: within
+NEAR_DOCK, awake, it slides towards the plate's centre by its distance and bearing and turns to face the tag
+(fast_reflex.teach), all of which the pupil senses.
+
+**Seen before this plan** (15:31 on 21.12): exp158's Actual, exp159's baseline and exp144's s1's fit run again with
+the stands (robust, the pupil driving: 4.62 stands past its plate an episode, 4 of its 9 deaths end one); none of
+exp159's, exp160's or exp161's results.
+
+**Setup.** `distil --skip-asleep-motion` (new in 9da27ac): the motion commands are left out of the fit where the robot
+senses itself asleep, but for the last decision of getting up (the next one senses it awake), whose motion the robot
+obeys; with `--skip-lying-motion` too, the motion is taught only where it moves the robot. Otherwise exp144's s1
+distilled anew as exp159's (`PRIORITY=1 /tmp/x113/q162.sh pc2 "" MIFOD5KG35`, from q161.sh): the pupil
+PWF8DKCRSMIFOD5KG35UA, seed 1, grafted (…T), its distil_fit `--events --dock` in each world (32 episodes,
+`runs/fit162-…-s1-r<1|0>.txt`) and `spider.deaths` at k0 over 6 hours in flats 1, 3, 4 and 5 (`runs/exp162d`), each
+task at pueue priority 1 (pc/priority.sh), as exp159's and exp161's on pc2, so as not to wait for exp156's scores.
+The distil should end by about 21:00 and the deaths by about 22:15.
+
+**Expected** (against exp144's s1 as exp161's, and against exp159's s1), written at 15:31:
+
+- In the robust world it dies stuck fewer than 16 times (exp144's s1 32): 50 %.
+- In the robust world it dies fewer times than exp144's s1 (63): 55 %.
+- In the nominal world it dies at most 30 times (exp144's s1 24): 65 %.
+- In the robust world, the pupil driving, with the plate behind within 0.10 to 0.15 m its step towards the plate's
+  centre is at least half its teacher's: 50 %.
+- In the robust world it dies stuck no more often than exp159's s1: 65 %.
+- Elsewhere it copies no worse: in the robust world, the pupil driving, its share of awake decisions with every
+  command within 0.1 of the teacher's is at least exp144's s1's (0.720) less 0.03: 75 %.
+
+**Decision** (set now). If in the robust world it dies stuck fewer than 16 times and fewer times in all, and in the
+nominal world at most 30 times: should exp159's s1 pass too and die stuck about as often (within 3), exp159's flag
+alone is kept (the simpler); else both flags become distil's, tried on seeds 2 and 3 and on the newest teacher's
+pupil next. If it backs onto its plate but dies stuck as often, its deaths say what else holds it. If it stands past
+its plate as exp144's pupils, the nothing taught by the plate is not why, and exp161's weight comes next.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.

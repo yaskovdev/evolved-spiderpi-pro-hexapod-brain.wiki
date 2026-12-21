@@ -55,12 +55,16 @@ too old for it.
 
 ## Running
 
-- **Queue a run** from the Mac: `pc/submit.sh HOST [-g GROUP] [-l LABEL] [-o FILE] [-t THREADS] [-a ID]
+- **Queue a run** from the Mac: `pc/submit.sh HOST [-g GROUP] [-l LABEL] [-o FILE] [-t THREADS] [-a ID] [-p PRIORITY]
   spider.planner2d evolve ... --run runs/<name>`, HOST `mac`, `pc1` or `pc2`. It goes into that machine's queue, in the
   group GROUP (default `default`), labelled LABEL or the run's name, and starts when a slot is free and its threads fit
   the machine (see Cores), and with `-a` once the task ID there has ended well (pueue's `--after`); runs already going
-  are not touched. To go on with a run that will reach its `--generations`, queue the same command with more after it
-  (`-a`), so it resumes by itself. It prints the threads the run takes, then how busy the machine is (`pc/busy.sh
+  are not touched. With `-p` it starts before the tasks of a lower priority (default 0) waiting for the group's slots,
+  and `bash pc/priority.sh HOST PRIORITY ID...` sets the priority of tasks queued already: on 21.12 it put exp159's and
+  exp161's 21 runs on pc2 ahead of exp156's 120 scores, queued before them. (`pueue edit`, which it uses, leaves
+  the tasks before an id it does not find locked; `pueue stash ID`, then `pueue enqueue ID`, frees one.) To go on with
+  a run that will reach its `--generations`, queue the same command with more after it (`-a`), so it resumes by itself.
+  It prints the threads the run takes, then how busy the machine is (`pc/busy.sh
   GROUP`: the threads busy, the runs waiting for theirs and the runs queued in the group), so a machine whose runs
   would wait shows when they are queued: on 20.12 pc2's four evolutions took 60 of its 64 threads, so exp120's scores
   queued there ran one at a time with seven waiting, while pc1 stood idle. Queue scores this way too, their
