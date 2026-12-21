@@ -22,7 +22,7 @@ lines not pushed yet, one longer than 120 characters or a wrapped line that GitH
 and k, home-k0 to 9-k05), then averages over the cells, with the cells each arm won and lost by twice their error
 (`--columns fitness,meals,...` for more than fitness and lived; seeds joined with `+` are one arm; 7ea26cd).
 
-## 151. A teacher that faces the walls its camera has not (2026-12-21, running: the pilot)
+## 151. A teacher that faces the walls its camera has not (2026-12-21, done: it loses; nothing says when to stop)
 
 **Question.** Issue 53: plates hang on walls, and the frontier ends where the floor is looked at, so a plate whose
 floor was looked at with its tag outside the camera's sight is found only by chance (exp150 counts these as missed).
@@ -78,6 +78,62 @@ exp149's B50L05 cells) if its mean is above B50L05's and it differs from B50L05 
 those, the highest. If exp149 joins N05L05P instead, the same letters go onto N05L05P, paired with its exp149 cells.
 If none goes on, W stays off the teacher, and exp150's missed plates say whether to rebuild the viewpoints (say,
 only the walls of the room it is in) or to explore more.
+
+**Actual (the pilot, 10:44 on 21.12).** Worse than expected: every W arm scores well below B50L05, in every flat. The
+pilot ended at 10:24 on pc1's clock, after the Expected (10:11). Of the Expected:
+
+- W below B50L05 in flat 5 ✓ (−2.76) and over the three flats ✓ (−2.27); W awake longer ✓ in the mean (+163 s), not
+  in flat 5 (162 s less).
+- WI differs from B50L05 in at least half of its home runs ✓ (12 of 16), in fewer than half of its flat 5 runs ✗ (11
+  of 16): in flat 5 too the floor frontier mostly runs out within 2 hours.
+- WI's mean within 0.15 of B50L05's ✗ (−1.42); above W's ✓.
+- W3's mean between W's and WI's ✓ (−1.63); W10's within 0.1 of WI's ✓ (−1.34 against −1.42).
+- Some W arm above B50L05 ✗; WI the highest of the W arms ✗ (W10 is).
+- In flat 5 some W arm eats from more plates than B50L05 ✓ (W10 8.38 and WI 7.94 against 7.75).
+
+| B50L05 and | fitness − B50L05's, 48 runs | flat 5 | flat 4 | home | runs that differ (better) | awake | plates eaten from | blows | deaths |
+|---|---|---|---|---|---|---|---|---|---|
+| (B50L05) | | | | | | 1534 s | | 26.1 | 12 |
+| W (price 0) | −2.273 ± 0.386 | −2.76 | −2.73 | −1.32 | 48 (3) | +163 s | −1.19 | +3.1 | 24 |
+| W3 | −1.628 ± 0.305 | −1.69 | −2.12 | −1.08 | 48 (12) | +302 s | −0.46 | +5.0 | 19 |
+| W10 | −1.344 ± 0.222 | −0.60 | −2.32 | −1.11 | 41 (5) | +735 s | +0.21 | +11.6 | 15 |
+| WI (inf) | −1.417 ± 0.199 | −1.03 | −2.13 | −1.08 | 34 (2) | +779 s | +0.19 | +15.6 | 14 |
+
+![exp151's pilot: fitness and seconds awake of the W arms against B50L05 in flats 5, 4 and home](images/exp151-pilot.png)
+
+Where the loss comes from (means of the 48 runs against B50L05; batteries):
+
+- W takes 2.43 less from the plates and spends 0.26 less: as in the smoke, a viewpoint near it comes before the floor
+  frontier into a room not yet seen, so it eats from 1.19 fewer plates and dies twice as often.
+- WI takes 0.89 more but spends 1.91 more; its blows (41.7 a run against 26.1) cost 0.28 and its touching 0.12.
+- In the 34 runs where WI differs, B50L05 had eaten from every plate in 24 (flat 5 9 of 11, flat 4 7 of 11, home 8
+  of 12). There WI walks on to the viewpoints, nothing left to find: awake 590 to 2210 s longer, blows up to three
+  times as many (home's nominal 2000102: 46 against 15), every one of the 24 lower.
+- In the other 10, WI eats from more plates in 7 (in flat 4 in all 4, each then eating from all 7), yet scores lower in
+  6 of the 7: in flat 4's nominal 2000105 it ate from 7 plates against 5 and scored 1.85 lower. Only flat 5's nominal
+  2000106 gains (3 plates to 5, +0.08).
+- Films of both in home's nominal 2000134 and 2000143 (`runs/chk151`, `spider.planner2d film --trace`): WI parts
+  from B50L05 at 477 and 419 s, when the floor frontier runs out (both know the 4 plates by then). From there to the
+  end WI walks 121 and 84 m to viewpoints against B50L05's 7 and 9 m of floor frontier, its target (a viewpoint or
+  the wall it faces) changing 249 and 220 times among 200 and 179 places; it is awake 1464 and 1384 s against 384 and
+  535 s, and ends with 1.24 and 0.21 stored against 2.78 and 1.50. It goes for a viewpoint until 7147 and 6734 s: in
+  2 hours the viewpoints of the 4-room home do not run out.
+
+Lessons:
+
+- W finds plates the floor frontier misses, but at a price above their worth: in 2 hours a plate found by facing the
+  walls brings less than the walking and the blows of the viewpoints round it.
+- Nothing tells the robot that it knows every plate, so with MI (exploring fed whatever it knows) the fed robot walks on
+  to the viewpoints instead of lying down. The price orders the viewpoints after the floor frontier; it does not say
+  when to stop.
+- B50L05 ate from every plate within 2 hours in 27 of the 48 runs (9 of 16 in each flat): little was left for W.
+- B50L05 too walks on when nothing is left to find, if less: in the four films it walks 21, 27, 81 and 83 m to the
+  floor frontier after first going for the last plate it finds (about half its walk to the frontier; in flat 5's
+  2000103 one plate stays unknown), with 7, 4, 11 and 12 blows. When to stop exploring matters for the floor frontier
+  too, not only for W.
+
+**Decision (10:44).** By the rule none goes on: W stays off the teacher. What comes next follows exp150's Actual,
+with the last lesson in mind: the robot explores on when it has nothing left to find.
 
 ## What the literature says
 
