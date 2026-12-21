@@ -1493,7 +1493,7 @@ counted. So two ways remain, both for later: the early look only for a robot lyi
 saves without the gamble), and choosing the plate to wait at by its chance of relighting in time. exp166's R may
 make the first moot: in its film it does not lie down away from a plate.
 
-## 165. The newest teacher's pupil over 3 seeds and 6 hours (2026-12-21, distils running)
+## 165. The newest teacher's pupil over 3 seeds and 6 hours (2026-12-21, done: 5 of 5; it copies its teacher)
 
 **Question.** exp160's pupil UT (PWF8DKCRSMIFOD5KG35B50L05UT: the newest teacher B50L05's, with
 `--skip-lying-motion`) dies as often as its teacher in flats 1, 3, 4 and 5 and gathers as much energy, but on one
@@ -1526,6 +1526,35 @@ distils should end by about midnight, the deaths by about 03:00 and s1's cells b
 teacher's next change is weighed on the teacher first, and distilled (s1 and its cells, then seeds 2 and 3) only once
 it gains. If a seed dies a fifth more often, its fits and films say what it learnt otherwise before anything else is
 distilled. If s1's cells trail by more than 0.3, the flats past the 4 (home, 2, 6 to 9) say where.
+
+**Actual** (seed 3's last deaths ended at 23:40 on the Mac, s1's cells at 23:22 on pc2; `spider.deaths_compare` over
+flats 1, 3, 4 and 5, the 3 seeds also taken as one run; `spider.paired --cells`; `/tmp/x113/fig165.py`, new; written
+at 23:46): all 5 items as expected. Robust, the seeds die 54 (s1), 63 (s2) and 55 (s3) times, a mean of 57.3 against the
+teacher's 53 (item 1 ✓); nominal 42, 32 and 36, a mean of 36.7 against 42 (item 2 ✓). No seed dies a fifth more often
+than the teacher, though s2's 63 robust deaths are on the line (item 3 ✓). The 3 seeds' energy, their mean in each
+arena paired with the teacher's, is 0.262 ± 0.298 above it over both worlds (robust 0.014 ± 0.423, nominal
+0.510 ± 0.419; seed by seed 0.146, 0.157 and 0.484 above; item 4 ✓). Over the 20 cells s1 trails the teacher (exp149's)
+by 0.088 ± 0.149 robust, no cell won or lost, and leads it by 0.273 ± 0.137 nominal, 2 cells won and none lost (item 5
+✓). It dies in 128 of the 640 robust k0 arenas (the teacher 129) and 78 nominal (77); its k0 deaths in flats 1, 3, 4
+and 5 are its deaths run's, arena by arena.
+
+![exp165: s1's cells against its teacher's, and the deaths by kind of the teacher and the 3 seeds in flats 1, 3, 4
+and 5](images/exp165-actual.png)
+
+The pupils die asleep where the teacher dies astray: robust, the teacher dies asleep 21 times and astray 29, the seeds
+a mean 36 and 19 (s2 asleep 46). Their fits (`--events --dock`) agree on every seed: where the teacher gets up as a
+charge stops, the pupil too at once in 0.997 to 1.000 of the times (s1 0.998), and it lies down where the teacher stays
+up 2.3 to 3.9 times an episode, nearly all within 0.4 m of its plate.
+
+**Lessons.** Distilled with `--skip-lying-motion`, B50L05's pupil copies its teacher on 3 seeds, in the deaths runs and
+over the 20 cells, within the error: the distil no longer loses what the teacher has, so the teacher is what to mend.
+The kind of death moves from astray to asleep: lying down by its plate where the teacher would walk on, the pupil skips
+walks the teacher dies on and dies lying instead. The seeds spread by about 5 deaths around the teacher's 53 robust, so
+one seed dying a tenth more or less than its teacher says little.
+
+**Decision** (by the plan's): the first, second and fourth hold, so UT is the newest teacher's pupil on 3 seeds. The
+teacher's next change is weighed on the teacher first and distilled only once it gains: Z60 (exp167) gained, its s1 is
+distilled (exp169), and its seeds 2 and 3 and cells follow if that holds.
 
 ## 166. A teacher that walks to the frontier over any floor when none borders the free (2026-12-21, done: not joined)
 
@@ -1907,9 +1936,10 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   but die more often (169 against 140; with Z60, 111 against 98): taken for frontier all along, the border's cells
   along walls change the whole run's exploring, and a robot walking along a wall sees its tags too slantwise. Not
   joined; as a fallback once no other frontier is left it could save at most 8 of Z60's 98 deaths, so it waits.
-- **The newest teacher's pupil** (exp165): UT (`--skip-lying-motion`, exp159, which mends the stands past the plate in
-  3 seeds) on seeds 2 and 3, and s1's 20 cells. Weighing the docking (exp161) docks better but dies astray more;
-  leaving the motion untaught while the robot lies too (exp162) docks better but lies down short of the plate.
+- **The newest teacher's pupil** (exp165): UT (`--skip-lying-motion`, exp159) copies B50L05 on 3 seeds and over s1's
+  20 cells, within the error, dying asleep where its teacher dies astray: the teacher is what to mend. Weighing the
+  docking (exp161) docks better but dies astray more; leaving the motion untaught while the robot lies too (exp162)
+  docks better but lies down short of the plate.
 - **exp159's pupil over 6 hours** (exp163): s1 nears its teacher; the cells of s2 and s3 run.
 - **Walls the camera has not faced**
   ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)):
