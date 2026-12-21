@@ -650,12 +650,14 @@ No new Expected.
 
 **s1's films** (ended by 16:21; the second item added at 13:48 ✓): this pupil lives out the 900 s filmed in four of
 exp154's five stand arenas, where exp144's s1 died: it docks 3 times in flat 5's 2000153, 7 in its 2000113, 5 in its
-2000114 and once in flat 1's 2000150. It dies only in flat 3's 2000150, at 549 s (exp144's s1 at 478 s), and not past
-its plate: having charged from 19 to 72 s, it stands awake from 197 to 517 s with the plate behind it (bearing 140 to
-173°, median 165°), drifting from 0.31 to 0.69 m off its centre, touching walls 57 % of that time, its commands near
-nothing (the mean size of its turn 0.022, forward 0.004, side 0.014), while its battery falls from 0.61 to 0.08; then
-it turns for the plate and dies empty 0.21 m from its centre. So it stalls with the plate behind it, but farther out
-than the ring by the plate where exp144's pupils stand.
+2000114 and once in flat 1's 2000150. It dies only in flat 3's 2000150, at 549 s (exp144's s1 at 478 s, after standing
+431 s 0.14 m past its plate): having charged from 19 to 72 s, it stands awake from 197 to 517 s with the plate behind
+it (bearing 140 to 173°, median 165°), drifting from 0.31 to 0.69 m off its centre, touching walls 57 % of that time,
+its commands near nothing (the mean size of its turn 0.022, forward 0.004, side 0.014), while its battery falls from
+0.61 to 0.08; then it turns for the plate, stops 0.21 m from its centre with the plate behind it, pressed to a wall,
+and dies empty there 14 s later. So it too dies standing past its plate (corrected at 16:45: this said "not past its
+plate"), but its battery goes in a stall with the plate behind it farther out than the ring by the plate where
+exp144's pupils stand.
 
 ![exp156 s1's films: the battery in exp154's five stand arenas, and flat 3's 2000150 in detail](images/exp156-films.png)
 
