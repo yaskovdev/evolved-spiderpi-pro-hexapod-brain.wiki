@@ -5070,9 +5070,9 @@ its own plate 1200, so it walks to plate 0 and waits there; in 2000144 at 420 s 
 and plate 4 1356, so it stays, as S30 did. Expected (written at 04:17, before any of its results):
 
 - S30E50 in 2000107 gets up from plate 1 within 60 s of its charge stopping and lies down on plate 0: 75 %.
-- S30E50 in 2000107: its lowest battery from 600 s to 2400 s (map_diag's 60-s rows) is above S30's 0.072: 75 %; its
-  score is above S30's −0.220: 65 %.
-- S30E50 in 2000144 is where S30 was at every 60-s row up to 1440 s: 65 %.
+- S30E50 in 2000107: its lowest battery from 600 s to 2400 s (map_diag's rows at whole minutes) is above S30's
+  0.072: 75 %; its score is above S30's −0.220: 65 %.
+- S30E50 in 2000144 is where S30 was at every whole minute up to 1440 s: 65 %.
 - E50 lives the 2400 s in 2000107 (X0U3WF8DKCRMIFOD5KG35 died at 1301 s): 70 %; in 2000144 (it died at 1369 s):
   25 %: there it should lie on plate 1 as before and get up at its memory's wait for plate 4, held lit 11.6 m off.
 
