@@ -2275,7 +2275,7 @@ The Expected stands, for PWF8DKCRSMIFOD5KG35T.
 exp132's row for row in all 128 arenas, nominal 2.118 ± 0.156 and robust 1.790 ± 0.176: the code since exp132 scores
 the same pupil the same.
 
-**Actual (12:40 on 21.12).** Half as hoped: as expected the pupil beats the control over 6 hours in the nominal world,
+**Actual (12:35 on 21.12).** Half as hoped: as expected the pupil beats the control over 6 hours in the nominal world,
 but it loses to it in the robust one, so by the rule above it is not the candidate for 6 hours. Of the Expected 7 of 9
 ✓: it beats PWF8DKCRSMT over 6 hours ✓ and does not lose to it ✓; it trails its teacher by 0.353, not less than 0.3 ✗,
 and does not tie it ✗; over 2 hours it loses to PWF8DKCRSMT ✓; its seeds differ by 0.431 ✓; it dies more than its
@@ -2319,7 +2319,7 @@ X0U3WF8DKCRMIFOD5KG35, over the 20 cells (in brackets the cells won and lost):
 3. The rule's three branches (beats, ties, loses) did not foresee a pupil that wins in one world and loses in the
    other; the robust check in the first branch decided it.
 
-**Decision (12:40).** By the rule PWF8DKCRSMIFOD5KG35T is not the candidate for 6 hours, and PWF8DKCRSMT stays the
+**Decision (12:35).** By the rule PWF8DKCRSMIFOD5KG35T is not the candidate for 6 hours, and PWF8DKCRSMT stays the
 candidate pupil. As the rule says for a pupil that does not win, where it departs from its teacher comes first, before
 any new teacher's pupil: here its deaths in the robust world (exp154: `spider.deaths` of the pupil and its teacher,
 robust, at k0 over 6 hours, in the flats where the gap is largest).
