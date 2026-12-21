@@ -5281,8 +5281,8 @@ first risen there.
   finds plates 3 and 6 by 750 s with a full battery, and plate 0 at 2280 s. B60 turns back below 0.6 having found
   none and lies on dark plate 5 from 480 s with 0.511; plate 5 relights by 1050 s, when it has 0.24, and it lives the
   2400 s, where X0U3WF8DKCRMIFOD5KG35, on dark plate 1, got up for plate 4 and died (the Question).
-- B50's price is touching: 17 blows and 185.5 s (1.89 of the score), where the other arms take 1 to 4 blows in
-  2000144. Its energy gained, 2.87, is nearly five times B60's.
+- B50's price is touching: 17 blows and 185.5 s (1.89 of the score), where in 2000144 the other arms take 1 to 4
+  blows. Its energy gained, 2.87, is nearly five times B60's.
 - E50A in 2000144 is X0U3WF8DKCRMIFOD5KG35 at every row to its death at 1369 s, as the plan's hand reading said:
   plate 1 is the nearest plate it lasts, so it stays there. E50, which went for plate 5 at 360 to 390 s and lived,
   had its gain from the walk afford forbids.
