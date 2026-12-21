@@ -5406,6 +5406,16 @@ Lessons:
 X0U3WF8DKCRMIFOD5KG35, are judged against it as planned; whatever joins there is piloted on top of B50 before its
 cells. The deaths of the first hour go to exp147's Actual.
 
+**Added at 08:55 on 21.12: the films.** B50 over 6 hours in exp138's four arenas (`runs/chk146`, pc2;
+`/tmp/x113/films146.py`) beside X0U3WF8DKCRMIFOD5KG35's films (exp142's, `runs/chk142`). It lives in all four: 17.22
+(X0U3WF8DKCRMIFOD5KG35 19.67) in flat 5's 2000103, 22.27 (3.35, dead at 13816 s) in flat 5's 2000120, 9.46 (8.84) and
+6.72 (6.73) in home's 2000134 and 2000143. It walks for the frontier in its first hour and hardly after (awake, in
+hour 1: 1290, 911, 248 and 317 s; in hour 2: 184, 172, 41 and 0 s; none later), where X0U3WF8DKCRMIFOD5KG35 spreads
+its walks over the first four hours in flat 5 (675, 188 and 376 s; 314, 252, 292 and 126 s). Both lie asleep 72 to
+94 % of the 6 hours. So the films show what the cells did: B50 finds early, then lives on what it found.
+
+![exp146's films: the battery over 6 hours of B50 and X0U3WF8DKCRMIFOD5KG35 in exp138's four arenas; the ticks below, awake and going for the frontier](images/exp146-films.png)
+
 ## 147. Why the explorer dies (2026-12-21)
 
 **Question.** exp143's rule sends X0U3WF8DKCRMIFOD5KG35's deaths back to map_diag, which so far has traced four (in
@@ -5653,7 +5663,7 @@ the 20 over 2 hours on the Mac (1080 to 1099, moved there at 08:01). N05 and N05
 N's idle flaw (with no frontier the senses show the plates held dark at any battery, so the teacher goes back to a
 plate to wait) and a pilot of N05L05 with it, under its own Expected; B50 with L waits for exp146's Actual.
 
-## 149. Back to a plate when nothing is left to find (2026-12-21, running: the pilot)
+## 149. Back to a plate when nothing is left to find (2026-12-21, running: the cells of B50L05 and N05L05P)
 
 **Question.** exp148's pilot showed the teacher's idle flaw: fed, with nothing left to explore and no plate held lit,
 it lies down where it is, and then misses the relights. N05L05 in 2000107 lay 0.6 m short of plate 0 from 1860 s (its
@@ -5721,6 +5731,65 @@ An arm joins the teacher if it scores higher than B50 over 6 hours and loses to 
 **The equality check (08:36 on 21.12).** ✓: the Mac's pairs differ only in the line naming their own picture, and the
 pictures are byte for byte the same. So the Mac's L05 cells from task 1090 on (exp148, which ran c33316f's working
 tree) stand, and pc1 and pc2 run cd3c639 (c33316f and a change to `spider.deaths` alone, exp147).
+
+**Actual (the pilot, 08:56 on 21.12).** Mostly as expected, and P does what it was built for; B50L05P fails the rule.
+Of the pilot's Expected the first ✓ (the check above, and B50's and N05L05's rows to 2400 s are the earlier pilots' at
+every row they share), the second ✓ (all four parts), the third ✓ (all three), the fourth ✓ (both), the fifth ✓ but
+for one part of four (B50L05P is above B50L05 in no arena: the same at home, below in the other two). By the rule
+B50L05 and N05L05P go to the cells and B50L05P does not: in 2000144 it scores 0.535 to B50's 0.764.
+
+| arena | arm | score | lived | blows | meals | lay off a plate | no frontier from | battery at the end |
+|---|---|---|---|---|---|---|---|---|
+| home, 2000100 | B50 | −0.516 | 1315 s | 7 | 4 | 0 s | never | 0 |
+| | B50L05 = B50L05P | 1.827 | 7200 s | 11 | 24 | 0 s | 1489 s | 0.957 |
+| | N05L05 | 1.208 | 7200 s | 16 | 22 | 870 s | 1904 s | 0.664 |
+| | N05L05P | 1.280 | 7200 s | 17 | 22 | 0 s | 1904 s | 0.643 |
+| flat 1, 2000107 | B50 | −0.605 | 1301 s | 4 | 3 | 0 s | never | 0 |
+| | B50L05 | 1.329 | 7200 s | 10 | 20 | 300 s | 4262 s | 0.639 |
+| | B50L05P = N05L05P | 1.133 | 7200 s | 12 | 20 | 0 s | 4559 s | 0.620 |
+| | N05L05 | 1.101 | 7200 s | 10 | 19 | 780 s | 1838 s | 0.602 |
+| flat 4, 2000144 | B50 = B50L05 | 0.764 | 7200 s | 102 | 40 | 0 s | 4906 s | 0.937 |
+| | B50L05P | 0.535 | 7200 s | 106 | 40 | 0 s | 4921 s | 0.929 |
+| | N05L05 | 4.025 | 7200 s | 34 | 31 | 780 s | 6364 s | 0.977 |
+| | N05L05P | 3.702 | 7200 s | 21 | 29 | 0 s | 5645 s | 0.611 |
+
+(Over 7200 s at k0, nominal. "=": the same in every column of every row. Lay off a plate: the 30-s rows it lay more
+than 0.3 m from every plate. No frontier from: from when on map_diag's robot had none to go for, to the end.)
+Analysis: `/tmp/x113/pilot149.py` (`items`, `table`) and `fig149p.py`.
+
+- B50L05 is what the plan said. At home it lies on plate 2 at 1290 s with 0.066 and lives: plate 2 relights between
+  1380 and 1410 s, with 0.021 left at 1380 (B50 set out at 1290 s for plate 0, 4.68 m off, and died at 1315 s). In
+  2000107 it is L05 to 1380 s; in 2000144 it is B50 to the end.
+- P leaves its control only once no frontier is left (P and map_diag's tally test the same thing: no frontier cell
+  to go for). From when none is left for good it lies on a plate within 25 to 61 s, and off a plate in no row after.
+  N05L05P in 2000107 lies on plate 0 by 1890 s (N05L05 lay 0.6 m short of it) and charges there at 2250 to 2280 s;
+  at home it lies on plate 3 by 1950 s. N05L05 lay 780 to 870 s off a plate in each arena, N05L05P none.
+- What P is worth is still open. N05L05P gains 0.072 at home and 0.032 in 2000107 and loses 0.323 in 2000144, where it
+  ends on 0.611 of a battery to 0.977, with 29 meals to 31 and 21 blows to 34.
+- B50 seldom lies off a plate (B50L05 300 s in 2000107, none elsewhere), so P has little to mend in it. B50L05P is
+  B50L05 at home; in 2000107 it leaves it at 1830 s and is N05L05P from then on; in 2000144 it leaves it waking on
+  plate 0 at 3600 to 3630 s, in its control's only second or so without a frontier before 4906 s (B50L05 had none
+  for 2295 s in all, 2294 of them after 4906 s), and takes 4 blows more (106 to 102): 0.229 less, with the same 40
+  meals.
+- In 2000144 plate 0, at (−7.81, 3.61), stands against a wall. Lying there the robot touches it all the time,
+  unpriced; awake there it touches it 25 s in 30 and takes blows, priced. B50 is awake there in 13 rows, touching
+  325 s, as much as in all its other awake rows (321 s); N05L05 in 1.
+
+![exp149's pilot: the battery over 7200 s of B50, B50L05, B50L05P, N05L05 and N05L05P in three arenas](images/exp149-pilot.png)
+
+Lessons:
+
+- P works as built: fed with nothing left to find, the teacher goes back to a plate and waits there. That mends N's
+  idle flaw.
+- B50 needs it little, as it seldom lies off a plate; but P acts in any second without a frontier, and one second
+  makes the run another. One arena's 0.03 to 0.3 says little; the cells decide.
+- Getting up on a plate against a wall costs blows. In 2000144 B50 eats 40 meals to N05L05's 31 and ends with about
+  as much battery, yet scores 3.26 less: blows and touching decide that arena. If the cells show this too, it is the
+  next thing to look at.
+
+**Decision (08:56).** B50L05 and N05L05P go to the cells, queued at 08:50 (`/tmp/x113/q149.sh cells`): the 6-hour
+cells of both on pc2 (`-g probe`, 40), the 2-hour cells of B50L05 on the Mac and of N05L05P on pc1 (20 each).
+B50L05P is dropped, and the cells' Expected on it lapses. Both are paired with B50's cells, and the join rule picks.
 
 ## What the literature says
 
