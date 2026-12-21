@@ -1608,7 +1608,7 @@ and its deaths astray rose by more than 5, so by the plan the closed block is to
 in a closed block beside one in an open block stays frontier). That waits behind exp167, which aims at the larger
 share: 107 of B50L05's 140 deaths knew fewer than every plate, 9 lay down away from one.
 
-## 167. A teacher that explores fed while its battery spares the walk to a frontier (2026-12-21, pilot queued)
+## 167. A teacher that explores fed while its battery spares the walk to a frontier (2026-12-21, done: dies less; joins)
 
 **Question.** The teacher explores only when it knows no lit plate (`teach()` sets its roam only with no food sensed):
 fed, and knowing one lit plate, it never looks for another. Most of B50L05's deaths knew few plates: of its 140 in
@@ -1652,6 +1652,55 @@ at them from `spider.deaths_known` (4dbdf4f). In by about 23:30.
 but deaths astray rise by more than 10, the spare does not cover the way back: it is to count the walk from the
 frontier back to the nearest lit plate too. If deaths asleep do not fall, the films and the plates known at death say
 why (no frontier left, none within the spare's reach, or the plates dark on the way back).
+
+**Actual** (Z60's deaths ended by 21:25 on pc2, Z80's in 5 of the 6 flats; `spider.deaths_compare`,
+`spider.deaths_known`, `/tmp/x113/away166.py`, `/tmp/x113/byother167.py` and the films; written at 21:27): 6 of the 7
+items as expected (the sixth on Z80's 5 flats so far). Z60 dies 98 times against B50L05's 140 (robust 66 against 80,
+nominal 32 against 60; item 3 ✓), asleep 60 times against 87 (item 1 ✓) and astray 34 times against 49 (item 4 ✓). 83 of
+its deaths knew fewer than every plate, against 107 (item 2 ✗: a fall of 22 %, not a quarter). Its energy, paired by
+arena, is 0.60 ± 0.22 above B50L05's (robust +0.45 ± 0.31, nominal +0.75 ± 0.31; item 5 ✓). In the 5 flats Z80 has (all
+but 5), its deaths asleep, 64, lie between Z60's 43 and B50L05's 69 (item 6 ✓ so far); it dies 102 times against Z60's
+71 and B50L05's 107, nominal as often as B50L05 (48 against 46), and its energy is +0.14 ± 0.17. In flat 1's arena
+2000153 Z60 lives the film's 1800 s with 6 dockings, where B50L05 and Z80 die at 1195 s (item 7 ✓).
+
+![exp167's deaths by kind: B50L05 and Z60 in flats home, 1, 3, 4, 5 and 8](images/exp167-deaths.png)
+
+How many plates the robot knows decides who lives. Z60 lives in 79 arenas where B50L05 dies, and there it knew more
+plates by the time B50L05 died (nominal 4.68 against 3.78, more in 23 of 41 arenas and fewer in 3; robust 5.11 against
+4.32, more in 18 of 38 and fewer in 2). It dies in 37 where B50L05 lives, and there it knew fewer by its own death
+(nominal 3.15 against 6.15, robust 3.00 against 5.17: fewer in 29 of the 37, more in none); in 12 of them no frontier
+was left. Of its 60 deaths asleep, 8 lay away from a plate, all with no frontier left (the closed block of issue
+[58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)); 52 lay by a plate, 46 of them with a
+frontier still left.
+
+![The plates known at the deaths of B50L05 and Z60, and the plates unknown at them by whether the floor before their
+tags was held](images/exp167-known.png)
+
+The films of home's two nominal arenas where Z60 dies and B50L05 lives (2000105 and 2000161, 1400 s) show how a robot
+comes to know too few. Z60 ate twice, explored fed, and by 485 and 415 s held both plates it knew dark and had no
+frontier left: it lay down where it stood, 2.2 m from a plate in 2000105, with 0.36 and 0.45 of its battery and no aim,
+because below three plates known its senses show no plate held dark (`--dark-fed 0.50 3`). It died at 1205 and 1293 s
+(in 2000161 it got up at the end and fell 2.6 m short of a lit plate): its memory expected the first relight at 1527 and
+1471 s, while plates it knew truly relit from 1090 and 875 s on, unseen as it lay. B50L05 knew 3 and 4 plates, walked to
+a dark plate, lay down on it and waited there until it relit (1231 and 1374 s). Flat 1's 2000153 went the other way: Z60
+found at 127 s a third plate that B50L05 and Z80 never found, and lived on the three in turn.
+
+![Home's arenas 2000105 and 2000161: Z60 lies down with no aim and dies, B50L05 waits on a dark plate and lives
+](images/exp167-films-home.png)
+
+**Lessons.** Exploring fed, while the battery spares the walk to a frontier, is what the teacher lacked: Z60 dies 30 %
+less often, fewer times both asleep and astray, and gathers more energy, because it knows more plates when they count.
+The spare has to be bold: with 0.80 (Z80) the robot dies nominal as often as B50L05. Where Z60 dies and B50L05 lives,
+Z60 knew fewer plates, and in 12 of the 37 no frontier was left: the closed block cuts its exploring short (exp168's
+Z60Y tests the mend), and with fewer than three plates known it has no dark plate to wait on, so it lies down where it
+stands. Most of its deaths left (46 of 60 asleep) still lay by a plate with a frontier left: it waited for a relight
+where another plate might have been found.
+
+**Decision** (by the plan's): Z60 dies less often, with fewer deaths asleep, and scores more, so it joins the teacher
+(Z80 dies more often than Z60). Its pupil is distilled (exp169): s1 and its cells first, then seeds 2 and 3, the order
+exp165's Decision set for the teacher's next change. exp168 tests the closed block's mend on Z60 too. The dark plates
+shown only from three known (`--dark-fed`'s count) are to be weighed next if exp168's Z60Y leaves robots lying down away
+from a plate.
 
 ## 168. A frontier at the border of a closed block (2026-12-21, queued)
 
@@ -1699,6 +1748,40 @@ leads it onto walls (a third of R's new frontiers lay on a wall beside the floor
 the border cells that a free cell borders. If its deaths do not change, the cut deaths are too few to matter (7 of 26
 in home and 1), and the deaths asleep on a plate with a frontier left (19 of the 26) are Z60's to mend.
 
+## 169. The pupil of the teacher that explores fed (2026-12-21, queued)
+
+**Question.** exp167's Z60 (B50L05 with `--lit-explore 0.60`) explores fed while its battery spares the walk to a
+frontier: it dies 98 times against B50L05's 140 in the 6 flats and gathers more energy, so it joins the teacher. The
+pupil's senses hide the lit plates by the same rule (the distil records `lit_explore` in the pupil's args.json, the
+graft copies it, and its scores read it), so it sees what B50L05's pupil saw, only more often a frontier with no plate
+shown while fed. Does Z60's pupil, distilled as exp160's s1, die as rarely as its teacher in flats 1, 3, 4 and 5, and
+less often than B50L05's pupil UT?
+
+**Seen before this plan** (21:31 on 21.12): exp167's Actual; the deaths of Z60, B50L05 and UT s1 in flats 1, 3, 4 and
+5 (exp167, exp166d and exp160d); a 2-round smoke distil with Z60's flags on the Mac (it runs and records `lit_explore`
+0.6); none of this plan's runs.
+
+**Setup.** `/tmp/x113/q165.sh` with EXP=exp169, S=1, TAGS=U and ARM MIFOD5KG35B50L05Z60 on pc2 at pueue priority 4
+(ahead of the cells queued there; tasks 2917 to 2924): the pupil PWF8DKCRSMIFOD5KG35B50L05Z60U-s1 distilled as
+exp160's s1 (6 threads, 21600 s, `--skip-lying-motion`), grafted (…Z60UT-s1), its distil_fit `--events --dock` in
+each world (`runs/fit169-…-r<1|0>.txt`) and `spider.deaths` at k0 over 6 hours in flats 1, 3, 4 and 5
+(`runs/exp169d`). Compared by arena with Z60's deaths in exp167 and UT s1's in exp160 (`spider.deaths_compare`), the
+plates known at the deaths with `spider.deaths_known`. The distil should end by about 00:30, the deaths by about 02:30.
+
+**Expected** (in flats 1, 3, 4 and 5: Z60 dies 45 times robust and 23 nominal, 64 of them knowing fewer than every
+plate; UT s1 54 and 42, 82; Z60's energy over both worlds 0.64 ± 0.36 above UT s1's), written at 21:31:
+
+- The pupil dies less often than UT s1, both worlds together (fewer than 96 deaths): 55 %.
+- The pupil dies no more than a fifth more often than Z60 in each world (54 robust and 27 nominal or fewer): 35 %.
+- Its energy, paired by arena with Z60's over both worlds, is not below it by more than twice the error: 45 %.
+- Its fit (robust, pupil driving): where the teacher gets up as a charge stops, the pupil too at once in 0.95 or more
+  (UT s1: 0.998): 70 %.
+- Fewer of its deaths knew fewer than every plate than UT s1's (fewer than 82): 55 %.
+
+**Decision** (set now). If the first two hold, Z60's pupil is the one to beat: seeds 2 and 3 and s1's 20 cells (with
+the teacher's) follow. If it dies a fifth more often than its teacher, its fit and films say where it parts from it
+(getting up fed, the walk to the frontier, or lying down short of its plate as exp162's pupil did) before more seeds.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
@@ -1709,9 +1792,11 @@ As of 2026-12-21, evening. The plan agreed on 2026-12-10 (a changing world, the 
 map, a hand-written baseline, a held-out test) ran as experiments 5–9. The way now is a hand-made teacher, its flags
 tested one by one, distilled into the brain; the wider picture is on [Goals and plan](Goals-and-plan), "Where we are".
 
-- **The lazy teacher** (exp166, exp167): the teacher explores only when it knows no lit plate. Of B50L05's 140 deaths
-  in 6 flats, 107 knew fewer than every plate, mostly with a frontier over the free floor still left. exp167's
-  `--lit-explore` has the fed teacher explore while its battery spares the walk to a frontier.
+- **The lazy teacher** (exp166, exp167): the teacher explored only when it knew no lit plate (of B50L05's 140 deaths
+  in 6 flats, 107 knew fewer than every plate). exp167's Z60 (`--lit-explore 0.60`) explores fed while its battery
+  spares the walk to a frontier: it dies 98 times, gathers more energy and joins the teacher; its pupil is distilled
+  (exp169). Of its 60 deaths asleep, 46 lie by a plate with a frontier left; knowing two plates, both dark, and no
+  frontier, it lies down with no aim, as no dark plate is shown below three known (`--dark-fed`).
 - **The frontier cut at doorways**
   ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
   not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor
