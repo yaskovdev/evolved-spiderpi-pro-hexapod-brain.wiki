@@ -1050,6 +1050,48 @@ the tags: the remedy is the teacher's (to look for tags where its map holds floo
 lie down where it is, as exp149's newest teacher), tried as exp147 to exp149 were. If the first fails, they are the
 pupil's: it lies down where its teacher would explore, so the distil must teach that walk better.
 
+**The films' Actual** (ended by 17:20, 1200 s each; `/tmp/x113/figlie.py`, new; figure): all 3 items as expected. In
+all 4 of the pupil's films its last lie-down has aim none (item 1 ✓), and so has the teacher's in flat 1's 2000153
+(item 2 ✓): it lies down at 379 s, 3.96 m from plate 1, which it knows and holds dark and which relights at 663 s
+unseen; it dies at 1195 s, 4 m from it lit. Where the teacher lives, it eats again by 254 to 422 s, its battery never
+below 0.42 (item 3 ✓). In flat 3's 2000153 the pupil lies down at 90 s with 0.34 (the 0.61 above was its battery on
+waking).
+
+| Film | Lies down at | Battery | Plates known (of) | Memory expects a relight at | Truly relit | Dies at |
+|---|---|---|---|---|---|---|
+| pupil, flat 1, 2000102 | 403 s | 0.35 | 2 (4) | 1320 s | plate 0 at 926 s | 1099 s |
+| pupil, flat 1, 2000136 | 283 s | 0.40 | 1 (4) | 1345 s | none while it lives | 1087 s |
+| pupil, flat 1, 2000153 | 354 s | 0.39 | 2 (4) | 1241 s | plate 1 at 663 s, plate 3 at 895 s | 1137 s |
+| pupil, flat 3, 2000153 | 90 s | 0.34 | 0 (6) | none | (it knows none) | 763 s |
+| teacher, flat 1, 2000153 | 379 s | 0.41 | 2 (4) | 1241 s | plate 1 at 663 s, plate 3 at 928 s | 1195 s |
+
+(The trace's relight is the seconds left till the relight the memory expects at its nearest plate held dark, so the
+expected relight is the lie-down's time plus it.)
+
+![exp159's films: the last lie-down of the 5 the robot died in](images/exp159-lie-films.png)
+
+In all 5 the robot has no frontier left and no plate held lit, and the plates it holds dark are not shown: it knows
+fewer than `--dark-fed`'s 3 (none, 1 or 2 of 4 to 6), its battery 0.34 to 0.41. So the teacher's rule lies down where
+it is, and the pupil does as its teacher would. In 3 of them a plate it knows relights while it lives, 390 to 580 s
+before the relight its memory expects: the memory holds a plate dark for the world's longest dark time (1200 s after
+its emptying). P (`--dark-idle`, exp149) would have walked it to the nearest plate held dark once no frontier was left,
+however few it knew; it did not join the teacher (it scored no higher there and in exp153), and B50L05, the newest
+teacher, dies the same way in flat 1's 2000153 (exp150). And the frontier runs out with most plates unseen: 2 of flat
+1's 4 by 283 to 403 s, none of flat 3's 6 by 90 s. Whether the map cut it (walls put in the floor closing a doorway,
+[issue 48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48)) or the robot had seen all it
+could reach, spider.deaths tells, with the frontier as the map holds it at the death and the map itself: these runs
+predate those columns, so it runs again over the films' batch (the 64 arenas from 2000100, over 1500 s: the pupil in
+flats 1 and 3, the teacher in flat 1; the Mac's 1254 to 1256). A first try ran each arena alone, a world the films
+never saw: an arena's world depends on its batch.
+
+**Lessons.** These deaths are the teacher's, and the pupil learnt them: with nothing to go for, the rule lies down
+where it is. Two things leave it nothing: below 3 plates known it is not shown the plates it holds dark, and the memory
+holds a plate dark long after it may have relit, so the robot learns of a relight too late to walk there.
+
+**Decision** (by the plan's): the remedy is the teacher's. Experiment 164 tries `--dark-early`: once its battery lasts
+none of the plates held dark, the robot looks at the nearest held dark long enough to have relit, hungry or not,
+however few plates it knows. The frontier's running out waits for the runs above.
+
 ## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, fits and deaths running)
 
 **Question.** The newest teacher (X0U3WF8DKCRMIFOD5KG35B50L05, exp149) has no pupil yet: it waited for the stand past
