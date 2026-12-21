@@ -4961,7 +4961,7 @@ deaths (`--teach-stay`), and exp144 distils it, with that cure or without by exp
 user's question, with the 2-hour result beside it: over 2 hours X0U3WF8DKCRMG35 is the best teacher (0.171 over
 X0U3WF8DKCRM, 0.459 over the explorer).
 
-## 143. A teacher that stays on its plate rather than set out far on a low battery (2026-12-21, running)
+## 143. A teacher that stays on its plate rather than set out far on a low battery (2026-12-21, done: it loses; dropped)
 
 **Question.** exp142's explorer X0U3WF8DKCRMIFOD5KG35 beats X0U3WF8DKCRM over 6 hours, but at k0 it dies in 57 of
 the 640 arenas (X0U3WF8DKCRM in 37, X0U3WF8DKCRMG35 in 32). map_diag in two of those deaths (flat 4's arena 2000144
@@ -5006,6 +5006,45 @@ at k0 over 6 hours, S joins the teacher, and the next experiment distils X0U3WF8
 (exp142's decision: the explorer is the next teacher to distil). Else it distils X0U3WF8DKCRMIFOD5KG35, and the
 deaths go back to map_diag.
 
+**Actual (05:10 on 21.12).** Not as expected: S30 keeps the teacher alive in both of the pilot's arenas, but over the
+cells it dies more and loses. Against the Expected: the first ✗ ✗ (79 deaths); the second ✗, it loses (the 10 %
+case); the third ✗, lower but not a loss; the fourth ✗ (36 deaths); the fifth ✓ (higher, a tie) and not a loss; the
+sixth ✓ (the robust world loses too). The pilot ✓ ✓ (`runs/dg143p`): X0U3WF8DKCRMIFOD5KG35S30 lived the 2400 s in
+2000144 (score 0.206; X0U3WF8DKCRMIFOD5KG35 −0.168) and in 2000107 (−0.220; −0.605).
+
+| arm − its arm without S | world | over 6 hours | over 2 hours | deaths at k0 over 6 hours | at k0.5 |
+|---|---|---|---|---|---|
+| X0U3WF8DKCRMIFOD5KG35S30 − X0U3WF8DKCRMIFOD5KG35 | nominal | −0.206 ± 0.068 | −0.026 ± 0.015 | 79 (57) | 45 (21) |
+| | robust | −0.186 ± 0.060 | −0.021 ± 0.015 | 103 (84) | 59 (55) |
+| X0U3WF8DKCRMG35S30 − X0U3WF8DKCRMG35 | nominal | +0.039 ± 0.038 | +0.023 ± 0.012 | 36 (32) | 22 (20) |
+| | robust | +0.054 ± 0.039 | +0.035 ± 0.012 | 64 (62) | 34 (37) |
+
+The deaths are of the 640 arenas, the arm without S in brackets. Against X0U3WF8DKCRM (exp140's cells over 6 hours,
+exp130's over 2; nominal): X0U3WF8DKCRMIFOD5KG35S30 +0.779 ± 0.127 and −0.314 ± 0.043, X0U3WF8DKCRMG35S30
++0.373 ± 0.087 and +0.194 ± 0.037.
+
+- Over 6 hours S30 cost X0U3WF8DKCRMIFOD5KG35 2.1 meals (± 0.45) and 611 s of life (± 130) an arena; its 1.6 fewer
+  blows gave back 0.16. It loses both in the six flats of 4 plates (k0 −0.234 ± 0.085, k0.5 −0.127 ± 0.089) and in
+  the four of 6 to 10 (k0 −0.148 ± 0.236, k0.5 −0.339 ± 0.156).
+- Its extra deaths come early. At k0 it died in 37 arenas where X0U3WF8DKCRMIFOD5KG35 lived the 6 hours (the
+  reverse: 15); its life there: median 2988 s (quartiles 2332 s and 5385 s), its meals: median 6, where
+  X0U3WF8DKCRMIFOD5KG35 ate 60. At k0.5: 32 arenas against 8.
+- On X0U3WF8DKCRMG35 S30 changes little: a tie over 6 hours, 4 more deaths at k0.
+
+![exp143: S30 against its arm without it per flat at k0 over 6 hours, and the deaths](images/exp143-cells.png)
+
+Lessons:
+
+- The pilot showed only what S saves, in two arenas where the arm without S died. What S costs is where that arm
+  lives: at k0, 37 arenas lost against 15 saved. The cells' Expected leaned on the pilot (75 % for fewer deaths).
+- Why S30 dies more was not traced. Likely: below 0.3 it waits on its own plate, run out under it, which relights
+  600 to 1200 s after its charge stops, while 0.3 of a battery lasts 600 s lying; X0U3WF8DKCRMIFOD5KG35 gets up for a
+  plate its memory holds lit and mostly reaches it.
+
+**Decision.** By the rule S does not join the teacher. exp144 distils X0U3WF8DKCRMIFOD5KG35: its S30 pupils were
+stopped in their first round at 05:07, and X0U3WF8DKCRMIFOD5KG35's started at 05:08 (exp144's note). The deaths go
+back to map_diag: exp145's pilot, judged again against X0U3WF8DKCRMIFOD5KG35 (its corrected Decision), and exp146's.
+
 ## 144. The explorer's pupil over 6 hours (2026-12-21, running)
 
 **Question.** exp142's explorer X0U3WF8DKCRMIFOD5KG35 beats X0U3WF8DKCRM, the teacher of the candidate pupil
@@ -5045,7 +5084,13 @@ candidate for a life of 6 hours, PWF8DKCRSMT stays the candidate for 2 hours unl
 and the user decides which life is the standard (exp142's question). If it ties, where it departs from its teacher
 (distil_fit's events, films) is the next fault to cut. If it loses, the same comes first, before any new teacher.
 
-## 145. A hungry teacher that goes for the dark plate cheapest to eat from (2026-12-21, stopped after its pilot)
+**Note (05:20 on 21.12).** exp143's rule kept X0U3WF8DKCRMIFOD5KG35 (S30 loses over 6 hours), so its pupils replace
+the S30 ones, as the Setup says: PWF8DKCRSMIFOD5KG35 s1–s3 (`/tmp/x113/q144.sh pc2 "" MIFOD5KG35`; the distils
+started on pc2 at 05:08 to 05:10, after the S30 ones were stopped in their first round at 05:07), grafted as
+PWF8DKCRSMIFOD5KG35T; their cells are `runs/exp144/exp144-PWF8DKCRSMIFOD5KG35T-s<seed>-...`, the teacher's exp142's.
+The Expected stands, for PWF8DKCRSMIFOD5KG35T.
+
+## 145. A hungry teacher that goes for the dark plate cheapest to eat from (2026-12-21, running: E50's cells only)
 
 **Question.** In exp143's pilot (`runs/dg143p`) `--teach-stay 0.3` kept X0U3WF8DKCRMIFOD5KG35 alive in flat 1's arena
 2000107, but only just: its plate 1 ran out under it at 540 s with 0.46 of a battery, and it lay there till the plate
@@ -5100,7 +5145,7 @@ If, with E, the teacher exp143's rule keeps (X0U3WF8DKCRMIFOD5KG35S30 if S joins
 scores higher than without it over 6 hours and loses to it neither over 6 hours nor over 2, E joins the teacher, and
 the next distil is from it. Else E is dropped, and the deaths go back to map_diag.
 
-**Actual (the pilot, 05:05 on 21.12; the cells were not run).** Mostly not as expected: E50 lives where it should, but
+**Actual (the pilot, 05:05 on 21.12).** Mostly not as expected: E50 lives where it should, but
 it loses the score in both arenas. Against the pilot's Expected: the first ✓; the second ✓ for the battery, ✗ for the
 score; the third ✗; the fourth ✓ in both arenas (the 25 % one too). E50 did exactly the same with S30 as without: S
 never changed a choice.
@@ -5145,7 +5190,73 @@ Lessons:
   0.47, it never lasts its own plate's 1200-s wait) and goes back to plate 1 in 2000144 as S30 did (it lasts plate
   1's cost, and plate 1 is the nearest). It is piloted in exp146's pilot.
 
-**Decision.** exp145's cells are not run and E50 is dropped. The next plan explores deeper: exp146.
+**Decision (05:05; overturned at 05:20, below).** exp145's cells are not run and E50 is dropped. The next plan
+explores deeper: exp146.
+
+**Decision, corrected (05:20 on 21.12).** The first Decision judged E50 against S30, but exp143's rule drops S. By
+this plan's rule the teacher is then X0U3WF8DKCRMIFOD5KG35, and against it E50 does better in both pilot arenas: it
+lives the 2400 s where X0U3WF8DKCRMIFOD5KG35 died, and scores higher (−0.554 against −0.605 in 2000107, 0.028
+against −0.168 in 2000144). So X0U3WF8DKCRMIFOD5KG35E50's cells run (pc2, queued at 05:17), paired with exp142's
+cells of X0U3WF8DKCRMIFOD5KG35, and its films replace S30E50's (`runs/chk145`, exp138's four arenas, as
+`runs/chk142`). X0U3WF8DKCRMIFOD5KG35S30E50 is not run. Of the Expected, the items on X0U3WF8DKCRMIFOD5KG35E50 are
+scored; those on S30E50 are not.
+
+## 146. A teacher that explores fed on a lower battery (2026-12-21, its pilot running)
+
+**Question.** The big loss in exp145's pilot and in X0U3WF8DKCRMIFOD5KG35's map_diag is plates never found (exp145's
+Lessons): in flat 1's arena 2000107 plate 2, 1.9 m from plate 1, stays lit all 2400 s; in flat 4's 2000144 plates 0,
+2, 3 and 6 do. Knowing 3 plates, the teacher explores only fed, above 0.8 (`--teach-explore-fed 0.8`; below it
+`--dark-fed 0.8 3` sends it back to a plate), and a plate holds at most 0.5 of a battery: it explores for about 0.2 of
+a battery after a rare full meal. The letter B(n) sets both to 0.n: B50 explores fed above 0.5, B60 above 0.6. Does
+exploring on a lower battery find those plates and raise X0U3WF8DKCRMIFOD5KG35's score? And does `--dark-afford`
+(commit 31ad39f, exp145's Lessons; with E50, the letters E50A) keep E50's meals without its long walks?
+
+**Seen before this plan.** exp143's cells (S dropped), exp145's pilot (E50 lives in both arenas, scoring above
+X0U3WF8DKCRMIFOD5KG35) and X0U3WF8DKCRMIFOD5KG35's map_diag there (`runs/dg142d`); none of exp144's or exp145's
+cells; nothing of B or of afford. From the map_diag: in 2000107 X0U3WF8DKCRMIFOD5KG35 knows plates 0 and 3 by 180 s
+and plate 1 only at 480 s, so till then it explores at any battery (`--teach-explore 0` till 3 plates), down to
+0.037; plate 1 runs out under it at 540 s with 0.462, below 0.5, and it lies there till 1260 s, gets up for plate 0
+with 0.10 and dies at 1301 s: B should change nothing there. In 2000144 it knows plates 4, 5 and 1 by 300 s (1.0 on
+plate 1), explores fed to (−9.66, −0.53) by 360 s with 0.847, turns back below 0.8 and lies on dark plate 1 from
+420 s; at about 1280 s, with 0.26, it gets up for plate 4, 11.6 m off, and dies 1.6 m short. B50 would explore on
+there for about 0.35 of a battery more. E50A, by hand: in 2000107 it chooses as E50 after each meal (0.42 to 0.47
+never lasts its own plate's 1200-s wait); in 2000144 below 0.8 it goes for plate 1, the nearest it lasts, and, as
+X0U3WF8DKCRMIFOD5KG35, gets up for plate 4 once its memory holds it lit: afford acts only on plates held dark.
+
+**Pilot.** map_diag `--targets` of X0U3WF8DKCRMIFOD5KG35B50, X0U3WF8DKCRMIFOD5KG35B60 and X0U3WF8DKCRMIFOD5KG35E50A
+(B50, B60 and E50A here) in 2000107 and 2000144 at k0 over 2400 s (`runs/dg146p`, pc1). Expected (written at 05:15,
+before any of its results):
+
+- In 2000107 B50 and B60 are where X0U3WF8DKCRMIFOD5KG35 was at every whole minute up to its death: 80 %; they die
+  there before 1400 s: 75 %.
+- In 2000144 they lie on more plates than its 3 (asleep within 0.3 m, the battery rising): B50 65 %, B60 55 %.
+- In 2000144 they live the 2400 s: B50 50 %, B60 45 %; they score above its −0.168: B50 65 %, B60 60 %.
+- E50A in 2000107 is where E50 was at every whole minute up to 1440 s: 75 %. In 2000144 it is where
+  X0U3WF8DKCRMIFOD5KG35 was at every whole minute up to 1260 s, and dies before 1500 s: 60 %.
+
+A B arm goes to the cells if in 2000144 it lies on more plates than X0U3WF8DKCRMIFOD5KG35 and scores higher, and in
+2000107 it scores no lower than its −0.605; if both do, the one scoring higher in 2000144. E50A goes to the cells,
+beside exp145's E50, only if it scores above E50 in both arenas.
+
+**Setup.** exp145's cells (`/tmp/x113/q146.sh`, q145.sh with the letters B and A) of the arms the pilot passes: 20
+cells each (ten flats, k0 and k0.5) of 64 arenas, nominal and robust, over 21600 s and over 7200 s:
+`runs/exp146/exp146-X0U3WF8DKCR<arm>-<flat>-k<0|05>-s<21600|7200>.{tsv,txt}`. Each is paired per arena
+(`spider.paired --cells`) with exp142's cells of X0U3WF8DKCRMIFOD5KG35; E50A also with exp145's of
+X0U3WF8DKCRMIFOD5KG35E50.
+
+**Expected** (nominal, over the 20 cells unless said; "beats" means by more than twice the standard error), written
+at 05:30, before any of the pilot's results:
+
+- Over 6 hours the B arm scores higher than X0U3WF8DKCRMIFOD5KG35: 55 %; beats it: 25 %; loses to it: 20 %.
+- Over 2 hours it loses to X0U3WF8DKCRMIFOD5KG35: 45 %.
+- Over 6 hours in the four flats of 6 to 10 plates (k0 and k0.5) it scores higher than X0U3WF8DKCRMIFOD5KG35: 65 %.
+- At k0 over 6 hours it dies in fewer of the 640 arenas than X0U3WF8DKCRMIFOD5KG35's 57: 35 %.
+- The robust world agrees with the nominal on whether it beats, ties or loses over 6 hours: 70 %.
+- Over 6 hours E50A scores higher than X0U3WF8DKCRMIFOD5KG35E50: 55 %; it takes fewer blows: 75 %.
+
+If the B arm scores higher than X0U3WF8DKCRMIFOD5KG35 over 6 hours and loses to it neither over 6 hours nor over 2, B
+joins the teacher (with E, if exp145's rule adds it, after a pilot of the two together); else B is dropped. E50A
+replaces E50 if it scores higher than E50 over 6 hours and loses to it neither over 6 hours nor over 2.
 
 ## What the literature says
 
