@@ -1612,17 +1612,20 @@ Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surv
 
 ## What next
 
-As of 2026-12-21. The plan agreed on 2026-12-10 (a changing world, the frontier, forgetting, a way over the map, a
-hand-written baseline, a held-out test) ran as experiments 5–9. The way now is a hand-made teacher, its flags tested
-one by one, distilled into the brain; the wider picture is on [Goals and plan](Goals-and-plan), "Where we are".
+As of 2026-12-21, evening. The plan agreed on 2026-12-10 (a changing world, the frontier, forgetting, a way over the
+map, a hand-written baseline, a held-out test) ran as experiments 5–9. The way now is a hand-made teacher, its flags
+tested one by one, distilled into the brain; the wider picture is on [Goals and plan](Goals-and-plan), "Where we are".
 
-- **The pupil past its plate** (exp154): in the robust world the explorer's pupil dies most often standing awake past
-  its plate, pressed to the wall, where its teacher's rule backs onto the plate. exp156's pupil (`--robust 1`) is the
-  first test. exp158 found the states in its data and not learnt (0.3 % of its decisions, its step there 0.007 m
-  against its teacher's 0.11), and exp159 leaves untaught the motion where the teacher lies down. This comes before
-  any new teacher is distilled (exp144's Decision).
-- **The newest teacher's pupil** (X0U3WF8DKCRMIFOD5KG35B50L05, exp149; patience did not join it, exp153), distilled
-  over 6 hours as exp144's, once the pupil no longer stands past its plate.
+- **The lazy teacher** (exp166, exp167): the teacher explores only when it knows no lit plate. Of B50L05's 140 deaths
+  in 6 flats, 107 knew fewer than every plate, mostly with a frontier over the free floor still left. exp167's
+  `--lit-explore` has the fed teacher explore while its battery spares the walk to a frontier.
+- **The frontier cut at doorways**
+  ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
+  not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor
+  instead (exp166's R) died 2.5 times as often; the closed block is to be mended on the teacher exp167 leaves.
+- **The newest teacher's pupil** (exp165): UT (`--skip-lying-motion`, exp159, which mends the stands past the plate in
+  3 seeds) on seeds 2 and 3, and s1's 20 cells. Weighing the docking (exp161) docks better but dies astray more.
+- **exp159's pupil over 6 hours** (exp163): s1 nears its teacher; the cells of s2 and s3 run.
 - **Walls the camera has not faced**
   ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)):
   exp151's teacher lost by them over 2 hours because nothing said when to stop; patience did not save it (exp155),
