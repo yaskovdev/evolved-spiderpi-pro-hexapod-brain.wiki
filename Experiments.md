@@ -4942,6 +4942,45 @@ at k0 over 6 hours, S joins the teacher, and the next experiment distils X0U3WF8
 (exp142's decision: the explorer is the next teacher to distil). Else it distils X0U3WF8DKCRMIFOD5KG35, and the
 deaths go back to map_diag.
 
+## 144. The explorer's pupil over 6 hours (2026-12-21, running)
+
+**Question.** exp142's explorer X0U3WF8DKCRMIFOD5KG35 beats X0U3WF8DKCRM, the teacher of the candidate pupil
+PWF8DKCRSMT, over 6 hours (+0.985 ± 0.121) but loses to it over 2 (−0.288 ± 0.042); by exp142's rule it is the next
+teacher to distil. In exp143's pilot `--teach-stay 0.3` keeps it alive in both arenas where it died. Does a pupil
+distilled from X0U3WF8DKCRMIFOD5KG35S30 over 6 hours learn its teacher, and does it beat PWF8DKCRSMT over 6 hours?
+
+**Seen before this plan.** exp143's pilot (it lives the 2400 s in both arenas; told in exp143's Actual), none of
+exp143's cells. No pupil has been scored over 6 hours.
+
+**Setup.** `/tmp/x113/q144.sh pc2 "" MIFOD5KG35S30`: PWF8DKCRSMIFOD5KG35S30 s1–s3, distilled on pc2 as exp130's
+pupils (`--init runs/exp93-evolve-from-pupil-s1/champion.npz`, the same flags and seeds) but from
+X0U3WF8DKCRMIFOD5KG35S30's teacher flags, its map's among them (`--frontier-free --occlude --occlude-depth 0.5
+--occlude-known --camera-margin 0.35`), over `--seconds 21600`. Each is then given exp93-memory's forgetting params
+(`spider.graft_memory`, as PWF8DKCRSMT was: PWF8DKCRSMIFOD5KG35S30T), and after that gets its distil_fit `--events`
+(32 episodes) and its 20 cells over 21600 s and over 7200 s:
+`runs/exp144/exp144-PWF8DKCRSMIFOD5KG35S30T-s<seed>-<flat>-k<0|05>-s<21600|7200>.{tsv,txt}`. The control:
+PWF8DKCRSMT s1–s3, over 21600 s in 20 new cells each (s1 on the Mac, s2 on pc1, s3 on pc2;
+`runs/exp144/exp144-PWF8DKCRSMT-s<seed>-...-s21600`), over 7200 s in exp132's. A check: PWF8DKCRSMT s1's cell in
+flat 1 at k0.5 over 7200 s again, which must equal exp132's. Paired per arena (`spider.paired --cells`) seed by seed
+and by the mean of the 3 seeds; the teacher's cells are exp143's. The distils start before exp143's cells end: if
+exp143's rule picks X0U3WF8DKCRMIFOD5KG35 instead, its pupils follow under the same setup and the same Expected.
+
+**Expected** (nominal, the mean of the 3 seeds over the 20 cells unless said; "beats" means by more than twice the
+standard error):
+
+- Over 6 hours PWF8DKCRSMIFOD5KG35S30T beats PWF8DKCRSMT: 60 %; loses to it: 10 %.
+- Over 6 hours it trails its teacher by less than 0.3: 50 %; it ties its teacher: 30 %.
+- Over 2 hours it loses to PWF8DKCRSMT: 55 %.
+- Over 6 hours its best seed and its worst differ by more than 0.3: 40 %.
+- At k0 over 6 hours it dies in more of the 640 arenas (the mean of the seeds) than its teacher: 70 %.
+- distil_fit: the pupil eats fewer meals an episode than its teacher: 80 %.
+- The check cell equals exp132's: 90 %.
+
+If PWF8DKCRSMIFOD5KG35S30T beats PWF8DKCRSMT over 6 hours and does not lose to it in the robust world, it is the
+candidate for a life of 6 hours, PWF8DKCRSMT stays the candidate for 2 hours unless the new pupil does not lose there,
+and the user decides which life is the standard (exp142's question). If it ties, where it departs from its teacher
+(distil_fit's events, films) is the next fault to cut. If it loses, the same comes first, before any new teacher.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
