@@ -135,6 +135,63 @@ Lessons:
 **Decision (10:44).** By the rule none goes on: W stays off the teacher. What comes next follows exp150's Actual,
 with the last lesson in mind: the robot explores on when it has nothing left to find.
 
+## 152. A teacher that does not wait for a relight its battery does not last (2026-12-21, running: the pilot)
+
+**Question.** exp150's Actual: B50L05's gap to X0U3WF8DKCRM at k1 is larger in the arenas where it dies (+1.70 an
+arena over 6 hours) than where it lives (+1.46), and 47 of its 59 deaths (nominal, five flats) come asleep, 18 of
+them at 1200 to 1500 s. Its memory films (below) show how: hungry, it lies on a plate it holds dark and waits for a
+relight its battery does not last. Two changes (1e3e706):
+
+- H (`--dark-hold S`): the memory holds a plate dark S seconds at its first miss, each miss after e^growth times
+  longer than the one before. B50's brain holds 1200, 1620 and 2187 s; H900 900, 1215 and 1640 s. The world keeps an
+  emptied plate dark for half its refill, drawn per plate and episode from 1200 to 2400 s: 600 to 1200 s.
+- V (`--dark-lasts B`): hungry, while a frontier is left, a plate held dark whose walk and wait (as `--dark-reserve`
+  prices them) its battery does not last with B of a battery to spare is hidden from the senses. Hiding every one,
+  the teacher explores rather than lie down, and gets up as a charge stops rather than wait there.
+
+Do H, V or both cut B50L05's deaths, and score higher?
+
+**Seen before this plan** (11:30 on 21.12): exp150's runs and analyses; memory films (`runs/chk152`,
+`spider.planner2d film --trace`, nominal, k0) of all 47 of B50L05's deaths asleep in exp150, and a 2400-s film of
+flat 5's 2000120 (`/tmp/x113/mem152.py`, `end152.py`, `lit152.py`); a smoke of B50L05H900V0 (it runs). None of the
+pilot's runs.
+
+- How the 47 die: 31 lie down on a plate already dark and die on it; 11 lie down on a lit plate, empty it and die
+  lying on; 5 lie down 0.6 to 3.9 m off a plate after going for the frontier.
+- In the 31 the memory's relight at the lie-down (median 1030 s on) is later than the battery lasts lying (median 807
+  s, from 0.404) in every one. Its own plate relit in time in 1. Another plate it held dark truly relit in time in 30,
+  and its memory held one lit again in time in 21, yet it stayed; unknown plates were lit then in 20 (up to 7).
+- In the 11 the plate went dark under it with 0.30 to 0.51 (595 to 1014 s of lying), and the memory held it dark
+  1200 s, its first miss there; it relit in time in 1.
+- Yet of the 81 lie-downs on a dark plate in the films, 61 had the relight later than the battery lasts, and 30 of
+  those lived, 26 as the plate relit in time: B50's first hold, 1200 s, is the world's longest. V with it fires at
+  all 61; with 300 s off each relight (about H900) at 10 (7 of the deaths).
+
+**Setup.** The pilot (`/tmp/x113/q151.sh deaths`, a new mode): `spider.deaths` (score's fitness for every arena, and
+each death's class) with exp149's cells' arguments over 7200 s at k0, 16 arenas (2000100 to 2000115) at 2 threads,
+both worlds, flats 5, 4 and home: 96 runs an arm. Arms: B50L05 (the control, run anew: a cell's results depend on
+how many arenas it batches; p151's 8 differ from exp149's 64 in every arena), B50L05H900 and B50L05H600 (pc1, tasks
+1090 to 1098), B50L05V0 and B50L05H900V0 (the Mac, 1140 to 1145), queued at 11:28 (`runs/p152`). Each is paired
+arena by arena with B50L05: fitness, deaths, and their types as exp150's (A exploring, B asleep, C woke empty, D a
+walk too long).
+
+**Expected** (the 96 runs an arm), written at 11:30, before any of the pilot's results:
+
+- B50L05 dies in 15 to 30 of the 96 runs: 75 %; its commonest type is B: 85 %.
+- H900 dies in fewer runs than B50L05: 60 % (held lit 300 s sooner, the plates it stayed off are nearer its
+  battery's reach); scores higher: 55 %.
+- H600 scores below H900: 60 %; dies in fewer runs than B50L05: 45 %.
+- V0 has fewer B deaths than B50L05: 85 %; more D deaths: 70 %; dies in more runs: 50 %; scores lower: 60 % (it
+  gives up waits that pay).
+- V0 differs from B50L05 in at least half of the runs: 70 %. H900V0 differs from H900 in fewer than a quarter: 50 %;
+  its mean is within 0.15 of H900's: 65 %.
+- Some arm scores above B50L05: 70 %.
+
+**Decision** (set now). An arm goes on to the cells (the ten flats at k0 and k0.5, 64 arenas, over 2 and 6 hours,
+paired with exp149's B50L05 cells, joining by exp149's rule) if over the 96 runs it scores above B50L05 and dies in
+no more runs; of those, the highest, but H900 rather than H900V0 if they are within 0.1. If none passes, the waits
+are left as they are, and the next look is at the 21 deaths where the memory held another plate lit in time.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
