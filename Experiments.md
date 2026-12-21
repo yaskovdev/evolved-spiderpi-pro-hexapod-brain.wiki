@@ -642,6 +642,12 @@ exp154's five stand arenas (flat 3's 2000150, flat 5's 2000153, 2000113 and 2000
 - Its robust stuck deaths in the four flats are fewer than 16 (half of exp144's s1's 32): 40 %.
 - It stands past its plate, as in exp154's films, in at most one of the five arenas filmed: 40 %.
 
+Changed at 16:13, before any of its results: each seed's distil_fit runs again with `--dock` too (a0317ce: its fit by
+the plate and its stands there, as exp159's; `runs/fit156-PWF8DKCRSMIFOD5KG35R1T-s<seed>-r<1|0>.txt`), so that its
+stands weigh against exp144's 3 seeds' (exp159's stands baseline). s1's fits without it had started and are kept (the
+other lines repeat), s2's and s3's are replaced; their grafts and fits run at pueue priority 1, ahead of s1's cells.
+No new Expected.
+
 ## 157. The walls the camera has not faced, over 6 hours (2026-12-21, done: neither passes; W stays off)
 
 **Question.** exp151's teacher that faces the walls its camera has not (W, issue 53) lost over 2 hours: a plate found
