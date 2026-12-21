@@ -5467,7 +5467,7 @@ at 07:53, before any of the pilot's results:
 An arm joins the teacher if it scores higher than X0U3WF8DKCRMIFOD5KG35 over 6 hours and loses to it neither over 6
 hours nor over 2 (of the passing arms, the one scoring highest over 6 hours); else it is dropped.
 
-**Actual (the pilot, 08:15 on 21.12).** Mostly as expected; B50's death was not. The pilot had ended at 07:50 on pc2's
+**Actual (the pilot, 08:05 on 21.12).** Mostly as expected; B50's death was not. The pilot had ended at 07:50 on pc2's
 clock, but none of it was read before the Expected was written (07:53). Of the Expected:
 
 - X0U3WF8DKCRMIFOD5KG35 in 2000144 is exp142's map_diag at all 47 rows ✓ (only the map's summary lines differ: 488
@@ -5536,7 +5536,7 @@ Lessons:
   above B50's 0.987, with about a third of its blows.
 - B50's home death is the far walk too, so B50 with L may keep its finds without some of its deaths.
 
-**Decision (08:15).** L05's cells run: the 20 over 6 hours on pc2 (`-g probe`, tasks 2519 to 2538, queued 07:58),
+**Decision (08:05).** L05's cells run: the 20 over 6 hours on pc2 (`-g probe`, tasks 2519 to 2538, queued 07:58),
 the 20 over 2 hours on the Mac (1080 to 1099, moved there at 08:01). N05 and N05L05 are dropped. Next, a sense for
 N's idle flaw (with no frontier the senses show the plates held dark at any battery, so the teacher goes back to a
 plate to wait) and a pilot of N05L05 with it, under its own Expected; B50 with L waits for exp146's Actual.
