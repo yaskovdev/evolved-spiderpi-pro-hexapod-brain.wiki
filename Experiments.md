@@ -648,6 +648,23 @@ stands weigh against exp144's 3 seeds' (exp159's stands baseline). s1's fits wit
 other lines repeat), s2's and s3's are replaced; their grafts and fits run at pueue priority 1, ahead of s1's cells.
 No new Expected.
 
+**s1's films** (ended by 16:21; the second item added at 13:48 ✓): this pupil lives out the 900 s filmed in four of
+exp154's five stand arenas, where exp144's s1 died: it docks 3 times in flat 5's 2000153, 7 in its 2000113, 5 in its
+2000114 and once in flat 1's 2000150. It dies only in flat 3's 2000150, at 549 s (exp144's s1 at 478 s), and not past
+its plate: having charged from 19 to 72 s, it stands awake from 197 to 517 s with the plate behind it (bearing 140 to
+173°, median 165°), drifting from 0.31 to 0.69 m off its centre, touching walls 57 % of that time, its commands near
+nothing (the mean size of its turn 0.022, forward 0.004, side 0.014), while its battery falls from 0.61 to 0.08; then
+it turns for the plate and dies empty 0.21 m from its centre. So it stalls with the plate behind it, but farther out
+than the ring by the plate where exp144's pupils stand.
+
+![exp156 s1's films: the battery in exp154's five stand arenas, and flat 3's 2000150 in detail](images/exp156-films.png)
+
+**s1's fits without `--dock`** (ended at 16:19 and 16:23): driving 32 episodes in each world, this pupil dies 8 times
+in the robust one, 3 of them asleep (exp144's s1 9, none asleep), and 3 times in the nominal one (3). It lies down
+where its teacher stays up 18.0 times an episode robust (exp144's s1 11.6, its 3 seeds 17.6) and 8.6 nominal (9.8),
+and its awake commands are within 0.1 of its teacher's in 70 % of the decisions in both worlds (exp144's s1 72 and
+74 %). So the last Expected item leans ✗ (it is the 3 seeds' mean: s2's and s3's come with their `--dock` fits).
+
 ## 157. The walls the camera has not faced, over 6 hours (2026-12-21, done: neither passes; W stays off)
 
 **Question.** exp151's teacher that faces the walls its camera has not (W, issue 53) lost over 2 hours: a plate found
@@ -920,6 +937,19 @@ seeds' Expected above need fewer than 48 stuck deaths and fewer than 217 in all,
 world is not rare for the other seeds: s1, which the plan's own bar of 30 is about, is the best there.
 
 ![exp159 baseline](images/exp159-baseline.png)
+
+**s1's fits** (ended at 16:26 and 16:28 on pc1; s1's deaths and s2's and s3's fits still running): the pupil with the
+motion untaught where its teacher lies down stands awake near its plate 8 s an episode in the robust world (6 s past
+it) against exp144's pupils' 66 to 168 s and its teacher's 5, and none of its 5 deaths in the 32 robust episodes ends
+a stand (exp144's s1: 9 deaths, 4 ending a stand past its plate). In the nominal world it stands there 3 s an episode
+(exp144's 31 to 53 s) and dies twice, neither time ending a stand. With its plate's centre behind within 0.10 to
+0.15 m it steps 0.035 m a decision towards it (exp144's s1 0.003; its teacher 0.094) and stands in 31 % of the
+decisions where its teacher moves (89 %); with it ahead there it steps 0.145 m (exp144's s1 0.046; its teacher 0.114).
+With the plate ahead within 0.10 m it asks to lie down in 0.685 of the decisions (exp144's s1 0.660, its 3 seeds
+0.644). So far s1 meets the fit's three Expected items (they are the 3 seeds' means, so they wait for s2 and s3), and
+the second stands item is ✓ (none of its robust deaths ends a stand past its plate, against exp144's s1's 4).
+
+![exp159 s1's stands near its plate against exp144's pupils'](images/exp159-s1-stands.png)
 
 ## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, distils running)
 
