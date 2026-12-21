@@ -867,6 +867,10 @@ robust world, the pupil driving:
 - At least half of exp144's s1's deaths in the fit (9 in exp158) end a stand past its plate: 65 %.
 - s1's stands past its plate end in its death fewer times than exp144's s1's: 60 %.
 
+Added at 15:40, before any of its results: exp144's s2 and s3 fits run again with the stands too, on pc2
+(`runs/fit144stands-PWF8DKCRSMIFOD5KG35T-s<2|3>-r<1|0>.txt`), so that the 3 seeds' stands compare with exp144's 3
+(and exp162's). No new Expected.
+
 **Decision** (set now). If in the robust world it dies stuck fewer than 16 times and dies fewer times in all, and in
 the nominal world at most 30 times, `--skip-lying-motion` becomes distil's: the 3 seeds' cells over 6 hours against
 exp144's pupils come next, and the newest teacher's pupil is distilled with it. If it dies stuck less but more in
