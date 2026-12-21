@@ -562,6 +562,46 @@ rule against PWF8DKCRSMT, it is the candidate for 6 hours. If it wins in the rob
 one, a middle share (0.75) comes next. If it does not win in the robust world, the share of robust episodes is not what
 the pupil lacks: exp154's kinds of death and the departures by world name the next fault to cut.
 
+## 157. The walls the camera has not faced, over 6 hours (2026-12-21, running)
+
+**Question.** exp151's teacher that faces the walls its camera has not (W, issue 53) lost over 2 hours: a plate found
+by facing the walls brought less than the walks to its viewpoints. exp153's cells showed that a plate found pays more
+over 6 hours than over 2 (patience paid over 2 hours and not over 6). Over 6 hours, without patience, do WI (a
+viewpoint only once no floor frontier can be reached) or W10 (a viewpoint 10 m dearer than its way) score above
+B50L05?
+
+**Seen before this plan** (13:17 on 21.12): exp151's, exp153's and exp155's pilots, and exp149's B50L05 cells over 6
+hours at k0 (their tables). None of this pilot's runs.
+
+- Over 6 hours B50L05 never ate from 8.8 % of the plates in the nominal world (299 of 3392, the ten flats' 64 arenas)
+  and 12.3 % in the robust one (418), most of them in the runs where it died. In the runs that lived it missed 0.32 a
+  run in flat 5 nominal and 0.87 robust, 0.13 and 0.24 in flat 4, 0.05 and 0.08 at home.
+- So W can gain at most about one plate a run in flat 5 and less elsewhere, besides finding plates sooner (exp151's
+  W10 and WI ate from 0.2 more plates over 2 hours) and perhaps dying less for knowing more of them.
+- Its cost: at home the floor frontier runs out within minutes, and in exp151's films WI then walked 84 to 121 m to
+  viewpoints in the 2 hours, with viewpoints still left at the end.
+
+**Setup.** `LEN=21600 EP=16 TH=2 OUT=p157 FLATS=... KS=0 /tmp/x113/q151.sh deaths HOST "" ARM...`: `spider.deaths`
+with exp149's cells' arguments over 21600 s at k0, arenas 2000100 to 2000115 batched as 16 at 2 threads, both worlds,
+flats 5, 4 and home: 96 runs an arm. Arms: B50L05 (the control, run anew over 6 hours), B50L05WI and B50L05W10, to
+`runs/p157`; flat 5 on pc1, flats 4 and home on the Mac, so that each flat's three arms share a machine. Each arm is
+paired with B50L05 run by run (`/tmp/x113/an157.py`): fitness, deaths and their kinds (as exp150's), the plates known
+by the end, and the seconds a plate was lit while its floor was looked at and it was not yet known (`missed`).
+
+**Expected** (the 96 runs an arm), written at 13:17, before any of the pilot's runs:
+
+- WI scores below B50L05 at home: 85 %; over the 96 runs: 70 %. W10 scores below B50L05 over the 96 runs: 75 %.
+- In flat 5 some W arm scores above B50L05: 40 %.
+- WI's loss an arena at home is more than twice exp151's over 2 hours (1.08): 50 %.
+- WI dies in more runs than B50L05: 50 %.
+- In flat 5, in the runs both live, WI knows more plates by the end than B50L05: 65 %.
+- Some arm passes the rule below: 15 %.
+
+**Decision** (set now). An arm goes on to the cells (the ten flats at k0 and k0.5, 64 arenas, over 2 and 6 hours,
+paired with exp149's B50L05 cells, joining by exp149's rule) if over the 96 runs it scores above B50L05 and dies in no
+more runs; of the two the higher. If neither passes, W stays off: over 6 hours too the plates on walls not yet faced
+are worth less than the walks that find them, and the plates B50L05 never eats are mostly a matter of its deaths.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
