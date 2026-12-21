@@ -2009,6 +2009,62 @@ deaths astray rise about as much), the next try gates it by the way rather than 
 the battery spares the walk to the frontier and on to a plate. If its deaths with no frontier left do not fall, the
 frontier is not what is missing, and the films of those deaths say what is.
 
+## 172. A dearer walk from a dark plate to a lit one (2026-12-22, running)
+
+**Question.** Of Z60U4P's 87 deaths in the 6 flats (exp170), 34 are astray, and in 13 of these it woke lying on a dark
+plate and walked straight for a plate it held lit: 11 after their first 1000 s, with 0.18 to 0.37 of a battery, and 2
+early (at 218 s and 366 s, with 0.36 and 0.42) that walked 14 and 16 m round walls their maps did not hold yet. All 13
+died 0.2 to 4.0 m short of the plate, 56 to 133 s after waking. Lying on a plate, `--lit-afford 0.05` (exp148) does
+not show a plate held lit whose walk (50 s of lying a metre as the crow flies, from exp142's walks) the battery does
+not last with 0.05 to spare. These 13 walks spent 73 to 334 s of lying a straight metre gained, 92 the median (the
+figure, right): they wound round furniture and walls, and home's two were 2.4 and 3.0 m straight but 7.4 and 7.8 m by
+the way. `--lit-afford-price SECONDS` (f54665d) sets the price of a metre. Does a dearer price or a larger margin keep
+the robot lying until its plate relights, and at what cost where the walk would have saved it? Three arms on Z60U4P:
+
+- **L15**: 50 s a metre with 0.15 to spare; it would have stayed in 9 of the 13.
+- **L25**: 50 s a metre with 0.25 to spare; in 12 of the 13.
+- **L05p75**: 75 s a metre with 0.05 to spare; in 9 of the 13, and for walks under 8 m it goes with less than L15.
+
+A control, L05p50, is Z60U4P through the new flag: in flat 8 it should repeat exp170's deaths.tsv to the byte.
+
+![U4P's astray deaths that woke on a dark plate and made for a plate held lit: the battery at the wake against the
+straight metres to the plate, with the arms' lines (below a line the arm stays); and the battery the 13 direct walks
+spent a straight metre gained, in seconds of lying](images/exp172-plan.png)
+
+**Seen before this plan** (01:12 on 22.12): exp170's Actual; U4P's deaths.tsv and death snapshots in the 6 flats; none
+of this plan's runs, and no films of them. The snapshots hold a plate held dark with no relight time, so whether its
+own plate would have relit in time is not known: had they stayed, the 11 late ones had 350 to 730 s of lying left at
+the wake, and a plate that runs out relights 600 to 1200 s later (refilled to half its reserve at 1200 to 2400 s a
+reserve), so staying saves only a robot whose plate had been dark a while. The 2 that explored before walking (woke
+at 67 and 74 s with 0.89 and 0.91) are shown grey: no arm would have stopped them.
+
+**Setup.** `/tmp/x113/q164.sh deaths` with OUT=exp172 (the letters Lnpm set `--lit-afford 0.n --lit-afford-price m`):
+`spider.deaths` over 6 hours in flats home, 1, 3, 4, 5 and 8, both worlds, k0, 4 threads a run
+(`runs/exp172/X0U3WF8DKCRMIFOD5KG35B50<arm>Z60U4P-<flat>-k0`), at pueue priority 3: flats 1, 4 and 5 on pc1 (tasks 93
+to 101), home, 3 and 8 on the Mac (1313 to 1321), and the control on pc2 (2959), where exp170's Z60U4P ran, so that no
+two machines' arithmetic can differ. Compared by arena with Z60U4P's runs in exp170 (`spider.deaths_compare`, energy
+paired by arena) and by the deaths' classes. The arms' runs should end by about 05:00, the control by about 08:00.
+
+**Expected** (Z60U4P in exp170: 87 deaths, 62 robust and 25 nominal; 34 astray, 13 of them walking straight from a
+dark plate to a lit one; 49 asleep), written at 01:12:
+
+- The control repeats exp170's Z60U4P deaths.tsv in flat 8 to the byte: 85 %.
+- L25 dies astray 26 or fewer times (8 fewer than Z60U4P): 55 %.
+- L15 and L05p75 each die astray less often than Z60U4P (fewer than 34): 60 %.
+- L25 dies asleep more often than Z60U4P (more than 49): 65 %.
+- Of the 12 arena-worlds where L25 would have stayed, L25 lives the 6 hours in 6 or more: 45 %.
+- At least one arm dies less often than Z60U4P (fewer than 87 deaths): 55 %.
+- L05p75 dies less often than Z60U4P: 50 %.
+- The arm dying least gathers energy, paired by arena with Z60U4P's, not below it by more than twice the error: 70 %.
+
+**Decision** (set now). If the control differs from exp170, the arms are compared with Z60U4P run again at this commit
+rather than with exp170. An arm joins the teacher if it dies less often than Z60U4P and its energy, paired by arena, is
+not below Z60U4P's by more than twice the error; of those, the one dying least, a tie within 10 deaths going to the
+more energy. If an arm of exp171 joins too, the two are run together next, as they mend different deaths (asleep with
+no frontier left, astray). If the arms' deaths astray fall but their deaths asleep rise about as much, its plate did
+not relight in time, and the next try weighs the walk against the wait: stay while the battery lasts the relight the
+memory expects, else walk. If their deaths astray do not fall, films of those deaths say why.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
@@ -2025,7 +2081,9 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   until four plates are known, at any battery, and waits by a dark plate once no frontier is left: it dies 87 times,
   gathers more energy and is the teacher now. Knowing every plate from the start, Z60 would die 29 times. Of U4P's
   deaths, 28 lie by a dark plate with no frontier left, 27 in a flat with plates it does not know: exp171 renews the
-  frontier then (`--frontier-renew`, `--frontier-reopen`).
+  frontier then (`--frontier-renew`, `--frontier-reopen`). In 13 of its 34 deaths astray it walked straight from a dark
+  plate for a lit one and died short, the walk dearer than `--lit-afford` reckons: exp172 prices it dearer
+  (`--lit-afford-price`) or keeps more to spare.
 - **The frontier cut at doorways**
   ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
   not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor
