@@ -1115,7 +1115,7 @@ long. So the untaught motion mends the stand in all 3 seeds, not in s1 alone; th
 
 ![exp159's 3 pupils standing awake near the plate, against exp144's 3](images/exp159-fits-3seeds.png)
 
-## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, fits and deaths running)
+## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, with it, as its teacher)
 
 **Question.** The newest teacher (X0U3WF8DKCRMIFOD5KG35B50L05, exp149) has no pupil yet: it waited for the stand past
 the plate to be mended (exp144's Decision). Does its pupil, distilled as exp144's, stand past its plate too, and does
@@ -1155,6 +1155,36 @@ above weigh the pupils against 53 deaths (robust) and 42 (nominal), not against 
 the waiting dies asleep as often, and its stuck deaths are what the flag is for.
 
 ![exp160 baseline: deaths by kind of the newest teacher, exp142's teacher and exp144's s1 in flats 1, 3, 4 and 5](images/exp160-baseline.png)
+
+**Actual** (the fits ended at 17:57 to 18:33 on the Mac, the deaths at 17:56 to 19:16 on the Mac and pc1;
+`spider.deaths_compare`, figure): 4 of the 5 items as expected. In the robust fit, the pupil driving, with the plate
+behind within 0.10 to 0.15 m the pupil without the flag (T) steps 0.026 m a decision towards its centre against its
+teacher's 0.098 (item 1 ✓), and the pupil with it (UT) 0.060 against 0.095, 63 % of its teacher's (item 2 ✓). Neither
+stands long by its plate there (T 16 s an episode, the longest 133 s, 1 of its 8 deaths ending a stand; UT under 1 s,
+none of its 8): this teacher's pupils stand less than exp144's (66 to 168 s). In the 4 flats' 256 arenas, robust, UT
+dies 54 times (asleep 36, out of reach 1, stuck 0, astray 17), its teacher 53 (21, 1, 2, 29) and T 100 (71, 0, 2,
+27): item 3 ✓ (stuck 0 against 2, few either way) and item 4 ✓. Nominal, UT 42 (asleep 31), the teacher 42 (32) and
+T 84 (73): item 5 ✗. Paired with the teacher, UT's energy is −0.06±0.53 robust and +0.36±0.46 nominal (+0.15±0.35 in
+both), T's −4.36±0.66 and −5.13±0.61.
+
+T's extra deaths are asleep on a plate (robust 69 and nominal 70, against the teacher's 20 and 29), mostly in flats 4
+and 5 (robust 34 and 37 deaths there, against the teacher's 13 and 19 and UT's 15 and 16). In 44 of the 69 robust and
+48 of the 70 nominal its last lie-down comes before 600 s, after 1 to 6 meals (the median 2), mostly on a dark plate
+(41 of the 44 robust), and it never gets up; its teacher lives in 30 of those 44 arenas and UT in 28. In the fits it
+lies down where its teacher stays up 7.0 to 7.5 times an episode, all near its plate (UT 3.4 to 3.9). UT dies asleep
+more often than its teacher in the robust world (36 against 21) and astray less (17 against 29).
+
+![exp160's deaths by kind: the newest teacher, its pupil without the flag (T) and with it (UT), flats 1, 3, 4 and 5](images/exp160-deaths.png)
+
+**Lessons.** The untaught motion matters more for this teacher's pupil than for exp144's. Without it the pupil dies
+nearly twice as often as its teacher, not by standing past its plate (it seldom does), but by lying down on a plate
+early, mostly dark, and never getting up again. With the flag it dies as often as its teacher in both worlds and
+gathers as much energy, as exp159's s1 does with its own teacher. So the flag mends more than the stand.
+
+**Decision** (by the plan's): exp159 passed in the robust world (its nominal excess waits on its 3 seeds), and here
+the pupil with the flag dies stuck less than without and far less in all. So UT is the newest teacher's pupil, and
+`--skip-lying-motion` stays in every distil from now on. Its cells and seeds 2 and 3 come next, for the teacher that
+exp164 and exp166 leave: if J600 or R joins the teacher, they are that teacher's pupil's (experiment 165).
 
 ## 161. The pupil's docking weighed ten times in the fit (2026-12-21, distil running)
 
