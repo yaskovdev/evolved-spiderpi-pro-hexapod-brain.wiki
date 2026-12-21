@@ -5090,6 +5090,10 @@ started on pc2 at 05:08 to 05:10, after the S30 ones were stopped in their first
 PWF8DKCRSMIFOD5KG35T; their cells are `runs/exp144/exp144-PWF8DKCRSMIFOD5KG35T-s<seed>-...`, the teacher's exp142's.
 The Expected stands, for PWF8DKCRSMIFOD5KG35T.
 
+**Note (07:55 on 21.12).** The check cell (`runs/exp144/exp144-check-PWF8DKCRSMT-s1-1-k05-s7200`, the Mac) equals
+exp132's row for row in all 128 arenas, nominal 2.118 ± 0.156 and robust 1.790 ± 0.176: the code since exp132 scores
+the same pupil the same.
+
 ## 145. A hungry teacher that goes for the dark plate cheapest to eat from (2026-12-21, done: it loses; dropped)
 
 **Question.** In exp143's pilot (`runs/dg143p`) `--teach-stay 0.3` kept X0U3WF8DKCRMIFOD5KG35 alive in flat 1's arena
@@ -5393,6 +5397,75 @@ and B50's on the Mac (exp146) had not started. Of the broken runs only the error
 
 The commonest class of X0U3WF8DKCRMIFOD5KG35's deaths is the next fault of the teacher to cut, after exp145's and
 exp146's results.
+
+## 148. Senses that weigh the walk (2026-12-21, running: the pilot)
+
+**Question.** Two of the teacher's ways to die cost the walk nothing. Lying on its plate, now dark, it gets up for a
+plate held lit however far it is and whatever its battery: in 2000107 X0U3WF8DKCRMIFOD5KG35 set out with 0.10 for plate
+0, 4.25 m off, and in 2000144 with 0.27 for plate 4, 11.58 m off, and died on the way (exp143's Question). And B50
+(exp146), which explores fed down to 0.5, dies at k0 in 14 of the 64 home arenas over 6 hours, 11 of them between 1230
+and 1420 s, where X0U3WF8DKCRMIFOD5KG35 dies in 2 (in 2000100 B50 ate 4 times and died at 1315 s). The guess: it
+comes back to a dark plate with less than the wait for the relight takes, 600 to 1200 s after the plate ran out, where
+a battery is 2000 s of lying. A metre walked costs the battery about 50 s of lying (50.2 in exp142's films, exp145),
+and the memory holds a plate that ran out dark for 1200 s, the slowest relight. Two senses weigh the walk (cfcfe12),
+so that a pupil learns them with no new input:
+
+- L (`--lit-afford M`): lying on a plate it knows, the senses do not show a plate held lit whose walk (50 s of lying a
+  metre as the crow flies) the battery does not last with M to spare. Hungry, they show its own dark plate: it waits.
+- N (`--dark-reserve M`): the battery below which the senses show the plates held dark (once it knows 3) is not
+  `--dark-fed`'s 0.8 but what the walk to the nearest of them and the wait there for the relight the memory expects
+  take, plus M; the teacher explores fed above that line (rather than above `--teach-explore-fed`'s 0.8). On a plate
+  that has just run out the line is 0.6 + M; walking away it rises, so it turns back in time. A plate held lit is
+  shown at any battery, as before.
+
+The letters: X0U3WF8DKCRMIFOD5KG35L05 (L05 here), X0U3WF8DKCRMIFOD5KG35N05 (N05) and X0U3WF8DKCRMIFOD5KG35N05L05
+(N05L05). Do they keep the teacher alive where it died, and B50's finds without its deaths?
+
+**Seen before this plan.** exp146's pilot and B50's cells' tables (its deaths, exp146's added Expected), part of
+B50's `spider.deaths` lines on the Mac (flats 4 and 5), exp142's tables and its map_diag (`runs/dg142d`); none of
+exp147's deaths runs; nothing of L or N. By hand, from those traces: L hides the far plate in both arenas at any M
+(200 s of lying against 212, 540 against 579), and the robot waits on its own plate. In 2000107 plate 1 ran out under
+it at 540 s and was still dark at 1260 s, so it relights between 1260 and 1740 s: L lives only if that is before the
+battery runs out at about 1460 s. In 2000144 plate 1 stopped charging by 300 s, so it relights by 1500 s, before the
+battery runs out at about 1820 s. N changes nothing in 2000107 (from 540 s the battery is below its line). In 2000144
+it leaves plate 1 full and explores on below 0.8, but back on plate 1 it lies with less than X0U3WF8DKCRMIFOD5KG35
+did, and gets up for plate 4 as its memory holds it lit, unless L hides it.
+
+**Pilot.** map_diag `--targets` over 2400 s at k0 (`/tmp/x113/q148.sh pilot`, `runs/dg148p`, pc2) of L05, N05 and
+N05L05 in 2000100 (home), 2000107 (flat 1) and 2000144 (flat 4); X0U3WF8DKCRMIFOD5KG35 and B50 in 2000100, and
+X0U3WF8DKCRMIFOD5KG35 again in 2000144 (cfcfe12 must not change it). Expected (written at 07:53, before any of its
+results):
+
+- X0U3WF8DKCRMIFOD5KG35 in 2000144 is exp142's map_diag (`runs/dg142d`) at every row: 95 %. In 2000100 it lives the
+  2400 s and B50 dies at 1315 s, as in their cells' tables: 90 %. B50 dies there lying on a dark plate it came back
+  to with less than the relight took: 60 %.
+- L05 stays on plate 1 where X0U3WF8DKCRMIFOD5KG35 got up, in 2000107 and in 2000144: 90 %. It lives the 2400 s: in
+  2000107 40 %, in 2000144 85 %; it scores above X0U3WF8DKCRMIFOD5KG35 in 2000144: 80 %. In 2000100 it is
+  X0U3WF8DKCRMIFOD5KG35 at every whole minute: 80 %.
+- N05 in 2000107 is X0U3WF8DKCRMIFOD5KG35 at every whole minute up to 1260 s: 85 %. In 2000100 it lives the 2400 s:
+  75 %. In 2000144 it lies on more plates than X0U3WF8DKCRMIFOD5KG35's 3: 35 %; it lives the 2400 s: 30 %.
+- N05L05 lives the 2400 s in 2000144: 70 %; in all three arenas: 25 %.
+
+Each arm goes to the cells if it scores no lower than X0U3WF8DKCRMIFOD5KG35 in any of the three arenas and above it
+in at least one: L05 75 %, N05 25 %, N05L05 45 %.
+
+**Setup.** exp146's cells with the arms the pilot passes (`/tmp/x113/q148.sh cells`): 20 cells each (ten flats, k0
+and k0.5) of 64 arenas, nominal and robust, over 21600 s and over 7200 s, `runs/exp148/exp148-X0U3WF8DKCR<arm>-
+<flat>-k<0|05>-s<21600|7200>.{tsv,txt}`, paired per arena (`spider.paired --cells`) with exp142's cells of
+X0U3WF8DKCRMIFOD5KG35.
+
+**Expected** (nominal, over the 20 cells unless said; "beats" means by more than twice the standard error), written
+at 07:53, before any of the pilot's results:
+
+- Over 6 hours L05 scores higher than X0U3WF8DKCRMIFOD5KG35: 70 %; beats it: 20 %; loses to it: 5 %. It dies at k0
+  in fewer of the 640 arenas than its 57: 75 %.
+- Over 6 hours N05 scores higher than X0U3WF8DKCRMIFOD5KG35: 35 %; beats it: 10 %; loses to it: 30 %. Over 2 hours it
+  loses to it: 30 %.
+- Over 6 hours N05L05 scores higher than both L05 and N05: 45 %.
+- The robust world agrees with the nominal on whether each arm beats, ties or loses over 6 hours: 75 %.
+
+An arm joins the teacher if it scores higher than X0U3WF8DKCRMIFOD5KG35 over 6 hours and loses to it neither over 6
+hours nor over 2 (of the passing arms, the one scoring highest over 6 hours); else it is dropped.
 
 ## What the literature says
 
