@@ -914,6 +914,15 @@ newest teacher's pupil: its cells and seeds 2 and 3 come next. If neither exp159
 the pupil without it is the newest teacher's baseline, and the stand's next remedy (exp158's Decision) is tested on
 it. If they disagree, more seeds of both pairs come first.
 
+**Baseline** (the newest teacher's `spider.deaths` in the 4 flats, ended at 15:37; `spider.deaths_compare`, figure):
+in the robust world B50L05 dies 53 times, 21 of them asleep and 2 stuck; exp142's teacher (exp147) 39, asleep 4; in
+the nominal world 42, asleep 32, against 38, asleep 5. The newest teacher dies asleep, as exp150 found in its own
+flats (where most of those deaths waited on a dark plate for a relight the battery did not last to). So the Expected
+above weigh the pupils against 53 deaths (robust) and 42 (nominal), not against exp142's teacher's; a pupil copying
+the waiting dies asleep as often, and its stuck deaths are what the flag is for.
+
+![exp160 baseline: deaths by kind of the newest teacher, exp142's teacher and exp144's s1 in flats 1, 3, 4 and 5](images/exp160-baseline.png)
+
 ## 161. The pupil's docking weighed ten times in the fit (2026-12-21, distil running)
 
 **Question.** exp158: exp144's pupils stand past their plate where their teacher backs onto it. The pupil driving is
