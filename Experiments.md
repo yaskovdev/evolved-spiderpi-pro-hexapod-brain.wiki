@@ -4826,7 +4826,7 @@ any cells for a wall's thickness, then by K's rule. It looks at the outer wall's
 mapped past it, and stops at a room's unknown floor behind a door. Its pilot is exp142's. The map's fault itself is
 issue #57; a margin on the camera's free marks is the fix at its source, for an experiment of its own.
 
-## 142. A margin on the camera's range (2026-12-21, running)
+## 142. A margin on the camera's range (2026-12-21, done: it pays; the explorer wins over 6 hours, loses over 2)
 
 **Question.** exp141 found that the map holds floor free past the walls (issue #57): the camera reads one place in
 five 17 % too far or more, and past 1.5 m it misses half the places and reads none, which frees floor to 1.9 m,
@@ -4896,6 +4896,70 @@ X0U3WF8DKCRM over 6 hours and does not lose to it in the robust world, it is the
 user whether to make the standard life longer, with the 2-hour result beside it, and it is the next teacher to
 distil. If it ties, the explorer's one-time cost in the flats of 4 plates is the next fault to cut. If it loses, the
 flat groups show where.
+
+**Actual.** Six of the eight held, one in part. With the margin the explorer with K's look, X0U3WF8DKCRMIFOD5KG35, is
+the best teacher over 6 hours: it beats X0U3WF8DKCRM, in the robust world too, and X0U3WF8DKCRMG35. Over 2 hours it
+loses to both, and it dies more than either. The margin pays in all three arms, over 6 hours and over 2.
+
+- Over 6 hours X0U3WF8DKCRMIFOD5KG35 beats K (90 %): yes, +2.117 ± 0.114, 19 cells won, 0 lost; over 2 hours (85 %):
+  yes, +0.579 ± 0.037, 17 won, 0 lost.
+- Over 6 hours it scores higher than X0U3WF8DKCRMIFOD5 (65 %): yes, +1.030 ± 0.120, 11 cells won, 0 lost; beats it
+  (45 %): yes.
+- Over 6 hours it scores higher than X0U3WF8DKCRM (50 %): yes, +0.985 ± 0.121, 8 cells won, 9 lost; beats it (30 %):
+  yes; loses to it (25 %): no. Over 2 hours it loses to X0U3WF8DKCRM (65 %): yes, −0.288 ± 0.042, 2 won, 9 lost.
+- Over 6 hours it loses to X0U3WF8DKCRM in the flats of 4 plates (85 %): yes, −0.504 ± 0.166 at k0, −0.966 ± 0.118
+  at k0.5; it beats it in flats 3, 4, 5 and 7 (75 %): yes, +3.356 ± 0.447 and +3.773 ± 0.302.
+- At k0 over 6 hours it dies in at most 40 of the 640 arenas (60 %): no, 57 (X0U3WF8DKCRM 37, K 40).
+- Over 6 hours X0U3WF8DKCRMG35 scores higher than X0U3WF8DKCRM (55 %): yes, +0.335 ± 0.084, 4 cells won, 0 lost;
+  beats it (25 %): yes; loses to it (15 %): no. At k0 it dies in 32 arenas.
+- Over 6 hours X0U3WF8DKCRMIFOD5G35 loses to X0U3WF8DKCRMIFOD5 (40 %): no, it beats it, +1.006 ± 0.125, 10 cells
+  won, 0 lost; at k0 it dies in more arenas than X0U3WF8DKCRMIFOD5's 51 (60 %): yes, 73.
+- The robust world agrees on X0U3WF8DKCRMIFOD5KG35 against X0U3WF8DKCRM over 6 hours (75 %): yes, it beats it there
+  too, +0.980 ± 0.130.
+
+Beside the plan:
+
+- Over 2 hours the margin pays in the other arms too: X0U3WF8DKCRMG35 beats X0U3WF8DKCRM by 0.171 ± 0.036 (robust
+  0.290 ± 0.037), X0U3WF8DKCRMIFOD5G35 beats X0U3WF8DKCRMIFOD5 by 0.499 ± 0.040.
+- Both with the margin, X0U3WF8DKCRMIFOD5KG35 beats X0U3WF8DKCRMG35 over 6 hours by 0.650 ± 0.113 (robust 0.364 ±
+  0.117; 7 cells won, 10 lost), making 6.9 more meals, awake 902 s more; over 2 hours it loses to it by 0.459 ± 0.038
+  (robust 0.493 ± 0.038; 1 cell won, 13 lost).
+- The check cell, X0U3WF8DKCRM's home k0 over 2 hours run again at 35d9d57, is byte for byte exp130's.
+- The films (`runs/chk142`): over 6 hours X0U3WF8DKCRMIFOD5KG35 lives in three of the four arenas, scoring 19.67 in
+  flat 5's 2000103, 8.84 and 6.73 in home's 2000134 and 2000143; in flat 5's 2000120 it dies at 13816 s, with 3.35.
+
+By flat group, X0U3WF8DKCRMIFOD5KG35 over X0U3WF8DKCRM (nominal, the cells' arenas pooled; over 2 hours exp130's):
+
+| Flats | Score | Energy gained | Blows | Touching | Plates | Meals | Awake (s) | Score over 2 hours |
+|---|---|---|---|---|---|---|---|---|
+| 3, 4, 5, 7 (6 to 10 plates), k0 | +3.356 ± 0.447 | +3.866 | −0.293 | −0.216 | +1.90 | +17.78 | +1761 | +0.167 ± 0.137 |
+| 3, 4, 5, 7, k0.5 | +3.773 ± 0.302 | +4.172 | −0.187 | −0.212 | +1.96 | +22.53 | +2110 | +0.160 ± 0.095 |
+| the six of 4 plates, k0 | −0.504 ± 0.166 | −0.686 | +0.155 | +0.027 | −0.11 | −1.10 | +117 | −0.472 ± 0.071 |
+| the six of 4 plates, k0.5 | −0.966 ± 0.118 | −1.065 | +0.096 | +0.002 | −0.06 | −1.13 | +282 | −0.706 ± 0.055 |
+
+(Blows and touching: their price in the score. Plates: those it charged at. Deaths at k0 of 64 arenas,
+X0U3WF8DKCRM / X0U3WF8DKCRMIFOD5KG35: home 3 / 2, flat 1 4 / 7, 2 3 / 0, 3 1 / 7, 4 6 / 12, 5 11 / 12, 6 1 / 4,
+7 3 / 4, 8 5 / 6, 9 0 / 3.) Where there is much to find, its exploring pays for itself several times over 6 hours,
+but not yet over 2; where there is little, it costs more than it brings. How it dies: exp143's question.
+
+![exp142: per flat at k0 over 6 hours, X0U3WF8DKCRMIFOD5KG35 over X0U3WF8DKCRM and over X0U3WF8DKCRMIFOD5K, X0U3WF8DKCRMG35 over X0U3WF8DKCRM, X0U3WF8DKCRMIFOD5G35 over X0U3WF8DKCRMIFOD5, nominal, paired per arena; below, the deaths at k0 over 6 hours of all six](images/exp142-scores.png)
+
+**Lessons.**
+
+- The margin corrects the map at its source (issue #57), and it pays in every arm, over 6 hours and over 2: a map
+  built from a camera whose errors were measured needs margins against those errors.
+- Exploring is an investment that pays back over hours. Over 6 hours the explorer gains 3.4 to 3.8 in the flats of 6
+  to 10 plates and loses 0.5 to 1.0 in those of 4; over 2 hours the costs have come and the gains not yet. Which
+  teacher is best depends on how long the robot lives.
+- The explorer dies more (57 against 32 and 37), so its deaths hold back part of what exploring brings.
+- Without K's stop, the look past the walls starves with the margin: X0U3WF8DKCRMIFOD5G35 dies in 73 arenas, as in the
+  pilot's flat 5 arena 2000103, where no frontier was left at the doorways; its score still gains from the margin.
+
+**Decision.** By the rule: the margin stays in every arm's map. X0U3WF8DKCRMIFOD5KG35 beats X0U3WF8DKCRM over 6 hours
+and in the robust world, so it is the best teacher over 6 hours and the next to distil: exp143 tries a cure for its
+deaths (`--teach-stay`), and exp144 distils it, with that cure or without by exp143's rule. The standard life is the
+user's question, with the 2-hour result beside it: over 2 hours X0U3WF8DKCRMG35 is the best teacher (0.171 over
+X0U3WF8DKCRM, 0.459 over the explorer).
 
 ## 143. A teacher that stays on its plate rather than set out far on a low battery (2026-12-21, running)
 
