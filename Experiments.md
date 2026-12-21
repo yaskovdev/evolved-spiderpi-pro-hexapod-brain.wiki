@@ -5201,7 +5201,7 @@ cells of X0U3WF8DKCRMIFOD5KG35, and its films replace S30E50's (`runs/chk145`, e
 `runs/chk142`). X0U3WF8DKCRMIFOD5KG35S30E50 is not run. Of the Expected, the items on X0U3WF8DKCRMIFOD5KG35E50 are
 scored; those on S30E50 are not.
 
-**Actual (E50's cells, 07:10 on 21.12).** Not as expected: X0U3WF8DKCRMIFOD5KG35E50 loses to
+**Actual (E50's cells, 06:40 on 21.12).** Not as expected: X0U3WF8DKCRMIFOD5KG35E50 loses to
 X0U3WF8DKCRMIFOD5KG35 over 6 hours and over 2, in both worlds, and dies more. Of the items scored: it scores higher
 over 6 hours (70 %) ✗; beats it (40 %) ✗; loses to it (10 %): it does; it dies in fewer of the 640 arenas at k0 over 6
 hours than 57 (65 %) ✗, in 80.
@@ -5233,7 +5233,7 @@ Lessons:
 - The pilot misled because its two arenas were picked where X0U3WF8DKCRMIFOD5KG35 died: there almost any change does
   better (regression to the mean). A pilot should hold arenas picked at random too, where the base lives.
 
-**Decision (07:10).** E50 is dropped: by the rule it had to score higher over 6 hours and lose neither over 6 hours
+**Decision (06:40).** E50 is dropped: by the rule it had to score higher over 6 hours and lose neither over 6 hours
 nor over 2, and it loses both. `--dark-relight` stays in the code, unused. The teacher stays
 X0U3WF8DKCRMIFOD5KG35; its films (`runs/chk145`) finish only for the record.
 
