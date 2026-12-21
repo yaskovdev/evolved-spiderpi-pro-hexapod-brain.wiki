@@ -1297,6 +1297,55 @@ over 6 hours as exp160's. If it dies less often but scores less, a later look (S
 does not die less often, the films say why (the plate it looked at was still dark, or the walk took the battery), and
 the memory has to learn the relight sooner (exp152).
 
+## 166. A teacher that walks to the frontier over any floor when none borders the free (2026-12-21, pilot running)
+
+**Question.** A probe of flat 1 (spider.deaths of the 64 arenas from 2000100 over 1500 s, with the frontier columns of
+05833b8) found that each death asleep away from a plate, of exp159's pupil (4) and of exp147's teacher (2), came with
+no frontier the way over the free floor reaches (`--frontier-free`), while one the way over any floor reaches was 1.0
+to 4.5 m off. Knowing fewer than 3 plates, the teacher explores at any battery, but only while a frontier is sensed, so
+it lay down for good with a room unexplored (exp159's films: "no frontier left"). The maps (figure) show two ways the
+free floor gets walled in at a doorway: a band of cells looked at but unknown (blind: the look's rays went on past
+walls mapped stray, as `--occlude-depth` and `--occlude-known` have them do), and blocks looked at enough to be closed
+(UNLOOKED), whose last cells not looked at, across the doorway, are then no frontier. The newest teacher, B50L05, dies
+asleep away from a plate 9 times in exp150's and exp160's 6 flats (5 nominal, 4 robust; lain down at 265 to 877 s,
+dead by 1195 s), flat 1's arenas 2000138 and 2000153 among them. Does a teacher that, when the way over the free floor
+reaches no frontier, walks to the one the way over any floor reaches die less often, and score no less?
+
+![The frontier cut in flat 1: a blind band at a doorway (left), closed blocks at a doorway (right)](images/exp166-cut.png)
+
+**Seen before this plan** (18:50 on 21.12): the probe's deaths and maps (runs/probe159b), exp150's and exp160's deaths
+of B50L05 (the baseline); none of exp166's runs.
+
+**Setup.** `--frontier-fallback` (15b2ef0; flags[16] 3, arm letter R): with `--frontier-free`, when the way over the
+floor held free reaches no frontier, the frontier is the one cheapest to walk to over any cells the map does not hold
+an obstacle (unknown ones at `--unknown-cost`), as without `--frontier-free`. Its risk: with closed blocks at the
+doorway (the figure's right) that frontier is at an outer corner, not at the doorway, and the robot may walk there for
+nothing.
+
+Pilot: R (X0U3WF8DKCRMIFOD5KG35B50L05R) against B50L05 in 6 flats, home, 1, 3, 4, 5 and 8 (exp150's and exp160's runs
+of B50L05, alike to the last digit in flats 1, 4 and 5): spider.deaths at k0, the 64 arenas from 2000100 over 21600 s
+in both worlds, with exp150's arguments (`/tmp/x113/q164.sh`, R added), on the Mac, pc1 and pc2; the nominal film
+(trace) of flat 1's arena 2000153 (1800 s); and the probe again with exp147's teacher and R, against probe159b's. In by
+about 22:00.
+
+**Expected** (B50L05 in the 6 flats: nominal 60 deaths of 384, 48 asleep and 12 astray; robust 80, 39 asleep, 37
+astray, 2 stuck and 2 out of reach; 9 deaths asleep away from a plate, lain down farther than 0.3 m from one; mean
+energy nominal 10.443, robust 9.423), written at 18:50:
+
+- R's deaths asleep away from a plate fall from 9 to 4 or fewer: 60 %.
+- R dies less often, both worlds together (fewer than 140 deaths): 50 %.
+- Its deaths astray rise by 5 or fewer (from 49 to 54 or fewer): 55 %.
+- Its energy, paired by arena (flat, world and seed), is not below B50L05's by more than twice the error: 75 %.
+- In flat 1's arena 2000153 (nominal) it lives past 1195 s, where B50L05 died: 75 %.
+- In the probe, exp147's teacher with R lives the 1500 s in both arenas it died in asleep with the frontier cut
+  (nominal 2000138 and 2000153): 60 %.
+
+**Decision** (set now). If its deaths away from a plate fall, it dies no more often and scores no less, R joins the
+teacher (with J600 if exp164 passes it), and that teacher's pupil is distilled. If those deaths fall but its deaths
+astray rise by more than 5, the fallback's frontier leads nowhere (outer corners): the closed block is fixed instead
+(a cell not looked at in a closed block beside one in an open block stays frontier). If those deaths do not fall, the
+film and the probe's maps say why.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
