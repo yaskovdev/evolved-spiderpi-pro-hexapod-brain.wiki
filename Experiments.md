@@ -451,6 +451,48 @@ kinds, the plates known by the end, blows.
 scores above Q30 and dies in no more runs; of the two the higher. If Q30 does not join, or neither passes, W stays
 off: plates on walls not yet faced are not worth the walks that find them.
 
+## 156. A pupil distilled in the robust world alone (2026-12-21, distils running)
+
+**Question.** exp144's pupil of the explorer, PWF8DKCRSMIFOD5KG35T, trails its teacher X0U3WF8DKCRMIFOD5KG35 over 6
+hours by 0.353 in the nominal world but by 1.261 in the robust one, where at k0 it dies in 150 of the 640 arenas (the
+mean of its 3 seeds) against its teacher's 84. Yet distil already gives the pupil half its episodes in the robust world
+(`--robust 0.5`, its default), and by exp144's rule this fault comes before any new teacher's pupil. Does a pupil
+distilled in the robust world alone (`--robust 1`) close the gap there, and what does that cost it in the nominal one?
+
+**Seen before this plan** (13:04 on 21.12): exp144's cells and distil_fit (told there), and their columns at k0 over 6
+hours: in the robust world the three pupils touch walls 1014, 1104 and 918 s an episode against their teacher's 663,
+of it awake only 392, 332 and 344 against 299 (nominal 675, 751 and 542 against 592). None of exp154's runs, none of
+this experiment's.
+
+**Setup.** `EXP=exp156 ROBUST=1 /tmp/x113/q156.sh pc2 "" MIFOD5KG35`: PWF8DKCRSMIFOD5KG35R1 s1–s3 (R1 for
+`--robust 1`), distilled on pc2 as exp144's pupils in all but `--robust 1` (the same teacher's flags, `--init`, 21600 s
+and seeds), grafted as they were (PWF8DKCRSMIFOD5KG35R1T), then each gets its distil_fit `--events` once in each world
+(`--robust 0` and `--robust 1`, new in 9185edc; 32 episodes each) and its 20 cells over 21600 s and over 7200 s:
+`runs/exp156/exp156-PWF8DKCRSMIFOD5KG35R1T-s<seed>-<flat>-k<0|05>-s<21600|7200>.{tsv,txt}`. Paired per arena
+(`spider.paired --cells`) against exp144's pupils (the mean of the 3 seeds, and seed by seed), its teacher's cells
+(exp142's) and PWF8DKCRSMT's (exp144's). exp144's three pupils get the same distil_fit in each world
+(`runs/distil_fit-exp144-PWF8DKCRSMIFOD5KG35T-s<seed>-r<0|1>.txt`), so that their departures are told by world. The
+cells should end by about 20:30.
+
+**Expected** (the mean of the 3 seeds over the 20 cells unless said; "beats" and "loses" by more than twice the
+standard error), written at 13:04:
+
+- Over 6 hours in the robust world it beats exp144's pupil: 55 %.
+- Over 6 hours in the robust world it trails its teacher by less than 0.63 (half of exp144's gap): 25 %.
+- Over 6 hours in the nominal world it loses to exp144's pupil: 30 %.
+- At k0 over 6 hours it dies in fewer than 120 of the 640 robust arenas (exp144's pupils 150): 45 %.
+- Over 2 hours in the robust world it beats exp144's pupil: 50 %.
+- It is the candidate by exp144's rule (over 6 hours it beats PWF8DKCRSMT nominal and does not lose to it robust): 40 %.
+- distil_fit, exp144's pupils (the mean of the seeds): they lie down where their teacher stays up more often an episode
+  in the robust world than in the nominal one: 70 %.
+- distil_fit, robust world: the new pupil lies down where its teacher stays up less often than exp144's pupils: 55 %.
+
+**Decision** (set now). If it beats exp144's pupil over 6 hours in the robust world and loses to it in neither world
+over 6 hours, `--robust 1` becomes distil's for the next pupils (the newest teacher's next); if it also passes exp144's
+rule against PWF8DKCRSMT, it is the candidate for 6 hours. If it wins in the robust world but loses in the nominal
+one, a middle share (0.75) comes next. If it does not win in the robust world, the share of robust episodes is not what
+the pupil lacks: exp154's kinds of death and the departures by world name the next fault to cut.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
