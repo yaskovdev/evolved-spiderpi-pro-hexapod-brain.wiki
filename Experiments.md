@@ -139,7 +139,7 @@ Lessons:
 **Decision (10:44).** By the rule none goes on: W stays off the teacher. What comes next follows exp150's Actual,
 with the last lesson in mind: the robot explores on when it has nothing left to find.
 
-## 152. A teacher that does not wait for a relight its battery does not last (2026-12-21, running: the pilot)
+## 152. A teacher that does not wait for a relight its battery does not last (2026-12-21, done: none passes)
 
 **Question.** exp150's Actual: B50L05's gap to X0U3WF8DKCRM at k1 is larger in the arenas where it dies (+1.70 an
 arena over 6 hours) than where it lives (+1.46), and 47 of its 59 deaths (nominal, five flats) come asleep, 18 of
@@ -195,6 +195,78 @@ walk too long).
 paired with exp149's B50L05 cells, joining by exp149's rule) if over the 96 runs it scores above B50L05 and dies in
 no more runs; of those, the highest, but H900 rather than H900V0 if they are within 0.1. If none passes, the waits
 are left as they are, and the next look is at the 21 deaths where the memory held another plate lit in time.
+
+**Actual (the pilot, 11:54 on 21.12).** Not as expected: no arm passes. H900 and H600 score lower and die more; V0
+ties (+0.128 ± 0.180) but dies in more runs; H900V0 scores lower and dies in twice as many. Against the Expected:
+
+- B50L05 dies in 15 to 30 runs (75 %): in 21 ✓; its commonest type is B (85 %): 15 of the 21 ✓.
+- H900 dies in fewer runs (60 %): in 24 ✗; scores higher (55 %): −0.603 ± 0.190 ✗.
+- H600 scores below H900 (60 %): −2.398 ± 0.268 ✓; dies in fewer runs than B50L05 (45 %): in 73 ✗.
+- V0 has fewer B deaths (85 %): 10 ✓; more D deaths (70 %): 13 against 3 ✓; dies in more runs (50 %): 26 ✓; scores
+  lower (60 %): ✗, higher by the mean, within the noise.
+- V0 differs in at least half of the runs (70 %): in 62 ✓. H900V0 differs from H900 in fewer than a quarter (50 %):
+  in 68 ✗; its mean is within 0.15 of H900's (65 %): it is 0.313 ± 0.150 lower ✗.
+- Some arm scores above B50L05 (70 %): only V0, by the mean ✓.
+
+| arm (96 runs) | − B50L05, an arena | runs that differ | deaths: A, B, C, D | known by 1200 s: flats 5, 4, home |
+|---|---|---|---|---|
+| B50L05 (2.779 an arena) | | | 21: 3, 15, 0, 3 | 0.823, 0.851, 0.946 |
+| H900 | −0.603 ± 0.190 | 91 | 24: 3, 16, 0, 5 | 0.704, 0.857, 0.940 |
+| H600 | −2.398 ± 0.268 | 92 | 73: 3, 59, 0, 11 | 0.625, 0.857, 0.972 |
+| V0 | +0.128 ± 0.180 | 62 | 26: 3, 10, 0, 13 | 0.808, 0.878, 0.974 |
+| H900V0 | −0.916 ± 0.217 | 91 | 44: 3, 2, 19, 20 | 0.715, 0.879, 0.961 |
+
+The plates known by 1200 s are a share of the flat's, in the runs that lived. Per flat and world, the difference an
+arena (* beyond 2 standard errors) and the deaths:
+
+| arm | 5 nominal | 5 robust | 4 nominal | 4 robust | home nominal | home robust |
+|---|---|---|---|---|---|---|
+| B50L05's deaths | 1 | 9 | 2 | 5 | 2 | 2 |
+| H900 | −2.12* (2) | −0.74 (6) | +0.25 (2) | −0.29 (7) | −0.25 (1) | −0.48* (6) |
+| H600 | −5.81* (12) | −2.52* (12) | −2.23* (13) | −1.45* (13) | −1.35* (11) | −1.02* (12) |
+| V0 | −0.22* (1) | +0.58 (7) | +0.70 (2) | +0.68 (3) | −0.46 (5) | −0.51* (8) |
+| H900V0 | −2.37* (3) | −0.64 (9) | −0.81 (8) | −0.81 (11) | −0.24 (3) | −0.64* (10) |
+
+![exp152's pilot: each arm paired with B50L05 per run, deaths by type and by when](images/exp152-pilot.png)
+
+How (`/tmp/x113/an152.py`, `films152h.py`, `fig152f.py`, `flip152.py`, `exc152.py`):
+
+- H900, filmed with B50L05 in flat 5's nominal 2000104 (`runs/chk152i`, a batch of 16 as the pilot's: scores 8.956
+  and 6.092, as in the pilot). H900 eats 58 meals against 48 and charges 2628 s against 2512, yet stores 2.13 less.
+  It walks 330 m to plates against 213 and 184 m to the frontier against 148, with 58 blows against 24. Of its 85
+  trips to a plate held lit, 8 find it still dark (25 m), against 3 of 66 (4 m): wasted trips are a small part.
+  Held dark 300 s less, the plates call the fed robot back sooner and more often, for smaller meals (a plate relights
+  at half its reserve and fills on), and the walks cost more than the meals bring. It also knows fewer plates by
+  1200 s in flat 5 (0.704 against 0.823).
+- H600 holds a plate dark only for the world's shortest dark time, so most of its trips back find the plate still
+  dark; it dies asleep in 59 runs (not filmed; perhaps the misses lengthen its holds past the battery).
+- V0 dies asleep less (10 against 15) and on a walk more (13 against 3). With the plates held dark whose wait it
+  could not last hidden, it explores, and nothing brings it back: a metre walked costs 50 s of lying and takes 8 s,
+  so walking drains the battery about six times as fast as the wait it could not last shrinks.
+- H900V0's 19 C deaths (it woke with under 0.1 of a battery and died awake) are new; not filmed.
+- The plan's next look, at the deaths where the memory held another plate lit, taken over all 47 of exp150's deaths
+  asleep (`runs/chk152`; the plan's 21 were of the 31 that lay down on a plate already dark). In 37 the memory
+  held a plate other than its own lit before the death. It flipped that plate lit a median 633 s after the lie-down
+  (quartiles 440 and 742), the battery down from 0.390 to 0.121, the plate a median 5.9 m off as the crow flies. In 36
+  of the 37 L05 hid it at every decision: the battery was below 0.05 + 0.025 a metre (WALK, 50 s of lying a metre, of
+  2000 s a battery). In the other, flat 5's 2000132, the plate was 14.2 m off and shown for 59 s, while
+  `--teach-wait` kept the robot on its own plate, which had just stopped charging it. The plate flipped had truly
+  relit a median 349 s before (quartiles 229 and 462; 29 of the 37 traceable).
+
+![exp152: walking by aim in flat 5's 2000104 (B50L05 and H900), and the battery and the way to the plate held lit in
+exp150's deaths asleep, with L05's line](images/exp152-films.png)
+
+Lessons:
+
+- The memory holds a plate dark for the world's longest dark time, so it learns of a relight late: in these deaths a
+  median 349 s late, by when the battery no longer lasts the walk. L05 then rightly keeps the robot lying, and it
+  dies there.
+- A shorter hold for every plate (H) learns sooner, but costs more than it saves. The cost falls on the fed robot,
+  called back sooner and more often for smaller meals, which also explores less; the gain falls on the hungry one.
+- Exploring rather than waiting (V) trades deaths asleep for deaths on a walk: nothing brings it back.
+
+**Decision (11:54).** By the rule none passes: the waits stay as they are, and the teacher stays
+X0U3WF8DKCRMIFOD5KG35B50L05. The look at the deaths where the memory held another plate lit is done above.
 
 ## What the literature says
 
