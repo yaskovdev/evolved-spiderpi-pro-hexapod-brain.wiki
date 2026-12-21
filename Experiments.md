@@ -5520,7 +5520,7 @@ Lessons:
 replaces them. Next after L: the dark hold's length, 1200 s against relights from 600 s, for a robot that waits on a
 dark plate.
 
-## 148. Senses that weigh the walk (2026-12-21, running: L05's cells)
+## 148. Senses that weigh the walk (2026-12-21, done: L05 passes; on B50 it is exp149's B50L05)
 
 **Question.** Two of the teacher's ways to die cost the walk nothing. Lying on its plate, now dark, it gets up for a
 plate held lit however far it is and whatever its battery: in 2000107 X0U3WF8DKCRMIFOD5KG35 set out with 0.10 for plate
@@ -5662,6 +5662,40 @@ Lessons:
 the 20 over 2 hours on the Mac (1080 to 1099, moved there at 08:01). N05 and N05L05 are dropped. Next, a sense for
 N's idle flaw (with no frontier the senses show the plates held dark at any battery, so the teacher goes back to a
 plate to wait) and a pilot of N05L05 with it, under its own Expected; B50 with L waits for exp146's Actual.
+
+**Actual (the cells, 08:58 on 21.12).** As expected, if narrow: of the cells' Expected the first ✓ (higher, and beats
+by 2.3 standard errors; it does not lose; 46 deaths at k0 to 57), the second and third lapse (N05 and N05L05 were
+dropped at the pilot), the fourth ✗ (the robust world ties). By the rule L05 joins: higher over 6 hours, and it loses
+over neither horizon.
+
+| X0U3WF8DKCRMIFOD5KG35L05 − X0U3WF8DKCRMIFOD5KG35, per arena | over 6 hours | over 2 hours |
+|---|---|---|
+| nominal, the 20 cells | +0.061 ± 0.027 (cells won 0, lost 0) | +0.009 ± 0.006 (won 0, lost 0) |
+| robust, the 20 cells | +0.020 ± 0.016 (won 0, lost 0) | +0.004 ± 0.004 (won 0, lost 0) |
+| nominal, k0 | +0.117 ± 0.053 | +0.019 ± 0.012 |
+| nominal, k0.5 | +0.006 ± 0.015 | −0.001 ± 0.002 |
+| arenas changed of 1280, nominal (better, worse) | 51 (35, 16) | 41 (31, 10) |
+| lives saved and lost, nominal | 14 and 0 | 15 and 1 |
+| deaths at k0 of 640 arenas, nominal and robust | 46 and 77 (57 and 84) | |
+
+Analysis: `an149.sh MIFOD5KG35L05 MIFOD5KG35` and `fig145.py MIFOD5KG35L05` (`/tmp/x113`).
+
+- L changes few arenas, 51 of 1280 over 6 hours, mostly for the better: it saves 14 lives and loses none. Its gain
+  is in the big flats at k0, where the far walks are (flat 3 +0.306, 4 +0.251, 5 +0.500); in the flats of 4 plates
+  it is about nil. Its one loss, flat 4 at k0.5 (−0.119 ± 0.092), is within the noise.
+- At k0 it dies in 11 fewer arenas (57 to 46): flat 5 12 to 8, flat 4 12 to 9, flat 3 7 to 5, flats 1 and 8 one
+  each; in no flat more.
+
+![exp148's cells: L05 over X0U3WF8DKCRMIFOD5KG35 per flat, and the deaths at k0](images/exp148-cells.png)
+
+Lessons:
+
+- A sense that weighs the walk saves lives and costs nothing measurable: L stops a fifth of the teacher's deaths at k0
+  (11 of 57), 10 of them in the first hour (34 to 24). The other 46 are of kinds it does not touch.
+- What L gains is small on average because it acts rarely; a small, sure gain still passes the rule.
+
+**Decision (08:58).** L05 passes the rule on X0U3WF8DKCRMIFOD5KG35. On the teacher, B50, it is B50L05, piloted in
+exp149 and now in its cells: it joins if B50L05 passes exp149's rule against B50.
 
 ## 149. Back to a plate when nothing is left to find (2026-12-21, running: the cells of B50L05 and N05L05P)
 
