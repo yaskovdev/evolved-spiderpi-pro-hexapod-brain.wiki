@@ -5090,7 +5090,7 @@ started on pc2 at 05:08 to 05:10, after the S30 ones were stopped in their first
 PWF8DKCRSMIFOD5KG35T; their cells are `runs/exp144/exp144-PWF8DKCRSMIFOD5KG35T-s<seed>-...`, the teacher's exp142's.
 The Expected stands, for PWF8DKCRSMIFOD5KG35T.
 
-## 145. A hungry teacher that goes for the dark plate cheapest to eat from (2026-12-21, running: E50's cells only)
+## 145. A hungry teacher that goes for the dark plate cheapest to eat from (2026-12-21, done: it loses; dropped)
 
 **Question.** In exp143's pilot (`runs/dg143p`) `--teach-stay 0.3` kept X0U3WF8DKCRMIFOD5KG35 alive in flat 1's arena
 2000107, but only just: its plate 1 ran out under it at 540 s with 0.46 of a battery, and it lay there till the plate
@@ -5200,6 +5200,42 @@ against −0.168 in 2000144). So X0U3WF8DKCRMIFOD5KG35E50's cells run (pc2, queu
 cells of X0U3WF8DKCRMIFOD5KG35, and its films replace S30E50's (`runs/chk145`, exp138's four arenas, as
 `runs/chk142`). X0U3WF8DKCRMIFOD5KG35S30E50 is not run. Of the Expected, the items on X0U3WF8DKCRMIFOD5KG35E50 are
 scored; those on S30E50 are not.
+
+**Actual (E50's cells, 07:10 on 21.12).** Not as expected: X0U3WF8DKCRMIFOD5KG35E50 loses to
+X0U3WF8DKCRMIFOD5KG35 over 6 hours and over 2, in both worlds, and dies more. Of the items scored: it scores higher
+over 6 hours (70 %) ✗; beats it (40 %) ✗; loses to it (10 %): it does; it dies in fewer of the 640 arenas at k0 over 6
+hours than 57 (65 %) ✗, in 80.
+
+| E50 − X0U3WF8DKCRMIFOD5KG35 (paired per arena) | nominal | robust |
+|---|---|---|
+| 6 hours, the 20 cells | −0.731 ± 0.101 (cells won 0, lost 10) | −0.643 ± 0.100 (won 0, lost 8) |
+| 2 hours, the 20 cells | −0.367 ± 0.031 (won 0, lost 15) | −0.290 ± 0.029 (won 0, lost 10) |
+| 6 hours, flats 3, 4, 5 and 7 (6 to 10 plates), k0 | −1.034 ± 0.370 | −0.880 ± 0.349 |
+| 6 hours, flats 3, 4, 5 and 7, k0.5 | +0.084 ± 0.238 | −0.534 ± 0.280 |
+| 6 hours, the six flats of 4 plates, k0 | −0.817 ± 0.115 | −0.480 ± 0.106 |
+| 6 hours, the six flats of 4 plates, k0.5 | −0.985 ± 0.128 | −0.720 ± 0.108 |
+| deaths at k0 over 6 hours, of 640 | 80 against 57 | 112 against 84 |
+
+Over 6 hours (nominal, a robot) E50 ate 2.85 ± 0.40 more meals, all at plates relit (darks +2.85), from 0.11 ± 0.02
+fewer plates; it was awake 188 s longer and asleep 764 s shorter, and lived 576 ± 94 s shorter. Of its −0.731 the
+energy gained is −0.659 ± 0.101, the blows −0.047 and the touching −0.025 (`forage2d.energy_of`). The analysis:
+`/tmp/x113/an146.sh MIFOD5KG35E50 MIFOD5KG35 M` and `groups146.py MIFOD5KG35E50 MIFOD5KG35 [robust]`; the figure:
+`/tmp/x113/fig145.py MIFOD5KG35E50 OUT.png`.
+
+![exp145: per flat, X0U3WF8DKCRMIFOD5KG35E50 over X0U3WF8DKCRMIFOD5KG35 at k0 and k0.5 over 6 hours and over 2
+(nominal, paired per arena), and the deaths at k0 over 6 hours](images/exp145-cells.png)
+
+Lessons:
+
+- Going for the plate its memory expects to relight soonest buys meals, not energy: E50 ate more often but gained
+  less, walked more and died more often, losing all it would have stored after. As the pilot's Lessons said, the
+  wait costs the score nothing (lying drains the battery wherever the robot lies), and E priced it.
+- The pilot misled because its two arenas were picked where X0U3WF8DKCRMIFOD5KG35 died: there almost any change does
+  better (regression to the mean). A pilot should hold arenas picked at random too, where the base lives.
+
+**Decision (07:10).** E50 is dropped: by the rule it had to score higher over 6 hours and lose neither over 6 hours
+nor over 2, and it loses both. `--dark-relight` stays in the code, unused. The teacher stays
+X0U3WF8DKCRMIFOD5KG35; its films (`runs/chk145`) finish only for the record.
 
 ## 146. A teacher that explores fed on a lower battery (2026-12-21, running: B50's cells)
 
