@@ -5364,6 +5364,17 @@ control cells: a deaths.tsv each and a picture of each death's way from its last
 - In flats 3 and 5 X0U3WF8DKCRMIFOD5KG35S30 dies asleep in more arenas than X0U3WF8DKCRMIFOD5KG35: 85 %; at least 6
   of its 11 deaths where X0U3WF8DKCRMIFOD5KG35 lives are asleep: 70 %.
 
+**Added at 07:05 on 21.12, before any of the runs started: what the explorer finds.** `spider.deaths` now also writes
+plates.tsv (commit 9fc01c5): for each plate, arena and world, the plate's true way from the start and when the robot's
+memory first knew it. pc1 runs exp147 at 3f36457, which also frees each world's track before the next: kept, flat 5's
+nominal track (4.5 GB over 6 hours) stayed in memory through the robust run. Analysis: `an147.py found` and
+`an147.py found-fig`. Expected (nominal, X0U3WF8DKCRMIFOD5KG35):
+
+- In flats 3, 4 and 5 its memory knows less than 60 % of the plates by 6 hours, on average: 70 %.
+- In flat 5 it knows less than 40 % of the plates more than 10 m from the start by the way by 6 hours: 60 %.
+- Of the plates it knows by 6 hours, it knew at least 70 % by 1 hour: 65 %.
+- In flats 3 and 5 X0U3WF8DKCRMIFOD5KG35S30 knows within 0.3 plates as many by 6 hours: 70 %.
+
 The commonest class of X0U3WF8DKCRMIFOD5KG35's deaths is the next fault of the teacher to cut, after exp145's and
 exp146's results.
 
