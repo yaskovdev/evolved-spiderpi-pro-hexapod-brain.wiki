@@ -874,6 +874,14 @@ other ways, those deaths come first. If it dies stuck as often, the nothing taug
 stands, and exp158's fit says what next. Added at 14:17: if s1 passes but the 3 seeds do not die stuck less than
 exp144's 3, the cells decide before the flag becomes distil's.
 
+**Baseline** (exp154's deaths of exp144's s2 and s3 in the 4 flats, ended at 15:03; `spider.deaths_compare`, figure):
+in the robust world exp144's 3 seeds die 63, 70 and 84 times (217), stuck 32, 24 and 40 (96); their teacher (exp147)
+39, stuck 2. In the nominal world 24, 44 and 41 (109), stuck 2, 13 and 14 (29); the teacher 38, stuck none. So the 3
+seeds' Expected above need fewer than 48 stuck deaths and fewer than 217 in all, robust. Dying stuck in the nominal
+world is not rare for the other seeds: s1, which the plan's own bar of 30 is about, is the best there.
+
+![exp159 baseline](images/exp159-baseline.png)
+
 ## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, distils running)
 
 **Question.** The newest teacher (X0U3WF8DKCRMIFOD5KG35B50L05, exp149) has no pupil yet: it waited for the stand past
