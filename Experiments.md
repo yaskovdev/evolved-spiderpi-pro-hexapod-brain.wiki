@@ -1850,7 +1850,7 @@ under it; in 5 no plate was lit. Three mends, each one change on Z60, and a diag
 ![Z60's 46 deaths asleep by a plate with a frontier left: what was lit at its last wake, how far the frontier and the
 nearest lit plate were, and the battery it woke with against the time it then lay](images/exp170-question.png)
 
-**Seen before this plan** (23:04 on 21.12): exp167's Actual, Z60's deaths.tsv and plates.tsv in the 6 flats (the
+**Seen before this plan** (23:03 on 21.12): exp167's Actual, Z60's deaths.tsv and plates.tsv in the 6 flats (the
 figure), a smoke run of Z60U4P and Z50 in 2 arenas over 300 s (no deaths); none of this plan's runs.
 
 **Setup.** `/tmp/x113/q164.sh deaths` with OUT=exp170 (the letter U sets `--teach-explore-until n` and
@@ -1863,7 +1863,7 @@ asleep away from or by a plate with `spider.deaths_known`, what was lit at the l
 `/tmp/x113/byplate170b.py`. The runs should end by about 05:00 on 22.12.
 
 **Expected** (Z60 in exp167: 98 deaths, 66 robust and 32 nominal; 60 asleep, 8 of them away from a plate and 46 by
-one with a frontier left), written at 23:04:
+one with a frontier left), written at 23:03:
 
 - Z60P's deaths asleep away from a plate fall from 8 to 3 or fewer: 70 %.
 - Z60P dies less often than Z60 (fewer than 98 deaths): 60 %.
