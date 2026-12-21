@@ -871,6 +871,15 @@ Added at 15:40, before any of its results: exp144's s2 and s3 fits run again wit
 (`runs/fit144stands-PWF8DKCRSMIFOD5KG35T-s<2|3>-r<1|0>.txt`), so that the 3 seeds' stands compare with exp144's 3
 (and exp162's). No new Expected.
 
+**Stands baseline** (exp144's s1's fits run again with the stands, ended at 15:21 and 15:46; the same episodes as
+exp158's, whose numbers they repeat): the pupil driving stands past its plate 4.62 times an episode in the robust world
+(70 s in all, the longest 294 s) and 1.38 in the nominal (20 s), and 4 of its 9 robust deaths and 2 of its 3 nominal
+deaths end such a stand; its stands elsewhere near the plate (6.84 and 3.50 an episode) end none. Its teacher, driving
+the same episodes, never stands past its plate. So the first stands Expected above is ✗ (4 of 9, under half), and the
+second weighs s1 against 4 robust deaths that end a stand past its plate.
+
+![exp159 stands baseline: exp144's s1's stands past its plate and the deaths that end one, robust and nominal](images/exp159-stands-baseline.png)
+
 **Decision** (set now). If in the robust world it dies stuck fewer than 16 times and dies fewer times in all, and in
 the nominal world at most 30 times, `--skip-lying-motion` becomes distil's: the 3 seeds' cells over 6 hours against
 exp144's pupils come next, and the newest teacher's pupil is distilled with it. If it dies stuck less but more in
