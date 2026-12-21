@@ -1654,14 +1654,15 @@ frontier back to the nearest lit plate too. If deaths asleep do not fall, the fi
 why (no frontier left, none within the spare's reach, or the plates dark on the way back).
 
 **Actual** (Z60's deaths ended by 21:25 on pc2, Z80's in 5 of the 6 flats; `spider.deaths_compare`,
-`spider.deaths_known`, `/tmp/x113/away166.py`, `/tmp/x113/byother167.py` and the films; written at 21:27): 6 of the 7
-items as expected (the sixth on Z80's 5 flats so far). Z60 dies 98 times against B50L05's 140 (robust 66 against 80,
-nominal 32 against 60; item 3 ✓), asleep 60 times against 87 (item 1 ✓) and astray 34 times against 49 (item 4 ✓). 83 of
-its deaths knew fewer than every plate, against 107 (item 2 ✗: a fall of 22 %, not a quarter). Its energy, paired by
-arena, is 0.60 ± 0.22 above B50L05's (robust +0.45 ± 0.31, nominal +0.75 ± 0.31; item 5 ✓). In the 5 flats Z80 has (all
-but 5), its deaths asleep, 64, lie between Z60's 43 and B50L05's 69 (item 6 ✓ so far); it dies 102 times against Z60's
-71 and B50L05's 107, nominal as often as B50L05 (48 against 46), and its energy is +0.14 ± 0.17. In flat 1's arena
-2000153 Z60 lives the film's 1800 s with 6 dockings, where B50L05 and Z80 die at 1195 s (item 7 ✓).
+`spider.deaths_known` (with aa16a5a's deaths asleep away from a plate and plates known where the other lives) and the
+films; written at 21:27): 6 of the 7 items as expected (the sixth on Z80's 5 flats so far). Z60 dies 98 times against
+B50L05's 140 (robust 66 against 80, nominal 32 against 60; item 3 ✓), asleep 60 times against 87 (item 1 ✓) and astray
+34 times against 49 (item 4 ✓). 83 of its deaths knew fewer than every plate, against 107 (item 2 ✗: a fall of 22 %, not
+a quarter). Its energy, paired by arena, is 0.60 ± 0.22 above B50L05's (robust +0.45 ± 0.31, nominal +0.75 ± 0.31; item
+5 ✓). In the 5 flats Z80 has (all but 5), its deaths asleep, 64, lie between Z60's 43 and B50L05's 69 (item 6 ✓ so far);
+it dies 102 times against Z60's 71 and B50L05's 107, nominal as often as B50L05 (48 against 46), and its energy is +0.14
+± 0.17. In flat 1's arena 2000153 Z60 lives the film's 1800 s with 6 dockings, where B50L05 and Z80 die at 1195 s (item
+7 ✓).
 
 ![exp167's deaths by kind: B50L05 and Z60 in flats home, 1, 3, 4, 5 and 8](images/exp167-deaths.png)
 
@@ -1702,7 +1703,7 @@ exp165's Decision set for the teacher's next change. exp168 tests the closed blo
 shown only from three known (`--dark-fed`'s count) are to be weighed next if exp168's Z60Y leaves robots lying down away
 from a plate.
 
-## 168. A frontier at the border of a closed block (2026-12-21, queued)
+## 168. A frontier at the border of a closed block (2026-12-21, running)
 
 **Question.** The teacher's frontier is an unlooked cell in an open block (a block of 4 by 4 cells with fewer than half
 of them unknown). A doorway seen half from its room fills its block with unknown cells, the block closes, and the room
@@ -1748,7 +1749,7 @@ leads it onto walls (a third of R's new frontiers lay on a wall beside the floor
 the border cells that a free cell borders. If its deaths do not change, the cut deaths are too few to matter (7 of 26
 in home and 1), and the deaths asleep on a plate with a frontier left (19 of the 26) are Z60's to mend.
 
-## 169. The pupil of the teacher that explores fed (2026-12-21, queued)
+## 169. The pupil of the teacher that explores fed (2026-12-21, distil running)
 
 **Question.** exp167's Z60 (B50L05 with `--lit-explore 0.60`) explores fed while its battery spares the walk to a
 frontier: it dies 98 times against B50L05's 140 in the 6 flats and gathers more energy, so it joins the teacher. The
