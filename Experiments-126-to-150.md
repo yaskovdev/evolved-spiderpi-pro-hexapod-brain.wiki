@@ -2226,7 +2226,7 @@ Lessons:
 stopped in their first round at 05:07, and X0U3WF8DKCRMIFOD5KG35's started at 05:08 (exp144's note). The deaths go
 back to map_diag: exp145's pilot, judged again against X0U3WF8DKCRMIFOD5KG35 (its corrected Decision), and exp146's.
 
-## 144. The explorer's pupil over 6 hours (2026-12-21, running)
+## 144. The explorer's pupil over 6 hours (2026-12-21, done: it wins nominal, loses robust; not adopted)
 
 **Question.** exp142's explorer X0U3WF8DKCRMIFOD5KG35 beats X0U3WF8DKCRM, the teacher of the candidate pupil
 PWF8DKCRSMT, over 6 hours (+0.985 ± 0.121) but loses to it over 2 (−0.288 ± 0.042); by exp142's rule it is the next
@@ -2274,6 +2274,55 @@ The Expected stands, for PWF8DKCRSMIFOD5KG35T.
 **Note (07:53 on 21.12).** The check cell (`runs/exp144/exp144-check-PWF8DKCRSMT-s1-1-k05-s7200`, the Mac) equals
 exp132's row for row in all 128 arenas, nominal 2.118 ± 0.156 and robust 1.790 ± 0.176: the code since exp132 scores
 the same pupil the same.
+
+**Actual (12:40 on 21.12).** Half as hoped: as expected the pupil beats the control over 6 hours in the nominal world,
+but it loses to it in the robust one, so by the rule above it is not the candidate for 6 hours. Of the Expected 7 of 9
+✓: it beats PWF8DKCRSMT over 6 hours ✓ and does not lose to it ✓; it trails its teacher by 0.353, not less than 0.3 ✗,
+and does not tie it ✗; over 2 hours it loses to PWF8DKCRSMT ✓; its seeds differ by 0.431 ✓; it dies more than its
+teacher ✓; it eats fewer meals in distil_fit ✓; the check ✓ (07:53). The last cells ended on pc2 at 12:23 (fetched by
+12:32; `/tmp/x113/an144.sh`, `/tmp/x113/fig144.py`).
+
+PWF8DKCRSMIFOD5KG35T (the mean of its 3 seeds) minus the control PWF8DKCRSMT (the mean of 3) and minus its teacher
+X0U3WF8DKCRMIFOD5KG35, over the 20 cells (in brackets the cells won and lost):
+
+| minus | 6 h nominal | 6 h robust | 2 h nominal | 2 h robust |
+|---|---|---|---|---|
+| PWF8DKCRSMT | +0.673 ± 0.088 (8, 12) | −0.226 ± 0.103 (4, 11) | −0.390 ± 0.030 (1, 13) | −0.516 ± 0.031 (0, 15) |
+| its teacher | −0.353 ± 0.105 (0, 2) | −1.261 ± 0.115 (0, 15) | −0.081 ± 0.034 (0, 2) | −0.287 ± 0.035 (0, 10) |
+
+![exp144's cells](images/exp144-cells.png)
+
+- By seed over 6 hours, minus PWF8DKCRSMT: s1 +0.948 ± 0.112, s2 +0.517 ± 0.119 and s3 +0.553 ± 0.122 nominal;
+  −0.050 ± 0.133, −0.296 ± 0.126 and −0.331 ± 0.141 robust. Over 2 hours every seed loses in both worlds (−0.306 to
+  −0.562).
+- It has its teacher's flats. Over 6 hours (nominal) it beats PWF8DKCRSMT by 1.8 to 5.5 a cell in flats 3, 4, 5 and 7
+  and loses 0.7 to 1.6 in the six others: the mirror of PWF8DKCRSMT against the teacher (−2.5 to −6.2 in flats 3, 4,
+  5 and 7, +0.4 to +1.1 in the others). Against PWF8DKCRSMT it finds 0.69 more plates, looks at 0.146 more of the
+  floor and eats 5.9 more meals, but strikes 6.7 more blows and lives 488 ± 89 s less.
+- The robust world is where it leaves its teacher: there it trails it by 1.261 over 6 hours, against 0.353 nominal,
+  with 7.2 fewer meals, and lives 1785 ± 161 s less (278 ± 120 s nominal). At k0 over 6 hours it dies in 141, 137 and
+  171 of the 640 robust arenas (the mean 150) against its teacher's 84 and PWF8DKCRSMT's 81, 92 and 69; nominal in 44,
+  75 and 75 (65) against 57, and 43, 32 and 33.
+- distil_fit (32 episodes of 6 hours each driven by the pupil and by the teacher): 63.0, 62.9 and 65.6 meals an
+  episode against the teacher's 68.4. Where the pupil drives, it lies down where its teacher would stay up 9.9, 18.1
+  and 12.5 times an episode, nearly all within 0.4 m of its plate, and after a charge stops it lies on 0.44, 0.59 and
+  0.16 times an episode, for 808, 1238 and 927 s each; of its awake decisions 0.73, 0.70 and 0.73 are within 0.1 of
+  its teacher's.
+
+**Lessons.**
+
+1. Distilling over 6 hours works in the nominal world: the pupil takes its teacher's flats and trails it by 0.35 over
+   6 hours and 0.08 over 2, so a teacher that wins over 6 hours gives a pupil that wins over 6 hours there.
+2. The robust world is the pupil's weak point, and the longer the life the more it costs: the gap to the teacher grows
+   from 0.29 over 2 hours to 1.26 over 6, and the pupil dies nearly twice as often. exp127's pupils already lost about
+   twice as much in the robust world as in the nominal one; over 6 hours this now decides.
+3. The rule's three branches (beats, ties, loses) did not foresee a pupil that wins in one world and loses in the
+   other; the robust check in the first branch decided it.
+
+**Decision (12:40).** By the rule PWF8DKCRSMIFOD5KG35T is not the candidate for 6 hours, and PWF8DKCRSMT stays the
+candidate pupil. As the rule says for a pupil that does not win, where it departs from its teacher comes first, before
+any new teacher's pupil: here its deaths in the robust world (exp154: `spider.deaths` of the pupil and its teacher,
+robust, at k0 over 6 hours, in the flats where the gap is largest).
 
 ## 145. A hungry teacher that goes for the dark plate cheapest to eat from (2026-12-21, done: it loses; dropped)
 
