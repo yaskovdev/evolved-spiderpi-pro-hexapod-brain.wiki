@@ -5388,7 +5388,8 @@ nominal track (4.5 GB over 6 hours) stayed in memory through the robust run. Ana
 **Restarted (07:20).** The runs broke at their first death report: 9fc01c5's list of plate rows shared its name with
 a death's plates in sight, which the smoke run, without a death, never reached. Fixed in c6c59e4 with a test that runs
 `spider.deaths` over two arenas that both die; pc1's runs restarted at 07:20 (`pueue restart -i 974 975 976 977 978`),
-and B50's on the Mac (exp146) had not started. Nothing of the broken runs was read but the error.
+and B50's on the Mac (exp146) had not started. Of the broken runs only the error and the one death line before it
+(flat 4's 2000103, out of reach) were read.
 
 The commonest class of X0U3WF8DKCRMIFOD5KG35's deaths is the next fault of the teacher to cut, after exp145's and
 exp146's results.
