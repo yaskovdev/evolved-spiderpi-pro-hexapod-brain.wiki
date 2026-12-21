@@ -5241,7 +5241,7 @@ Lessons:
 nor over 2, and it loses both. `--dark-relight` stays in the code, unused. The teacher stays
 X0U3WF8DKCRMIFOD5KG35; its films (`runs/chk145`) finish only for the record.
 
-## 146. A teacher that explores fed on a lower battery (2026-12-21, running: B50's cells)
+## 146. A teacher that explores fed on a lower battery (2026-12-21)
 
 **Question.** The big loss in exp145's pilot and in X0U3WF8DKCRMIFOD5KG35's map_diag is plates never found (exp145's
 Lessons): in flat 1's arena 2000107 plate 2, 1.9 m from plate 1, stays lit all 2400 s; in flat 4's 2000144 plates 0,
@@ -5350,6 +5350,61 @@ each), against exp147's X0U3WF8DKCRMIFOD5KG35. Expected (nominal):
 - By 6 hours its memory knows at least 0.5 plates more than X0U3WF8DKCRMIFOD5KG35's on average, in both flats: 65 %.
 - By 1 hour it already knows at least 0.3 plates more, in both flats: 50 %.
 - It dies in more arenas than X0U3WF8DKCRMIFOD5KG35 in the two flats together: 55 %.
+
+**Actual (the cells, 08:15 on 21.12).** Better than expected, at the price of deaths: of the cells' Expected the
+first ✓ (higher, and beats; it does not lose), the second ✗ (it beats X0U3WF8DKCRMIFOD5KG35 over 2 hours too), the
+third ✓, the fourth ✗ (109 deaths), the fifth ✓ (the robust world beats too); E50A, dropped at the pilot, had no
+cells. Of the addition's the first ✓ (both flats, both worlds), the second ✗ (flat 4: 0.42 more), the third ✓, the
+fourth ✓. By the rule B50 joins the teacher: X0U3WF8DKCRMIFOD5KG35B50.
+
+| X0U3WF8DKCRMIFOD5KG35B50 − X0U3WF8DKCRMIFOD5KG35, per arena | over 6 hours | over 2 hours |
+|---|---|---|
+| nominal, the 20 cells | +0.997 ± 0.126 (cells won 7, lost 0) | +0.494 ± 0.041 (won 10, lost 0) |
+| robust, the 20 cells | +0.675 ± 0.126 (won 4, lost 0) | +0.397 ± 0.042 (won 7, lost 0) |
+| nominal, flats 3, 4, 5 and 7 (6 to 10 plates), k0 | +3.544 ± 0.436 | +1.425 ± 0.141 |
+| nominal, flats 3, 4, 5 and 7, k0.5 | +1.566 ± 0.377 | +0.532 ± 0.117 |
+| nominal, the six flats of 4 plates, k0 | −0.157 ± 0.143 | +0.150 ± 0.052 |
+| nominal, the six flats of 4 plates, k0.5 | +0.075 ± 0.137 | +0.192 ± 0.047 |
+| deaths at k0 of 640 arenas, nominal and robust | 109 and 168 (57 and 84) | |
+
+| flats 4 and 5, k0, nominal | deaths | asleep | out of reach | astray | in the first hour | plates known by 1 h | by 6 h |
+|---|---|---|---|---|---|---|---|
+| X0U3WF8DKCRMIFOD5KG35 (exp147) | 24 | 2 | 3 | 19 | 20 | 4.48 of 7, 4.92 of 10 | 5.70, 7.45 |
+| X0U3WF8DKCRMIFOD5KG35B50 | 30 | 4 | 8 | 18 | 27 | 6.03, 8.02 | 6.12, 8.36 |
+
+Neither died stuck there. Analysis: `an146.sh MIFOD5KG35B50 MIFOD5KG35 M`, `groups146.py`, `fig145.py` and
+`an147.py` (B50's two deaths runs added to its runs).
+
+- B50 gains where there is much to find: 3.5 batteries more at k0 over 6 hours in the four big flats, 7.1 in flat 5.
+  In the six flats of 4 plates it ties over 6 hours and gains a little over 2.
+- It finds the plates in its first hour, and then hardly any more: in flat 5 its memory knows 8.02 of 10 plates by
+  1 hour (X0U3WF8DKCRMIFOD5KG35 4.92) and 8.36 by 6 hours; X0U3WF8DKCRMIFOD5KG35 keeps finding into hour 5 and ends
+  at 7.45. Of the plates more than 10 m from the start by the way, B50 knows 76 % and 77 % by 1 hour in flats 5 and 4
+  (39 % and 51 %).
+- Its price is deaths: 109 of 640 arenas at k0 over 6 hours, nearly twice X0U3WF8DKCRMIFOD5KG35's 57, and more in
+  nine flats of ten (flat 3: 7 each). Most of the extra are in flats of 4 plates: home 2 to 14, flat 8 6 to 18, flat
+  1 7 to 14. Over 6 hours it lives 1841 ± 182 s less per arena, so it takes fewer blows (−3.6 ± 0.7); over 2 hours
+  it takes more (+1.3 ± 0.3).
+- In flats 4 and 5 its deaths are of X0U3WF8DKCRMIFOD5KG35's kinds and as early (27 of 30 in the first hour, median
+  life about 1340 s for both arms). Out of reach rises from 3 to 8: it sets out on less battery and ends further
+  from a lit plate.
+
+![exp146's cells: B50 over X0U3WF8DKCRMIFOD5KG35 per flat, and the deaths at k0](images/exp146-cells.png)
+
+![exp146: the plates the memory knows over 6 hours, X0U3WF8DKCRMIFOD5KG35 and B50, flats 4 and 5](images/exp146-found.png)
+
+Lessons:
+
+- Exploring fed on half a battery is the proactive explorer this block is after: it finds in 40 minutes what the
+  teacher found in 5 hours, and the big flats pay for it many times over.
+- The score weighs a death only by the energy it no longer stores. B50 dies twice as often and still wins; a robot
+  in a real flat that dies waits for a hand to carry it.
+- Both arms die mostly in the first hour, before they know a plate they can reach; that is the fault to cut next
+  (exp147).
+
+**Decision (08:15).** B50 joins: the teacher is X0U3WF8DKCRMIFOD5KG35B50. exp148's arms, built on
+X0U3WF8DKCRMIFOD5KG35, are judged against it as planned; whatever joins there is piloted on top of B50 before its
+cells. The deaths of the first hour go to exp147's Actual.
 
 ## 147. Why the explorer dies (2026-12-21, running)
 
