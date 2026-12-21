@@ -2878,7 +2878,7 @@ Lessons:
 **Decision (08:58).** L05 passes the rule on X0U3WF8DKCRMIFOD5KG35. On the teacher, B50, it is B50L05, piloted in
 exp149 and now in its cells: it joins if B50L05 passes exp149's rule against B50.
 
-## 149. Back to a plate when nothing is left to find (2026-12-21, running: the cells of B50L05 and N05L05P)
+## 149. Back to a plate when nothing is left to find (2026-12-21, done: B50L05 joins, the teacher)
 
 **Question.** exp148's pilot showed the teacher's idle flaw: fed, with nothing left to explore and no plate held lit,
 it lies down where it is, and then misses the relights. N05L05 in 2000107 lay 0.6 m short of plate 0 from 1860 s (its
@@ -3006,7 +3006,43 @@ Lessons:
 cells of both on pc2 (`-g probe`, 40), the 2-hour cells of B50L05 on the Mac and of N05L05P on pc1 (20 each).
 B50L05P is dropped, and the cells' Expected on it lapses. Both are paired with B50's cells, and the join rule picks.
 
-## 150. What kills the new teacher (2026-12-21, running: deaths runs of B50L05 and N05L05P)
+**Actual (the cells, 11:33 on 21.12).** As expected where it still applies, and B50L05 joins. Of the cells' Expected
+the first two lapse (B50L05P was dropped); the third ✓ for its part left (N05L05P is higher than B50 over 6 hours);
+the fourth ✗: B50L05 beats B50 in both worlds, but N05L05P only ties it in the nominal (+0.207 ± 0.121) and beats
+it in the robust (+0.329 ± 0.129).
+
+| arm − B50 | world | over 6 hours | cells won, lost | over 2 hours | cells won, lost | deaths at k0, 6 hours |
+|---|---|---|---|---|---|---|
+| B50L05 | nominal | +0.352 ± 0.081 | 7, 0 | +0.103 ± 0.019 | 5, 0 | 77 (B50 109) |
+| | robust | +0.498 ± 0.082 | 4, 0 | +0.130 ± 0.021 | 4, 0 | 129 (B50 168) |
+| N05L05P | nominal | +0.207 ± 0.121 | 3, 0 | −0.002 ± 0.036 | 1, 1 | 65 |
+| | robust | +0.329 ± 0.129 | 3, 0 | +0.024 ± 0.037 | 0, 0 | 98 |
+
+(Fitness an arena over the 20 cells of 64 arenas, paired arena by arena with exp146's cells of B50 (`spider.paired
+--cells`, `/tmp/x113/an149.sh`); a cell is won or lost by more than twice its standard error. Deaths: of the 640
+arenas at k0; X0U3WF8DKCRMIFOD5KG35's (exp142) 57 and 84.)
+
+- B50L05 is above B50 in 17 of the 20 cells over 6 hours in the nominal world and in 19 in the robust. The nominal's
+  three below are flats 2, 4 and 5 at k0 (−0.10, −0.49, −0.23, none lost); in the robust world flats 4 and 5 at k0
+  are its largest gains (+1.45*, +2.00).
+- N05L05P eats more (+3.08 meals an arena over 6 hours, B50L05 +2.53) and dies less, yet gains less: it loses most
+  in flat 5 (−1.72 at k0 over 6 hours; −0.95* over 2, its one lost cell), where exp150 shows it finding the plates
+  slower.
+- By the rule both are higher than B50 over 6 hours and lose to it neither over 6 hours nor over 2; B50L05 scores
+  higher (+0.352 to +0.207) and loses no cell.
+
+![exp149's cells: B50L05 and N05L05P minus B50 per cell, nominal and robust, over 6 and 2 hours](images/exp149-cells.png)
+
+Lessons:
+
+- L on the teacher is a steady gain: no cell lost at either length, and fewer deaths at k0 (77 to 109 nominal, 129
+  to 168 robust). It still dies more than X0U3WF8DKCRMIFOD5KG35 (77 to 57), which exp150 takes up.
+- N's earlier return with P eats more and dies less but finds less where the plates are many and far.
+
+**Decision (11:33).** B50L05 joins: the teacher is X0U3WF8DKCRMIFOD5KG35B50L05. N05L05P is dropped. exp150's deaths
+runs pick what to build next.
+
+## 150. What kills the new teacher (2026-12-21, done: it dies asleep, waiting for relights)
 
 **Question.** exp147's Decision: once L joins, `spider.deaths` of the new teacher, with cd3c639's columns, checks
 that the last walks go and shows what replaces them. exp149's cells pick B50L05 or N05L05P, and both die less than
@@ -3077,3 +3113,49 @@ rather than the straight line. B: the dark hold's length (exp147's next after L)
 to a known plate before the battery runs short while fewer than 3 plates are known. C: L's spare. Where finding the
 plates sooner is next (added at 09:42), the missed seconds say how: if the big flats miss 1 plate in 10 for 300 s or
 more, the faced-wall frontier; if fewer, exploring more (not otherwise) is what finds them sooner.
+
+**Actual (11:34 on 21.12).** Mostly as expected, with two misses: B50L05 still dies in 59 of its 320 arenas, and
+N05L05P's commonest death is B, as B50L05's, not D. Of the Expected the first ✓ (each run's 128 rows equal its exp149
+cell's, both arms, five flats); the second ✓ for two parts of three (B50L05 dies in 59 to B50's 76, not fewer than
+50; N05L05P in 43); the third ✓ (C 0 to B50's 9, D 4 to 11); of the fourth B50L05's commonest is B (47 of 59) and
+N05L05P's B too (26; ✗, D 11); the fifth ✓ (19 to 6); the sixth ✓ (7 and 7; all 6 A deaths of each come then); the
+seventh ✓ (B50L05 0.851 to B50's 0.845 in flat 4, 0.766 to 0.757 in flat 5; N05L05P 0.734 and 0.586). Of the 09:42
+Expected the first ✗ (flats 4, 5 and 8 miss 0.065, 0.067 and 0.051 of their plates 300 s or more, none 1 in 10;
+home 0.039, flat 1 0.066), the second ✓ (25 of the 36 plates B50L05 never knew had their floor looked at; N05L05P 37
+of 78).
+
+| arm | world | deaths | A | B | C | D | 0–700 s | 700–1200 | 1200–1500 | 1500–2400 | 2400–3600 | 3600–7200 | 7200–21600 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| B50L05 | nominal | 59 | 6 | 47 | 1 | 5 | 7 | 6 | 19 | 8 | 10 | 9 | 0 |
+| | robust | 66 | 13 | 34 | 2 | 17 | 12 | 9 | 11 | 16 | 10 | 8 | 0 |
+| N05L05P | nominal | 43 | 6 | 26 | 0 | 11 | 7 | 2 | 6 | 8 | 7 | 10 | 3 |
+| | robust | 53 | 14 | 23 | 0 | 16 | 13 | 4 | 9 | 9 | 5 | 10 | 3 |
+
+(Deaths of the 320 arenas at k0 over 6 hours, by type (A exploring, B asleep, C woke empty, D a walk too long) and
+by when. B50L05 by flat, nominal: home B 6; flat 1 B 8; flat 4 A 2, B 14, D 3; flat 5 A 4, B 9, D 1; flat 8 B 10, C
+1, D 1. Analysis: `/tmp/x113/an150.py`, `types150.py`.)
+
+- What comes next, as set: B50L05's gap at k0 to X0U3WF8DKCRM at k1 is +3.16 an arena over the ten 6-hour cells
+  (nominal), +1.70 of it in the 77 arenas where it dies (+14.1 a death) and +1.46 in those where it lives (B50 +2.15
+  and +1.39; N05L05P +1.43 and +2.00; `/tmp/x113/gap150.py`). The dying part is the larger, and the commonest type,
+  B, picks the dark hold.
+- B50L05 dies asleep at every time, a third of these deaths at 1200 to 1500 s, the memory's first hold. N05L05P,
+  back on a plate when nothing is left to find, dies less (43), but finds the plates slower: of flat 5's plates it
+  knows 0.586 by 1200 s to B50L05's 0.766, and its gap where it lives is the larger.
+- Plates missed 300 s or more are 1 in 15 to 1 in 26 a flat, and most of the plates never known had their floor
+  looked at: the faced-wall frontier would find a few. If finding sooner comes next, exploring more is the way.
+- The films of all 47 of B50L05's B deaths (nominal; exp152's "Seen before this plan"): 31 lie down on a plate
+  already dark and wait for a relight later than their battery lasts; 11 lie down on a lit plate that goes dark under
+  them; 5 lie down off a plate after going for the frontier.
+
+![exp150: deaths by time and type, plates missed 300 s or more, and plates known by then](images/exp150-deaths.png)
+
+Lessons:
+
+- L took most of B50's last walks (flats 4 and 5: C 0 to 9, D 4 to 11). What is left is the sleep: the new teacher
+  waits on a plate for a relight its battery does not last.
+- The memory's hold, 1200 s at the first miss, is the world's longest dark time, so it is never early but often too
+  late; the robot does not weigh the wait against its battery.
+
+**Decision (11:34).** By the rule set before the runs, the dark hold is next: exp152 pilots a shorter hold (H) and
+exploring rather than waiting for a relight the battery does not last (V).
