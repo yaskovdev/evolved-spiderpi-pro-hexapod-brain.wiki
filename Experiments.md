@@ -1399,6 +1399,40 @@ counted. So two ways remain, both for later: the early look only for a robot lyi
 saves without the gamble), and choosing the plate to wait at by its chance of relighting in time. exp166's R may
 make the first moot: in its film it does not lie down away from a plate.
 
+## 165. The newest teacher's pupil over 3 seeds and 6 hours (2026-12-21, distils running)
+
+**Question.** exp160's pupil UT (PWF8DKCRSMIFOD5KG35B50L05UT: the newest teacher B50L05's, with
+`--skip-lying-motion`) dies as often as its teacher in flats 1, 3, 4 and 5 and gathers as much energy, but on one
+seed. Neither J600 (exp164) nor R (exp166) joins the teacher, so this pupil stays the one to beat. Do seeds 2 and 3
+copy the teacher as well, and does s1 keep up with it over the 20 cells, the judge?
+
+**Seen before this plan** (19:52 on 21.12): exp160's Actual, exp163's s1 cells (exp159's pupil trails its teacher by
+0.216 robust), exp164's Actual and exp166's deaths in 4 of its 6 flats (R dies 3.4 times as often); none of this
+plan's runs.
+
+**Setup.** `/tmp/x113/q165.sh` (q160.sh with the arm's letters J and R parsed): seeds 2 and 3 of the pupil distilled
+as exp160's s1 (6 threads, 21600 s, `--skip-lying-motion`), each grafted (…UT), its distil_fit `--events --dock` in
+each world (32 episodes, `runs/fit165-…-s<seed>-r<1|0>.txt`) and `spider.deaths` at k0 over 6 hours in flats 1, 3, 4
+and 5 (`runs/exp165d`): s2 on pc1, s3 on the Mac, at pueue priority 2. s1's 20 cells (home and flats 1 to 9, k0 and
+k0.5, 21600 s; `/tmp/x113/qcells.sh`) on pc2 at priority 1, after exp163's, to `runs/exp165`. Compared by arena with
+the teacher's deaths (exp160's baseline) and cells (exp149's): `spider.deaths_compare`, `spider.paired --cells`. The
+distils should end by about midnight, the deaths by about 03:00 and s1's cells by the morning.
+
+**Expected** (the teacher in the 4 flats: robust 53 deaths, nominal 42; s1: 54 and 42), written at 19:52:
+
+- Robust, the 3 seeds' mean is under 59 deaths (the teacher's and a tenth): 50 %.
+- Nominal, the 3 seeds' mean is under 47 deaths: 50 %.
+- Neither s2 nor s3 dies a fifth more often than the teacher in either world (robust over 63, nominal over 50): 55 %.
+- The 3 seeds' mean energy, paired by arena with the teacher's over both worlds, is not below it by more than twice
+  the error: 60 %.
+- s1's 20 cells, paired with the teacher's: it trails by under 0.3 in each world (exp163's s1 trails its own teacher
+  by 0.216 robust and 0.067 nominal): 55 %.
+
+**Decision** (set now). If the first, second and fourth hold, UT is the newest teacher's pupil on 3 seeds: the
+teacher's next change is weighed on the teacher first, and distilled (s1 and its cells, then seeds 2 and 3) only once
+it gains. If a seed dies a fifth more often, its fits and films say what it learnt otherwise before anything else is
+distilled. If s1's cells trail by more than 0.3, the flats past the 4 (home, 2, 6 to 9) say where.
+
 ## 166. A teacher that walks to the frontier over any floor when none borders the free (2026-12-21, pilot running)
 
 **Question.** A probe of flat 1 (spider.deaths of the 64 arenas from 2000100 over 1500 s, with the frontier columns of
