@@ -122,7 +122,9 @@ too old for it.
   once finished 36 a minute (89 s each), 32 at once 27 (58 s each), one alone 1.7 (36 s).
 - **Memory**: the Mac has 36 GB. On 12.12 nine 1024-arena scores at once (12 to 27 GB each before `score` ran the arenas
   in batches) ran it out of memory and a watchdog panic rebooted it. Bound what runs at once by the queue's slots, and
-  keep results under `runs/`, not `/tmp` (cleared at reboot).
+  keep results under `runs/`, not `/tmp` (cleared at reboot). The gate counts threads, not memory. Till 0579345 (21.12)
+  a run's record (`spider.deaths`, scores) was held twice at its end: a deaths run of 64 six-hour episodes in a flat
+  took up to 9.7 GB on pc2; 16 one-hour episodes in flat 5 peak at 0.88 GB since, 1.97 GB before.
 - Start brains and results are not in git: send start brains with `pc/send.sh` (before 20.12: `scp` a tar of
   `runs/<name>` via `C:/Users/<user>/spider/` and unpack it in WSL's clone); results come back with `pc/fetch.sh` (see
   Running).
