@@ -5337,7 +5337,7 @@ Lessons:
 **Decision (05:45).** B50's cells run: 40 on pc2 (`-g probe`, after exp145's; queued 05:34 to 05:35) and its films
 in exp138's four arenas (`runs/chk146`). B60 and E50A are dropped. The cells' Expected above (05:22) is B50's.
 
-**Added at 07:15 on 21.12, before any of B50's cells was read: what B50 finds.** `spider.deaths` (with plates.tsv,
+**Added at 07:05 on 21.12, before any of B50's cells was read: what B50 finds.** `spider.deaths` (with plates.tsv,
 3f36457) of X0U3WF8DKCRMIFOD5KG35B50 at k0 over 6 hours in flats 4 and 5 on the Mac
 (`runs/exp146/deaths-X0U3WF8DKCRMIFOD5KG35B50-<flat>-k0`; `--threads 7`, so that only two run at once, about 9 GB
 each), against exp147's X0U3WF8DKCRMIFOD5KG35. Expected (nominal):
