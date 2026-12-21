@@ -1702,7 +1702,7 @@ exp165's Decision set for the teacher's next change. exp168 tests the closed blo
 shown only from three known (`--dark-fed`'s count) are to be weighed next if exp168's Z60Y leaves robots lying down away
 from a plate.
 
-## 168. A frontier at the border of a closed block (2026-12-21, running)
+## 168. A frontier at the border of a closed block (2026-12-21, done: more die; not joined)
 
 **Question.** The teacher's frontier is an unlooked cell in an open block (a block of 4 by 4 cells with fewer than half
 of them unknown). A doorway seen half from its room fills its block with unknown cells, the block closes, and the room
@@ -1747,6 +1747,51 @@ from that teacher. If its deaths asleep away from a plate fall but its deaths as
 leads it onto walls (a third of R's new frontiers lay on a wall beside the floor): the frontier is then to be only
 the border cells that a free cell borders. If its deaths do not change, the cut deaths are too few to matter (7 of 26
 in home and 1), and the deaths asleep on a plate with a frontier left (19 of the 26) are Z60's to mend.
+
+**Actual** (the last deaths ended at 22:30 on pc2; `spider.deaths_compare`, `spider.deaths_known` and the films;
+B50L05's runs are exp166f's, which match exp166d's in all 768 arena-worlds and have the frontier columns; written at
+22:45): 3 of the 8 items as expected. B50L05Y lies down away from a plate 2 times against B50L05's 9 (item 1 ✓) and dies
+astray 51 times against 49 (item 4 ✓), but dies asleep 113 times against 87 (item 2 ✗) and 169 times in all against 140
+(robust 99 against 80, nominal 70 against 60; item 3 ✗). Its energy, paired by arena, is 0.31 ± 0.24 below B50L05's
+(robust 0.36 ± 0.33, nominal 0.25 ± 0.34 below), within twice the error (item 5 ✓). In home and 1, 4 of its deaths
+asleep had no frontier left by its own rule, against 7 (item 6 ✗). In home's film (2000113) it dies at 1634 s, past
+B50L05's 846 s, but in flat 1's (2000153) at 306 s, long before B50L05's 1195 s (item 7 ✗). Z60Y dies 111 times against
+Z60's 98 (robust 75 against 66, nominal 36 against 32), though asleep away from a plate 2 times against 8 (item 8 ✗);
+its energy is 0.05 ± 0.22 below Z60's.
+
+![exp168's deaths by kind: B50L05, B50L05Y, Z60 and Z60Y in flats home, 1, 3, 4, 5 and 8](images/exp168-deaths.png)
+
+The deaths the border adds lie by a plate with a frontier left: 105 of B50L05Y's against 71 of B50L05's, 57 of Z60Y's
+against 46 of Z60's. Where B50L05Y dies and B50L05 lives (92 arena-worlds), it knew fewer plates by its death (robust
+3.65 against 4.65, nominal 4.09 against 5.40; fewer in 53, more in 4); where B50L05 dies and it lives (63), more (5.10
+against 3.40, 4.39 against 3.21). Taken for frontier all along, not only once the open blocks are looked at, the border
+changes the whole run's exploring: which plates the robot finds, and when. Of the plates unknown at the deaths, as many
+had their floor held as before (B50L05Y 34 and 35, robust and nominal, against 31 and 36).
+
+Flat 1's film shows one way it finds fewer. Plate 1, the only one B50L05Y knew, went dark at 40 s. B50L05 walked into
+the living room facing its west wall, saw plate 3's tag at 110 s from 1.9 m and docked at 123 s. B50L05Y went north
+along that very wall, for the border places by it: from 54 to 60 s the tag lay in its camera's field but too slantwise
+(64 to 75°, above 60°), from 61 to 63 s it was slanted less but out of the field (bearing 36 to 44°, the field's edge
+36.5°), and at 64 s it turned east for the next border place. It passed 0.94 m from lit plate 3 unseen and died astray
+at 306 s in the hall, having made 263 decisions for frontier places by then (23 of them in a wall or fixture), against
+B50L05's 186 (4) in its first 306 s.
+
+![Flat 1's arena 2000153: B50L05Y walks north along the wall that holds plate 3's tag and never sees it (the camera's
+field at 56, 59 and 62 s); B50L05 faces the wall, sees the tag at 110 s and docks](images/exp168-film.png)
+
+**Lessons.** The closed block's mend does what it aims at: robots with the border almost never lie down away from a
+plate (B50L05Y 2 times against 9, Z60Y 2 against 8). But taken for frontier all along, the border's cells change the
+whole run's exploring, and the robot dies more often (169 against 140; with Z60, 111 against 98), mostly asleep by a
+plate with a frontier left, knowing fewer plates where the other lives. The border's cells lie along walls, and a robot
+walking along a wall sees that wall's tags too slantwise: a frontier place is worth its walk for the view it gives of
+the walls' tags, not for the cell itself. The deaths the closed block causes are few (8 of Z60's 98), so a mend is worth
+only as much, and only if it changes nothing else.
+
+**Decision** (by the plan's): B50L05Y dies more often, so `--frontier-border` does not join the teacher, nor does Z60Y.
+The plan's other branches do not apply: its deaths astray rose by 2, not by more than 10, and its deaths changed. The
+border could come back as a fallback, once no other frontier is left (as exp166's R, but over the closed blocks' border
+only), with its places looked at face-on; it waits, as it could save at most 8 of Z60's 98 deaths. The larger share
+comes first: Z60's 46 deaths asleep by a plate with a frontier left, and exp169's pupil. 
 
 ## 169. The pupil of the teacher that explores fed (2026-12-21, distil running)
 
@@ -1801,8 +1846,10 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
   not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor
   instead (exp166's R) died 2.5 times as often. `--frontier-border` (ea1d3df) takes a closed block's unlooked cells
-  beside an open block for frontier: replayed at B50L05's deaths with no frontier left, it finds one in 8 of 9, none
-  outside the flat; exp168 tests it on B50L05 and on exp167's Z60.
+  beside an open block for frontier. In exp168 robots with it almost never lie down away from a plate (2 against 9),
+  but die more often (169 against 140; with Z60, 111 against 98): taken for frontier all along, the border's cells
+  along walls change the whole run's exploring, and a robot walking along a wall sees its tags too slantwise. Not
+  joined; as a fallback once no other frontier is left it could save at most 8 of Z60's 98 deaths, so it waits.
 - **The newest teacher's pupil** (exp165): UT (`--skip-lying-motion`, exp159, which mends the stands past the plate in
   3 seeds) on seeds 2 and 3, and s1's 20 cells. Weighing the docking (exp161) docks better but dies astray more;
   leaving the motion untaught while the robot lies too (exp162) docks better but lies down short of the plate.
