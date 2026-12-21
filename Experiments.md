@@ -5406,7 +5406,7 @@ Lessons:
 X0U3WF8DKCRMIFOD5KG35, are judged against it as planned; whatever joins there is piloted on top of B50 before its
 cells. The deaths of the first hour go to exp147's Actual.
 
-## 147. Why the explorer dies (2026-12-21, running)
+## 147. Why the explorer dies (2026-12-21)
 
 **Question.** exp143's rule sends X0U3WF8DKCRMIFOD5KG35's deaths back to map_diag, which so far has traced four (in
 flats 1 and 4; exp143's Question): two late ones, where it lay on its last plate, now dark, and got up for a far plate
@@ -5452,6 +5452,63 @@ and B50's on the Mac (exp146) had not started. Of the broken runs only the error
 
 The commonest class of X0U3WF8DKCRMIFOD5KG35's deaths is the next fault of the teacher to cut, after exp145's and
 exp146's results.
+
+**Actual (08:45 on 21.12).** Half as expected, and the guess at the commonest death was wrong: of the deaths' Expected
+the first and the fourth ✓ (both parts), the second and the third ✗; of the finds' the third and the fourth ✓, the
+first and the second ✗. The runs had ended on pc1 by 08:26 (fetched at 08:27; `/tmp/x113/an147.py`).
+
+- All 8 runs (X0U3WF8DKCRMIFOD5KG35 in flats 1, 3, 4 and 5, S30 in 3 and 5, B50 in 4 and 5 for exp146) equal their
+  cells' tables arena by arena, fitness and life, in both worlds: ✓.
+- Of X0U3WF8DKCRMIFOD5KG35's 38 deaths over the four cells 30 are astray, 5 asleep, 3 out of reach, none stuck: out of
+  reach is not the commonest (✗), and asleep is 13 %, not a quarter (✗). Robust: 39 (32, 4, 1, and 2 stuck).
+- In flats 3 and 5 S30 dies asleep in 18 arenas, X0U3WF8DKCRMIFOD5KG35 in 2 (✓); 10 of S30's 11 deaths where
+  X0U3WF8DKCRMIFOD5KG35 lives are asleep (✓).
+- By 6 hours its memory knows 80 % of the plates in flats 3, 4 and 5 (85, 81 and 75 %; flat 1 93 %), not less than
+  60 % (✗); in flat 5, 67 % of the 4.5 plates more than 10 m from the start by the way (39 % by 1 hour), not less
+  than 40 % (✗). Of the plates it knows by 6 hours it knew 79 % by 1 hour (✓; flat 5 66 %). S30 knows 5.16 and 7.38
+  plates by 6 hours in flats 3 and 5, X0U3WF8DKCRMIFOD5KG35 5.09 and 7.45 (✓).
+
+What astray holds (nominal). The class counts a lit plate as within reach at full speed straight ahead, 75 m a
+battery; its films walk 40 m a battery (50 s of lying a metre, exp145).
+
+- 25 of the 30 woke with less than 0.4 (median 0.22) and died within 150 s of waking (66 s on average), 15 of them in
+  the first hour. 11 of the 30 died within 1 m of the lit plate they made for, and 5 made for one while another lit
+  plate was nearer by the way. 4, in flat 5 between 378 and 492 s, explored with 0.56 to 1.00 and touched walls for
+  23 to 52 s.
+- They wake in bunches: 7 between 1245 and 1283 s, the two map_diag traced in exp143 among them (2000107 and 2000144,
+  which got up for a plate the memory held lit again), and 5 between 2493 and 2687 s.
+- At L05's price (50 s of lying a metre, plus 0.05) the battery at the last wake did not pay the walk to the nearest
+  lit plate by the true way in 8 of them, and paid it with less than 0.1 to spare in 12 more.
+- `spider.deaths` did not keep what the robot lay on when it last woke, so L's case can only be bounded here. Since
+  cd3c639 it writes woke_plate and woke_lit (the plate nearest where it last woke, and whether that plate was lit then)
+  and goal_from_wake (the straight walk from there to what it made for, the walk L prices).
+
+![exp147: the deaths of X0U3WF8DKCRMIFOD5KG35, S30 and B50 at k0 over 6 hours by class](images/exp147-deaths.png)
+
+![exp147: the plates the memory knows over 6 hours, X0U3WF8DKCRMIFOD5KG35 and S30](images/exp147-found.png)
+
+![exp147: flat 5's arena 2000120, the last walk from plate 3, dark, to plate 5](images/exp147-last-walk.png)
+
+Flat 5's arena 2000120 above: the robot ate last at 12929 s, lay on plate 3 (grey: dark at its death), woke at 13718 s
+with 0.32 and walked 13.8 m for plate 5, through the black stretches touching; it died 2 cm from the plate, 98 s
+after waking. The red cells are its map.
+
+Lessons:
+
+- The explorer's commonest death is its last walk: lying on its plate gone dark with a fifth of a battery, it gets up
+  for a lit plate and dies about a minute later, on the way or at the plate. The classes hid it, as they price the
+  walk at nearly twice the pace it walks.
+- The bunches at about 1270 and 2600 s fit the memory's dark hold (1200 s, the slowest relight) ending for plates
+  eaten in the first minutes: the robot waits the whole hold on a dark plate, then walks on what is left. Beyond the
+  two traced deaths that is a guess.
+- It finds more than guessed, 80 % of the plates, but slowly in the big flats: 4.9 of flat 5's 10 by 1 hour, where B50
+  (exp146) knows 8.0.
+- S30's extra deaths are asleep (10 of 11): it lies down where it must not (S30 was dropped in exp143).
+
+**Decision (08:45).** The last walk is the fault to cut, and L (exp148, L05's cells running) prices it. If L05 joins,
+`spider.deaths` of the new teacher in flats 4 and 5, with the new columns, checks that these deaths go and shows what
+replaces them. Next after L: the dark hold's length, 1200 s against relights from 600 s, for a robot that waits on a
+dark plate.
 
 ## 148. Senses that weigh the walk (2026-12-21, running: L05's cells)
 
@@ -5660,6 +5717,10 @@ at 08:27, before any of the pilot's results:
 
 An arm joins the teacher if it scores higher than B50 over 6 hours and loses to it neither over 6 hours nor over 2
 (of the passing arms, the one scoring highest over 6 hours); else it is dropped.
+
+**The equality check (08:40 on 21.12).** ✓: the Mac's pairs differ only in the line naming their own picture, and the
+pictures are byte for byte the same. So the Mac's L05 cells from task 1090 on (exp148, which ran c33316f's working
+tree) stand, and pc1 and pc2 run cd3c639 (c33316f and a change to `spider.deaths` alone, exp147).
 
 ## What the literature says
 
