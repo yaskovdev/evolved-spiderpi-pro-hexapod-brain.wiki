@@ -765,6 +765,44 @@ its teacher commands where it lies down (exp159). If they are rarer, they are wh
 `--robust 1` is the first test, and a weight on them the next. If its step there is at least half its teacher's on
 average, the stand comes from few states the mean hides, and films of them with the network's state come next.
 
+## 159. The motion left untaught where the teacher lies down (2026-12-21, distils running)
+
+**Question.** exp158's Question: by its plate the teacher's motion jumps from nothing where it lies down to sliding on
+0.1 m out (forward 0.43 with the plate ahead, −0.5 to −0.6 backing onto it behind). The robot does not move while it
+lies down whatever its motion commands, so the nothing taught there is no behaviour of the robot's; it only pulls the
+pupil's commands just outside towards nothing, so that it creeps where it should slide on and stands where it should
+back off. Does a pupil distilled with the motion left untaught where the robot is awake and its teacher lies down
+stop standing past its plate, and die less in the robust world?
+
+**Seen before this plan** (14:11 on 21.12): the tool's check for exp158 (told there), none of exp158's runs, none of
+this pilot's.
+
+**Setup.** `distil --skip-lying-motion` (new in 87f724b) leaves the motion commands (turn, forward, side) out of the
+fit where the robot is awake and its teacher lies down; the rest is exp144's distil of PWF8DKCRSMIFOD5KG35 (the same
+teacher's flags, `--init`, 21600 s, `--robust 0.5` and seeds; checked against its args.json).
+`/tmp/x113/q159.sh HOST "" MIFOD5KG35`: PWF8DKCRSMIFOD5KG35U (U for untaught) s1 on pc1, s2 and s3 on the Mac,
+each grafted as exp144's (…UT) and given distil_fit `--events --dock` in each world (32 episodes,
+`runs/fit159-PWF8DKCRSMIFOD5KG35UT-s<seed>-r<1|0>.txt`), and s1 `spider.deaths` at k0 over 6 hours in flats 1, 3, 4
+and 5 as exp154 gave exp144's s1 (`runs/exp159d`), its deaths told by exp154's kinds. Compared with exp144's s1 in
+exp154 (the deaths) and with exp144's pupils in exp158 (the fit by the plate). The distils should end by about 19:30.
+
+**Expected** (s1's deaths in the 4 flats × 64 arenas against exp144's s1's; the fit the mean of the 3 seeds against
+exp144's pupils in exp158, robust, the pupil driving), written at 14:11:
+
+- In the robust world it dies stuck fewer than 16 times (half of exp144's s1's 32): 45 %.
+- In the robust world it dies fewer times than exp144's s1 (63): 60 %.
+- In the nominal world it dies at most 30 times (exp144's s1 24): 75 %.
+- With the plate behind within 0.10 to 0.15 m its step towards the plate's centre is longer than exp144's pupils':
+  65 %; with it ahead there: 70 %.
+- With the plate ahead within 0.10 m it asks to lie down in no smaller a share of the decisions than exp144's pupils,
+  within 0.05: 70 %.
+
+**Decision** (set now). If in the robust world it dies stuck fewer than 16 times and dies fewer times in all, and in
+the nominal world at most 30 times, `--skip-lying-motion` becomes distil's: the 3 seeds' cells over 6 hours against
+exp144's pupils come next, and the newest teacher's pupil is distilled with it. If it dies stuck less but more in
+other ways, those deaths come first. If it dies stuck as often, the nothing taught where it lies down is not why it
+stands, and exp158's fit says what next.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
@@ -777,8 +815,8 @@ one by one, distilled into the brain; the wider picture is on [Goals and plan](G
 
 - **The pupil past its plate** (exp154): in the robust world the explorer's pupil dies most often standing awake past
   its plate, pressed to the wall, where its teacher's rule backs onto the plate. exp156's pupil (`--robust 1`) is the
-  first test; if it stands there too, distil's data near the plates come next. This comes before any new teacher is
-  distilled (exp144's Decision).
+  first test, exp158 measures how the pupil follows its teacher by the plate, and exp159 leaves untaught the motion
+  where the teacher lies down. This comes before any new teacher is distilled (exp144's Decision).
 - **The newest teacher's pupil** (X0U3WF8DKCRMIFOD5KG35B50L05, exp149; patience did not join it, exp153), distilled
   over 6 hours as exp144's, once the pupil no longer stands past its plate.
 - **Walls the camera has not faced**
