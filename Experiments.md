@@ -1715,9 +1715,12 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
 - **The frontier cut at doorways**
   ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
   not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor
-  instead (exp166's R) died 2.5 times as often; the closed block is to be mended on the teacher exp167 leaves.
+  instead (exp166's R) died 2.5 times as often. `--frontier-border` (ea1d3df) takes a closed block's unlooked cells
+  beside an open block for frontier: replayed at B50L05's deaths with no frontier left, it finds one in 8 of 9, none
+  outside the flat; exp168 tests it on B50L05 and on exp167's Z60.
 - **The newest teacher's pupil** (exp165): UT (`--skip-lying-motion`, exp159, which mends the stands past the plate in
-  3 seeds) on seeds 2 and 3, and s1's 20 cells. Weighing the docking (exp161) docks better but dies astray more.
+  3 seeds) on seeds 2 and 3, and s1's 20 cells. Weighing the docking (exp161) docks better but dies astray more;
+  leaving the motion untaught while the robot lies too (exp162) docks better but lies down short of the plate.
 - **exp159's pupil over 6 hours** (exp163): s1 nears its teacher; the cells of s2 and s3 run.
 - **Walls the camera has not faced**
   ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)):

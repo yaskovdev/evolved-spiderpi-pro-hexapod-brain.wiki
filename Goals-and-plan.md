@@ -153,9 +153,12 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
 - Now: exploring on its own initiative. The teacher explores while hungry until it knows 3 plates (exp117) and while
   fed, above half a battery, but only when it knows no lit plate (exp146, exp167); once nothing is left to find it goes
   back to a plate (exp149). The newest teacher's pupil (exp160) dies as often as its teacher on one seed, now that
-  `--skip-lying-motion` ends its standing past its plate (exp159); its seeds 2 and 3 and its cells run (exp165).
+  `--skip-lying-motion` ends its standing past its plate (exp159); leaving the motion untaught while the robot lies too
+  made the pupil lie down short of its plate and die there (exp162, not kept). The pupil's seeds 2 and 3 and its cells
+  run (exp165).
 - Next: the fed teacher exploring while it knows a lit plate (exp167), then its pupil; the frontier cut at doorways
-  ([#58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)); walls the camera has not faced,
+  ([#58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58); `--frontier-border` takes a
+  closed block's unlooked cells beside an open block for frontier, tested in exp168); walls the camera has not faced,
   where plates can be
   ([#53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53); exp151 lost: nothing said when to
   stop); the map's false walls that close doorways
