@@ -1201,7 +1201,7 @@ the pupil with the flag dies stuck less than without and far less in all. So UT 
 `--skip-lying-motion` stays in every distil from now on. Its cells and seeds 2 and 3 come next, for the teacher that
 exp164 and exp166 leave: if J600 or R joins the teacher, they are that teacher's pupil's (experiment 165).
 
-## 161. The pupil's docking weighed ten times in the fit (2026-12-21, distil running)
+## 161. The pupil's docking weighed ten times in the fit (2026-12-21, done: docks, but dies astray more; not kept)
 
 **Question.** exp158: exp144's pupils stand past their plate where their teacher backs onto it. The pupil driving is
 there 20 times as often as its teacher (0.43 % of the decisions against 0.02 %, s1, robust), and stands in 89 % of
@@ -1240,6 +1240,38 @@ nominal world at most 30 times, the weight is kept: with exp159's flag too if th
 onto its plate (the step) but dies stuck as often, its deaths say what else holds it. If neither it nor exp159 stops
 the stands, the teacher's commands there come next: one choice, or several the pupil cannot tell apart (exp60's
 turns), which no weight mends.
+
+**Actual** (the deaths ended at 20:27 on pc2; `spider.deaths_compare` against exp144's s1 and exp159's s1, the fit
+`runs/fit161-PWF8DKCRSMIFOD5KG35Y10T-s1-r1.txt`; written at 20:30): 4 of the 5 items as expected.
+
+- Item 1 ✓: in the robust world, the pupil driving, with the plate behind within 0.10 to 0.15 m it steps 0.060 m
+  towards the plate's centre against its teacher's 0.094 m (64 %; exp144's s1 0.003 of 0.112, exp159's s1 0.035).
+- Item 2 ✓: in the robust world it dies stuck once (exp144's s1 32, exp159's s1 0).
+- Item 3 ✓: in the robust world it dies 51 times against exp144's s1's 63 (exp159's s1 35).
+- Item 4 ✓: in the nominal world it dies 26 times (exp144's s1 24, exp159's s1 35).
+- Item 5 ✗: it copies worse elsewhere: its awake decisions with every command within 0.1 of the teacher's are 0.677,
+  against exp144's s1's 0.720 (exp159's s1 0.757).
+
+![exp161's deaths by kind: exp144's s1, exp159's s1 and exp161 in flats 1, 3, 4 and 5](images/exp161-deaths.png)
+
+It stands past its plate 0.09 times an episode, against exp159's s1's 2.06 and exp144's s1's 4.62. Yet it dies astray
+41 times in the robust world, against 26 and 25, and its energy, paired by arena with exp144's s1, is no better than
+exp159's: robust +0.82 ± 0.47 (exp159 +0.82 ± 0.46), nominal −0.32 ± 0.39 (−0.49 ± 0.40), both +0.25 ± 0.31
+(+0.16 ± 0.31). It is awake longer than either (3794 s an episode, against 3526 and 3202) and eats more often (73.5
+meals against 68.1 and 60.3).
+
+Lessons:
+
+- Weighing the rare docking decisions does teach the docking, better than leaving the lying motion untaught: the stands
+  past the plate all but vanish.
+- The fit pays for it elsewhere: the 16 hidden units copy the rest worse, and in the robust world the astray deaths
+  rise by 15. The stuck deaths it mends are no more than exp159's flag mends without that cost.
+
+**Decision.** The rule (stuck below 16, fewer deaths, nominal at most 30) keeps the weight, to be tried with exp159's
+flag on seeds 2 and 3 and on the newest teacher's pupil. But exp159's flag alone already ends the stuck deaths in 3
+seeds, with fewer astray deaths, so the weight's one gain (stands that no longer kill) does not pay for its cost. The
+weight is kept as `distil --dock-weight` and not tried further now; it comes back only if exp165's pupils (the flag
+alone, the newest teacher) die stuck again.
 
 ## 162. The motion taught only where it moves the robot (2026-12-21, distil running)
 
