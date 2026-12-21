@@ -418,7 +418,7 @@ flat 9; `/tmp/x113/an153c.sh MIFOD5KG35B50L05Q30 MIFOD5KG35B50L05`, `/tmp/x113/f
 **Decision (13:11).** Q30 does not join, and the teacher stays X0U3WF8DKCRMIFOD5KG35B50L05; `--explore-patience`
 stays in the code, off. From now on a pilot runs over 6 hours. exp151's W gets such a pilot (exp157).
 
-## 154. Where the explorer's pupil dies in the robust world (2026-12-21, running)
+## 154. Where the explorer's pupil dies in the robust world (2026-12-21, done: it stands awake past its plate)
 
 **Question.** exp144's pupil PWF8DKCRSMIFOD5KG35T trails its teacher X0U3WF8DKCRMIFOD5KG35 by 0.35 over 6 hours in
 the nominal world but by 1.26 in the robust one (each episode its own sonar, speeds and lag), where at k0 it dies in
@@ -455,6 +455,70 @@ asleep, its lying down and getting up (where distil_fit already shows it departs
 robust deaths beside its teacher's lives in the same arenas, to see what of the robust world takes it off its way;
 stuck, its blows at walls in the robust world. If no kind adds more than half the excess, films of the arenas where
 the pupil dies and its teacher lives come next.
+
+**Actual (13:46 on 21.12).** Not as expected: the pupil's commonest death in the robust world is stuck (32 of its 63),
+the kind I gave 10 %, and stuck adds all of its excess over its teacher's (+30 of +24; astray −6). These are no blows.
+In five films of such deaths it has gone on past the centre of its lit plate towards the tag's wall, and stands there
+pressed to the wall, 0.11 to 0.14 m past the centre with the plate behind it, awake, its commands near nothing, till
+its battery runs out. It stands within the plate's pad (0.15 m), where lying down would charge it. Its teacher's rule
+in the same states backs off onto the plate (forward −0.6). Of the Expected 3 of 5 ✓: each run equals s1's cell arena
+by arena, fitness and life, in both worlds ✓ (all four flats); the commonest kind astray (55 %) ✗: stuck, given 10 %;
+the kind adding most deaths astray (45 %) ✗: stuck, given 10 %; a lit plate within reach in more than 80 % of the
+arenas where the pupil dies and its teacher lives ✓ (all 41); the pupil's astray deaths walked further than its
+teacher's ✓, by little (medians 9.8 against 9.0 m). The runs ended at 13:24 (`/tmp/x113/an154.py`, the figure
+`/tmp/x113/fig154.py`, the films `/tmp/x113/q154f.sh` and `/tmp/x113/an154f.py`).
+
+| deaths of 4 flats × 64 arenas, k0, 6 h | all | asleep | out of reach | stuck | astray |
+|---|---|---|---|---|---|
+| robust, pupil s1 | 63 | 4 | 1 | **32** | 26 |
+| robust, teacher | 39 | 4 | 1 | 2 | 32 |
+| nominal, pupil s1 | 24 | 5 | 2 | 2 | 15 |
+| nominal, teacher | 38 | 5 | 3 | 0 | 30 |
+
+![exp154](images/exp154.png)
+
+- In 41 robust arenas the pupil dies and its teacher lives (30 stuck, 7 astray, 4 asleep), in 17 the teacher dies and
+  the pupil lives, in 22 both die. Nominal it is the other way round: 13 and 27.
+- 30 of the 32 robust stuck deaths and both nominal ones end 0.12 to 0.15 m from the centre of the lit plate their
+  memory held nearest (29 within the pad, one 0.0001 m beyond it); of the other two, one ends 0.06 m from it and one
+  3.6 m. In their last 300 s the 30 touched walls a median 100 % of the time (at least 39 %), and since their last wake
+  the camera saw a tag a median 83 % of it. They lived long first: a median 5284 s and 13 meals; 13 died in the first
+  hour.
+- The 15 arena seeds whose robust world the pupil dies stuck in (in some flat) draw a weaker sideways walk (a gain of
+  0.77 on average against 0.99 for the other 49; correlation with the stuck deaths −0.35) and a longer lag (0.77
+  against 0.63 s; +0.27); the other draws within ±0.14.
+- The film of flat 3's robust arena 2000150 (sideways gain 0.55, lag 0.94 s; it reproduces the run's death at 478 s):
+  the pupil comes from the north at full speed. Deciding 0.31 m from the plate's centre it still commands forward 0.98
+  and side −0.88, at 0.18 m forward 0.05 and side −0.87, and from 0.14 m (11 s) on next to nothing (a mean |forward|
+  of 0.022 and |side| of 0.11 over 467 decisions). It has gone on past the centre; it drifts into the tag's wall,
+  touches it from 18 s and stands there, 0.147 m from the centre with the plate 165° behind it, until it dies. Its
+  teacher in the same arena comes from the west, deciding at 0.13 m slides on (forward 0.54, side 0.42), lies down
+  0.035 m from the centre at 36 s, charges from 38 s and lives the 900 s with 4 dockings. In the pupil's states its
+  teacher's rule commands forward −0.59 and side −0.46 on average: back off onto the plate.
+- Films of the five earliest robust stuck deaths besides it: four (flat 5's arenas 2000153, 2000113 and 2000114, flat
+  1's 2000150) are the same stand: touching all the time, 0.11 to 0.14 m past the centre along the plate's normal, the
+  plate 162° to 168° behind, a mean |forward| of 0.011 to 0.021 where its teacher's rule gives −0.58 to −0.60; the
+  teacher lives each arena's 900 s with 3 or 4 dockings. The fifth, flat 3's 2000145, is another death: it died
+  walking onto a plate with its battery empty, stuck by the rule only for touching walls 34 % of its last 300 s.
+- Tool: `film --trace` writes the brain's command at each decision (turn, forward, side; de34370), which showed this.
+
+**Lessons.**
+
+1. Stuck is not blows here: the pupil stands awake pressed to the wall past its plate, its commands near nothing, a
+   state its teacher's rule never stays in. `spider.deaths` flags it without a film: stuck, with `goal_straight`
+   below the pad.
+2. The pupil has not learnt to back onto a plate behind it. Why is open: how often distil's data hold such states and
+   what the teacher commands in them, or whether the network cannot tell them from the states just before lying down
+   (where the teacher commands no motion).
+3. Which draws lead there is known in part: arena seeds with a weaker sideways walk and a longer lag die stuck more
+   often (correlations −0.35 and +0.27). Whether they carry the pupil past its plate more often than its teacher is
+   not measured.
+
+**Decision (13:46).** The fault to cut is the pupil standing past its plate. exp156's pupil (`--robust 1`, twice the
+robust episodes, so more of these states taught) is its first test: added to that plan before its results,
+`spider.deaths` of its s1 in flats 1, 3, 4 and 5 and films of the five arenas filmed here. If it stands there too,
+distil's data near the plates come next: how many of their decisions have the plate behind within 0.4 m and what the
+pupil commands there against its teacher.
 
 ## 155. Patience for the walls the camera has not faced (2026-12-21, done: neither passes; W stays off)
 
@@ -562,6 +626,22 @@ rule against PWF8DKCRSMT, it is the candidate for 6 hours. If it wins in the rob
 one, a middle share (0.75) comes next. If it does not win in the robust world, the share of robust episodes is not what
 the pupil lacks: exp154's kinds of death and the departures by world name the next fault to cut.
 
+**distil_fit of exp144's pupils by world** (in at 13:27; Expected item 7 ✓). In the robust world all three lie down
+where their teacher stays up more often an episode than in the nominal one: s1 11.6 against 9.8, s2 25.6 against 10.4,
+s3 15.8 against 8.6 (the mean 17.6 against 9.6), nearly all within 0.4 m of their plate. Driving, they die in 9, 9 and
+8 of the 32 robust episodes against 3, 2 and 4 nominal (their teacher in 6 and 1), and their awake commands are within
+0.1 of their teacher's in 72, 70 and 72 % of the decisions robust against 74, 73 and 73 % nominal.
+
+**Added at 13:48, before any of its results** (exp154's Decision: in the robust world exp144's pupil s1 dies most often
+stuck, 32 of its 63 deaths in flats 1, 3, 4 and 5, 30 of them within the pad of its plate, standing awake past the
+plate's centre pressed to the wall). `/tmp/x113/q156d.sh pc2 probe 2611 1 3 4 5`: `spider.deaths` of this pupil's s1
+as exp154 ran exp144's (to `runs/exp156d`), and `GROUP=probe /tmp/x113/q156f.sh pc2 2611 FLAT ARENA`: its films of
+exp154's five stand arenas (flat 3's 2000150, flat 5's 2000153, 2000113 and 2000114, flat 1's 2000150; to
+`runs/film156`), both queued on pc2 after its graft. Expected:
+
+- Its robust stuck deaths in the four flats are fewer than 16 (half of exp144's s1's 32): 40 %.
+- It stands past its plate, as in exp154's films, in at most one of the five arenas filmed: 40 %.
+
 ## 157. The walls the camera has not faced, over 6 hours (2026-12-21, running)
 
 **Question.** exp151's teacher that faces the walls its camera has not (W, issue 53) lost over 2 hours: a plate found
@@ -612,14 +692,16 @@ As of 2026-12-21. The plan agreed on 2026-12-10 (a changing world, the frontier,
 hand-written baseline, a held-out test) ran as experiments 5–9. The way now is a hand-made teacher, its flags tested
 one by one, distilled into the brain; the wider picture is on [Goals and plan](Goals-and-plan), "Where we are".
 
-- **The pupil in the robust world** (exp154): why the explorer's pupil dies there about twice as often as its
-  teacher. This comes before any new teacher is distilled (exp144's Decision).
-- **Patience** (exp153's cells): if Q30 joins, the teacher is X0U3WF8DKCRMIFOD5KG35B50L05Q30.
-- **The newest teacher's pupil**, distilled over 6 hours as exp144's, once the pupil's fault in the robust world is
-  known.
+- **The pupil past its plate** (exp154): in the robust world the explorer's pupil dies most often standing awake past
+  its plate, pressed to the wall, where its teacher's rule backs onto the plate. exp156's pupil (`--robust 1`) is the
+  first test; if it stands there too, distil's data near the plates come next. This comes before any new teacher is
+  distilled (exp144's Decision).
+- **The newest teacher's pupil** (X0U3WF8DKCRMIFOD5KG35B50L05, exp149; patience did not join it, exp153), distilled
+  over 6 hours as exp144's, once the pupil no longer stands past its plate.
 - **Walls the camera has not faced**
   ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)):
-  exp151's teacher lost by them because nothing said when to stop; patience may be that stop.
+  exp151's teacher lost by them over 2 hours because nothing said when to stop; patience did not save it (exp155).
+  exp157 runs it over 6 hours.
 - **The map:** walls put in the floor close doorways
   ([issue 48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48));
   readings too far map floor past walls
