@@ -914,6 +914,46 @@ newest teacher's pupil: its cells and seeds 2 and 3 come next. If neither exp159
 the pupil without it is the newest teacher's baseline, and the stand's next remedy (exp158's Decision) is tested on
 it. If they disagree, more seeds of both pairs come first.
 
+## 161. The pupil's docking weighed ten times in the fit (2026-12-21, distil running)
+
+**Question.** exp158: exp144's pupils stand past their plate where their teacher backs onto it. The pupil driving is
+there 20 times as often as its teacher (0.43 % of the decisions against 0.02 %, s1, robust), and stands in 89 % of
+them. Does weighing the awake decisions near the lit plate ten times in distil's fit make the pupil back onto it?
+
+**Why.** distil fits a mean of squares over all decisions, and the teacher's docking is rare in them: the awake
+decisions within NEAR_DOCK (0.4 m) of the lit plate are about 2 % (exp158's dock lines), backing onto it far fewer.
+exp60 weighed the decisions within 1 m of the plate ten times (`--plate-weight 10`) and nothing changed, but 77 to 83 %
+of the decisions are there, the robot lying on its plate most of its life, so that weighed nearly everything. Ten
+times on the awake 2 % makes them about a sixth of the fit. exp159 tests another cause (the nothing taught where the
+teacher lies down, right by where it backs); this one runs beside it on pc2's idle cores.
+
+**Seen before this plan** (15:12 on 21.12): exp158's Actual and exp159's baseline (exp144's 3 seeds' deaths); none of
+exp159's or exp160's results.
+
+**Setup.** `distil --dock-weight 10` (e1ac060): an awake decision with a lit plate in the memory within
+fast_reflex.NEAR_DOCK weighs ten times as much again. Otherwise exp144's s1 distilled anew as exp159's
+(`/tmp/x113/q161.sh pc2 "" MIFOD5KG35`, from q159.sh with the flag in place of `--skip-lying-motion`): the pupil
+PWF8DKCRSMIFOD5KG35Y10, seed 1, grafted (…T), its distil_fit `--events --dock` in each world (32 episodes,
+`runs/fit161-…-s1-r<1|0>.txt`, with the stands of exp159's note at 15:01) and `spider.deaths` at k0 over 6 hours in
+flats 1, 3, 4 and 5 (`runs/exp161d`). The distil should end by about 20:30 and the deaths by about 22:00.
+
+**Expected** (against exp144's s1: deaths exp154, fit exp158 and its run again with the stands), written at 15:12:
+
+- In the robust world, the pupil driving, with the plate behind within 0.10 to 0.15 m its step towards the plate's
+  centre is at least half its teacher's: 40 %.
+- In the robust world it dies stuck fewer than 16 times (exp144's s1 32): 35 %.
+- In the robust world it dies fewer times than exp144's s1 (63): 50 %.
+- In the nominal world it dies at most 30 times (exp144's s1 24): 65 %.
+- Elsewhere it copies about as well: in the robust world, the pupil driving, its share of awake decisions with every
+  command within 0.1 of the teacher's is within 0.03 of exp144's s1's (0.720): 70 %.
+
+**Decision** (set now). If in the robust world it dies stuck fewer than 16 times and fewer times in all, and in the
+nominal world at most 30 times, the weight is kept: with exp159's flag too if that passes as well (both on seeds 2 and
+3 and on the newest teacher's pupil), alone otherwise (seeds 2 and 3, then the cells against exp144's). If it backs
+onto its plate (the step) but dies stuck as often, its deaths say what else holds it. If neither it nor exp159 stops
+the stands, the teacher's commands there come next: one choice, or several the pupil cannot tell apart (exp60's
+turns), which no weight mends.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
