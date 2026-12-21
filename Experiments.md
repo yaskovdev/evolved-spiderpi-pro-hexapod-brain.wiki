@@ -865,6 +865,38 @@ other ways, those deaths come first. If it dies stuck as often, the nothing taug
 stands, and exp158's fit says what next. Added at 14:17: if s1 passes but the 3 seeds do not die stuck less than
 exp144's 3, the cells decide before the flag becomes distil's.
 
+## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, distils running)
+
+**Question.** The newest teacher (X0U3WF8DKCRMIFOD5KG35B50L05, exp149) has no pupil yet: it waited for the stand past
+the plate to be mended (exp144's Decision). Does its pupil, distilled as exp144's, stand past its plate too, and does
+`--skip-lying-motion` (exp159) stop it there? Run beside exp159 on the Mac, idle since exp158, so that whichever way
+exp159 goes, a pupil of the newest teacher is ready for the cells.
+
+**Seen before this plan** (14:37 on 21.12): exp158's Actual (exp144's pupils stand past their plate in both worlds),
+none of exp159's or this plan's runs. The newest teacher has no deaths run.
+
+**Setup.** `/tmp/x113/q160.sh mac "" MIFOD5KG35B50L05` with `TEACHER_HOST=pc2`: the pupil of B50L05's flags
+(checked against exp149's) distilled as exp144's, seed 1, with the flag (PWF8DKCRSMIFOD5KG35B50L05U) and without
+(PWF8DKCRSMIFOD5KG35B50L05), both on the Mac at once; each grafted (…T), given distil_fit `--events --dock` in each
+world (32 episodes, `runs/fit160-…-s1-r<1|0>.txt`) and `spider.deaths` at k0 over 6 hours in flats 1, 3, 4 and 5
+(`runs/exp160d`); and the teacher's `spider.deaths` in the same flats on pc2 (as exp147 gave exp142's teacher), the
+pupils' baseline. The distils should end by about 19:30 and the deaths by about 22:00.
+
+**Expected** (the robust world unless said; the deaths in the 4 flats × 64 arenas), written at 14:37:
+
+- Without the flag, with the plate behind within 0.10 to 0.15 m, its step towards the plate's centre is under half
+  its teacher's (it stands there as exp144's pupils): 80 %.
+- With the flag, that step is at least half its teacher's: 50 %.
+- With the flag it dies stuck fewer times than without: 55 %.
+- Without the flag it dies more times than its teacher: 80 % (exp144's s1 63 against its teacher's 39).
+- In the nominal world, without the flag it dies at most as many times as its teacher: 60 % (exp144's s1 24 against
+  38).
+
+**Decision** (set now). If exp159 passes and here the pupil with the flag dies stuck less than without, it is the
+newest teacher's pupil: its cells and seeds 2 and 3 come next. If neither exp159 nor this pair shows the flag helping,
+the pupil without it is the newest teacher's baseline, and the stand's next remedy (exp158's Decision) is tested on
+it. If they disagree, more seeds of both pairs come first.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
