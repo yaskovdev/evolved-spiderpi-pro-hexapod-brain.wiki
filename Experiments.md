@@ -896,6 +896,14 @@ stands (153 s an episode, the longest 442 s) begin short of the line that counts
 stands Expected above would be ✗ too (9 of 26 past the plate; 12 of 26 with the others). exp159's and exp162's seeds
 are weighed against these seed by seed, both kinds of stand together.
 
+Where they stand, from the same fits' lines by the plate (the pupil driving): none of the three has learnt to back
+onto its plate. With its centre behind within 0.10 to 0.15 m all step 0.003 to 0.014 m a decision towards it where
+their teacher steps 0.10 to 0.11, in both worlds, and stand in 62 to 93 % of the decisions where their teacher moves.
+s2 alone also stalls short of it, in the robust world only: with the plate ahead there (1.05 % of its decisions, its
+most of any band) it steps 0.017 m against its teacher's 0.122 and stands in 82 % of them (s1 33 %, s3 8 %; nominal
+4 to 11 %). So the pupils stall in the ring just outside the 0.1 m where their teacher lies down: all behind the
+plate, s2 ahead of it too.
+
 ![exp159 stands, 3 seeds: exp144's pupils standing awake near the plate](images/exp159-stands-3seeds.png)
 
 **Decision** (set now). If in the robust world it dies stuck fewer than 16 times and dies fewer times in all, and in
