@@ -4826,6 +4826,77 @@ any cells for a wall's thickness, then by K's rule. It looks at the outer wall's
 mapped past it, and stops at a room's unknown floor behind a door. Its pilot is exp142's. The map's fault itself is
 issue #57; a margin on the camera's free marks is the fix at its source, for an experiment of its own.
 
+## 142. A margin on the camera's range (2026-12-21, running)
+
+**Question.** exp141 found that the map holds floor free past the walls (issue #57): the camera reads one place in
+five 17 % too far or more, and past 1.5 m it misses half the places and reads none, which frees floor to 1.9 m,
+through a wall 1.5 to 1.9 m away. With `--camera-margin 0.35` (commit 35d9d57; the letter G35) the map takes the floor
+free along a camera ray only up to a cell short of the reading over 1.35, the reading's own cell still occupied, and a
+ray that reads none looks only as far as it frees. With it, is the explorer with K's look, X0U3WF8DKCRMIFOD5KG35, the
+best teacher over 6 hours: does it beat X0U3WF8DKCRM? And do X0U3WF8DKCRM and X0U3WF8DKCRMIFOD5 gain from it?
+
+**Seen before this plan.**
+
+- The pilot of `--occlude-wall` (commit bba650a; the letter T: past the first obstacle the look goes on over any
+  cells for 0.3 m (T3) or 0.2 m (T2), then stops by K's rule), map_diag `--targets` (`runs/dg142p`). Expected at
+  01:40, as it started: in the four film arenas over 2 hours X0U3WF8DKCRMIFOD5KT3 goes for frontier outside the flat
+  for at most half K's 2260 s, and at most X0U3WF8DKCRMIFOD5's 763 s; it scores above K's 1.266, and within 0.3 of
+  X0U3WF8DKCRMIFOD5's 1.705; in flat 5's 2000103 it makes more meals than X0U3WF8DKCRMIFOD5's 20; T2's time outside
+  lies between T3's and K's; it lives the 30 minutes in at least 5 of flat 9's seven arenas. Two of the seven held:
+  41 meals, and 6 of the 7 alive. T3 went for frontier outside the flat for 1739 s and scored 1.035; T2 for 1593 s,
+  scoring 0.520. Looking at the floor past the wall hides only part of it from the frontier: T is dropped.
+- The first margin starved the explorer. In a smoke test (home's arena 2000100, 900 s) X0U3WF8DKCRMIFOD5KG35 found 3
+  frontier cells, ate nothing and scored −0.563 (K: 4 meals, 0.219). Its look went on to 2 m while the floor held free
+  ended near 1.38 m, so no unlooked cell bordered the free floor, and with `--frontier-free` the way to the frontier
+  goes only over the free floor. So a ray that reads none now looks only as far as it frees (35d9d57): 4 meals,
+  0.212, 127 frontier cells (K 159), and no cell held free or frontier past the outline (K: 66 + 30 free, 14 + 20
+  frontier).
+- The margin's pilot (map_diag `--targets`, `runs/dg142p`; the figure). Expected at 02:07, before it ran; five of the
+  seven held, one in part.
+  - X0U3WF8DKCRMIFOD5KG35's cells held free past the outline in the four film arenas, at most 30 % of K's 896 (85 %):
+    yes, 4. Its frontier cells past it, at most 30 % of K's 164 (80 %): yes, 8. Its time going for frontier outside
+    the flat, at most half K's 2260 s (85 %) and at most X0U3WF8DKCRMIFOD5's 763 s (70 %): yes, 53 s.
+  - Its mean score over 2 hours above K's 1.266 (70 %): yes, 2.632; above X0U3WF8DKCRMIFOD5's 1.705 (45 %): yes;
+    above X0U3WF8DKCRM's 2.688 (10 %): no.
+  - X0U3WF8DKCRMIFOD5G35's mean score above X0U3WF8DKCRMIFOD5's 1.705 (45 %): no, 1.621. In flat 5's 2000103 it never
+    leaves the first room and dies at 6609 s: with the free floor shorter, its look 0.5 m past the walls covers the
+    floor beyond the doorways, so no unlooked cell borders the free floor, and no frontier is left.
+  - X0U3WF8DKCRMG35's mean score within 0.3 of X0U3WF8DKCRM's 2.688 (50 %): yes, 2.797. It took 26 blows in the four
+    (X0U3WF8DKCRM 50) and went for frontier outside the flat for 154 s (716 s).
+  - X0U3WF8DKCRMIFOD5KG35 lives the 30 minutes in at least 5 of flat 9's seven arenas (65 %): yes, in all 7 (K 6).
+
+![exp142's margin pilot: map_diag's maps over 2 hours of X0U3WF8DKCRMIFOD5K (left), X0U3WF8DKCRMIFOD5KG35 (middle) and X0U3WF8DKCRMIFOD5G35 (right) in flat 5's arena 2000103 (top) and home's 2000143 (bottom): blue to red the path, black where it touches, orange squares the frontier, lavender the unknown cells looked at, pale blue the floor held free](images/exp142-pilot.png)
+
+**Setup.** exp141's cells (`/tmp/x113/q142.sh`, q141.sh with the letters T and G) with three arms, each with the
+margin: X0U3WF8DKCRMIFOD5KG35, X0U3WF8DKCRMIFOD5G35 and X0U3WF8DKCRMG35. 20 cells each (ten flats, k0 and k0.5) of
+64 arenas, nominal and robust, over 21600 s and over 7200 s, on pc2, pc1 and the Mac:
+`runs/exp142/exp142-X0U3WF8DKCR<arm>-<flat>-k<0|05>-s<21600|7200>.{tsv,txt}`. Each is paired per arena
+(`spider.paired --cells`) with its arm without the margin and with X0U3WF8DKCRM: over 6 hours exp140's and exp141's
+cells, over 2 hours exp130's, exp139's and exp141's. A check that nothing else changed: X0U3WF8DKCRM's cell home k0
+over 2 hours, run again at 35d9d57, must equal exp130's. Films of X0U3WF8DKCRMIFOD5KG35 over 6 hours in the four film
+arenas (`runs/chk142`).
+
+**Expected** (nominal, over the 20 cells unless said; "beats" means by more than twice the standard error):
+
+- Over 6 hours X0U3WF8DKCRMIFOD5KG35 beats K (X0U3WF8DKCRMIFOD5K): 90 %; over 2 hours: 85 %.
+- Over 6 hours it scores higher than X0U3WF8DKCRMIFOD5: 65 %; beats it: 45 %.
+- Over 6 hours it scores higher than X0U3WF8DKCRM: 50 %; beats it: 30 %; loses to it: 25 %. Over 2 hours it loses to
+  X0U3WF8DKCRM: 65 %.
+- Over 6 hours it loses to X0U3WF8DKCRM in the flats of 4 plates: 85 %; it beats it in flats 3, 4, 5 and 7: 75 %.
+- At k0 over 6 hours it dies in at most 40 of the 640 arenas (K's; X0U3WF8DKCRM's 37): 60 %.
+- Over 6 hours X0U3WF8DKCRMG35 scores higher than X0U3WF8DKCRM: 55 %; beats it: 25 %; loses to it: 15 %.
+- Over 6 hours X0U3WF8DKCRMIFOD5G35 loses to X0U3WF8DKCRMIFOD5: 40 %; at k0 it dies in more of the 640 arenas than
+  X0U3WF8DKCRMIFOD5's 51: 60 %.
+- The robust world agrees with the nominal on whether X0U3WF8DKCRMIFOD5KG35 beats, ties or loses to X0U3WF8DKCRM
+  over 6 hours: 75 %.
+
+The margin corrects the map against the measured camera, so it stays in every arm's map unless X0U3WF8DKCRMG35 loses
+to X0U3WF8DKCRM over 6 hours or over 2; then its cost, by flat group, comes first. If X0U3WF8DKCRMIFOD5KG35 beats
+X0U3WF8DKCRM over 6 hours and does not lose to it in the robust world, it is the best teacher over 6 hours: I ask the
+user whether to make the standard life longer, with the 2-hour result beside it, and it is the next teacher to
+distil. If it ties, the explorer's one-time cost in the flats of 4 plates is the next fault to cut. If it loses, the
+flat groups show where.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
