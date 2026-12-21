@@ -1215,6 +1215,46 @@ and 8.651), written at 17:19:
 nominal deaths come first (exp159's films: lying down away from a plate). If it does not win robust, its fewer
 deaths have not bought energy, and its fits say what it does instead.
 
+## 164. A teacher that looks at a plate held dark once it may have relit (2026-12-21, pilot running)
+
+**Question.** In exp159's films each of the 5 lie-downs the robot died in had nothing to go for: no frontier left, no
+plate held lit, and the plates held dark not shown, as it knew fewer than `--dark-fed`'s 3 (none, 1 or 2; its battery
+0.34 to 0.41). The memory holds a plate dark for the world's longest dark time (1200 s after its emptying, longer
+after each miss), so the robot learnt of a relight too late: in flat 1's arena 2000153 the teacher lay down at 379 s,
+3.96 m from plate 1, which relit at 663 s, when it still had 0.266 of its battery (the memory expected the relight at
+1241 s), and it died at 1195 s. B50L05, the newest teacher, dies the same way there (exp150: asleep from 378 s, dead
+at 1195 s). Does a teacher that goes to look at a plate held dark once it may have relit die less often, and score no
+less?
+
+**Seen before this plan** (18:06 on 21.12): exp159's films and their traces, exp150's deaths of B50L05 (the
+baseline); none of exp164's runs.
+
+**Setup.** `--dark-early S` (a59a4c6; flags[33], arm letter J): when no plate held lit is shown and the battery lasts
+the walk to and the wait at none of the plates held dark (priced as `--dark-reserve` prices them), the senses show the
+nearest plate held dark for S s or more (a new aim, "early"), hungry or not. S = 600 s is the world's shortest dark
+time (600 to 1200 s), so the plate shown may have relit; if it has not, the robot lies there, nearer its relight than
+anywhere else, and as its battery and the wait shrink alike it stays shown. A robot whose battery lasts some plate
+held dark does what B50L05 does: it waits for that plate.
+
+Pilot: J600 (X0U3WF8DKCRMIFOD5KG35B50L05J600) against exp150's B50L05 in exp150's 5 flats (home, 1, 4, 5 and 8):
+spider.deaths at k0, the 64 arenas from 2000100 over 21600 s in both worlds, with exp150's arguments
+(`/tmp/x113/q164.sh`, new), on the Mac at pueue priority 1 (tasks 1257 to 1261); and the nominal films (traces) of
+flat 1's arena 2000153 for both, 1800 s (1262 and 1263). In by about 20:30.
+
+**Expected** (B50L05 in the 5 flats: nominal 59 deaths of 320, 47 asleep and 12 astray; robust 66, 34 asleep, 29
+astray and 3 other; mean energy nominal 9.953, robust 9.354), written at 18:06:
+
+- J600 dies less often than B50L05, both worlds together (fewer than 125 deaths): 60 %.
+- Its deaths asleep, on a plate or off it, fall by a quarter or more (from 81 to 60 or fewer): 50 %.
+- Its deaths astray rise by 5 or fewer (from 41 to 46 or fewer): 55 %.
+- Its energy, paired by arena (flat, world and seed), is not below B50L05's by more than twice the error: 70 %.
+- In flat 1's arena 2000153 (nominal) it lives past 1195 s, where B50L05 died: 75 %.
+
+**Decision** (set now). If it dies less often and scores no less, J600 joins the teacher, and its pupil is distilled
+over 6 hours as exp160's. If it dies less often but scores less, a later look (S = 900 s) is tried against it. If it
+does not die less often, the films say why (the plate it looked at was still dark, or the walk took the battery), and
+the memory has to learn the relight sooner (exp152).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
