@@ -2067,19 +2067,22 @@ memory expects, else walk. If their deaths astray do not fall, films of those de
 
 ## 173. Reading the tags farther or more slantwise (2026-12-22, running)
 
-**Question.** The camera reads a tag within 2 m and at most 60° off its face: an assumption (Flat-world's table), never
-measured, and the robot holds its detector to it (`robot/live_brain.py`). At 640 × 480 px across the 73° field, a 16 cm
-tag is about 35 px wide at 2 m and 23 px at 3 m, half as wide 60° off its face and a quarter 75° off. Plates not found
-decide most of the teacher's deaths: Z60 knowing every plate from the start dies 29 times against 98 (exp170). Of
-Z60U4P's 87 deaths in the 6 flats (exp170), 71 come with plates it did not know (the figure, right): in 39 its map held
-the floor before such a plate's tag as looked at (`floor_at`), so its frontier no longer led there, and in 32 it had
-never looked at their floor. How many would reading the tags farther or more slantwise save? A diagnostic on Z60U4P,
-joining nothing, with `SPIDER_TAG_REACH` (m) and `SPIDER_TAG_SLANT` (degrees; 8303d23). The arenas' tags are placed by
-the assumed 2 m and 60°, and the frontier's look and the camera's walls go out to the assumed 2 m all the same, so only
-the reading changes:
+**Question.** The camera reads a tag within 2 m and at most 60° off its face: an assumption (Flat-world's table), not
+measured with these tags, and the robot holds its detector to it (`robot/live_brain.py`). At 640 × 480 px across the
+73° field, a 16 cm tag is about 35 px wide at 2 m and 23 px at 3 m, half as wide 60° off its face and a quarter 75°
+off. The drift session (12.12) read the kit's 3.5 cm tag to about 0.8 m with the frames as taken (`tag_camera.py`'s
+note): by the tag's size in the image, a 16 cm one to about 3.7 m head-on; how far off its face, nobody has measured
+(added at 01:36, before any of this plan's runs ended). Plates not found decide most of the teacher's deaths: Z60
+knowing every plate from the start dies 29 times against 98 (exp170). Of Z60U4P's 87 deaths in the 6 flats (exp170),
+71 come with plates it did not know (the figure, right): in 39 its map held the floor before such a plate's tag as
+looked at (`floor_at`), so its frontier no longer led there, and in 32 it had never looked at their floor. How many
+would reading the tags farther or more slantwise save? A diagnostic on Z60U4P, joining nothing, with
+`SPIDER_TAG_REACH` (m) and `SPIDER_TAG_SLANT` (degrees; 8303d23). The arenas' tags are placed by the assumed 2 m and
+60°, and the frontier's look and the camera's walls go out to the assumed 2 m all the same, so only the reading
+changes:
 
-- **r3**: within 3 m, at most 60° off (9.4 m² of floor before a tag, against 4.2): a 24 cm tag, if what the detector
-  reads goes by the tag's size in the image.
+- **r3**: within 3 m, at most 60° off (9.4 m² of floor before a tag, against 4.2): short of what the drift session's
+  note gives head-on, or a 24 cm tag if a 16 cm one reads to 2 m only.
 - **s75**: within 2 m, at most 75° off (5.2 m²): a tag on each face of a wedge turned 15° from the wall either way.
 - **r3s75**: both (11.8 m²).
 
