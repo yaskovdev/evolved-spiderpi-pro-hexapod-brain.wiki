@@ -113,7 +113,7 @@ too old for it.
   count too, but do not wait (but `spider.population_mean`, which takes none: with `--at` it may wait for hours). Runs
   are let in in the order they came, so small ones do not starve a big one, and one
   bigger than the budget runs alone. The groups' slots
-  (`pueue parallel N -g GROUP`) now bound only how many runs start, and so the memory: on pc2 `default` 12 (the
+  (`pueue parallel N -g GROUP`) now bound only how many runs start, and so the memory: on pc2 `default` 16 (the
   evolutions), `oracle` 32 and `probe` 16 scores. Before the gate the slots alone bounded the threads, up to 144 on
   pc2's 64 cores, and beyond 64 an evolution slows several times, though it still gets all its CPU time:
   on 14.12 exp90's generations took 27 s with only the two evolutions (8 threads each) going, about the same beside

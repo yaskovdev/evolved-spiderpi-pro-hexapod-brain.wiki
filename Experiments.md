@@ -268,7 +268,7 @@ Lessons:
 **Decision (11:54).** By the rule none passes: the waits stay as they are, and the teacher stays
 X0U3WF8DKCRMIFOD5KG35B50L05. The look at the deaths where the memory held another plate lit is done above.
 
-## 153. A teacher that gives up the frontier after a long walk with no new plate (2026-12-21, pilot running)
+## 153. A teacher that gives up the frontier after a long walk with no new plate (2026-12-21, cells running)
 
 **Question.** exp152 left the waits as they are. The other big spend is exploring: B50L05's fed robot (above 0.5 of
 a battery) explores whenever every plate it knows is held dark, and it explores on when nothing is left to find. In
@@ -324,6 +324,61 @@ and 6 hours, paired with exp149's B50L05 cells, joining by exp149's rule) if ove
 and dies in no more runs; of those the highest, but within 0.1 of it the larger M (it gives up on fewer plates in the
 flats the pilot leaves out) and the arm without P. If none passes, patience stays off: the walks after the last
 plate are the price of the plates the robot would otherwise never learn.
+
+**Actual (the pilot, 12:24 on 21.12).** Not as expected: every arm passes, and patience pays more in lives than in
+metres. Of the Expected the first ✓ (the home cell run again on the Mac and on pc2, task 2583, matches exp152's byte
+for byte, so pc2's runs pair too); the second ✗ (Q20 scores higher, +0.476 ± 0.175) and its second part ✓ (it knew
+0.84 of flat 5's plates by the end, B50L05 0.98); the third ✓ (Q40 +0.347 ± 0.114, and +0.283 ± 0.158 in flat 5's
+nominal world) and its last part ✗ (Q30 is the highest, not between); the fourth ✓ (31 of the 32 runs); the fifth ✗
+(Q20P −0.038 ± 0.027 against Q20, Q40P +0.019 ± 0.029 against Q40); the sixth ✗ for Q20 (13 deaths to 21) and ✓ for
+Q40 (20); the seventh ✓ (all five pass).
+
+| arm − B50L05 | 96 runs | flat 5: nominal, robust | flat 4 | home | deaths (asleep) | plates known: flats 5, 4 |
+|---|---|---|---|---|---|---|
+| Q20 | +0.476 ± 0.175 | −0.69, +0.53* | +1.29, +1.14* | +0.16, +0.43* | 13 (8) | 0.84, 0.83 |
+| Q30 | **+0.530 ± 0.147** | −0.07, +0.60* | +1.30, +1.16* | +0.05, +0.14 | 17 (11) | 0.91, 0.91 |
+| Q40 | +0.347 ± 0.114 | +0.28, +0.13 | +1.00, +0.64* | 0.00, +0.03 | 20 (14) | 0.95, 0.92 |
+| Q20P | +0.438 ± 0.172 | −0.72, +0.48 | +1.29, +1.06* | +0.20*, +0.33* | 13 (8) | 0.83, 0.83 |
+| Q40P | +0.366 ± 0.116 | +0.26, +0.09 | +0.97, +0.76* | +0.11, +0.01 | 19 (13) | 0.95, 0.91 |
+
+(Fitness an arena. B50L05: 2.779 an arena, 21 deaths of the 96 runs, 15 asleep. Each cell of 16 runs paired arena
+by arena; * beyond twice its standard error. Plates known by the end: in the runs both the arm and B50L05 lived,
+where B50L05 knew 0.98 and 0.95; at home every arm knew as many as B50L05, 0.96. `/tmp/x113/an153.py`.)
+
+![exp153's pilot](images/exp153-pilot.png)
+
+![exp153's sketch](images/exp153-sketch.png)
+
+- Patience mostly saves lives. Deaths asleep, waiting on a dark plate till the battery ends (exp150's B), fall from
+  15 to 8 with Q20 and to 11 with Q30. The fed robot that stops walking for nothing reaches its next wait with more
+  battery. The replay counted only the metres; the score also counts what those metres leave for the waits.
+- It does cost plates. Q20 knew 0.84 of flat 5's plates by the end, against 0.98, and lost 0.69 an arena in flat 5's
+  nominal world, where each plate is worth the most. Q30 gives up on fewer (0.91) and loses almost nothing there
+  (−0.07), yet keeps most of Q20's gains elsewhere.
+- Flat 4 gains about a battery an arena with every arm (+0.64 to +1.30). There B50L05 walked 48 m after its last
+  plate (the sketch), and its last plates brought less than those walks cost.
+- P adds nothing either way. Lying on the nearest dark plate, rather than where it gave up, neither charges it
+  sooner nor costs it the walk.
+- Films of two flat-5 arenas (2000110 and 2000112, nominal, `runs/chk153q` against `runs/chk153`) show it at work.
+  Q20 walked 98 and 104 m for the frontier, Q40 118 and 124, B50L05 129 and 181, and all four still learnt the 10
+  plates, the last by 1477 s in 2000110 and by 1608 s in 2000112. (Films of the same arenas, not the very runs of
+  the pilot.)
+
+**Decision (12:24).** Q30 goes on to the cells: it scores highest, and Q20, within 0.1 of it, has the smaller M.
+Its 40 cells were queued at 12:21 to `runs/exp153`: on pc2 the 20 over 6 hours and flats 5 to 9 over 2 hours, on
+the Mac home, 1 and 2, on pc1 3 and 4. They are paired with exp149's B50L05 cells by `/tmp/x113/an153c.sh`, a copy
+of `an149.sh` that knows exp153's cells. As in exp148 and exp149, the rule is read in the nominal world, with the
+robust world as a check.
+
+**Expected of the cells**, written at 12:24, before any cell had ended:
+
+- Over 6 hours Q30 scores higher than B50L05 in the nominal world: 75 %; in the robust world: 80 %. Six hours leave
+  more time after the last plate, and more waits.
+- It loses to B50L05 over neither 6 hours nor 2 hours in either world: 85 %.
+- Over 6 hours at k0 it dies in fewer of the 640 arenas than B50L05 (77 nominal, 129 robust) in both worlds: 80 %.
+- Over 6 hours it gains less at k0.5 than at k0 in the nominal world: 60 %. Knowing half the plates from the start,
+  it finds the rest after longer walks, so patience gives up on more of them.
+- Q30 joins by the rule: 70 %. Then the teacher is X0U3WF8DKCRMIFOD5KG35B50L05Q30.
 
 ## What the literature says
 
