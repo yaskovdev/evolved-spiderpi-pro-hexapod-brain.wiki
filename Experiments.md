@@ -584,7 +584,7 @@ the arm and Q30 lived; Q30 knew 0.896, 0.894 and 0.948, at home 0.963 and 0.962 
 **Decision (13:11).** W with patience stays off: neither arm passes, and Q30 did not join. Whether W pays over 6
 hours, without patience, is exp157's question.
 
-## 156. A pupil distilled in the robust world alone (2026-12-21, distils running)
+## 156. A pupil distilled in the robust world alone (2026-12-21, cells running)
 
 **Question.** exp144's pupil of the explorer, PWF8DKCRSMIFOD5KG35T, trails its teacher X0U3WF8DKCRMIFOD5KG35 over 6
 hours by 0.353 in the nominal world but by 1.261 in the robust one, where at k0 it dies in 150 of the 640 arenas (the
@@ -677,6 +677,20 @@ stuck deaths by more than half, but the deaths it saves there go astray, and it 
 instead: exp159's flag mends the stand better, in both worlds.
 
 ![exp156 s1's deaths by kind in flats 1, 3, 4 and 5 against exp144's s1's and their teacher's](images/exp156-deaths.png)
+
+**The 3 seeds' fits with `--dock`** (ended by 17:14 on pc2; figure): driving the 32 robust episodes, the three pupils
+stand awake near their plate 39, 33 and 8 s an episode (past it 22, 27 and 2 s) against exp144's pupils' 97, 168 and
+66 s, and 2 of their 24 deaths end such a stand (both s2's, past the plate) against exp144's 12 of 26; yet they die as
+often (8, 8 and 8 against 9, 9 and 8; their teacher 6). In the nominal world they stand there 21, 10 and 37 s
+(exp144's 31, 53 and 43 s) and die 3, 2 and 6 times (exp144's 3, 2 and 4; their teacher once), 3 of the 11 deaths
+ending a stand. They lie down where their teacher stays up 18.0, 14.8 and 5.4 times an episode in the robust world
+(the mean 12.7 against exp144's 17.6), so the last Expected item ✓, and their awake commands are within 0.1 of their
+teacher's in 70, 71 and 77 % of the decisions there (exp144's 72, 70 and 72 %). So `--robust 1` cuts the stands by
+the plate to a quarter but not the deaths of the episodes driven: as in s1's deaths, those it saves from a stand die
+otherwise. exp159's s1 (both worlds, the lying motion untaught) stands 8 s an episode there and dies 5 times. The
+first six items wait for the 6-hour cells (pc2).
+
+![exp156's 3 seeds' stands near the plate and deaths in their fits by the plate, against exp144's and exp159's s1](images/exp156-stands.png)
 
 ## 157. The walls the camera has not faced, over 6 hours (2026-12-21, done: neither passes; W stays off)
 
@@ -1036,7 +1050,7 @@ the tags: the remedy is the teacher's (to look for tags where its map holds floo
 lie down where it is, as exp149's newest teacher), tried as exp147 to exp149 were. If the first fails, they are the
 pupil's: it lies down where its teacher would explore, so the distil must teach that walk better.
 
-## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, distils running)
+## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, fits and deaths running)
 
 **Question.** The newest teacher (X0U3WF8DKCRMIFOD5KG35B50L05, exp149) has no pupil yet: it waited for the stand past
 the plate to be mended (exp144's Decision). Does its pupil, distilled as exp144's, stand past its plate too, and does
@@ -1169,7 +1183,7 @@ alone is kept (the simpler); else both flags become distil's, tried on seeds 2 a
 pupil next. If it backs onto its plate but dies stuck as often, its deaths say what else holds it. If it stands past
 its plate as exp144's pupils, the nothing taught by the plate is not why, and exp161's weight comes next.
 
-## 163. exp159's pupil over 6 hours (2026-12-21, cells queued)
+## 163. exp159's pupil over 6 hours (2026-12-21, cells running)
 
 **Question.** exp159's pupil (`--skip-lying-motion`) no longer dies stuck, and its s1 dies in the robust world less
 often than its teacher, in the nominal world as often as exp144's 3 seeds. Does it then score more energy than
