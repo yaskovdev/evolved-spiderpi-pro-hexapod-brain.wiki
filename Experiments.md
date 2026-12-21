@@ -1653,18 +1653,17 @@ but deaths astray rise by more than 10, the spare does not cover the way back: i
 frontier back to the nearest lit plate too. If deaths asleep do not fall, the films and the plates known at death say
 why (no frontier left, none within the spare's reach, or the plates dark on the way back).
 
-**Actual** (Z60's deaths ended by 21:25 on pc2, Z80's in 5 of the 6 flats; `spider.deaths_compare`,
-`spider.deaths_known` (with aa16a5a's deaths asleep away from a plate and plates known where the other lives) and the
-films; written at 21:27): 6 of the 7 items as expected (the sixth on Z80's 5 flats so far). Z60 dies 98 times against
-B50L05's 140 (robust 66 against 80, nominal 32 against 60; item 3 ✓), asleep 60 times against 87 (item 1 ✓) and astray
-34 times against 49 (item 4 ✓). 83 of its deaths knew fewer than every plate, against 107 (item 2 ✗: a fall of 22 %, not
-a quarter). Its energy, paired by arena, is 0.60 ± 0.22 above B50L05's (robust +0.45 ± 0.31, nominal +0.75 ± 0.31; item
-5 ✓). In the 5 flats Z80 has (all but 5), its deaths asleep, 64, lie between Z60's 43 and B50L05's 69 (item 6 ✓ so far);
-it dies 102 times against Z60's 71 and B50L05's 107, nominal as often as B50L05 (48 against 46), and its energy is +0.14
-± 0.17. In flat 1's arena 2000153 Z60 lives the film's 1800 s with 6 dockings, where B50L05 and Z80 die at 1195 s (item
-7 ✓).
+**Actual** (Z60's deaths ended by 21:25 on pc2, Z80's by 21:43; `spider.deaths_compare`, `spider.deaths_known` (with
+aa16a5a's deaths asleep away from a plate and plates known where the other lives) and the films; written at 21:27, Z80's
+last flats added at 21:44): 6 of the 7 items as expected. Z60 dies 98 times against B50L05's 140 (robust 66 against 80,
+nominal 32 against 60; item 3 ✓), asleep 60 times against 87 (item 1 ✓) and astray 34 times against 49 (item 4 ✓). 83 of
+its deaths knew fewer than every plate, against 107 (item 2 ✗: a fall of 22 %, not a quarter). Its energy, paired by
+arena, is 0.60 ± 0.22 above B50L05's (robust +0.45 ± 0.31, nominal +0.75 ± 0.31; item 5 ✓). Z80's deaths asleep, 76, lie
+between Z60's 60 and B50L05's 87 (item 6 ✓); it dies 127 times, nominal nearly as often as B50L05 (56 against 60), and
+its energy is 0.38 ± 0.19 above B50L05's. In flat 1's arena 2000153 Z60 lives the film's 1800 s with 6 dockings, where
+B50L05 and Z80 die at 1195 s (item 7 ✓).
 
-![exp167's deaths by kind: B50L05 and Z60 in flats home, 1, 3, 4, 5 and 8](images/exp167-deaths.png)
+![exp167's deaths by kind: B50L05, Z60 and Z80 in flats home, 1, 3, 4, 5 and 8](images/exp167-deaths.png)
 
 How many plates the robot knows decides who lives. Z60 lives in 79 arenas where B50L05 dies, and there it knew more
 plates by the time B50L05 died (nominal 4.68 against 3.78, more in 23 of 41 arenas and fewer in 3; robust 5.11 against
@@ -1691,11 +1690,11 @@ found at 127 s a third plate that B50L05 and Z80 never found, and lived on the t
 
 **Lessons.** Exploring fed, while the battery spares the walk to a frontier, is what the teacher lacked: Z60 dies 30 %
 less often, fewer times both asleep and astray, and gathers more energy, because it knows more plates when they count.
-The spare has to be bold: with 0.80 (Z80) the robot dies nominal as often as B50L05. Where Z60 dies and B50L05 lives,
-Z60 knew fewer plates, and in 12 of the 37 no frontier was left: the closed block cuts its exploring short (exp168's
-Z60Y tests the mend), and with fewer than three plates known it has no dark plate to wait on, so it lies down where it
-stands. Most of its deaths left (46 of 60 asleep) still lay by a plate with a frontier left: it waited for a relight
-where another plate might have been found.
+The spare has to be bold: with 0.80 (Z80) the robot dies nominal nearly as often as B50L05 (56 against 60). Where Z60
+dies and B50L05 lives, Z60 knew fewer plates, and in 12 of the 37 no frontier was left: the closed block cuts its
+exploring short (exp168's Z60Y tests the mend), and with fewer than three plates known it has no dark plate to wait
+on, so it lies down where it stands. Most of its deaths left (46 of 60 asleep) still lay by a plate with a frontier
+left: it waited for a relight where another plate might have been found.
 
 **Decision** (by the plan's): Z60 dies less often, with fewer deaths asleep, and scores more, so it joins the teacher
 (Z80 dies more often than Z60). Its pupil is distilled (exp169): s1 and its cells first, then seeds 2 and 3, the order
