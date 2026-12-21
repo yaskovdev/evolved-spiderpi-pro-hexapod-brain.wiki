@@ -542,6 +542,47 @@ that long, and often nothing).
 
 Since then the frames go to the Mac, where the brain runs ([Before](#before-check-it-in-the-model)).
 
+## Tags session: how far and how slantwise the camera reads a tag (prepared 2026-12-22)
+
+Why: the flat world reads a plate's tag nearer than 2 m and less than 60° off its face (`forage2d.TAG_REACH`,
+`TAG_SLANT`), an assumption nobody measured; [experiment 173](Experiments) weighs wider ones.
+`tag_camera.py`'s note from the drift session (a 3.5 cm tag read to about 0.8 m at scale 1, 1.2 m at scale 2) gives,
+by the tag's size in the image, about 3.7 m head-on for a 16 cm tag, and nothing off its face.
+
+How: `python3 session.py --tags` (19 steps, about 12 min): films of 4 s with the arm at 550:91:450, treading in place,
+the camera's exposure fixed at 10 ms as `body_server.py` reads it, the robot facing a 16 cm tag on a plain wall (its
+centre 10-15 cm high) from 1, 2, 3, 4 and 5 m head-on, 2, 3 and 4 m at 45°, 1, 2 and 3 m at 60° and 1 and 2 m at 75°
+off its face (from the sonar's front, by tape); 3 m head-on with the camera's own exposure and in dim light; a walk to
+the tag from 4 m head-on (25 s, stopped by the sonar at 0.4 m) and one from 3 m at 60° (12 s). Then
+`robot/tag_reach.py` reads each film with `tag_camera`'s detector (cv2.aruco, the robot's on 2026-12-12) at scale 1,
+as the brain reads, and at scale 2: the share of the frames reading the tag, the distance and slant read against the
+truth, and per angle the farthest distance read in at least 90 % of the frames (the world misses 10 % of its looks).
+
+    python robot/tag_reach.py robot/captures/<session> [size=0.16] [every=1]
+
+What an ideal camera would do: the same detector on frames drawn by the pinhole camera (`tests/test_tag_reach.frame`,
+with blur, noise and JPEG) reads a 16 cm tag to about 4 m head-on and at 45°, 3-3.5 m at 60° and, now and then,
+1.5-2.5 m at 75° when the image is sharp (0.7 px of blur); with 1.5 px of blur, to 2.5 m head-on, 2 m at 45°, 1.5 m at
+60° and under 1 m at 75°. How sharp the claw camera is, treading in place, the session tells.
+
+![An ideal camera reading a 16 cm tag, seen from above, the tag at (0, 0) facing up: the share of synthetic frames
+cv2.aruco reads at scale 1 with 0.7 px of blur (left) and 1.5 px (right), and the world's reading now (2 m, 60°) and
+experiment 173's arms r3 (3 m, 60°) and s75 (2 m, 75°)](images/tags-ideal-camera.png)
+
+Expected (01:46 on 2026-12-22), the shares of the frames at scale 1:
+
+- Head-on, at least 90 % at 3 m: 60 %; at 4 m: 30 %.
+- At 60°, at least 90 % at 2 m: 55 %; at 3 m: 20 %.
+- At 75°, at least 90 % at 1 m: 55 %; at 2 m: 15 %.
+- Where it reads in at least 90 % of the frames, the distance's median within 10 % of the truth: 75 %.
+- At 45-75°, the slant's median within 15° of the truth where it reads in at least 90 %: 40 %.
+- Scale 2 reads at least 0.5 m farther than scale 1 head-on: 45 %.
+- In dim light, at 3 m head-on, at least 20 points fewer than in the room's usual light: 45 %.
+
+Decision: the world takes the measured reading (`TAG_REACH` and `TAG_SLANT`, or a reach falling with the angle if the
+films show one, as forage2d's in-sight rule), and the teacher's deaths are scored again with it before anything new
+is learnt from them. Not yet run.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start

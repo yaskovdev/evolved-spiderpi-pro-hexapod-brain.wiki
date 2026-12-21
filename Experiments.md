@@ -2072,7 +2072,10 @@ measured with these tags, and the robot holds its detector to it (`robot/live_br
 73° field, a 16 cm tag is about 35 px wide at 2 m and 23 px at 3 m, half as wide 60° off its face and a quarter 75°
 off. The drift session (12.12) read the kit's 3.5 cm tag to about 0.8 m with the frames as taken (`tag_camera.py`'s
 note): by the tag's size in the image, a 16 cm one to about 3.7 m head-on; how far off its face, nobody has measured
-(added at 01:36, before any of this plan's runs ended). Plates not found decide most of the teacher's deaths: Z60
+(added at 01:36, before any of this plan's runs ended). The same detector on frames drawn by the pinhole camera reads
+a 16 cm tag to 3-3.5 m at 60° and now and then to 1.5-2.5 m at 75° if the image is sharp, but to 1.5 m at 60° and
+under 1 m at 75° with 1.5 px of blur ([Tags session](Robot-sessions), prepared to measure it; added at 01:46, before
+any of this plan's runs ended). Plates not found decide most of the teacher's deaths: Z60
 knowing every plate from the start dies 29 times against 98 (exp170). Of Z60U4P's 87 deaths in the 6 flats (exp170),
 71 come with plates it did not know (the figure, right): in 39 its map held the floor before such a plate's tag as
 looked at (`floor_at`), so its frontier no longer led there, and in 32 it had never looked at their floor. How many
