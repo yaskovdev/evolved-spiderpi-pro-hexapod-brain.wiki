@@ -424,35 +424,23 @@ Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surv
 
 ## What next
 
-Two weaknesses so far:
+As of 2026-12-21. The plan agreed on 2026-12-10 (a changing world, the frontier, forgetting, a way over the map, a
+hand-written baseline, a held-out test) ran as experiments 5–9. The way now is a hand-made teacher, its flags tested
+one by one, distilled into the brain; the wider picture is on [Goals and plan](Goals-and-plan), "Where we are".
 
-- It can't unlearn: false memories (experiments 1–2).
-- It doesn't search: experiments 1, 3 and 4.
-
-It also can't plan a way round (experiment 2).
-
-Candidate changes, from smallest:
-
-1. **Evolve in a changing world.** Episodes where tags vanish, barriers go up, and the food starts out of sight.
-   Evolution only pays for what the world asks; experiments 1–4 become the test set.
-2. **A sense of the unexplored.** The direction to the nearest map cells it has never seen (the frontier), as an input
-   next to the remembered food. The map and the visit counts are already there.
-3. **Forgetting.** A food spot found empty is trusted less each time, or is dropped. Or each tag's regrowth is
-   learnt from what it sees, instead of one evolved guess.
-4. **A way, not a bearing.** Give the reflex the direction of the next step on a shortest path over the map (a
-   search on the occupancy grid), instead of the straight bearing to the food.
-
-**The order (agreed 2026-12-10):**
-
-- **5:** 1 and 2 (5a without the frontier, 5b with it).
-- **6:** forgetting.
-- **7:** a way, not a bearing.
-- **8:** a hand-written baseline: a state machine on the same memory, with no evolution in the brain. For example:
-  battery low → A* to the nearest food not known to be gone; hot → lie down; otherwise → the nearest frontier. Its few
-  thresholds are tuned by search with the same evaluation budget, to be fair.
-- **9:** a held-out test: changes never seen in evolution (two barriers, food that moves, …), run on every brain and
-  the baseline, in one table.
-
-If the classical baseline matches the evolved brains, the task is too easy to show what evolution adds. Then we make
-the world harder until evolution does better than hand-written rules, or we find that it never does. Either way is
-worth knowing.
+- **The pupil in the robust world** (exp154): why the explorer's pupil dies there about twice as often as its
+  teacher. This comes before any new teacher is distilled (exp144's Decision).
+- **Patience** (exp153's cells): if Q30 joins, the teacher is X0U3WF8DKCRMIFOD5KG35B50L05Q30.
+- **The newest teacher's pupil**, distilled over 6 hours as exp144's, once the pupil's fault in the robust world is
+  known.
+- **Walls the camera has not faced**
+  ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)):
+  exp151's teacher lost by them because nothing said when to stop; patience may be that stop.
+- **The map:** walls put in the floor close doorways
+  ([issue 48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48));
+  readings too far map floor past walls
+  ([issue 57](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/57));
+  the way goes through a known wall where the doorways round it are narrow
+  ([issue 49](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/49)).
+- **The score** pays for emptying the plates' store, which a robot that lives on would eat later
+  ([issue 54](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/54)).
