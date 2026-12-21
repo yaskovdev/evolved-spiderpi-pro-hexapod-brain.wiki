@@ -786,6 +786,11 @@ each grafted as exp144's (…UT) and given distil_fit `--events --dock` in each 
 and 5 as exp154 gave exp144's s1 (`runs/exp159d`), its deaths told by exp154's kinds. Compared with exp144's s1 in
 exp154 (the deaths) and with exp144's pupils in exp158 (the fit by the plate). The distils should end by about 19:30.
 
+Changed at 14:17, before any of its results: s2 and s3 run on pc2 instead of the Mac (pc2 had about 110 threads idle,
+the Mac waited for exp158), with `spider.deaths` for them too (`runs/exp159d`), and exp154's `spider.deaths` of
+exp144's s2 and s3 in the same flats (`/tmp/x113/q154d.sh`, `runs/exp154`) as their baseline, so that the deaths
+compare 3 seeds with 3 seeds. `spider.deaths_compare` (new in cda0074) tells the runs' deaths by kind and by arena.
+
 **Expected** (s1's deaths in the 4 flats × 64 arenas against exp144's s1's; the fit the mean of the 3 seeds against
 exp144's pupils in exp158, robust, the pupil driving), written at 14:11:
 
@@ -797,11 +802,17 @@ exp144's pupils in exp158, robust, the pupil driving), written at 14:11:
 - With the plate ahead within 0.10 m it asks to lie down in no smaller a share of the decisions than exp144's pupils,
   within 0.05: 70 %.
 
+Added at 14:17 (the 3 seeds' deaths against exp144's 3 seeds' in the 4 flats, none of either seen):
+
+- In the robust world the 3 seeds die stuck fewer than half as often as exp144's 3: 45 %.
+- In the robust world the 3 seeds die fewer times than exp144's 3: 60 %.
+
 **Decision** (set now). If in the robust world it dies stuck fewer than 16 times and dies fewer times in all, and in
 the nominal world at most 30 times, `--skip-lying-motion` becomes distil's: the 3 seeds' cells over 6 hours against
 exp144's pupils come next, and the newest teacher's pupil is distilled with it. If it dies stuck less but more in
 other ways, those deaths come first. If it dies stuck as often, the nothing taught where it lies down is not why it
-stands, and exp158's fit says what next.
+stands, and exp158's fit says what next. Added at 14:17: if s1 passes but the 3 seeds do not die stuck less than
+exp144's 3, the cells decide before the flag becomes distil's.
 
 ## What the literature says
 
