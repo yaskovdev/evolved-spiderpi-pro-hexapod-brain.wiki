@@ -4897,6 +4897,51 @@ user whether to make the standard life longer, with the 2-hour result beside it,
 distil. If it ties, the explorer's one-time cost in the flats of 4 plates is the next fault to cut. If it loses, the
 flat groups show where.
 
+## 143. A teacher that stays on its plate rather than set out far on a low battery (2026-12-21, running)
+
+**Question.** exp142's explorer X0U3WF8DKCRMIFOD5KG35 beats X0U3WF8DKCRM over 6 hours, but at k0 it dies in 57 of
+the 640 arenas (X0U3WF8DKCRM in 37, X0U3WF8DKCRMG35 in 32). map_diag in two of those deaths (flat 4's arena 2000144
+and flat 1's 2000107, k0; `runs/dg142d`): it ate at the 3 plates it knew, lay down on the last, now dark, and waited
+there; as its memory's wait for another plate ran out (1200 s after that one went dark) it got up for it, with about
+0.27 and 0.10 of a battery, 11.6 m and 4.3 m away, and died on the way, 1.6 m short in flat 4. Its own plate would have
+relit within the memory's wait (a plate relights at most 1200 s after its charge stops), and lying costs 0.0005 of a
+battery a second. The teacher cannot tell how far the plate is: its sense of the distance stops at 4 m. A new flag,
+`--teach-stay B` (commit b83d34f; planner2d score, show and film, distil; the letter S30 for B = 0.3): asleep and not
+charging, having lain on a plate since it lay down, with its battery below B the teacher does not get up for a plate
+held lit 4 m or farther; it waits for its own to relight. Does that cut the deaths and raise the score of
+X0U3WF8DKCRMIFOD5KG35, and of X0U3WF8DKCRMG35?
+
+**Seen before this plan.** All of exp142's cells of X0U3WF8DKCRMIFOD5KG35, and X0U3WF8DKCRMG35's over 6 hours (it
+beats X0U3WF8DKCRM: +0.335 ± 0.084, robust +0.616 ± 0.093); part of X0U3WF8DKCRMG35's and X0U3WF8DKCRMIFOD5G35's over
+2 hours. map_diag of four of X0U3WF8DKCRMIFOD5KG35's deaths in flats 1 and 4 against K's in the same arenas
+(`runs/dg142d`): the two above, and two early ones (2000139 and 2000132: 0 and 1 meals) where it never ran out of
+frontier (map_diag's new line, "no frontier to go for", commit b8cc8e2) but missed a plate K found. Nothing of S.
+
+**Pilot.** map_diag `--targets` of X0U3WF8DKCRMIFOD5KG35S30 in 2000144 and 2000107 over 2400 s (`runs/dg143p`).
+Expected: in 2000144 it lives past 1500 s (X0U3WF8DKCRMIFOD5KG35 died at 1369 s): 80 %; in 2000107 it lives past
+1500 s (it died at 1301 s): 40 %.
+
+**Setup.** exp142's cells (`/tmp/x113/q143.sh`, q142.sh with the letter S) with two arms: X0U3WF8DKCRMIFOD5KG35S30
+and X0U3WF8DKCRMG35S30. 20 cells each (ten flats, k0 and k0.5) of 64 arenas, nominal and robust, over 21600 s and
+over 7200 s, on the Mac, pc1 and pc2: `runs/exp143/exp143-X0U3WF8DKCR<arm>-<flat>-k<0|05>-s<21600|7200>.{tsv,txt}`.
+Each is paired per arena (`spider.paired --cells`) with its arm without S (exp142's cells).
+
+**Expected** (nominal, over the 20 cells unless said; "beats" means by more than twice the standard error):
+
+- At k0 over 6 hours X0U3WF8DKCRMIFOD5KG35S30 dies in fewer of the 640 arenas than X0U3WF8DKCRMIFOD5KG35's 57:
+  75 %; in at most 45: 45 %.
+- Over 6 hours it scores higher than X0U3WF8DKCRMIFOD5KG35: 65 %; beats it: 30 %; loses to it: 10 %.
+- Over 2 hours it scores higher than X0U3WF8DKCRMIFOD5KG35: 55 %; loses to it: 10 %.
+- At k0 over 6 hours X0U3WF8DKCRMG35S30 dies in fewer of the 640 arenas than X0U3WF8DKCRMG35's 32: 60 %.
+- Over 6 hours X0U3WF8DKCRMG35S30 scores higher than X0U3WF8DKCRMG35: 55 %; loses to it: 10 %.
+- The robust world agrees with the nominal on whether X0U3WF8DKCRMIFOD5KG35S30 beats, ties or loses to
+  X0U3WF8DKCRMIFOD5KG35 over 6 hours: 70 %.
+
+If X0U3WF8DKCRMIFOD5KG35S30 loses to X0U3WF8DKCRMIFOD5KG35 neither over 6 hours nor over 2, and dies in fewer arenas
+at k0 over 6 hours, S joins the teacher, and the next experiment distils X0U3WF8DKCRMIFOD5KG35S30 over 6 hours
+(exp142's decision: the explorer is the next teacher to distil). Else it distils X0U3WF8DKCRMIFOD5KG35, and the
+deaths go back to map_diag.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
