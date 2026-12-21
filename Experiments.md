@@ -5453,7 +5453,7 @@ and B50's on the Mac (exp146) had not started. Of the broken runs only the error
 The commonest class of X0U3WF8DKCRMIFOD5KG35's deaths is the next fault of the teacher to cut, after exp145's and
 exp146's results.
 
-**Actual (08:45 on 21.12).** Half as expected, and the guess at the commonest death was wrong: of the deaths' Expected
+**Actual (08:35 on 21.12).** Half as expected, and the guess at the commonest death was wrong: of the deaths' Expected
 the first and the fourth ✓ (both parts), the second and the third ✗; of the finds' the third and the fourth ✓, the
 first and the second ✗. The runs had ended on pc1 by 08:26 (fetched at 08:27; `/tmp/x113/an147.py`).
 
@@ -5505,7 +5505,7 @@ Lessons:
   (exp146) knows 8.0.
 - S30's extra deaths are asleep (10 of 11): it lies down where it must not (S30 was dropped in exp143).
 
-**Decision (08:45).** The last walk is the fault to cut, and L (exp148, L05's cells running) prices it. If L05 joins,
+**Decision (08:35).** The last walk is the fault to cut, and L (exp148, L05's cells running) prices it. If L05 joins,
 `spider.deaths` of the new teacher in flats 4 and 5, with the new columns, checks that these deaths go and shows what
 replaces them. Next after L: the dark hold's length, 1200 s against relights from 600 s, for a robot that waits on a
 dark plate.
@@ -5718,7 +5718,7 @@ at 08:27, before any of the pilot's results:
 An arm joins the teacher if it scores higher than B50 over 6 hours and loses to it neither over 6 hours nor over 2
 (of the passing arms, the one scoring highest over 6 hours); else it is dropped.
 
-**The equality check (08:40 on 21.12).** ✓: the Mac's pairs differ only in the line naming their own picture, and the
+**The equality check (08:36 on 21.12).** ✓: the Mac's pairs differ only in the line naming their own picture, and the
 pictures are byte for byte the same. So the Mac's L05 cells from task 1090 on (exp148, which ran c33316f's working
 tree) stand, and pc1 and pc2 run cd3c639 (c33316f and a change to `spider.deaths` alone, exp147).
 
