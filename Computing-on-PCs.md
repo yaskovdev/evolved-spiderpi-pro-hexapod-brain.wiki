@@ -67,8 +67,10 @@ too old for it.
   output into FILE (from the repo; else the log) and the parts of a score split into parts labelled `<job>-<number>`
   (see Watch), e.g. `pc/submit.sh pc2 -g oracle -l exp92-seen-2-0 -o runs/exp92/seen-2-0.txt
   SPIDER_FLAT=worlds/train/2.json spider.planner2d score oracle-seen ... --threads 1 --first 0`. The machine's clone
-  must be at the commit the run needs (`git pull` there first). Args with spaces or shell characters are not
-  supported. A run queued again resumes from its `es.pkl`.
+  must be at the commit the run needs: `bash pc/pull.sh [HOST...]` (default pc1 pc2) pulls there and fails unless each
+  is then at the Mac's HEAD, pushed (on 21.12 a pull run on the Mac instead left pc2 behind, and exp161's distil
+  failed on its new flag). Args with spaces or shell characters are not supported. A run queued again resumes from
+  its `es.pkl`.
 - **Status**: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` (on the Mac `bash pc/status.sh`): the threads
   busy, the slots, each queued run's id, state (`Waiting`: started by the queue, waiting for threads) and last
   generation. A run's log: `pueue log <id>` (in WSL: `.local/bin/pueue`, with `--cd ~`).
@@ -130,5 +132,6 @@ too old for it.
   Running).
 - `%USERPROFILE%\spider` holds only `install.ps1` and `setup.sh`; the old runner's files (args.txt, run.sh, launch
   scripts) were moved to its `old-runner` folder on 12.12.
-- To update the scripts: `git pull` in WSL's clone; runs already going keep the code they started with. After a
-  change to `install.ps1` or `setup.sh`, copy them to `%USERPROFILE%\spider` and run them again.
+- To update the scripts: `bash pc/pull.sh` from the Mac (or `git pull` in WSL's clone); runs already going keep the
+  code they started with. After a change to `install.ps1` or `setup.sh`, copy them to `%USERPROFILE%\spider` and run
+  them again.
