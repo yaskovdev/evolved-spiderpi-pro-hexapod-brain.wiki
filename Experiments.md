@@ -866,7 +866,7 @@ what it is taught by the plate changes first: exp159 (the motion untaught where 
 running. If exp159 does not stop the stand, the stands' lengths in each world, with films of the network's state,
 come next.
 
-## 159. The motion left untaught where the teacher lies down (2026-12-21, stands mended in 3 seeds; deaths running)
+## 159. The motion left untaught where the teacher lies down (2026-12-21, done: no stand in 3 seeds, as their teacher)
 
 **Question.** exp158's Question: by its plate the teacher's motion jumps from nothing where it lies down to sliding on
 0.1 m out (forward 0.43 with the plate ahead, −0.5 to −0.6 backing onto it behind). The robot does not move while it
@@ -1114,6 +1114,21 @@ step, standing in 14 % of the decisions where it moves (s1 31 %, s2 7 %, s3 5 %;
 long. So the untaught motion mends the stand in all 3 seeds, not in s1 alone; their deaths over 6 hours are running.
 
 ![exp159's 3 pupils standing awake near the plate, against exp144's 3](images/exp159-fits-3seeds.png)
+
+**The 3 seeds' deaths** (s2's and s3's ended by 19:58 on pc2; `spider.deaths_compare`, which now takes a pupil's
+seeds as one run, figure): both 3-seed items as expected. In the robust world the 3 seeds die 35, 31 and 46 times in
+the 4 flats (112; exp144's 3 seeds 217), stuck 0, 2 and 6 (8; exp144's 96): ✓ and ✓. In the nominal world they die
+35, 34 and 35 times (104; exp144's 109), stuck 5 (29). So s1's nominal excess was against exp144's best seed: the 3
+seeds die there no more than exp144's 3. Their mean energy, paired by arena, gains +1.79 ± 0.30 on exp144's 3 in the
+robust world and +0.62 ± 0.26 in the nominal, and matches their teacher's (exp147; it dies 39 and 38 times, the
+seeds 37 and 35 on average): −0.04 ± 0.34 robust and +0.34 ± 0.39 nominal. Against the teacher, a seed dies asleep
+more often (robust 7 against 4, nominal 6 against 5) and astray less (25 against 32, and 24 against 30).
+
+![exp159's deaths over 3 seeds: exp144's pupils (T) and exp159's (UT) in flats 1, 3, 4
+and 5](images/exp159-deaths-3seeds.png)
+
+**Decision** (by the plan's, added at 14:17): the 3 seeds die stuck far less than exp144's 3, and no more in all, so
+`--skip-lying-motion` stays in every distil (exp160 put it there), and exp163's cells weigh the 3 seeds over 6 hours.
 
 ## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, with it, as its teacher)
 
@@ -1481,6 +1496,49 @@ teacher (with J600 if exp164 passes it), and that teacher's pupil is distilled. 
 astray rise by more than 5, the fallback's frontier leads nowhere (outer corners): the closed block is fixed instead
 (a cell not looked at in a closed block beside one in an open block stays frontier). If those deaths do not fall, the
 film and the probe's maps say why.
+
+## 167. A teacher that explores fed while its battery spares the walk to a frontier (2026-12-21, pilot queued)
+
+**Question.** The teacher explores only when it knows no lit plate (`teach()` sets its roam only with no food sensed):
+fed, and knowing one lit plate, it never looks for another. Most of B50L05's deaths knew few plates: of its 140 in
+exp166d's 6 flats, 107 knew fewer than every plate (88 of them 3 or fewer, of 4 to 10), while at each death's time 62
+to 65 % of the arenas still alive knew every plate (23 to 24 % of the dying). At J600's deaths asleep that knew fewer
+than every plate (exp164, with the frontier columns), a frontier over the free floor was left in 25 of 31 (robust) and
+29 of 35 (nominal): the map had not walled it off, the teacher had not gone. Does a teacher that explores fed, while
+its battery reaches a frontier with some to spare, die less often, and score no less?
+
+![B50L05's deaths in exp166d's 6 flats by whether it knew every plate; the plates unknown at them, by whether the floor
+before their tags was held](images/exp167-known-b50l05.png)
+
+**Seen before this plan** (20:16 on 21.12): B50L05's deaths and the plates they knew (exp166d), J600's frontier
+columns (exp164); none of exp167's runs.
+
+**Setup.** `--lit-explore BATTERY` (d400bb1; arm letter Z, Zn for 0.n): while a frontier is left that the battery
+reaches with BATTERY to spare (fast_reflex.WALK seconds of lying a metre, as the crow flies), the senses do not show
+the plates the memory holds lit. So the fed teacher explores (`--teach-explore-fed 0.5`), gets up from a plate when its
+charge stops, and goes back to eat once its battery runs below that. Arms: Z60 (bold) and Z80 (mild) on B50L05
+(X0U3WF8DKCRMIFOD5KG35B50L05Z60 and Z80) against B50L05 in the 6 flats, home, 1, 3, 4, 5 and 8 (exp166d's runs):
+spider.deaths at k0, the 64 arenas from 2000100 over 21600 s in both worlds, with exp150's arguments
+(`/tmp/x113/q164.sh`, Z added), on pc2; and each arm's nominal film of flat 1's arena 2000153 (1800 s), where B50L05
+lay down at 378 s and died at 1195 s. The deaths by class and energy from `spider.deaths_compare`, the plates known
+at them from `spider.deaths_known` (4dbdf4f). In by about 23:30.
+
+**Expected** (B50L05: 140 deaths, 87 asleep and 49 astray; 107 knew fewer than every plate; mean energy nominal
+10.443, robust 9.423), written at 20:16:
+
+- Z60's deaths asleep fall by a quarter or more (from 87 to 65 or fewer): 50 %.
+- Z60's deaths that knew fewer than every plate fall by a quarter or more (from 107 to 80 or fewer): 50 %.
+- Z60 dies less often, both worlds together (fewer than 140 deaths): 50 %.
+- Z60's deaths astray rise by 10 or fewer (from 49 to 59 or fewer): 60 %.
+- Z60's energy, paired by arena (flat, world and seed), is not below B50L05's by more than twice the error: 65 %.
+- Z80's deaths asleep lie between Z60's and B50L05's, both included: 60 %.
+- In the film, Z60 lives past 1195 s: 60 %.
+
+**Decision** (set now). If an arm dies less often, with fewer deaths asleep, and scores no less, it joins the teacher
+(the one with fewer deaths if both do) and its pupil is distilled as exp165's (3 seeds, 6 hours). If deaths asleep fall
+but deaths astray rise by more than 10, the spare does not cover the way back: it is to count the walk from the
+frontier back to the nearest lit plate too. If deaths asleep do not fall, the films and the plates known at death say
+why (no frontier left, none within the spare's reach, or the plates dark on the way back).
 
 ## What the literature says
 
