@@ -5596,6 +5596,71 @@ the 20 over 2 hours on the Mac (1080 to 1099, moved there at 08:01). N05 and N05
 N's idle flaw (with no frontier the senses show the plates held dark at any battery, so the teacher goes back to a
 plate to wait) and a pilot of N05L05 with it, under its own Expected; B50 with L waits for exp146's Actual.
 
+## 149. Back to a plate when nothing is left to find (2026-12-21, running: the pilot)
+
+**Question.** exp148's pilot showed the teacher's idle flaw: fed, with nothing left to explore and no plate held lit,
+it lies down where it is, and then misses the relights. N05L05 in 2000107 lay 0.6 m short of plate 0 from 1860 s (its
+frontier gone from 1838 s), and plate 0 relit at about 2280 s unseen; at home it lay against a wall 1.9 m from plate 3
+from 1920 s to the end. B50, the teacher since exp146, would do the same above 0.5. P (`--dark-idle`, c33316f): with
+the frontier senses, once no frontier is left the senses show the plates held dark at any battery, so the teacher,
+fed with nothing left to find, goes back to the nearest plate it knows and waits there for the relight. The food's
+senses are now taken after the frontier's (which neither read nor change them), so the arms without P must be as
+before. And B50 died at home walking for a far plate (exp148's pilot), L's case: so B50 with L.
+
+The letters: X0U3WF8DKCRMIFOD5KG35B50L05 (B50L05), X0U3WF8DKCRMIFOD5KG35B50L05P (B50L05P) and
+X0U3WF8DKCRMIFOD5KG35N05L05P (N05L05P; N sets B's thresholds, so B50N05L05P is N05L05P). Does P bring the fed teacher
+back to a plate and to the relights it missed, and do L and P keep B50's finds without its deaths?
+
+**Seen before this plan.** exp148's pilot (`runs/dg148p`) and exp146's (`runs/dg146p`), exp146's cells and Actual,
+exp147's deaths runs of X0U3WF8DKCRMIFOD5KG35; none of L05's cells; nothing of P. From those traces: in these three
+arenas the frontier ran out within 2400 s only for N05 and N05L05 (map_diag's "no frontier to go for": N05L05 from 1904
+s at home, 1838 s in 2000107 and 2395 s in 2000144), never for X0U3WF8DKCRMIFOD5KG35, B50 or L05. B50 at home lay on
+plate 2 (dark from about 225 s) from 540 s and set out at 1290 s with 0.066 (132 s of lying) for plate 0, 4.68 m off:
+L hides it (234 s of walk). Plate 2 relights 600 to 1200 s after it ran out, so between 1290 and about 1440 s; the
+battery lasts to about 1422 s. B50 in 2000107 is X0U3WF8DKCRMIFOD5KG35 up to its death, so B50L05 there is L05 at
+least to plate 1's relight (1350 to 1380 s, with 0.057).
+
+**Pilot.** map_diag `--targets` over 7200 s at k0 (nominal) of B50 (the control), B50L05, B50L05P, N05L05 (P's
+control) and N05L05P in 2000100 (home), 2000107 (flat 1) and 2000144 (flat 4) (`/tmp/x113/q149.sh pilot`,
+`runs/dg149p`, pc1). 7200 s rather than 2400 as P acts only once the frontier runs out, after 1800 s if at all. And
+the equality check on one machine: map_diag of L05 in 2000100 and of B50 in 2000144 over 2400 s from cfcfe12 and from
+c33316f on the Mac (`runs/eq149`). Expected (written at 08:27, before any of their results):
+
+- The arms without P are as before c33316f: the Mac's pairs are equal at every row: 95 %. B50's rows to 2400 s are
+  exp146's pilot's (pc1, the same machine) in 2000107 and 2000144 and exp148's (pc2) at home, and N05L05's are
+  exp148's in all three: 85 %.
+- B50L05 at home stays on plate 2 at 1290 s: 95 %; plate 2 relights before its battery runs out: 70 %. In 2000107 it
+  is L05 to 1380 s: 90 %. In 2000144 it is B50 at every row to 2400 s: 55 %.
+- With P each arm is its control at every row until its frontier first runs out: 95 %. Then, fed, it walks to a
+  plate and lies there within 2 minutes, rather than lying down where it is: 85 %; it lies off a plate in no row
+  after that: 70 %.
+- N05L05P in 2000107 lies on plate 0 by 1890 s and charges there when it relights (about 2280 s): 85 %; at home it
+  lies on a plate by 1980 s: 80 %.
+- Over the 7200 s N05L05P scores above N05L05 in at least two arenas: 75 %; B50L05P above B50L05 in at least one and
+  below in none: 50 %; B50L05 above B50 at home and in 2000107: 75 %. B50L05P's frontier runs out within the 7200 s
+  in at least one arena: 75 %.
+
+An arm goes to the cells if over the 7200 s it scores no lower than B50 in any of the three arenas and above it in at
+least one: B50L05 80 %, B50L05P 80 %, N05L05P 70 %. If the arms without P are not as before c33316f, none goes (the
+reorder is fixed first); P's arms go only if P walks the fed teacher to a plate as built.
+
+**Setup.** exp146's cells with the arms the pilot passes (`/tmp/x113/q149.sh cells`): 20 cells each (ten flats, k0
+and k0.5) of 64 arenas, nominal and robust, over 21600 s and over 7200 s,
+`runs/exp149/exp149-X0U3WF8DKCR<arm>-<flat>-k<0|05>-s<21600|7200>.{tsv,txt}`, paired per arena (`spider.paired
+--cells`) with exp146's cells of B50.
+
+**Expected** (nominal, over the 20 cells unless said; "beats" means by more than twice the standard error), written
+at 08:27, before any of the pilot's results:
+
+- Over 6 hours B50L05P scores higher than B50: 75 %; beats it: 35 %; loses to it: 5 %. Over 2 hours it loses to it:
+  10 %. It dies at k0 in fewer of the 640 arenas than B50's 109: 75 %; in fewer than X0U3WF8DKCRMIFOD5KG35's 57: 15 %.
+- Over 6 hours B50L05P scores higher than B50L05: 55 %; beats it: 15 %; loses to it: 10 %.
+- Over 6 hours N05L05P scores higher than B50: 50 %; higher than B50L05P: 40 %.
+- The robust world agrees with the nominal on whether each arm beats, ties or loses to B50 over 6 hours: 75 %.
+
+An arm joins the teacher if it scores higher than B50 over 6 hours and loses to it neither over 6 hours nor over 2
+(of the passing arms, the one scoring highest over 6 hours); else it is dropped.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
