@@ -964,6 +964,19 @@ pupil's. exp144's s1 died in all five, standing by its plate; exp156's pupil liv
 - In flat 3's 2000150 it never stays awake with its plate behind it, moving under 0.02 m a decision, for over 60 s
   at a time (exp156's pupil 320 s): 50 %.
 
+**s1's films** (on the Mac, ended at 16:47, 1 to 3 minutes each; `/tmp/x113/anfilm.py`, `/tmp/x113/figfilm.py`): as
+expected, 3 of 3 ✓. It lives out the 900 s in four of the five arenas (exp156's pupil four, exp144's s1 none), docking
+2 to 5 times in each, and never stands awake by its plate for more than 3 s at a time, in any of them; in flat 3's
+2000150 its longest stand with the plate behind it is 2 s (exp156's pupil 321 s, exp144's s1 431 s). Its one death is
+of another kind: in flat 5's 2000113 it empties its first plate by 82 s, then explores the flat's north half for
+250 s, its aim always a frontier there, without seeing a lit plate (the other nine are south of it), and at 339 s,
+its battery at 0.13 and 3.2 m from the plate it emptied, it lies down and dies asleep at 598 s. Its teacher docks 3
+times in that arena and exp156's pupil 7. So in these arenas `--skip-lying-motion` mends the stand by the plate, far
+out as well as in the ring just outside it, and what is left is the explorer's own risk: a frontier that leads away
+from the plates.
+
+![exp159 s1's films in exp154's five stand arenas, and flat 5's 2000113 in detail](images/exp159-films.png)
+
 ## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, distils running)
 
 **Question.** The newest teacher (X0U3WF8DKCRMIFOD5KG35B50L05, exp149) has no pupil yet: it waited for the stand past
