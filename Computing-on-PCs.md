@@ -117,8 +117,10 @@ too old for it.
   (`planner2d evolve` 4, `planner2d score` every core: give scores `--threads 1`). Busy are the threads of the runs let
   in and of every other `python -m spider.*` process: those queued with a plain `pueue add` or started in a shell
   count too, but do not wait (but `spider.population_mean`, which takes none: with `--at` it may wait for hours). Runs
-  are let in in the order they came, so small ones do not starve a big one, and one
-  bigger than the budget runs alone. The groups' slots
+  are let in by their priority, then in the order they came, so small ones do not starve a big one, and one
+  bigger than the budget runs alone. A run's priority is its pueue task's (`pc/submit.sh -p`, `pc/priority.sh`), read
+  as it comes to the gate (since 21.12: before, the gate let runs in only in the order they came, and a P2 probe would
+  have waited an hour on the Mac behind four P1 deaths runs whose slots had come free before it). The groups' slots
   (`pueue parallel N -g GROUP`) now bound only how many runs start: on pc2 `default` 16 (the
   evolutions), `oracle` 32 and `probe` 16 scores. Before the gate the slots alone bounded the threads, up to 144 on
   pc2's 64 cores, and beyond 64 an evolution slows several times, though it still gets all its CPU time:
