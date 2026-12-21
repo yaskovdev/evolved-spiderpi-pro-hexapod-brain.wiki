@@ -5090,7 +5090,7 @@ started on pc2 at 05:08 to 05:10, after the S30 ones were stopped in their first
 PWF8DKCRSMIFOD5KG35T; their cells are `runs/exp144/exp144-PWF8DKCRSMIFOD5KG35T-s<seed>-...`, the teacher's exp142's.
 The Expected stands, for PWF8DKCRSMIFOD5KG35T.
 
-**Note (07:55 on 21.12).** The check cell (`runs/exp144/exp144-check-PWF8DKCRSMT-s1-1-k05-s7200`, the Mac) equals
+**Note (07:53 on 21.12).** The check cell (`runs/exp144/exp144-check-PWF8DKCRSMT-s1-1-k05-s7200`, the Mac) equals
 exp132's row for row in all 128 arenas, nominal 2.118 ± 0.156 and robust 1.790 ± 0.176: the code since exp132 scores
 the same pupil the same.
 
