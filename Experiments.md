@@ -724,6 +724,47 @@ WI, 0.975, 0.955 and 0.974 in those paired with W10.)
 6 hours too the plates on walls not yet faced are worth less than the walks that find them. The teacher stays
 X0U3WF8DKCRMIFOD5KG35B50L05.
 
+## 158. Where the pupil stands: its fit by the plate (2026-12-21, running)
+
+**Question.** In exp154 the explorer's pupil (exp144's s1) died most often in the robust world standing awake 0.11 to
+0.14 m past the centre of its plate, the plate behind it, pressed to the tag's wall, its commands near nothing, where
+its teacher's rule backs onto the plate (forward −0.6). Its Lesson 2 left open why. The teacher's motion by a plate
+jumps: within ON_PLATE (0.1 m) facing the tag it lies down with no motion, and just outside it slides on (0.1 m ahead:
+forward 0.43). Yet the robot does not move while it lies down whatever its commands (fast_reflex zeroes them), so the
+nothing taught there only borders the sliding on. How does the pupil follow its teacher by the plate, by the plate's
+distance and side, and are the states past the plate rare in its data, or there and not learnt?
+
+**Seen before this plan** (14:06 on 21.12): exp154's deaths and films and exp156's distil_fit by world (told there),
+and the tool's check (s1 driving 4 robust episodes of 600 s, too few to tell): with the plate behind within 0.10 to
+0.15 m, 0.17 % of its decisions, its step towards the plate's centre 0.068 m a decision against its teacher's 0.091;
+ahead there, 1.1 %, 0.030 against 0.120; within 0.1 m ahead its teacher lies down in 86 % of the decisions, it in 59 %.
+
+**Setup.** `spider.distil_fit --dock` (new in 759ad4e) splits the awake decisions with a lit plate within NEAR_DOCK
+(0.4 m) by the plate's distance (0 to 0.10 m, ON_PLATE; to 0.15, the pad; to 0.25; to 0.40) and by whether its
+centre is ahead or behind, and gives for each: its share of all decisions, the share facing the tag (within FACE_OK,
+as the teacher needs to lie down), the share with every command within 0.1 of the teacher's, how far the teacher's and
+the pupil's commands take the robot towards the plate's centre in a decision (its step), how often each lies down,
+and the share where the pupil moves under 0.02 m while its teacher moves over 0.05 m (it stands). exp144's three
+pupils PWF8DKCRSMIFOD5KG35T s1 to s3, 32 episodes of 21600 s in worlds/train, each driving and its teacher driving, in
+the robust world (`--robust 1`) and the nominal one (`--robust 0`), with `--events` and the seed of exp156's item 7
+(so its other lines should repeat those runs'): on the Mac, `runs/fit158-PWF8DKCRSMIFOD5KG35T-s<seed>-r<1|0>.txt`.
+
+**Expected** (the mean of the 3 seeds; the robust world with the pupil driving unless said), written at 14:06:
+
+- With the plate behind within 0.10 to 0.15 m (the stand's place) it spends at least 0.1 % of its decisions: 60 %.
+- There its step towards the plate's centre is under half its teacher's: 65 %.
+- There it stands while its teacher moves in more than half the decisions: 40 %.
+- With the plate ahead within 0.10 to 0.15 m (the approach just before lying down) its step is under half its
+  teacher's: 75 % (the check showed it).
+- Its teacher driving, the plate is behind within 0.10 to 0.15 m in under a fifth of the pupil's share: 65 %.
+- In the nominal world the pupil spends there under half of its robust share: 70 %.
+
+**Decision** (set now). If the states behind the plate are in its data (at least 0.1 %) and its step there is under
+half its teacher's, the pupil does not learn them, and what it is taught by the plate is to change, first the nothing
+its teacher commands where it lies down (exp159). If they are rarer, they are what its data lack: exp156's
+`--robust 1` is the first test, and a weight on them the next. If its step there is at least half its teacher's on
+average, the stand comes from few states the mean hides, and films of them with the network's state come next.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
