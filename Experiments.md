@@ -880,6 +880,18 @@ second weighs s1 against 4 robust deaths that end a stand past its plate.
 
 ![exp159 stands baseline: exp144's s1's stands past its plate and the deaths that end one, robust and nominal](images/exp159-stands-baseline.png)
 
+**Stands baseline, 3 seeds** (exp144's s2 and s3 fits run again with the stands, ended at 16:04 and 16:09; but for
+the stands, their lines repeat exp158's): in the robust world the three pupils driving die 9, 9 and 8 times (26), and
+12 of these deaths end a stand awake within 0.4 m of the plate: 9 past it (s1 4, s2 none, s3 5) and 3 elsewhere near
+it (all s2's: the plate ahead, or under 0.1 m behind). They stand there 97, 168 and 66 s an episode (past the plate 70,
+15 and 58 s) against their teacher's 5, never past it. In the nominal world they die 3, 2 and 4 times, and 6 of the 9
+deaths end such a stand (5 past the plate). So the fault is standing awake by the plate, past it or not: s2's long
+stands (153 s an episode, the longest 442 s) begin short of the line that counts as past. Over the 3 seeds the first
+stands Expected above would be ✗ too (9 of 26 past the plate; 12 of 26 with the others). exp159's and exp162's seeds
+are weighed against these seed by seed, both kinds of stand together.
+
+![exp159 stands, 3 seeds: exp144's pupils standing awake near the plate](images/exp159-stands-3seeds.png)
+
 **Decision** (set now). If in the robust world it dies stuck fewer than 16 times and dies fewer times in all, and in
 the nominal world at most 30 times, `--skip-lying-motion` becomes distil's: the 3 seeds' cells over 6 hours against
 exp144's pupils come next, and the newest teacher's pupil is distilled with it. If it dies stuck less but more in
