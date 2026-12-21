@@ -5045,7 +5045,7 @@ candidate for a life of 6 hours, PWF8DKCRSMT stays the candidate for 2 hours unl
 and the user decides which life is the standard (exp142's question). If it ties, where it departs from its teacher
 (distil_fit's events, films) is the next fault to cut. If it loses, the same comes first, before any new teacher.
 
-## 145. A hungry teacher that goes for the dark plate cheapest to eat from (2026-12-21, running)
+## 145. A hungry teacher that goes for the dark plate cheapest to eat from (2026-12-21, stopped after its pilot)
 
 **Question.** In exp143's pilot (`runs/dg143p`) `--teach-stay 0.3` kept X0U3WF8DKCRMIFOD5KG35 alive in flat 1's arena
 2000107, but only just: its plate 1 ran out under it at 540 s with 0.46 of a battery, and it lay there till the plate
@@ -5099,6 +5099,53 @@ nominal and robust, over 21600 s and over 7200 s, on the Mac, pc1 and pc2:
 If, with E, the teacher exp143's rule keeps (X0U3WF8DKCRMIFOD5KG35S30 if S joins, else X0U3WF8DKCRMIFOD5KG35)
 scores higher than without it over 6 hours and loses to it neither over 6 hours nor over 2, E joins the teacher, and
 the next distil is from it. Else E is dropped, and the deaths go back to map_diag.
+
+**Actual (the pilot, 05:05 on 21.12; the cells were not run).** Mostly not as expected: E50 lives where it should, but
+it loses the score in both arenas. Against the pilot's Expected: the first ✓; the second ✓ for the battery, ✗ for the
+score; the third ✗; the fourth ✓ in both arenas (the 25 % one too). E50 did exactly the same with S30 as without: S
+never changed a choice.
+
+| arena | arm | score | lived | blows | touching | meals | lay on plates | energy gained |
+|---|---|---|---|---|---|---|---|---|
+| 2000107 | S30 (exp143's pilot) | −0.220 | 2400 s | 4 | 38.9 s | 6 | 0, 1, 3 | 0.219 |
+| 2000107 | E50 = S30E50 | −0.554 | 2400 s | 11 | 80.9 s | 9 | 0, 1, 3 | 0.627 |
+| 2000144 | S30 | 0.206 | 2400 s | 3 | 29.0 s | 6 | 1, 4, 5 | 0.535 |
+| 2000144 | E50 = S30E50 | 0.028 | 2400 s | 4 | 29.9 s | 8 | 1, 4, 5 | 0.458 |
+
+The energy gained is the score with its blows (0.1 each) and touching (0.001 a second) given back; "lay on" counts a
+plate it lay asleep on, within 0.3 m, while its battery rose from one row to the next.
+
+- In 2000107 the charge stopped at 540 s; at 570 s E50 was walking and by 600 s it lay on plate 0 (✓). From 600 s its
+  lowest battery at whole minutes was 0.180, above S30's 0.072 (✓). Then it went round plates 0, 3 and 1, waiting on
+  each for its relight and eating 0.19 to 0.24 there (a relit plate holds 0.25): 0.41 more energy than S30, but 7 more
+  blows (−0.70) (✗).
+- In 2000144 it parted from S30 between 360 s and 390 s: both were walking back from exploring, with 0.847 at 360 s,
+  4.7 m from plate 1 and 5.6 m from plate 5. S30 went for plate 1 and E50 for plate 5 (✗). The plan's numbers took it
+  lying on plate 1 at 420 s; it chose on the way there.
+- Without S it lived the 2400 s in both arenas, where X0U3WF8DKCRMIFOD5KG35 died at 1301 s and 1369 s (✓, ✓).
+
+![exp145's pilot: battery of S30 and E50 in arenas 2000107 and 2000144](images/exp145-pilot-battery.png)
+
+Lessons:
+
+- The wait is not a cost to the score: lying drains the battery wherever the robot lies. Only the walk costs it, and
+  (as plates refill) what a full plate wastes or a death loses. E counts the wait, so it buys meals of about 0.23 at a
+  relight with walks.
+- Priced as the score prices it (`spider.walk_cost`, now with blows and touching, commit 8049858), a metre walked in
+  exp142's films costs 80.4 s of lying: the battery 50.8, the blows and touching 29.6 (0.138 blows and 0.97 s touching
+  a metre). By length: 64.7 a metre from 1 to 3 m, 93.4 from 3 to 6 m, 72.0 from 6 m.
+- In both arenas the big loss is elsewhere: plates never found. In 2000107 plate 2, 1.9 m from plate 1, stays lit all
+  2400 s; in 2000144 plates 0, 2, 3 and 6 do (0 is 4.4 m from plate 1, 3 is 2.0 m from plate 5), while S30 waits on
+  dark plate 1 from 420 s to 1440 s. Knowing 3 plates, the teacher explores only fed, above 0.8
+  (`--teach-explore-fed 0.8`; below it `--dark-fed 0.8 3` sends it back to a plate), and a plate holds at most 0.5 of
+  a battery: it explores for about 0.2 of a battery after a rare full meal.
+- `--dark-afford` (commit 31ad39f; with `--dark-relight WALK`): the nearest plate held dark whose cost its battery
+  lasts lying (the battery times the life over `forage2d.LYING_DRAIN`, 2000 s a battery), the cheapest only if it
+  lasts none, WALK being the battery's 50. By hand from E50's rows it chooses as E50 in 2000107 (after a meal, 0.42 to
+  0.47, it never lasts its own plate's 1200-s wait) and goes back to plate 1 in 2000144 as S30 did (it lasts plate
+  1's cost, and plate 1 is the nearest). It is piloted in exp146's pilot.
+
+**Decision.** exp145's cells are not run and E50 is dropped. The next plan explores deeper: exp146.
 
 ## What the literature says
 
