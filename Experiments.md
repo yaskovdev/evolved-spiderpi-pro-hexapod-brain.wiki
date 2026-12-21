@@ -1092,6 +1092,14 @@ holds a plate dark long after it may have relit, so the robot learns of a religh
 none of the plates held dark, the robot looks at the nearest held dark long enough to have relit, hungry or not,
 however few plates it knows. The frontier's running out waits for the runs above.
 
+**The probe's answer** (1254 to 1256, ended by 18:38; `runs/probe159b`): the map cut it. In each of the probe's
+deaths asleep away from a plate, the pupil's 6 (4 in flat 1, 2 in flat 3) and the teacher's 2 (flat 1's 2000138 and
+2000153), the way over the free floor (`--frontier-free`) reached no frontier, while the way over any floor reached
+one 1.0 to 4.5 m off; so too in the pupil's 2 deaths out of reach. Its maps show the free floor walled in at a doorway,
+by a band of cells looked at but unknown or by blocks closed (exp166's figure). Knowing fewer than 3 plates, the
+teacher would have explored at any battery had a frontier been sensed: experiment 166 tries a teacher that falls back
+to the frontier over any floor.
+
 ## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, fits and deaths running)
 
 **Question.** The newest teacher (X0U3WF8DKCRMIFOD5KG35B50L05, exp149) has no pupil yet: it waited for the stand past
@@ -1225,7 +1233,7 @@ alone is kept (the simpler); else both flags become distil's, tried on seeds 2 a
 pupil next. If it backs onto its plate but dies stuck as often, its deaths say what else holds it. If it stands past
 its plate as exp144's pupils, the nothing taught by the plate is not why, and exp161's weight comes next.
 
-## 163. exp159's pupil over 6 hours (2026-12-21, cells running)
+## 163. exp159's pupil over 6 hours (2026-12-21, s1 nears its teacher; s2 and s3 running)
 
 **Question.** exp159's pupil (`--skip-lying-motion`) no longer dies stuck, and its s1 dies in the robust world less
 often than its teacher, in the nominal world as often as exp144's 3 seeds. Does it then score more energy than
@@ -1256,6 +1264,17 @@ and 8.651), written at 17:19:
 `--skip-lying-motion` joins every distil from then on. If it wins robust but loses nominal, the flag stays and the
 nominal deaths come first (exp159's films: lying down away from a plate). If it does not win robust, its fewer
 deaths have not bought energy, and its fits say what it does instead.
+
+**s1's cells** (all 20 in by 18:45; `spider.paired --cells`; `/tmp/x113/fig163.py`, new; figure): against exp144's 3
+pupils it gains +1.046 ± 0.108 robust (16 cells won, none lost) and +0.285 ± 0.103 nominal (3 won, none lost); its
+teacher leads it by only 0.216 ± 0.114 robust (exp144's pupils by 1.261) and 0.067 ± 0.125 nominal. Against exp144's
+s1 alone (the same seed) it gains +0.869 ± 0.139 robust and loses nothing nominal (−0.010 ± 0.118). It dies in 75 of
+the 640 robust k0 arenas (exp144's seeds 141, 137 and 171; the teacher 84) and in 60 nominal (44, 75 and 75; the
+teacher 57). The check holds: its robust k0 deaths in flats 1, 3, 4 and 5 are its deaths run's 35, arena by arena. On
+s1 alone each of the 4 items holds; the Expected are of the 3 seeds' mean, and s2's and s3's cells run on pc2 in the
+night (3 running, 37 queued).
+
+![exp163's s1 per cell against exp144's pupils, with their teacher, and the deaths at k0](images/exp163-s1.png)
 
 ## 164. A teacher that looks at a plate held dark once it may have relit (2026-12-21, pilot running)
 
