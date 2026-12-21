@@ -268,7 +268,7 @@ Lessons:
 **Decision (11:54).** By the rule none passes: the waits stay as they are, and the teacher stays
 X0U3WF8DKCRMIFOD5KG35B50L05. The look at the deaths where the memory held another plate lit is done above.
 
-## 153. A teacher that gives up the frontier after a long walk with no new plate (2026-12-21, cells running)
+## 153. A teacher that gives up the frontier after a long walk with no new plate (2026-12-21, done: not joined)
 
 **Question.** exp152 left the waits as they are. The other big spend is exploring: B50L05's fed robot (above 0.5 of
 a battery) explores whenever every plate it knows is held dark, and it explores on when nothing is left to find. In
@@ -380,6 +380,44 @@ robust world as a check.
   it finds the rest after longer walks, so patience gives up on more of them.
 - Q30 joins by the rule: 70 %. Then the teacher is X0U3WF8DKCRMIFOD5KG35B50L05Q30.
 
+**Actual of the cells (13:11 on 21.12).** Not as expected: over 6 hours Q30 ties B50L05 in both worlds, so by
+exp149's rule it does not join, though over 2 hours it wins in both. Of the Expected 2 of 6 ✓: higher over 6 hours in
+the nominal world ✗ and in the robust one ✗; it loses in neither world over neither life ✓; it dies in fewer arenas at
+k0 over 6 hours in both worlds ✓ (66 against 77 nominal, 123 against 129 robust); it gains less at k0.5 than at k0 ✗
+(k0 −0.128 ± 0.103, k0.5 +0.073 ± 0.111); Q30 joins ✗. The last cells ended at 13:09 (pc2's flat 8 and the Mac's
+flat 9; `/tmp/x113/an153c.sh MIFOD5KG35B50L05Q30 MIFOD5KG35B50L05`, `/tmp/x113/fig153c.py`).
+
+| Q30 − B50L05 | 6 h nominal | 6 h robust | 2 h nominal | 2 h robust |
+|---|---|---|---|---|
+| 20 cells | −0.028 ± 0.076 (1, 1) | −0.002 ± 0.069 (8, 1) | **+0.204 ± 0.024** (9, 0) | **+0.172 ± 0.022** (12, 0) |
+| flat 5, k0 and k0.5 | −1.370, −1.271* | −1.203, −2.218* | +0.228, +0.535* | −0.034, +0.250 |
+
+(Fitness an arena, paired arena by arena; in brackets the cells won and lost; * beyond twice its standard error.)
+
+![exp153's cells](images/exp153-cells.png)
+
+- Flat 5 decides it. Over 6 hours Q30 loses 1.2 to 2.2 an arena there, in both worlds and at both k, while it gains
+  a little in most other cells. In flat 5, 21 to 38 of a cell's 64 arenas end knowing fewer plates than with B50L05
+  (2.2 fewer on average, of the 7.4 to 9.5 B50L05 knows), and those arenas lose more than the whole cell (−117 to
+  −164 summed, against −77 to −142). Flat 4 splits the same way: its arenas that know fewer plates lose 46 to 68, the
+  others gain more.
+- It lives longer (+423 ± 75 s nominal and +306 ± 72 s robust over 6 hours), strikes 4.0 fewer blows and dies less
+  (at k0.5 40 against 61 nominal and 86 against 104 robust). But it eats 0.64 to 0.73 fewer meals and knows 0.16 to
+  0.19 fewer plates, and the lives saved do not make up for them.
+- Over 2 hours the plates it gives up hardly matter and the walks it saves do: it loses no cell.
+
+**Lessons.**
+
+1. Patience pays over 2 hours and not over 6. A walk is paid once, a plate pays at each refill for the rest of the
+   life: the longer the life, the more the plates patience gives up are worth.
+2. The pilot ran over 2 hours and foretold the 2-hour cells, not the 6-hour ones: in flat 5's nominal world it was
+   −0.07 in the pilot and is −1.37 over 6 hours at k0. A pilot must run over the life the rule judges, 6 hours.
+3. exp151's W was dropped on such a 2-hour pilot. Its walks to the walls not yet faced are paid once, and the plates
+   they find pay for the whole life: over 6 hours it may pay.
+
+**Decision (13:11).** Q30 does not join, and the teacher stays X0U3WF8DKCRMIFOD5KG35B50L05; `--explore-patience`
+stays in the code, off. From now on a pilot runs over 6 hours. exp151's W gets such a pilot (exp157).
+
 ## 154. Where the explorer's pupil dies in the robust world (2026-12-21, running)
 
 **Question.** exp144's pupil PWF8DKCRSMIFOD5KG35T trails its teacher X0U3WF8DKCRMIFOD5KG35 by 0.35 over 6 hours in
@@ -418,7 +456,7 @@ robust deaths beside its teacher's lives in the same arenas, to see what of the 
 stuck, its blows at walls in the robust world. If no kind adds more than half the excess, films of the arenas where
 the pupil dies and its teacher lives come next.
 
-## 155. Patience for the walls the camera has not faced (2026-12-21, pilot running)
+## 155. Patience for the walls the camera has not faced (2026-12-21, done: neither passes; W stays off)
 
 **Question.** exp151's teacher that faces the walls its camera has not (W, issue 53) lost because nothing told it
 when to stop: once it knew every plate it walked on to the viewpoints. Patience (exp153's Q30) is such a stop: after
@@ -450,6 +488,37 @@ kinds, the plates known by the end, blows.
 64 arenas, over 2 and 6 hours, paired with exp153's Q30 cells, joining by exp149's rule) if over the 96 runs it
 scores above Q30 and dies in no more runs; of the two the higher. If Q30 does not join, or neither passes, W stays
 off: plates on walls not yet faced are not worth the walks that find them.
+
+**Actual (the pilot, 13:11 on 21.12).** As feared: neither arm passes, and Q30, which both build on, did not join
+(exp153's cells), so W with patience stays off. Of the Expected 3 of 6 ✓: WIQ30 equals Q30 in 59 of the 64 runs in
+flats 5 and 4 ✓ and differs from it in 24 of the 32 home runs ✓; its mean within 0.1 of Q30's ✗ (−0.116 ± 0.037);
+W10Q30 below Q30 ✓ (−0.128 ± 0.084, by the mean only); at home WIQ30 knows more plates ✗ (0.963 both, in the 27 runs
+both lived); some arm passes ✗. The runs ended on pc1 by 13:09 (`/tmp/x113/an155.py`).
+
+| arm − Q30 | 96 runs | flat 5: nominal, robust | flat 4 | home | deaths | plates known: flats 5, 4, home |
+|---|---|---|---|---|---|---|
+| WIQ30 | −0.116 ± 0.037 | 0.000, −0.006 | +0.023, −0.126 | −0.402*, −0.188 | 19 | 0.896, 0.899, 0.963 |
+| W10Q30 | −0.128 ± 0.084 | −0.004, −0.007 | −0.083, −0.302 | −0.305, −0.064 | 16 | 0.896, 0.889, 0.990 |
+
+(Fitness an arena, paired run by run with Q30: 3.309 an arena, 17 deaths. Plates known by the end in the runs both
+the arm and Q30 lived; Q30 knew 0.896, 0.894 and 0.948, at home 0.963 and 0.962 in the runs paired with each arm.)
+
+![exp155's pilot](images/exp155-pilot.png)
+
+- As planned, patience stops WIQ30 before the floor frontier runs out in flats 5 and 4, so there it is Q30. At home,
+  where the floor frontier runs out first, its viewpoints change 24 of the 32 runs and cost 0.40 an arena nominal
+  (0.19 robust), with no plate gained.
+- W10Q30 goes to viewpoints while the floor frontier lasts and changes 74 of the 96 runs. At home it then knows more
+  plates (0.990 against 0.962) yet scores less (−0.31 nominal): its viewpoints use up the 30 m of patience.
+
+**Lessons.**
+
+1. With patience the viewpoints only cost: W spends again what patience saves, and at home, the one flat where W
+   acts, the plates it finds pay less than its walks over 2 hours.
+2. This pilot too ran over 2 hours, where a plate found pays least (exp153's cells, lesson 1).
+
+**Decision (13:11).** W with patience stays off: neither arm passes, and Q30 did not join. Whether W pays over 6
+hours, without patience, is exp157's question.
 
 ## 156. A pupil distilled in the robust world alone (2026-12-21, distils running)
 
