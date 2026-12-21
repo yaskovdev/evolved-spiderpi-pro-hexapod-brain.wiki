@@ -268,6 +268,63 @@ Lessons:
 **Decision (11:54).** By the rule none passes: the waits stay as they are, and the teacher stays
 X0U3WF8DKCRMIFOD5KG35B50L05. The look at the deaths where the memory held another plate lit is done above.
 
+## 153. A teacher that gives up the frontier after a long walk with no new plate (2026-12-21, pilot running)
+
+**Question.** exp152 left the waits as they are. The other big spend is exploring: B50L05's fed robot (above 0.5 of
+a battery) explores whenever every plate it knows is held dark, and it explores on when nothing is left to find. In
+memory films of the 48 nominal arenas of exp152's pilot (`runs/chk153`, `runs/chk153m`, B50L05), it walked for the
+frontier a mean 56.6 m after its last new plate in flat 5, 48.0 m in flat 4 and 19.2 m at home. A metre costs 0.025
+of a battery (WALK, 50 s of lying, of 2000 s a battery): up to 1.4 batteries a run in flat 5, where B50L05 stores
+6.61 an arena. 0367924 adds patience (`--explore-patience M N`, Q): once its memory knows N plates and it has walked
+more than M metres for the frontier (its way's aim at the decision before) since its memory last learnt a plate, the
+frontier's senses go quiet, as when none is left, until it learns another. The teacher and the pupil sense the same.
+Fed, the teacher then lies down where it is; with `--dark-idle` (P, exp149) it goes back to the nearest plate held
+dark, to lie there till the relight.
+
+Does patience save more on walks than it loses on plates it never learns, and score higher?
+
+**Seen before this plan** (12:10 on 21.12): exp152's pilot (`runs/p152`) and the 48 films (`/tmp/x113/gaps153.py`);
+none of this pilot's runs. In the films, once the memory knew 3 plates, the walk for the frontier from one new plate
+to the next had a median 9.1 m in flat 5 (102 walks; 90 % under 20.6 m, the longest 49.7 m), 8.0 m in flat 4 (52;
+22.3 m, 73.4 m) and 10.9 m at home (11; the longest 24.7 m). Replayed on these walks, patience gives up on a flat's
+plates from the first walk longer than M on (a sketch: the robot may still learn plates on its way to known ones):
+
+| M | flat 5 (150 plates known): never learnt (films), m saved a run | flat 4 (100) | home (59) |
+|---|---|---|---|
+| 20 m | 36 (10), 71.6 | 10 (6), 46.3 | 1 (1), 3.9 |
+| 30 m | 12 (5), 44.5 | 2 (2), 29.8 | 0, 0.5 |
+| 40 m | 6 (3), 29.3 | 2 (2), 22.9 | 0, 0 |
+
+In exp152's pilot B50L05 knew by the end, in the runs it lived, 0.98 and 0.97 of flat 5's plates (nominal and
+robust), 0.95 and 0.96 of flat 4's and of home's.
+
+**Setup.** As exp152's pilot (`/tmp/x113/q151.sh deaths`: 7200 s at k0, arenas 2000100 to 2000115 batched as 16 at
+2 threads, both worlds, flats 5, 4 and home: 96 runs an arm), with N = 3. Arms: B50L05Q20, B50L05Q30 and B50L05Q40
+(M from about the walks' 90th percentile to past all but a few), B50L05Q20P and B50L05Q40P (also `--dark-idle`),
+queued at 12:09 (pc1's tasks 20 to 25, the Mac's 1178 to 1186; `runs/p153`). The control is exp152's B50L05
+(`runs/p152`): with patience off 0367924 changes nothing, checked by running its home cell again (the Mac's 1187).
+Each arm is paired arena by arena with the control: fitness, deaths and their types (exp150's), and the plates known
+by the end.
+
+**Expected** (the 96 runs an arm), written at 12:10, before any of the pilot's results:
+
+- The home cell run again matches exp152's 32 runs exactly: 95 %.
+- Q20 scores below B50L05: 65 % (in flat 5 it gives up on a quarter of the plates it would learn, to save about 1.5
+  batteries a run on walks); knows fewer plates by the end in flat 5, in the runs both live: 90 %.
+- Q40 scores above B50L05: 55 %; in flat 5's nominal world: 60 %. Q30's mean lies between Q20's and Q40's: 50 %.
+- At home Q40 matches B50L05 in at least 24 of the 32 runs: 65 % (its films' walks after the last plate there were
+  all under 40 m).
+- Each P arm scores above its twin: 55 % (lying on a plate, it charges as soon as the plate relights, up to 600 s
+  before its memory holds it lit).
+- Q20 dies in more runs than B50L05: 55 %; Q40 in no more: 55 %.
+- Some arm passes the rule below: 40 %.
+
+**Decision** (set now). As exp152's: an arm goes on to the cells (the ten flats at k0 and k0.5, 64 arenas, over 2
+and 6 hours, paired with exp149's B50L05 cells, joining by exp149's rule) if over the 96 runs it scores above B50L05
+and dies in no more runs; of those the highest, but within 0.1 of it the larger M (it gives up on fewer plates in the
+flats the pilot leaves out) and the arm without P. If none passes, patience stays off: the walks after the last
+plate are the price of the plates the robot would otherwise never learn.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
