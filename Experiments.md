@@ -734,7 +734,7 @@ forward 0.43). Yet the robot does not move while it lies down whatever its comma
 nothing taught there only borders the sliding on. How does the pupil follow its teacher by the plate, by the plate's
 distance and side, and are the states past the plate rare in its data, or there and not learnt?
 
-**Seen before this plan** (14:06 on 21.12): exp154's deaths and films and exp156's distil_fit by world (told there),
+**Seen before this plan** (14:04 on 21.12): exp154's deaths and films and exp156's distil_fit by world (told there),
 and the tool's check (s1 driving 4 robust episodes of 600 s, too few to tell): with the plate behind within 0.10 to
 0.15 m, 0.17 % of its decisions, its step towards the plate's centre 0.068 m a decision against its teacher's 0.091;
 ahead there, 1.1 %, 0.030 against 0.120; within 0.1 m ahead its teacher lies down in 86 % of the decisions, it in 59 %.
@@ -749,7 +749,7 @@ pupils PWF8DKCRSMIFOD5KG35T s1 to s3, 32 episodes of 21600 s in worlds/train, ea
 the robust world (`--robust 1`) and the nominal one (`--robust 0`), with `--events` and the seed of exp156's item 7
 (so its other lines should repeat those runs'): on the Mac, `runs/fit158-PWF8DKCRSMIFOD5KG35T-s<seed>-r<1|0>.txt`.
 
-**Expected** (the mean of the 3 seeds; the robust world with the pupil driving unless said), written at 14:06:
+**Expected** (the mean of the 3 seeds; the robust world with the pupil driving unless said), written at 14:04:
 
 - With the plate behind within 0.10 to 0.15 m (the stand's place) it spends at least 0.1 % of its decisions: 60 %.
 - There its step towards the plate's centre is under half its teacher's: 65 %.
