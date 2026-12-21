@@ -1448,7 +1448,7 @@ teacher's next change is weighed on the teacher first, and distilled (s1 and its
 it gains. If a seed dies a fifth more often, its fits and films say what it learnt otherwise before anything else is
 distilled. If s1's cells trail by more than 0.3, the flats past the 4 (home, 2, 6 to 9) say where.
 
-## 166. A teacher that walks to the frontier over any floor when none borders the free (2026-12-21, pilot running)
+## 166. A teacher that walks to the frontier over any floor when none borders the free (2026-12-21, done: not joined)
 
 **Question.** A probe of flat 1 (spider.deaths of the 64 arenas from 2000100 over 1500 s, with the frontier columns of
 05833b8) found that each death asleep away from a plate, of exp159's pupil (4) and of exp147's teacher (2), came with
@@ -1497,6 +1497,39 @@ astray rise by more than 5, the fallback's frontier leads nowhere (outer corners
 (a cell not looked at in a closed block beside one in an open block stays frontier). If those deaths do not fall, the
 film and the probe's maps say why.
 
+**Actual** (the deaths in flats home, 1, 3, 4 and 8 ended by 20:15 on pc1 and pc2, R's in flat 5 still runs;
+`spider.deaths_compare`, `/tmp/x113/away166.py`, the films and the probe; written at 20:30): 2 of the 6 items as
+expected. In the 5 flats R dies asleep away from a plate 0 times against B50L05's 7 (item 1 ✓), but it dies 317 times
+against 107 (robust 175 against 61, nominal 142 against 46; item 2 ✗) and astray 74 times against 36 (item 3 ✗). Its
+energy, paired by arena, is 9.58 ± 0.45 below B50L05's (robust −9.51 ± 0.69, nominal −9.65 ± 0.56; item 4 ✗). In flat
+1's arena 2000153 it lives the film's 1800 s, with 7 dockings (item 5 ✓; exp164's film figure). In the probe, exp147's
+teacher with R lives in 2000153, but in 2000138 it dies astray at 649 s after walking 40 m for a frontier 4.6 m off over
+floor not held free (item 6 ✗; 5 deaths against probe159b's 6).
+
+![exp166's deaths by kind: B50L05 and R in flats home, 1, 3, 4 and 8](images/exp166-deaths.png)
+
+R dies asleep 201 times against 69, always on a plate, and at all but 2 of them a frontier over the free floor was
+still left. It dies in 216 arenas where B50L05 lives, and lives in 6 where B50L05 dies. Two films where it dies and
+B50L05 lives the 3000 s (figure; nominal, flat 1's arena 2000120 and home's 2000100): it walks to frontiers B50L05 has
+not got, ends up holding every plate it knows dark, lies down on one with 0.45 and 0.36 of its battery, and dies at 2537
+and 2544 s, before the relights its memory expects (2806 and 2835 s).
+
+![Two arenas where R dies and B50L05 lives: it walks to frontiers B50L05 has not got and lies down on a dark plate with
+too little battery](images/exp166-films.png)
+
+**Lessons.** The fallback does what it was for: no robot lies down away from a plate. But with it the frontier never
+ends: over floor not held an obstacle one is nearly always left, so the robot never settles and spends its battery on
+frontiers it cannot reach or that lead nowhere. A frontier is worth its walk only if the robot can spare the battery,
+and neither R nor the teacher checks that. The deaths also gave the larger finding behind exp167: the teacher explores
+only when it knows no lit plate. At J600's deaths asleep that knew fewer than every plate, a frontier over the free
+floor was left in 25 of 31 (robust) and 29 of 35 (nominal), and at B50L05's in home and flat 1 (exp166f's frontier
+columns) in 9 of 15; so most robots dying with few plates known were not walled in by the map, they did not go.
+
+**Decision** (by the plan's): R dies far more often, so it does not join the teacher. Its deaths away from a plate fell
+and its deaths astray rose by more than 5, so by the plan the closed block is to be fixed instead (a cell not looked at
+in a closed block beside one in an open block stays frontier). That waits behind exp167, which aims at the larger
+share: 107 of B50L05's 140 deaths knew fewer than every plate, 9 lay down away from one.
+
 ## 167. A teacher that explores fed while its battery spares the walk to a frontier (2026-12-21, pilot queued)
 
 **Question.** The teacher explores only when it knows no lit plate (`teach()` sets its roam only with no food sensed):
@@ -1505,7 +1538,9 @@ exp166d's 6 flats, 107 knew fewer than every plate (88 of them 3 or fewer, of 4 
 to 65 % of the arenas still alive knew every plate (23 to 24 % of the dying). At J600's deaths asleep that knew fewer
 than every plate (exp164, with the frontier columns), a frontier over the free floor was left in 25 of 31 (robust) and
 29 of 35 (nominal): the map had not walled it off, the teacher had not gone. Does a teacher that explores fed, while
-its battery reaches a frontier with some to spare, die less often, and score no less?
+its battery reaches a frontier with some to spare, die less often, and score no less? (Issue
+[40](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/40)'s "explore whenever charged"; exp110's
+teacher explored while fed only with no plate held lit, and lost energy once it knew the chargers.)
 
 ![B50L05's deaths in exp166d's 6 flats by whether it knew every plate; the plates unknown at them, by whether the floor
 before their tags was held](images/exp167-known-b50l05.png)
