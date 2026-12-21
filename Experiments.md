@@ -866,7 +866,7 @@ what it is taught by the plate changes first: exp159 (the motion untaught where 
 running. If exp159 does not stop the stand, the stands' lengths in each world, with films of the network's state,
 come next.
 
-## 159. The motion left untaught where the teacher lies down (2026-12-21, distils running)
+## 159. The motion left untaught where the teacher lies down (2026-12-21, stands mended in 3 seeds; deaths running)
 
 **Question.** exp158's Question: by its plate the teacher's motion jumps from nothing where it lies down to sliding on
 0.1 m out (forward 0.43 with the plate ahead, −0.5 to −0.6 backing onto it behind). The robot does not move while it
@@ -1099,6 +1099,21 @@ one 1.0 to 4.5 m off; so too in the pupil's 2 deaths out of reach. Its maps show
 by a band of cells looked at but unknown or by blocks closed (exp166's figure). Knowing fewer than 3 plates, the
 teacher would have explored at any battery had a frontier been sensed: experiment 166 tries a teacher that falls back
 to the frontier over any floor.
+
+**The 3 seeds' fits** (s2's and s3's ended at 18:54 to 19:06 on pc2; `/tmp/x113/an158.py`, figure): the fit's 3 items
+as expected, on the 3 seeds' mean, robust, the pupil driving. With its plate's centre behind within 0.10 to 0.15 m the
+pupil steps 0.042 m a decision towards it (s1 0.035, s2 0.042, s3 0.049; exp144's pupils 0.007; their teacher 0.097),
+and with it ahead there 0.124 m (0.145, 0.108 and 0.120; exp144's 0.042; the teacher 0.115): both ✓. With the plate
+ahead within 0.10 m it asks to lie down in 0.733 of the decisions (0.685, 0.748 and 0.766; exp144's 0.644): ✓. Seed by
+seed against exp144's, both kinds of stand together: in the robust world the three stand awake near the plate 8, 2
+and 1 s an episode (exp144's 97, 168 and 66), the longest stand 22, 3 and 14 s (294, 442 and 512), and die 5 times
+each in the 32 episodes (9, 9 and 8; their teacher, driving the same episodes, 6), none ending a stand (4, 3 and 5).
+In the nominal world they stand 3, 1 and 2 s an episode (31, 53 and 43) and die 2, 1 and 2 times (3, 2 and 4; the
+teacher once), none ending a stand (2, 1 and 3). With the plate behind they still step under half their teacher's
+step, standing in 14 % of the decisions where it moves (s1 31 %, s2 7 %, s3 5 %; exp144's 81 %), yet never for
+long. So the untaught motion mends the stand in all 3 seeds, not in s1 alone; their deaths over 6 hours are running.
+
+![exp159's 3 pupils standing awake near the plate, against exp144's 3](images/exp159-fits-3seeds.png)
 
 ## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, fits and deaths running)
 
