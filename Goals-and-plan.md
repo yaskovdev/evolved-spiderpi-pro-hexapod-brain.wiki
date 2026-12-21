@@ -140,8 +140,10 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
 - Now: the teacher X0U3WF8DKCRMIFOD5KG35B50L05Z60 (exp167) explores fed while its battery spares the walk to a
   frontier, and dies 98 times in 6 flats against exp149's 140 (60 asleep against 87), with more energy. Most of its
   deaths still knew fewer than every plate (83): 46 of its 60 asleep lie by a plate with a frontier left, and knowing
-  two plates, both dark, with no frontier, it lies down with no aim. Checking a dark plate early (exp164) and walking
-  to a frontier over any floor (exp166) did not join it.
+  two plates, both dark, with no frontier, it lies down with no aim. Checking a dark plate early (exp164), walking to a
+  frontier over any floor (exp166) and taking a closed block's border for frontier (exp168) did not join it. Of the
+  46, 31 knew no lit plate (24 knew three, all dark): exp170 tries waiting by a dark plate once no frontier is left,
+  exploring fed down to half a battery, and exploring until four plates are known.
 - Next: the brain's waits as good as the teacher's (exp123, exp126: a pupil copies the waiting only once it senses the
   charge since it lay down).
 
@@ -153,15 +155,14 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
   (exp142).
 - Now: exploring on its own initiative. The teacher explores while hungry until it knows 3 plates (exp117), while fed
   above half a battery when it knows no lit plate (exp146), and while its battery reaches a frontier with 0.60 to
-  spare (exp167); once nothing is left to find it goes back to a plate (exp149). The newest teacher's pupil
-  (exp160) dies as often as its teacher on one seed, now that `--skip-lying-motion` ends its standing past its plate
-  (exp159); leaving the motion untaught while the robot lies too made the pupil lie down short of its plate and die
-  there (exp162, not kept). The pupil's seeds 2 and 3 and its cells run (exp165); exp167's teacher's pupil is being
-  distilled (exp169).
-- Next: exp169's pupil; the frontier cut at doorways
+  spare (exp167); once nothing is left to find it goes back to a plate (exp149). The newest teacher's pupil copies
+  its teacher within the error on 3 seeds and over the 20 cells (exp160, exp165), now that `--skip-lying-motion` ends
+  its standing past its plate (exp159); leaving the motion untaught while the robot lies too made the pupil lie down
+  short of its plate and die there (exp162, not kept). exp167's teacher's pupil is being distilled (exp169).
+- Next: exp169's pupil and exp170's mends; the frontier cut at doorways
   ([#58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58); `--frontier-border` takes a
-  closed block's unlooked cells beside an open block for frontier, tested in exp168); walls the camera has not faced,
-  where plates can be
+  closed block's unlooked cells beside an open block for frontier: more deaths in exp168); walls the camera has not
+  faced, where plates can be
   ([#53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53); exp151 lost: nothing said when to
   stop); the map's false walls that close doorways
   ([#48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48),
