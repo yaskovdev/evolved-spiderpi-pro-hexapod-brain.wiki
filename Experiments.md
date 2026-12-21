@@ -2145,7 +2145,10 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   (`--lit-afford-price`) or keeps more to spare.
 - **The tags' reading** (exp173): the camera reads a tag within 2 m and 60° off its face by assumption, never
   measured. 71 of Z60U4P's 87 deaths come with plates it did not know; exp173 weighs reading them farther (3 m) or
-  more slantwise (75°), to say whether measuring the real camera's reading comes before the teacher's next mends.
+  more slantwise (75°), to say whether measuring the real camera's reading comes before the teacher's next mends. The
+  measuring is ready: `session.py --tags` (12 min on the robot) and `robot/tag_reach.py`
+  ([Tags session](Robot-sessions)); the same detector on drawn frames reads a 16 cm tag to about 4 m head-on and
+  3-3.5 m at 60° if the image is sharp, half as far with 1.5 px of blur.
 - **The frontier cut at doorways**
   ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
   not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor
