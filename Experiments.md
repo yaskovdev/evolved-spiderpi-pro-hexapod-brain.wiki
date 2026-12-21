@@ -418,6 +418,39 @@ robust deaths beside its teacher's lives in the same arenas, to see what of the 
 stuck, its blows at walls in the robust world. If no kind adds more than half the excess, films of the arenas where
 the pupil dies and its teacher lives come next.
 
+## 155. Patience for the walls the camera has not faced (2026-12-21, pilot running)
+
+**Question.** exp151's teacher that faces the walls its camera has not (W, issue 53) lost because nothing told it
+when to stop: once it knew every plate it walked on to the viewpoints. Patience (exp153's Q30) is such a stop: after
+30 m walked for the frontier with no new plate it lies down. With patience, do the viewpoints pay?
+
+**Seen before this plan** (12:54 on 21.12): exp151's pilot and films, and exp153's pilot (Q30 scored +0.530 ± 0.147
+an arena above B50L05 over the same 96 runs as here; 17 deaths against 21). In exp151 WI (viewpoints only once no
+floor frontier can be reached) lost 1.42 an arena and W10 (a viewpoint 10 m dearer) 1.34; WI differed from B50L05 in
+34 of 48 runs (12 of 16 at home), mostly by walking on to viewpoints when nothing was left to find (in its films 84
+to 121 m). In exp153's films B50L05 walked for the frontier a mean 56.6 m after its last new plate in flat 5, 48.0
+m in flat 4 and 19.2 m at home: there the floor frontier runs out before 30 m and WI's viewpoints would begin. None of
+this pilot's runs.
+
+**Setup.** As exp153's pilot (`/tmp/x113/q151.sh deaths`, 7200 s at k0, arenas 2000100 to 2000115 batched as 16 at 2
+threads, both worlds, flats 5, 4 and home: 96 runs an arm), on pc1 to `runs/p155`. Arms: B50L05WIQ30 and
+B50L05W10Q30. Each is paired arena by arena with exp153's B50L05Q30 runs (`runs/p153`): fitness, deaths and their
+kinds, the plates known by the end, blows.
+
+**Expected** (the 96 runs an arm), written at 12:54:
+
+- WIQ30 equals Q30 in at least half of the 64 runs in flats 5 and 4 (patience stops it before the floor frontier runs
+  out): 65 %; differs from it in at least half of the 32 home runs: 70 %.
+- WIQ30's mean within 0.1 of Q30's: 65 %.
+- W10Q30 scores below Q30: 75 % (it spends its patience on viewpoints near it, before the rooms not yet seen).
+- At home, in the runs both live, WIQ30 knows more plates by the end than Q30: 40 %.
+- Some arm passes the rule below: 25 %.
+
+**Decision** (set now). If Q30 joins (exp153's cells), an arm goes on to the cells (the ten flats at k0 and k0.5,
+64 arenas, over 2 and 6 hours, paired with exp153's Q30 cells, joining by exp149's rule) if over the 96 runs it
+scores above Q30 and dies in no more runs; of the two the higher. If Q30 does not join, or neither passes, W stays
+off: plates on walls not yet faced are not worth the walks that find them.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
