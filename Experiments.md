@@ -5825,6 +5825,64 @@ Lessons:
 cells of both on pc2 (`-g probe`, 40), the 2-hour cells of B50L05 on the Mac and of N05L05P on pc1 (20 each).
 B50L05P is dropped, and the cells' Expected on it lapses. Both are paired with B50's cells, and the join rule picks.
 
+## 150. What kills the new teacher (2026-12-21, running: deaths runs of B50L05 and N05L05P)
+
+**Question.** exp147's Decision: once L joins, `spider.deaths` of the new teacher, with cd3c639's columns, checks
+that the last walks go and shows what replaces them. exp149's cells pick B50L05 or N05L05P, and both die less than
+B50 in the cells seen so far (below). Which deaths are left, and how fast do they find the plates? The commonest kind
+left, or the slow finding if few die, is the next thing to build.
+
+**Seen before this plan** (09:17 on 21.12): exp146's deaths runs of B50 in flats 4 and 5, exp147's of
+X0U3WF8DKCRMIFOD5KG35 in flats 1, 3, 4 and 5, exp146's cells, and the nominal halves of 12 of exp149's 6-hour cells
+(home, 1 and 2, k0 and k0.5, both arms), read only for their deaths by time.
+
+- B50 died at k0 over 6 hours (nominal) in 14, 14, 17, 13 and 18 of 64 arenas at home and in flats 1, 4, 5 and 8, 76
+  of its 109; robust 17, 11, 19, 23 and 21.
+- By type (below), nominal: B50 in flats 4 and 5 A 6, B 4, C 9, D 11 (30); X0U3WF8DKCRMIFOD5KG35 in flats 1, 3, 4 and
+  5 A 6, B 5, C 5, D 22 (38). Robust: B50 A 7, B 5, C 7, D 23.
+- In B50's 34 D deaths (both worlds) it woke with 0.13 to 0.39 (one 0.84; median 0.24), made for a lit plate (all
+  34), walked 3.7 to 29.3 m and died, 17 of them within 1 m of that plate. Flat 4's 2000158: it woke with 0.26, made
+  for plate 0 and died 0.28 m short of it after 10.5 m.
+- Deaths by time at home and in flats 1 and 2, k0 and k0.5, nominal (384 arenas an arm): B50 (exp146's cells) 49,
+  30 of them at 1200 to 1500 s (the memory's dark hold is 1200 s); B50L05 31 and 10, N05L05P 17 and 3 (exp149's).
+- B50 at k0 trails X0U3WF8DKCRM at k1 (exp140) by 3.54 an arena over 6 hours (nominal, the ten cells' 640 arenas):
+  2.15 of it in the 109 arenas where B50 dies (12.6 a death), 1.39 in those where it lives.
+- B50's plates found (its deaths runs' plates.tsv, the arenas that lived 6 hours): by 600 s 67 % in flat 4 and 49 % in
+  flat 5, by 1200 s 84 and 76 %, by 3600 s 96 and 92 %.
+
+**The types** (a death gets the first that fits; from deaths.tsv and plates.tsv, `/tmp/x113/types150.py`):
+
+- B, asleep: it died asleep.
+- C, woke empty: awake, it last woke with less than 0.1 of a battery.
+- A, exploring: awake, its memory knew fewer than 3 plates when it died.
+- D, a walk too long: the rest (awake, it last woke with 0.1 or more and knew 3 plates or more).
+
+**Setup.** `/tmp/x113/q150.sh` (exp147's q147.sh with exp149's letters):
+`spider.deaths runs/exp150/X0U3WF8DKCR<arm>-<flat>-k0` with exp149's cells' arguments at k0 over 21600 s, B50L05 and
+N05L05P at home and in flats 1, 4, 5 and 8, 64 arenas, nominal and robust. The Mac runs both arms in flats 4 and 5
+and B50L05 at home and in flat 8 (tasks 1124 to 1129), pc1 N05L05P at home and in flats 8 and 1 and B50L05 in flat 1
+(1015 to 1018), all queued at 09:16 behind exp149's 2-hour cells, both on cd3c639. The deaths are typed as above
+and binned by time (0, 700, 1200, 1500, 2400, 3600, 7200 and 21600 s); the plates found are read from plates.tsv.
+
+**Expected** (nominal, the five flats, 320 arenas an arm, unless said), written at 09:20, before any of the runs'
+results:
+
+- Every run equals its exp149 cell's table arena by arena, fitness and life, in both worlds: 90 %.
+- B50L05 dies in fewer arenas than B50's 76: 95 %; in fewer than 50: 65 %. N05L05P dies in fewer than B50L05: 80 %.
+- In flats 4 and 5 B50L05 has fewer C deaths than B50's 9: 75 %; fewer D deaths than B50's 11: 60 %.
+- B50L05's commonest type is B: 40 %; D: 40 %; A: 15 %; C: 5 %. N05L05P's is D: 50 %.
+- At 1200 to 1500 s B50L05 dies in more arenas than N05L05P: 85 %.
+- In the first 700 s the two arms' deaths are within 2 of each other: 80 %; at least half of each arm's A deaths
+  come then: 60 %.
+- In flats 4 and 5 (the arenas that lived 6 hours) B50L05's share of plates known by 1200 s is within 0.05 of B50's:
+  80 %; N05L05P's is more than 0.05 below B50L05's in at least one of them: 50 %.
+
+**What comes next** (set now). The joiner's gap to X0U3WF8DKCRM at k1, split as above over exp149's cells: if the
+part in the arenas where it lives is the larger, finding the plates sooner is the next thing to build (issue 53's
+faced-wall frontier). Otherwise the commonest type of its deaths here picks it. D: the walk priced over the map's way
+rather than the straight line. B: the dark hold's length (exp147's next after L) or N's return in time. A: going back
+to a known plate before the battery runs short while fewer than 3 plates are known. C: L's spare.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
