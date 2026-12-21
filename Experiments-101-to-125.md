@@ -1,0 +1,2802 @@
+Experiments 101–125 of the log on [Experiments](Experiments), where the newer ones are, with the log's conventions
+and its first world. Moved here on 2026-12-21: GitHub shows only the first 512,000 bytes of a wiki page.
+
+## 101. A wider margin for the way (2026-12-15)
+
+**Question.** Exp100 suggests the false walls keep the robot off the true walls: with the clean map both brains bump
+1.2 to 2 times as often an hour awake. A possible reason: the way holds a cell as near an obstacle (1 + 20 = 21 times
+a free cell's cost) only within 2 cells of an occupied one (`INFLATE`). The nearest cell not near is then 0.22 m off
+an occupied cell's centre, less than the body's radius (0.28 m), so the way can lead the robot along a mapped wall
+close enough to rub it. Does a wider margin cut the blows, and with which map does it pay: the own map, the clean map
+or the walls known?
+
+**The flag** (`--way-margin R`, c36c2aa, its help made precise in db1d3b3; evolve and score; default 2, the old way
+byte for byte). The way holds a cell within R cells of an occupied one as near it. With R = 3 the nearest cell not
+near is 0.32 m off an occupied cell's centre, with R = 4 0.41 m. The risk: more of a doorway's cells are near one of
+its sides, so a way through it costs more (near cells are dearer, not forbidden), and the way may go round instead.
+
+**Setup.** Exp99's and exp100's runs (K = 4 with `--dark-when-emptied`, no wall cost) with `--way-margin 3`, commit
+db1d3b3, all on pc1, on the same 16 test arenas of each flat, nominal and robust:
+
+1. The teacher and generation 113, each with its own map, the clean map and the walls known: 24 runs, each paired
+   arena by arena with its run with margin 2 (exp99 or exp100, all from pc1).
+2. A dose check: the teacher with its own map and with the clean map, `--way-margin 4`: 8 runs.
+3. A control: generation 113's own map in flat 2 with `--way-margin 2`, which must match exp99's byte for byte.
+
+The measures: the score (paired, as in exp100); the blows an hour awake (all 16 arenas' blows over their hours awake,
+nominal and robust apart: 8 cells for a brain and a map); the deaths; and the share of the gap (walls known − own
+map, both with margin 2, as in exp100) that a map with margin 3 recovers.
+
+**Expected** (nominal unless said).
+
+- Margin 3 cuts the teacher's blows an hour awake with its own map in at least 6 of its 8 cells: 65 %.
+- The same with the clean map: 75 %. With the walls known: 60 %.
+- The teacher's clean map with margin 3 recovers at least a third of its gap in flats 4 and 5 together (with margin
+  2: 15 %): 35 %.
+- Margin 3 raises the teacher's own-map mean in flats 4 and 5 together by 0.1 or more: 35 %.
+- Margin 3 lowers some flat's mean by more than 0.1 (either brain, any map): 50 %.
+- Generation 113's own map gains less from margin 3 than the teacher's (the mean over the four flats): 60 %. It
+  evolved with margin 2 and may lean on the way as it was.
+- Margin 4 cuts the teacher's blows an hour awake with the clean map further than margin 3 in at least 6 of 8
+  cells: 50 %.
+- The control matches: 95 %.
+
+If margin 3 raises the mean over the four flats with both the own map and the clean map (nominal and robust) and
+lowers no flat's mean by more than 0.1, it is a candidate for the default (the user's call; the brains would then
+need scoring again, maybe training). If it helps only with the clean map, a fix of the sensor model (issue 48) needs
+it too. If it hurts with the own map, the wider margin waits for a better sensor model.
+
+**Actual.** Margin 3 − margin 2 (exp99, exp100), paired arena by arena (nominal ± its standard error over the 16
+arenas; robust ± its own in brackets; all on pc1), and in the last two rows the teacher's margin 4 − margin 2:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | −0.632 ± 0.216 (−0.537 ± 0.342) | −0.583 ± 0.184 (−1.017 ± 0.356) | −0.551 ± 0.232 (−0.228 ± 0.137) | −0.370 ± 0.208 (−0.374 ± 0.148) |
+| | Clean | +0.306 ± 0.084 (+0.389 ± 0.136) | +0.056 ± 0.030 (+0.156 ± 0.165) | +0.398 ± 0.103 (+0.305 ± 0.133) | +0.536 ± 0.102 (+0.448 ± 0.137) |
+| | Walls known | −0.699 ± 0.311 (−0.746 ± 0.272) | −0.165 ± 0.107 (−0.450 ± 0.152) | −1.018 ± 0.241 (−1.198 ± 0.433) | −1.408 ± 0.216 (−1.357 ± 0.255) |
+| Gen 113 | Own | +0.092 ± 0.163 (−0.194 ± 0.266) | −0.164 ± 0.165 (−0.442 ± 0.260) | −0.394 ± 0.164 (−0.603 ± 0.188) | −0.468 ± 0.180 (−0.354 ± 0.172) |
+| | Clean | +0.119 ± 0.107 (+0.015 ± 0.086) | +0.017 ± 0.046 (−0.165 ± 0.147) | +0.151 ± 0.075 (+0.224 ± 0.093) | +0.155 ± 0.073 (+0.222 ± 0.105) |
+| | Walls known | −0.052 ± 0.159 (−0.411 ± 0.242) | −0.153 ± 0.133 (−0.008 ± 0.079) | −0.394 ± 0.172 (−0.421 ± 0.229) | −0.247 ± 0.175 (−0.315 ± 0.134) |
+| Teacher, margin 4 | Own | −1.218 ± 0.273 (−1.732 ± 0.361) | −1.356 ± 0.301 (−2.024 ± 0.378) | −0.763 ± 0.243 (−0.458 ± 0.191) | −0.644 ± 0.221 (−0.502 ± 0.155) |
+| | Clean | +0.195 ± 0.109 (+0.352 ± 0.146) | −0.727 ± 0.247 (−0.328 ± 0.212) | +0.032 ± 0.187 (+0.170 ± 0.217) | +0.219 ± 0.092 (+0.373 ± 0.213) |
+
+The mean over the four flats' 64 arenas, nominal (robust), with margin 2 → 3 (→ 4):
+
+| Brain | Own map | Clean map | Walls known |
+|---|---|---|---|
+| Teacher | 0.039 → −0.495 → −0.956 (−0.290 → −0.829 → −1.469) | 0.306 → 0.630 → 0.236 (0.115 → 0.439 → 0.256) | 1.014 → 0.192 (0.730 → −0.207) |
+| Gen 113 | 0.562 → 0.328 (0.386 → −0.012) | 0.674 → 0.785 (0.489 → 0.564) | 1.142 → 0.931 (1.030 → 0.742) |
+
+Blows an hour awake (all 16 arenas' blows over their hours awake), margin 2 → 3, nominal (robust); in the last two
+rows the teacher's margin 2 → 4:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | 110 → 62 (85 → 101) | 90 → 63 (88 → 118) | 96 → 89 (107 → 99) | 111 → 83 (112 → 111) |
+| | Clean | 139 → 51 (171 → 76) | 120 → 64 (141 → 68) | 172 → 78 (189 → 92) | 187 → 75 (195 → 90) |
+| | Walls known | 21 → 89 (34 → 93) | 35 → 46 (44 → 61) | 22 → 92 (68 → 147) | 17 → 117 (44 → 125) |
+| Gen 113 | Own | 48 → 25 (46 → 23) | 61 → 41 (61 → 65) | 58 → 36 (68 → 74) | 69 → 36 (60 → 47) |
+| | Clean | 58 → 23 (70 → 40) | 82 → 43 (89 → 70) | 84 → 35 (116 → 51) | 97 → 45 (121 → 59) |
+| | Walls known | 3 → 7 (5 → 26) | 14 → 6 (25 → 11) | 8 → 26 (15 → 41) | 5 → 7 (12 → 22) |
+| Teacher, margin 4 | Own | 110 → 133 (85 → 187) | 90 → 144 (88 → 211) | 96 → 133 (107 → 155) | 111 → 159 (112 → 155) |
+| | Clean | 139 → 41 (171 → 43) | 120 → 78 (141 → 87) | 172 → 43 (189 → 59) | 187 → 55 (195 → 62) |
+
+Deaths in each flat's 32 episodes (nominal and robust), margin 2 → 3 (→ 4):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 | All |
+|---|---|---|---|---|---|---|
+| Teacher | Own | 8 → 17 (28) | 3 → 13 (21) | 24 → 32 (32) | 21 → 32 (32) | 56 → 94 (113) |
+| | Clean | 0 → 0 (0) | 1 → 0 (9) | 9 → 6 (12) | 16 → 11 (17) | 26 → 17 (38) |
+| | Walls known | 0 → 6 | 0 → 1 | 1 → 15 | 0 → 21 | 1 → 43 |
+| Gen 113 | Own | 2 → 4 | 1 → 4 | 9 → 23 | 15 → 24 | 27 → 55 |
+| | Clean | 0 → 0 | 0 → 1 | 6 → 4 | 10 → 9 | 16 → 14 |
+| | Walls known | 0 → 4 | 0 → 1 | 1 → 5 | 2 → 6 | 3 → 16 |
+
+- With the clean map margin 3 works as meant. The blows an hour awake fall in all 16 cells, the teacher's by 46 to
+  64 %. Most of the teacher's gain is the price of the touching and the blows, which falls by 0.08 to 0.34 a
+  run in every cell (the energy changes by −0.02 to +0.20). Its clean map now recovers 50 % of its gap in flats 4
+  and 5 (robust 65 %; with margin 2 15 % and 35 %) and 61 % over the four flats (robust 71 %); generation 113's 25 %
+  and 38 % (robust 34 % and 28 %). Only one cell of the clean map goes down by more than 0.1, generation 113's flat 2
+  robust (−0.165 ± 0.147).
+- With its own map the teacher loses energy in every cell (0.12 to 0.69 a run), 0.53 over the four flats (robust
+  0.54), and all of its 64 episodes in flats 4 and 5 die. Generation 113 loses less, 0.23 (robust 0.40).
+- With the walls known margin 3 is a disaster for the teacher: −0.82 over the four flats (robust −0.94), deaths 1 →
+  43, blows 1.3 to 6.8 times as often an hour awake. Generation 113: −0.21 (robust −0.29), deaths 3 → 16.
+- Why, in one arena: the teacher in flat 5's 2000004, walls known (nominal; `spider.map_diag` on pc1, which matches
+  pc1's score to the digit). With either margin it charges at plate 3 (asleep there at 240 s with margin 2, at 270 s
+  with margin 3). With margin 2 it then goes east into plate 2's room (at 300 s it is in its door, at (−2.77,
+  −5.06)), sleeps at plate 2 from 330 s and lives: +0.68, 5 blows, 7 meals. With margin 3 it goes south from plate
+  3 into the room west of plate 2's, and from 330 s till its battery is empty at 621 s it pushes into the wall
+  between the two rooms (x = −3.5) at about (−3.9, −5.5): −2.38, 39 blows, 161 s touching, 2 meals.
+- Its way, worked out again on its map at 300 s (dumped from the Mac's run, which goes as pc1's till past 500 s),
+  from plate 3 to plate 2: with margin 2 5.18 m, east (its first steps at −6°), through no occupied cell; with margin
+  3 5.33 m, south (−87°), through 2 occupied cells, both inside a post of the true wall at x = −3.5. By 300 s the
+  sonar has added 71 occupied cells to the known walls (48 of them more than 0.1 m off every true surface) and
+  erased none, and on the known walls alone margin 3's way goes east too (−5°). So it is the added cells: grown by 3
+  cells they make much of the way round near an obstacle (21 times a free cell's cost), and without a wall cost a
+  step into an occupied cell costs no more than into a near one, so the wall's 2 cells become the cheaper way. With
+  the wall cost (`--wall-cost 200`, exp97) margin 3's way at 300 s goes east (−1°, through none), and from where the
+  robot is stuck it goes back west round the wall (6.69 m, through none) instead of 3.07 m through it.
+- The control matches exp99's run byte for byte, and pc1's second run of the teacher's walls known in flat 5 with
+  margin 3 matches its first, as does pc2's (in a second clone at the same commit, `pc/submit.sh -r`): pc2's runs
+  pair with pc1's. The Mac's run of it differs in 9 of its 32 arenas (in 2000004 nominal −2.49, dying at 624 s): the
+  last bit of a sine (exp98).
+
+The traced arena filmed (nominal; made on the Mac, where margin 3's run of it differs from pc1's in the last bit of a
+sine, exp98, so it dies at 624 s with 42 blows against 621 s and 39):
+
+![exp101: the teacher with the walls known, margin 2, flat 5's arena 2000004, nominal: +0.677, lives, 5 blows, 7 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp101-teacher-walls-known-margin-2-flat-5-arena-2000004.gif)
+![exp101: the same with margin 3 (the Mac's run): −2.487, its battery empty at 624 s, 42 blows, 160 s touching, 2 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp101-teacher-walls-known-margin-3-flat-5-arena-2000004.gif)
+
+Against the expectations: margin 3 cuts the teacher's own-map blows an hour awake in at least 6 of its 8 cells (65 %:
+yes, 6, though flat 5 robust only from 111.7 to 111.3, and home and flat 2 robust go up); with the clean map (75 %:
+yes, all 8); with the walls known (60 %: no, none); the teacher's clean map with margin 3 recovers at least a third of
+its gap in flats 4 and 5 (35 %: yes, 50 %; robust 65 %); margin 3 raises the teacher's own-map mean in flats 4 and 5
+by 0.1 or more (35 %: no, it lowers it by 0.46; robust 0.30); it lowers some flat's mean by more than 0.1 (50 %: yes,
+14 of the 24 nominal means, all with the own map or the walls known); generation 113's own map gains less than the
+teacher's (60 %: no, it loses less, 0.23 against 0.53); margin 4 cuts the teacher's clean-map blows further than
+margin 3 in at least 6 of 8 cells (50 %: yes, 6, all but flat 2's), yet it scores below margin 3 (−0.39 over the four
+flats, robust −0.18; in flat 2 −0.78, with 9 deaths against none); the control matches (95 %: yes).
+
+**Conclusions.**
+
+- Exp100's extra blows with the clean map were the way's narrow margin: with margin 3 the clean map halves them and
+  recovers half of the teacher's gap in flats 4 and 5 and three fifths over the four flats (robust 65 % and 71 %),
+  against 15 % and 27 % with margin 2.
+- A wider margin is safe only in a map without stray cells. In the one death traced the sonar's stray cells, grown
+  by 3 cells, make the way round dearer than the way through a true wall, as without a wall cost an occupied cell is
+  no dearer than a near one; the robot then pushes into the wall till it dies. The own map has its false walls as
+  stray cells (exp100), which fits its loss too, though no own-map death is traced. Margin 4 is worse still.
+- By the plan's rule the wider margin waits for a better sensor model (issue 48), which will need it. But a way that
+  can cross a true wall is a bug of the way, whatever the map: a wider margin needs the wall cost. Exp102 tests
+  margin 3 with it (issue 49).
+
+## 102. The wider margin with the wall cost (2026-12-15)
+
+**Question.** In exp101 margin 3 halved the blows with the clean map and recovered half of the teacher's gap in flats
+4 and 5, but with the own map and with the walls known it lost and killed. In the death traced, the sonar's stray
+cells, grown by 3 cells, made the way through a true wall cheaper than the way round, as without a wall cost a step
+into an occupied cell costs no more than into a near one (21 free steps). With the wall cost (`--wall-cost W`,
+exp97) a step into a known wall costs W free steps more, and there, at W = 200, margin 3's way went round. Does
+margin 3 with the wall cost keep its gain with the clean map and lose its harm with the walls known and the own map?
+And is W = 200 enough? It is the price of only about 10 steps through near cells (1 m).
+
+**Setup.** Exp101's runs (K = 4 with `--dark-when-emptied`; the same 16 test arenas of each flat, nominal and
+robust), commit db1d3b3, on pc1 and pc2 (which match, exp101; 2 on pc2, the rest on pc1):
+
+1. Margin 3 with `--wall-cost 200`: the teacher and generation 113, each with its own map, the clean map and the
+   walls known: 24 runs.
+2. Margin 2 with `--wall-cost 200`, the same 24: the fair baseline, as the cost alone changes the way too (exp97
+   measured that with older settings).
+3. The teacher with margin 3 and `--wall-cost 1000`, the three maps: 12 runs.
+
+Each is paired arena by arena: margin 3 + W200 with margin 2 + W200 (the main question) and with margin 3 alone
+(exp101); margin 2 + W200 with margin 2 alone (exp99, exp100); W1000 with W200. The measures as in exp101: the score,
+the blows an hour awake, the deaths and the share of the gap.
+
+**Expected** (nominal unless said).
+
+- With the walls known the teacher's margin 3 + W200 is within 0.1 of margin 2 + W200 over the four flats, or
+  above it: 50 %.
+- With the walls known the teacher's deaths with margin 3 + W200 are 5 or fewer of 128 (margin 2: 1; margin 3
+  alone: 43): 45 %.
+- With the walls known margin 3 + W200 cuts the teacher's blows an hour awake against margin 2 + W200 in at least 6
+  of 8 cells: 35 %.
+- With the clean map the teacher's margin 3 + W200 keeps margin 3's gain (its four-flat mean at least exp101's
+  − 0.05): 70 %.
+- With the clean map margin 3 + W200 beats margin 2 + W200 over the four flats, for both brains, nominal and
+  robust: 70 %.
+- With its own map the teacher's margin 3 + W200 is still below margin 2 + W200 over the four flats: 65 %.
+- The cost alone (margin 2 + W200 against margin 2) moves none of the 24 nominal flat means by more than 0.1: 50 %.
+- W1000 beats W200 with margin 3 over the four flats, the teacher with the walls known: 50 %.
+
+If margin 3 with a wall cost beats margin 2 + W200 over the four flats with the clean map and with the walls known
+(nominal and robust) and lowers no flat's mean there by more than 0.1, it is the way for a map without stray cells,
+ready for a fix of the sensor model (issue 48; the user's call). If it also wins with the own map, it is a candidate
+for the default now (the brains would then need scoring again, maybe training). If it still loses with the walls
+known, the wall cost is not the whole story: trace a death.
+
+**Actual.** Margin 3 + W200 − margin 2 + W200, paired arena by arena (nominal ± its standard error over the 16 arenas;
+robust ± its own in brackets; margin 3 on pc1, margin 2 + W200 on pc2):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | −0.588 ± 0.160 (−0.554 ± 0.232) | −0.487 ± 0.165 (−0.495 ± 0.259) | −0.382 ± 0.209 (−0.007 ± 0.097) | −0.260 ± 0.183 (−0.166 ± 0.143) |
+|  | Clean | +0.358 ± 0.124 (+0.368 ± 0.127) | +0.056 ± 0.030 (+0.156 ± 0.165) | +0.398 ± 0.103 (+0.305 ± 0.133) | +0.537 ± 0.102 (+0.448 ± 0.137) |
+|  | Walls known | −0.096 ± 0.053 (−0.119 ± 0.076) | −0.053 ± 0.044 (−0.185 ± 0.043) | −0.103 ± 0.074 (−0.125 ± 0.093) | −0.129 ± 0.049 (−0.416 ± 0.115) |
+| Gen 113 | Own | +0.114 ± 0.151 (−0.110 ± 0.170) | −0.096 ± 0.123 (−0.314 ± 0.190) | −0.394 ± 0.166 (−0.448 ± 0.162) | −0.353 ± 0.168 (−0.278 ± 0.158) |
+|  | Clean | +0.119 ± 0.107 (+0.015 ± 0.086) | +0.017 ± 0.046 (−0.049 ± 0.072) | +0.151 ± 0.075 (+0.224 ± 0.093) | +0.155 ± 0.073 (+0.222 ± 0.105) |
+|  | Walls known | +0.078 ± 0.101 (+0.040 ± 0.076) | −0.132 ± 0.131 (+0.043 ± 0.076) | −0.016 ± 0.038 (−0.046 ± 0.139) | −0.021 ± 0.045 (−0.133 ± 0.056) |
+
+The mean over the four flats' 64 arenas, nominal (robust); margin 2 alone is exp99's and exp100's runs, margin 3 alone
+exp101's:
+
+| Brain | Map | Margin 2 | Margin 2 + W200 | Margin 3 | Margin 3 + W200 | Margin 3 + W1000 |
+|---|---|---|---|---|---|---|
+| Teacher | Own | 0.039 (−0.290) | 0.083 (−0.251) | −0.495 (−0.829) | −0.346 (−0.556) | −0.383 (−0.534) |
+|  | Clean | 0.306 (0.115) | 0.293 (0.120) | 0.630 (0.439) | 0.631 (0.439) | 0.631 (0.439) |
+|  | Walls known | 1.014 (0.730) | 1.001 (0.874) | 0.192 (−0.207) | 0.906 (0.663) | 0.905 (0.654) |
+| Gen 113 | Own | 0.562 (0.386) | 0.562 (0.385) | 0.328 (−0.012) | 0.380 (0.097) |  |
+|  | Clean | 0.674 (0.489) | 0.674 (0.489) | 0.785 (0.564) | 0.785 (0.592) |  |
+|  | Walls known | 1.142 (1.030) | 1.144 (1.036) | 0.931 (0.742) | 1.122 (1.012) |  |
+
+Blows an hour awake (all 16 arenas' blows over their hours awake), margin 2 + W200 → margin 3 + W200, nominal (robust):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | 85 → 39 (80 → 55) | 90 → 52 (97 → 60) | 95 → 56 (109 → 70) | 111 → 52 (110 → 68) |
+|  | Clean | 149 → 51 (170 → 76) | 120 → 64 (141 → 68) | 172 → 78 (189 → 92) | 187 → 75 (195 → 90) |
+|  | Walls known | 21 → 5 (33 → 13) | 35 → 24 (40 → 23) | 22 → 9 (29 → 21) | 19 → 9 (28 → 21) |
+| Gen 113 | Own | 48 → 23 (46 → 29) | 61 → 37 (61 → 49) | 58 → 35 (70 → 43) | 69 → 36 (60 → 45) |
+|  | Clean | 58 → 23 (70 → 40) | 82 → 43 (89 → 46) | 84 → 35 (116 → 51) | 97 → 45 (121 → 59) |
+|  | Walls known | 3 → 1 (4 → 5) | 14 → 5 (25 → 16) | 8 → 1 (13 → 5) | 5 → 1 (10 → 7) |
+
+Deaths in each flat's 32 episodes (nominal and robust), margin 2 + W200 → margin 3 + W200:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 | All |
+|---|---|---|---|---|---|---|
+| Teacher | Own | 4 → 17 | 4 → 11 | 24 → 32 | 22 → 32 | 54 → 92 |
+|  | Clean | 0 → 0 | 1 → 0 | 9 → 6 | 16 → 11 | 26 → 17 |
+|  | Walls known | 0 → 0 | 0 → 0 | 0 → 2 | 1 → 5 | 1 → 7 |
+| Gen 113 | Own | 2 → 1 | 1 → 2 | 9 → 23 | 15 → 23 | 27 → 49 |
+|  | Clean | 0 → 0 | 0 → 0 | 6 → 4 | 10 → 9 | 16 → 13 |
+|  | Walls known | 0 → 0 | 0 → 1 | 1 → 1 | 2 → 2 | 3 → 4 |
+
+- With the clean map the wall cost changes almost nothing: margin 3 + W200 scores as margin 3 alone (0.631 against
+  0.630, robust 0.439 both; 15 of the 16 cells of both brains within 0.001, the other generation 113's flat 2 robust,
+  +0.115 ± 0.115). It beats margin 2 + W200 for both brains, nominal and robust: the teacher +0.337 (robust +0.319),
+  generation 113 +0.111 (+0.103), and only generation 113's flat 2 robust goes down (−0.049 ± 0.072). The teacher's
+  clean map recovers 50 % of its gap in flats 4 and 5 (robust 65 %) and 61 % over the four flats (71 %), as in exp101.
+- With the walls known the wall cost takes away most of margin 3's harm: against margin 3 alone the teacher gains 0.714
+  (robust 0.870), its deaths fall from 43 to 7, and its blows an hour awake fall in all 8 cells (in flat 5 nominal from
+  117.5 to 9.4). But it stays below margin 2 + W200: −0.095 (robust −0.211), lower by more than 0.1 in flats 4 and 5
+  nominal and in all four flats robust, with 7 deaths against 1, though it bumps less in all 8 cells (at home 21 → 5 an
+  hour awake). Generation 113 is close: −0.023 (robust −0.024), deaths 3 → 4.
+- With its own map margin 3 + W200 still loses: the teacher −0.429 (robust −0.306), lower by more than 0.1 in all four
+  flats nominal (three robust), deaths 54 → 92; generation 113 −0.182 (robust −0.288), deaths 27 → 49. The cost helps
+  margin 3 there too (against margin 3 alone the teacher +0.148, robust +0.273; generation 113 +0.051 and +0.109), but
+  not enough.
+- The cost alone (margin 2 + W200 against margin 2) moves one of the 24 nominal flat means by more than 0.1, the
+  teacher's own map at home (+0.194 ± 0.139), and the four-flat means by −0.013 to +0.044 (robust −0.002 to +0.144, the
+  most the teacher's with the walls known, mostly flat 4's +0.461 ± 0.411).
+- W1000 does nothing that W200 does not: −0.001 with the walls known (robust −0.009), 0.000 with the clean map, −0.037
+  with its own map (robust +0.023), and the same deaths (7, 17 and 92).
+- Why margin 3 + W200 still dies with the walls known, in one arena: the teacher in flat 5's 2000009, robust
+  (`spider.map_diag` on the Mac, which matches both runs' scores to the digit: margin 2 + W200 +0.717, living; margin
+  3 + W200 −0.686, dying at 1455 s). Both charge at plates 3, 1 and 0 in turn till 330 s, then set off for plate 2
+  (−8.58, 10.89), the only one lit, 5.2 m to the north-west. With margin 2 it docks there at 399 s with its battery at
+  0.72; with margin 3 at 584 s with 0.20, after wandering east of the plate (as far as (−2.48, 13.31) at 540 s). From
+  370 s to its docking margin 3's way pointed more than 90° off the plate in 86 of its 214 decisions (40 %) and turned
+  by more than 90° from one decision to the next 18 times; margin 2's way in 3 of its 29 decisions, and never.
+- Its way, worked out again on its map at 400 s (at (−4.58, 10.00), the plate 4.1 m off at 167°): with margin 3 5.69 m,
+  its first steps at −19°; with margin 2 on the same map 4.37 m at 137°. Without the map's 87 stray cells (occupied, not
+  within a cell of a true wall): margin 3 4.37 m at 164°, margin 2 4.10 m at 167°. Grown by 3 cells, each stray cell
+  becomes a disc of near cells 0.7 m wide (21 times a free cell's cost): the way bends round them, and as the map grows
+  it swings from side to side.
+- So it reaches plate 2 three minutes late and low: when the plate empties at 660 s its battery is at 0.68 (margin 2's
+  at 0.99, at 480 s). Both then sleep on the dark plate. At 1320 s margin 2's battery is at 0.83 (plate 2 lit again
+  between 1260 and 1290 s and fed it), margin 3's at 0.35 (its plate 2 lights again only between 1440 and 1470 s); both
+  are walking by 1350 s. With margin 3 it walks 2.9 m east in 30 s, then from 1371 to 1417 s its way swings again (by
+  more than 90° 6 times): 3.4 m walked for 0.8 m gained, its battery 0.26 → 0.13. It dies at 1455 s, 1.6 m short of
+  plate 0, lit again since 1380–1410 s.
+
+The traced arena filmed (robust; made on the Mac, whose runs of it match pc1's and pc2's to the digit):
+
+![exp102: the teacher with the walls known, margin 2 + W200, flat 5's arena 2000009: +0.717, lives, 8 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp102-teacher-walls-known-margin-2-wall-cost-200-flat-5-arena-2000009.gif)
+![exp102: the same with margin 3 + W200: −0.686, its battery empty at 1455 s, 4 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp102-teacher-walls-known-margin-3-wall-cost-200-flat-5-arena-2000009.gif)
+
+The films: `planner2d film` now runs the episode score ran (score's `--episodes` and `--first`, 9cd7501); before, it ran
+the arena alone, with other noise than in score's batch, so it showed another episode (exp101's death lived 701 s in
+such a film against 624 s scored). And until 183e4e8 the films' blow counter and crosses took every touch for a blow,
+also those slower than 0.05 m/s (drift), which score does not count.
+
+Against the expectations: with the walls known the teacher's margin 3 + W200 is within 0.1 of margin 2 + W200 (50 %:
+yes, −0.095; robust −0.211); its deaths are 5 or fewer of 128 (45 %: no, 7); it cuts the blows an hour awake in at least
+6 of 8 cells (35 %: yes, all 8); with the clean map the teacher keeps margin 3's gain (70 %: yes, 0.631 against 0.630);
+with the clean map margin 3 + W200 beats margin 2 + W200 for both brains, nominal and robust (70 %: yes); with its own
+map the teacher is still below (65 %: yes, −0.429); the cost alone moves no nominal flat mean by more than 0.1 (50 %:
+no, one of 24); W1000 beats W200 (50 %: no, −0.001).
+
+By the plan's rule: with the clean map margin 3 + W200 wins, nominal and robust, lowering no flat's mean by more than
+0.1; with the walls known it still loses, so the wall cost is not the whole story, and the death traced points to the
+stray cells.
+
+**Conclusions.**
+
+- The wall cost does what it was for: with the walls known it takes away most of margin 3's harm (+0.714 over the four
+  flats, deaths 43 → 7, fewer blows in all 8 cells). W1000 adds nothing to W200. Alone, with margin 2, the cost is close
+  to neutral.
+- With the clean map margin 3 + W200 keeps exp101's gain: over margin 2 + W200 the teacher +0.337 (robust +0.319),
+  generation 113 +0.111 (+0.103). It is the way for a map without stray cells.
+- What is left of margin 3's harm (a little with the walls known, much with its own map) fits the stray cells: in the
+  death traced, grown by 3 cells, they make the way swing about, so the robot wanders, reaches the plate late and low,
+  and starves later. No own-map death is traced.
+- So margin 3 waits for a map with fewer stray cells. Exp103 tries the sonar's cone, which in exp94 left 7–18 % of the
+  map's cells 0.1–0.3 m off the true surfaces, against 27–33 % (issue 48).
+
+## 103. The sonar's cone with the wider margin (2026-12-15)
+
+**Question.** In exp102 margin 3 with the wall cost (W200) gained with the clean map (the teacher +0.337 over the four
+flats) but lost with the brain's own map (−0.429), and with the walls known it fell a little short (−0.095, robust
+−0.211). In the death traced, the sonar's stray cells, each grown by margin 3 into a disc 0.7 m wide, turned the way
+about. The sonar's cone (`--sonar-cone`, exp94) cut the share of the map's cells 0.1–0.3 m off the true surfaces from
+27–33 % to 7–18 % (three home arenas, nominal), but with it the oracle that plans on the map bumped about twice as often
+and the teacher 20–50 % more (nominal), and why was not looked into. Exp102 suggests why: the stray cells kept margin
+2's way off the walls (with the clean map the teacher's margin 2 + W200 bumps 120 to 187 times an hour awake, with its
+own map 85 to 111), and margin 3 cuts that (to 51 to 78). Does the cone with margin 3 + W200 give the own map the clean
+map's gain?
+
+**Setup.** Exp102's runs with `--sonar-cone`: margin 2 + W200 and margin 3 + W200, the teacher and generation 113, with
+its own map and with the walls known (the clean map holds no cell more than 0.1 m off a true surface, so the cone has
+little to clear there), in the four flats: 32 runs, on pc1 at exp102's commit db1d3b3. Each is paired arena by arena
+with exp102's run without the cone (the old map), and the cone's margin 3 with its margin 2. And `spider.map_diag` of
+the death traced in exp102 (flat 5's arena 2000009, robust, the walls known, margin 3 + W200) with the cone: whether it
+lives (one arena: a changed map changes the whole walk), and the share of its map's cells within 0.1 m of a true surface
+at the end (without the cone 94 %).
+
+**Expected** (the teacher, its own map and nominal, unless said).
+
+- With the cone and margin 3 + W200 it beats the old map's margin 2 + W200 (0.083) over the four flats: 40 %.
+- With the cone margin 3 + W200 beats margin 2 + W200 over the four flats: 45 %.
+- The cone's gain with margin 3 + W200 (against the old map's −0.346) is smaller robust than nominal: 75 %.
+- With the walls known, the cone with margin 3 + W200 is within 0.05 of the old map's margin 2 + W200 (1.001) or above
+  it: 40 %.
+- With margin 2 + W200 the cone raises the blows an hour awake in at least 6 of the 8 cells (four flats, nominal and
+  robust), as in exp94: 70 %.
+- With the cone margin 3 + W200 cuts the blows an hour awake against margin 2 + W200 in at least 6 of the 8 cells:
+  80 %.
+- With the cone and margin 3 + W200 it dies no more often than with the old map's margin 2 + W200 (54 of the 128
+  episodes): 40 %.
+- Generation 113 with the cone and margin 3 + W200 is more than 0.1 below its old map's margin 2 + W200 (0.562): 55 %.
+- In the traced death, with the cone it lives: 45 %; at least 97 % of its map's cells lie within 0.1 m of a true
+  surface at the end: 50 %.
+
+If the teacher's own map with the cone and margin 3 + W200 beats the old map's margin 2 + W200 over the four flats,
+nominal and robust, lowering no flat's mean by more than 0.1, it is a candidate for the default (the user's call; the
+brains would need training again, as their map changes). If it wins only nominal, the cone's fixed 8° is the limit, as
+in exp94 (the robust sonar's beam is 3 to 20° wide): the next step to propose is a sonar model that fits the beam (issue
+48). If it does not win even nominal, the cone does not clear enough for margin 3: trace a death and look to how the way
+treats the cells the map is unsure of (issue 49).
+
+**Actual.** The mean over the four flats' 64 arenas, nominal (robust); the old map's runs are exp102's (margin 2 + W200
+on pc2, margin 3 + W200 on pc1), the cone's exp103's (pc1), all at db1d3b3:
+
+| Brain | Map | Margin 2 + W200 | Margin 3 + W200 | Cone, margin 2 + W200 | Cone, margin 3 + W200 |
+|---|---|---|---|---|---|
+| Teacher | Own | 0.083 (−0.251) | −0.346 (−0.556) | 0.016 (−0.258) | −0.245 (−0.469) |
+|  | Walls known | 1.001 (0.874) | 0.906 (0.663) | 1.027 (0.977) | 0.937 (0.833) |
+| Gen 113 | Own | 0.562 (0.385) | 0.380 (0.097) | 0.493 (0.378) | 0.589 (0.208) |
+|  | Walls known | 1.144 (1.036) | 1.122 (1.012) | 1.208 (1.116) | 1.171 (1.070) |
+
+The cone's margin 3 + W200 − the old map's margin 2 + W200, paired arena by arena (nominal ± its standard error over the
+16 arenas; robust ± its own in brackets):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | −0.399 ± 0.249 (−0.468 ± 0.239) | −0.514 ± 0.169 (−0.487 ± 0.243) | −0.203 ± 0.199 (+0.124 ± 0.140) | −0.198 ± 0.200 (−0.044 ± 0.110) |
+|  | Walls known | −0.044 ± 0.028 (−0.021 ± 0.040) | −0.015 ± 0.045 (−0.127 ± 0.055) | −0.064 ± 0.049 (−0.019 ± 0.071) | −0.132 ± 0.083 (+0.003 ± 0.090) |
+| Gen 113 | Own | +0.079 ± 0.228 (−0.111 ± 0.147) | −0.021 ± 0.119 (−0.402 ± 0.157) | +0.087 ± 0.167 (−0.083 ± 0.198) | −0.037 ± 0.164 (−0.109 ± 0.126) |
+|  | Walls known | +0.087 ± 0.104 (−0.066 ± 0.074) | −0.029 ± 0.037 (+0.021 ± 0.130) | +0.042 ± 0.032 (+0.140 ± 0.126) | +0.004 ± 0.018 (+0.039 ± 0.019) |
+
+The cone's margin 3 + W200 − the cone's margin 2 + W200:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | −0.410 ± 0.279 (−0.473 ± 0.182) | −0.350 ± 0.120 (−0.471 ± 0.192) | −0.281 ± 0.222 (−0.022 ± 0.186) | −0.001 ± 0.204 (+0.122 ± 0.088) |
+|  | Walls known | −0.015 ± 0.045 (−0.050 ± 0.080) | −0.011 ± 0.045 (−0.123 ± 0.050) | −0.080 ± 0.040 (−0.223 ± 0.079) | −0.254 ± 0.095 (−0.179 ± 0.057) |
+| Gen 113 | Own | +0.018 ± 0.180 (−0.174 ± 0.203) | +0.039 ± 0.079 (−0.239 ± 0.157) | +0.105 ± 0.130 (−0.124 ± 0.236) | +0.221 ± 0.097 (−0.142 ± 0.149) |
+|  | Walls known | −0.113 ± 0.115 (−0.048 ± 0.080) | −0.057 ± 0.044 (−0.113 ± 0.095) | +0.089 ± 0.070 (−0.003 ± 0.107) | −0.071 ± 0.065 (−0.019 ± 0.056) |
+
+Blows an hour awake (all 16 arenas' blows over their hours awake) with margin 2 + W200, the old map → the cone, nominal
+(robust):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | 85 → 101 (80 → 110) | 90 → 117 (97 → 104) | 95 → 140 (109 → 126) | 111 → 148 (110 → 144) |
+|  | Walls known | 21 → 36 (33 → 33) | 35 → 43 (40 → 49) | 22 → 47 (29 → 40) | 19 → 34 (28 → 34) |
+| Gen 113 | Own | 48 → 72 (46 → 58) | 61 → 74 (61 → 79) | 58 → 84 (70 → 89) | 69 → 87 (60 → 106) |
+|  | Walls known | 3 → 11 (4 → 10) | 14 → 11 (25 → 24) | 8 → 12 (13 → 12) | 5 → 9 (10 → 15) |
+
+Blows an hour awake with the cone, margin 2 + W200 → margin 3 + W200, nominal (robust):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own | 101 → 56 (110 → 60) | 117 → 62 (104 → 65) | 140 → 57 (126 → 57) | 148 → 57 (144 → 83) |
+|  | Walls known | 36 → 11 (33 → 19) | 43 → 22 (49 → 26) | 47 → 7 (40 → 18) | 34 → 19 (34 → 12) |
+| Gen 113 | Own | 72 → 34 (58 → 35) | 74 → 52 (79 → 59) | 84 → 39 (89 → 43) | 87 → 42 (106 → 49) |
+|  | Walls known | 11 → 9 (10 → 2) | 11 → 8 (24 → 7) | 12 → 1 (12 → 4) | 9 → 0 (15 → 5) |
+
+Deaths in each flat's 32 episodes (nominal and robust), the old map's margin 2 + W200 → the cone's margin 3 + W200:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 | All |
+|---|---|---|---|---|---|---|
+| Teacher | Own | 4 → 13 | 4 → 11 | 24 → 29 | 22 → 31 | 54 → 84 |
+|  | Walls known | 0 → 0 | 0 → 0 | 0 → 1 | 1 → 1 | 1 → 2 |
+| Gen 113 | Own | 2 → 2 | 1 → 5 | 9 → 10 | 15 → 14 | 27 → 31 |
+|  | Walls known | 0 → 1 | 0 → 1 | 1 → 0 | 2 → 2 | 3 → 4 |
+
+- With its own map the teacher loses with the cone's margin 3 + W200: −0.328 against the old map's margin 2 + W200 over
+  the four flats (robust −0.219), lower by more than 0.1 in all four flats nominal (two robust), with 84 deaths of 128
+  against 54. Against the cone's margin 2 + W200 it loses too: −0.261 (robust −0.211), 84 deaths against 49. The cone
+  lifts margin 3 + W200 a little: +0.101 (robust +0.087), deaths 92 → 84.
+- With margin 2 + W200 the cone changes the own map's mean little (the teacher −0.068, robust −0.008; generation 113
+  −0.069, robust −0.007) and raises the teacher's blows an hour awake in all 8 cells (in flat 4 nominal from 95 to 140),
+  as in exp94. Margin 3 cuts them again in all 8 (to 56–83).
+- With the walls known the cone's margin 3 + W200 falls short of the old map's margin 2 + W200: −0.064 (robust −0.041),
+  2 deaths against 1. The cone helps margin 2 + W200 there: the teacher +0.026 (robust +0.103, deaths 1 → 0), generation
+  113 +0.064 (robust +0.080, deaths 3 → 1); and margin 3 + W200: the teacher +0.031 (robust +0.170, deaths 7 → 2).
+- Generation 113 with its own map gains a little nominal with the cone's margin 3 + W200 (+0.027 against the old map's
+  margin 2 + W200, +0.096 against the cone's margin 2 + W200) but loses robust (−0.176 and −0.170), with 31 deaths
+  against 27 and 22.
+- The death traced in exp102 (flat 5's arena 2000009, robust, the walls known, margin 3 + W200) lives with the cone:
+  +0.588 against −0.686, 8 meals against 4, and at the end 98 % of its map's occupied cells lie within 0.1 m of a true
+  surface, against 94 % without the cone (`spider.map_diag`; its score matches exp103's run to the digit).
+
+Against the expectations: with the cone and margin 3 + W200 the teacher beats the old map's margin 2 + W200 (40 %: no,
+−0.245 against 0.083) and the cone's margin 2 + W200 (45 %: no, against 0.016); the cone's gain with margin 3 + W200 is
+smaller robust than nominal (75 %: yes, barely: +0.087 against +0.101); with the walls known it is within 0.05 of 1.001
+or above (40 %: no, 0.937); with margin 2 + W200 the cone raises the blows an hour awake in at least 6 of the 8 cells
+(70 %: yes, all 8); with the cone margin 3 + W200 cuts them in at least 6 of the 8 (80 %: yes, all 8); it dies no more
+often than in 54 of the 128 episodes (40 %: no, 84); generation 113 is more than 0.1 below 0.562 (55 %: no, 0.589;
+robust 0.208 against 0.385, though); the death traced lives (45 %: yes), with at least 97 % of its map within 0.1 m of a
+true surface (50 %: yes, 98 %).
+
+By the plan's rule: it does not win even nominal, so a death with its own map is traced, with an eye on how the way
+treats the cells the map is unsure of.
+
+**A death with its own map, traced.** The teacher at home, arena 2000013, nominal, its own map, the cone and margin
+3 + W200: −0.828, its battery empty at 410 s after 1 meal; with margin 2 + W200 it lives (+1.407, 8 meals). Its map
+dumped each second, and the way worked out again on the dumps (fast_reflex.path):
+
+- It charges on plate 3 (−1.99, 2.63) till about 60 s, and the plate empties. At 150 s it heads for plate 1 (−4.65,
+  2.50), 2.5 m to the west-north-west through a doorway about 0.8 m wide. At 152 s, at (−2.28, 1.76), its way is the
+  straight line through the doorway, 2.48 m.
+- At 153 s, on the same spot, the map gains three occupied cells at the doorway's east post, one of them a stray (no
+  true wall within a cell), 0.4 m from the robot. Grown by 3 cells, they make the cells round the robot and the
+  doorway's east side near an obstacle (each 21 times a free cell's cost), and the way jumps to 5.06 m, its first steps
+  at −49°: south-east, away from the plate, through cells the map has never seen, which the way prices as free floor. 15
+  of its cells lie inside true walls the map lacks. The robot turns round and walks away from the doorway.
+- On the same map margin 2's way does the same (4.78 m at −57°, 13 cells inside true walls); margin 2's own run had
+  another map by then and passed the doorway at about 184 s, docking on plate 1 at 200 s. Without the stray cells
+  (occupied, not within a cell of a true wall) margin 3's way goes through the doorway (2.94 m).
+- From 200 to 330 s, away in the east, its ways run 9.0–9.8 m and cross 7–26 cells of true walls, their first steps
+  swinging about (90°, −153°, −90°, −120° and 69° at 200, 240, 270, 300 and 330 s). Without the stray cells they would
+  run 6.3–8.1 m and cross none (200–400 s).
+- At 390 s it is 1.0 m from plate 2 (−2.94, 4.63), a wall between them, with 6 % of its battery, its way 1.61 m. At
+  400 s the way jumps again, to 4.76 m at −74°, and its battery runs out at 410 s at (−2.00, 2.49).
+- When it matters the stray cells are as sure as the cells by the walls: at 152 and 153 s their median log-odds is 2.0,
+  as theirs; later they fade (at 400 s 1.27 against 2.18). So a price scaled by how sure the map is (as the wall cost)
+  could not tell them apart then.
+- Priced at U free steps a cell (margin 3, the map as it was): at 153 s U = 5 keeps the way through the doorway (2.91 m,
+  4 cells inside true walls), U = 2 and 3 do not (5.06 and 5.18 m, 15 cells); at 155 and 156 s even U = 5 takes the long
+  way (5.24 m, 15), at 160 s it is back at the doorway (3.26 m, 4). From 200 to 330 s U = 3 cuts the cells inside true
+  walls to 2–6 and U = 5 to 2 (U = 1: 7–26); at 400 s U = 2 already keeps the way at 2.25 m. With margin 2 on the 153 s
+  map U = 2 already keeps it through the doorway (3.21 m, 2 cells). These are the ways at those moments only: with
+  another price the robot walks elsewhere.
+
+The arena traced, filmed (nominal; made on the Mac, its scores match exp103's runs on pc1 to the digit). At 153 s, by
+the doorway, margin 3's robot turns round:
+
+![exp103: the teacher with its own map, the cone, margin 3 + W200, home's arena 2000013: −0.828, its battery empty at 410 s, 1 meal](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp103-teacher-own-map-cone-margin-3-wall-cost-200-home-arena-2000013.gif)
+![exp103: the same with margin 2 + W200: +1.407, lives, 8 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp103-teacher-own-map-cone-margin-2-wall-cost-200-home-arena-2000013.gif)
+
+**Conclusions.**
+
+- The cone does not make margin 3 pay with its own map: the teacher's cone with margin 3 + W200 is 0.328 below the old
+  map's margin 2 + W200 (robust 0.219), with 84 deaths of 128 against 54.
+- With margin 2 the cone is about neutral with its own map (the teacher −0.068, robust −0.008) and helps a little with
+  the walls known (+0.026, robust +0.103). It still raises the blows, as in exp94.
+- The death traced shows a second way the stray cells kill, next to the swinging of exp102: the way prices a cell it has
+  never seen as free floor, so when a few new cells make the known way through a doorway costly, it cuts through the
+  unseen, where walls stand that the map lacks, and the robot walks away from the plate. Margin 2 would have done the
+  same on that map; margin 3 makes more cells near, so it should happen more often with it. One death traced: how common
+  it is, is exp104's question.
+- A price on the unseen (`--unknown-cost`, 24c54e1, issue 49) keeps the way on the known floor at most of the moments
+  traced; exp104 tries it.
+
+## 104. A price on the unseen (2026-12-15)
+
+**Question.** In exp103's death traced the way priced the cells the map had never seen as free floor, and when a few new
+cells (one a stray) made the cells round a doorway near an obstacle, it jumped to a detour through the unseen, where
+walls stood that the map lacked; later its ways ran 9–10 m through the unseen, swinging about, and the robot starved.
+Worked out again on its maps, a price on the unseen (U free steps a cell, 3 or 5) keeps the way on the floor it knows at
+most of those moments. With `--unknown-cost U` (24c54e1, issue 49; the default 1 is the old way), does the teacher with
+its own map die less and score more?
+
+**Setup.** The teacher with its own map and W200, with `--unknown-cost` 3 and 5, in each of the four arms of exp102 and
+exp103: the old map's margins 2 and 3 and the cone's margins 2 and 3, in the four flats (32 runs). Each is paired arena
+by arena with its arm at U = 1 (exp102's and exp103's runs). Also:
+
+- the teacher with the walls known, the old map's margin 2 + W200, U = 5 (4 runs): with the walls known the unseen floor
+  is free, so the price should change little;
+- generation 113 with its own map, the old map's margin 2 + W200 and the cone's margin 3 + W200, U = 3 and 5 (16 runs):
+  a network evolved with U = 1's ways;
+- exp103's teacher with its own map, the cone and margin 3 + W200 at home again, without the flag: the same numbers to
+  the digit (the default keeps the old way).
+
+53 runs on pc1 at 24c54e1, otherwise as exp102's and exp103's (16 test arenas a flat, nominal and robust).
+
+**Expected** (the teacher, its own map, nominal, unless said).
+
+- With U = 5 it beats U = 1 over the four flats in at least 3 of the 4 arms: 50 %.
+- With the cone's margin 3 + W200 (the arm traced) U = 5 beats U = 1 (−0.245) by more than 0.1: 50 %.
+- With the old map's margin 2 + W200 (0.083, the best with its own map so far) U = 3 or 5 beats U = 1 by more than 0.05:
+  40 %.
+- Some arm with U = 3 or 5 beats the old map's margin 2 + W200 at U = 1 (0.083) by more than 0.1, nominal and robust:
+  25 %.
+- With U = 5 the four arms' deaths fall by at least a fifth (from 279 of their 512 episodes, nominal and robust): 40 %.
+- U = 5 beats U = 3 in at least 3 of the 4 arms: 50 %.
+- With the cone's margin 3 + W200 U = 5 raises the blows an hour awake in at least 6 of the 8 cells (four flats, nominal
+  and robust), as the way crosses near cells more readily: 50 %.
+- With the walls known U = 5 is within 0.05 of U = 1 (1.001): 60 %.
+- Generation 113 gains less from U = 5 than the teacher in both its arms: 60 %.
+- The death traced (home's arena 2000013, nominal, the cone's margin 3 + W200) lives with U = 5: 40 %.
+- The rerun matches exp103's run to the digit: 95 %.
+
+If U = 3 or 5 beats U = 1 over the four flats, nominal and robust, in at least 3 of the 4 arms, lowering no flat's mean
+by more than 0.1 in them, and costs less than 0.05 with the walls known, it is a candidate for the default (the user's
+call; the brains that take the way as an input would need training again). If with it an arm beats the old map's margin
+2 + W200 at U = 1, nominal and robust, that arm's flags are the candidate. If it helps only with margin 3, it is an
+option for margin 3. If it does not help, the detours through the unseen are not what kills the teacher with its own map
+in most arenas: next, sort a sample of its deaths by what happened, before trying another fix.
+
+**Added when the results were in** (2026-12-15). The rule asks a candidate to cost less than 0.05 with the walls known,
+and there only U = 5 ran. So the teacher with the walls known, the old map's margin 2 + W200, U = 3, in the four flats:
+4 runs on pc2 (a second clone there at 24c54e1). Expected: within 0.05 of U = 1 (1.001): 80 %.
+
+**Actual.** 53 runs at 24c54e1, 40 on pc1 and generation 113's 13 on pc2 (moved there to end sooner; pc1 and pc2 match,
+exp101), and the addition's 4 on pc2; U = 1 is exp102's and exp103's runs. The mean over the four flats' 64 arenas,
+nominal (robust):
+
+| Brain | Map | U = 1 | U = 3 | U = 5 |
+|---|---|---|---|---|
+| Teacher | Own: margin 2 + W200 | 0.083 (−0.251) | 0.373 (0.081) | 0.304 (−0.002) |
+|  | Own: margin 3 + W200 | −0.346 (−0.556) | −0.115 (−0.347) | −0.054 (−0.373) |
+|  | Own: cone, margin 2 + W200 | 0.016 (−0.258) | 0.314 (−0.033) | 0.301 (0.038) |
+|  | Own: cone, margin 3 + W200 | −0.245 (−0.469) | 0.119 (−0.277) | 0.178 (−0.051) |
+|  | Walls known: margin 2 + W200 | 1.001 (0.874) | 1.021 (0.929) | 1.017 (0.891) |
+| Gen 113 | Own: margin 2 + W200 | 0.562 (0.385) | 0.702 (0.597) | 0.614 (0.483) |
+|  | Own: cone, margin 3 + W200 | 0.589 (0.208) | 0.777 (0.548) | 0.770 (0.499) |
+
+U − U = 1, paired arena by arena (nominal ± its standard error over the 16 arenas; robust ± its own in brackets):
+
+| Brain | Map | U | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|---|
+| Teacher | Own: margin 2 + W200 | 3 | +0.362 ± 0.117 (+0.434 ± 0.193) | +0.190 ± 0.085 (+0.345 ± 0.197) | +0.443 ± 0.198 (+0.436 ± 0.226) | +0.164 ± 0.196 (+0.111 ± 0.173) |
+|  | Own: margin 2 + W200 | 5 | +0.229 ± 0.200 (+0.176 ± 0.176) | +0.243 ± 0.100 (+0.241 ± 0.231) | +0.325 ± 0.201 (+0.631 ± 0.293) | +0.085 ± 0.252 (−0.054 ± 0.154) |
+|  | Own: margin 3 + W200 | 3 | +0.631 ± 0.207 (+0.569 ± 0.262) | +0.228 ± 0.278 (+0.255 ± 0.191) | +0.080 ± 0.114 (+0.020 ± 0.131) | −0.015 ± 0.062 (−0.004 ± 0.093) |
+|  | Own: margin 3 + W200 | 5 | +0.548 ± 0.222 (+0.264 ± 0.233) | +0.365 ± 0.183 (+0.396 ± 0.263) | +0.131 ± 0.145 (+0.044 ± 0.211) | +0.124 ± 0.150 (+0.031 ± 0.191) |
+|  | Own: cone, margin 2 + W200 | 3 | +0.181 ± 0.185 (+0.313 ± 0.124) | +0.236 ± 0.132 (+0.180 ± 0.189) | +0.386 ± 0.192 (+0.257 ± 0.241) | +0.391 ± 0.192 (+0.149 ± 0.127) |
+|  | Own: cone, margin 2 + W200 | 5 | +0.106 ± 0.162 (+0.268 ± 0.204) | +0.278 ± 0.152 (+0.286 ± 0.171) | +0.327 ± 0.136 (+0.622 ± 0.182) | +0.430 ± 0.155 (+0.008 ± 0.119) |
+|  | Own: cone, margin 3 + W200 | 3 | +0.508 ± 0.182 (+0.386 ± 0.214) | +0.346 ± 0.141 (+0.308 ± 0.221) | +0.514 ± 0.180 (+0.036 ± 0.155) | +0.089 ± 0.128 (+0.038 ± 0.169) |
+|  | Own: cone, margin 3 + W200 | 5 | +0.483 ± 0.247 (+0.594 ± 0.191) | +0.489 ± 0.188 (+0.650 ± 0.196) | +0.316 ± 0.125 (+0.349 ± 0.184) | +0.405 ± 0.188 (+0.082 ± 0.157) |
+|  | Walls known: margin 2 + W200 | 3 | −0.001 ± 0.018 (+0.073 ± 0.023) | +0.045 ± 0.031 (−0.079 ± 0.048) | −0.025 ± 0.036 (+0.067 ± 0.077) | +0.060 ± 0.027 (+0.160 ± 0.080) |
+|  | Walls known: margin 2 + W200 | 5 | −0.000 ± 0.028 (+0.077 ± 0.021) | +0.038 ± 0.035 (−0.042 ± 0.043) | −0.035 ± 0.038 (+0.142 ± 0.059) | +0.060 ± 0.034 (−0.110 ± 0.118) |
+| Gen 113 | Own: margin 2 + W200 | 3 | +0.208 ± 0.147 (+0.200 ± 0.154) | +0.137 ± 0.085 (+0.102 ± 0.063) | +0.311 ± 0.161 (+0.337 ± 0.149) | −0.094 ± 0.219 (+0.211 ± 0.127) |
+|  | Own: margin 2 + W200 | 5 | +0.085 ± 0.176 (+0.190 ± 0.133) | +0.159 ± 0.098 (+0.071 ± 0.067) | +0.214 ± 0.174 (+0.144 ± 0.167) | −0.250 ± 0.192 (−0.013 ± 0.169) |
+|  | Own: cone, margin 3 + W200 | 3 | +0.035 ± 0.202 (+0.319 ± 0.194) | +0.159 ± 0.120 (+0.323 ± 0.136) | +0.304 ± 0.116 (+0.438 ± 0.251) | +0.256 ± 0.140 (+0.279 ± 0.158) |
+|  | Own: cone, margin 3 + W200 | 5 | +0.072 ± 0.195 (+0.168 ± 0.120) | +0.242 ± 0.131 (+0.446 ± 0.140) | +0.432 ± 0.127 (+0.342 ± 0.230) | −0.021 ± 0.150 (+0.206 ± 0.148) |
+
+Deaths in each flat's 32 episodes (nominal and robust), U = 1 → 3 → 5:
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 | All |
+|---|---|---|---|---|---|---|
+| Teacher | Own: margin 2 + W200 | 4 → 0 → 1 | 4 → 0 → 0 | 24 → 13 → 11 | 22 → 20 → 20 | 54 → 33 → 32 |
+|  | Own: margin 3 + W200 | 17 → 5 → 9 | 11 → 6 → 3 | 32 → 25 → 25 | 32 → 30 → 27 | 92 → 66 → 64 |
+|  | Own: cone, margin 2 + W200 | 4 → 1 → 1 | 4 → 0 → 0 | 16 → 10 → 5 | 25 → 18 → 20 | 49 → 29 → 26 |
+|  | Own: cone, margin 3 + W200 | 13 → 4 → 4 | 11 → 6 → 2 | 29 → 20 → 17 | 31 → 29 → 24 | 84 → 59 → 47 |
+|  | Walls known: margin 2 + W200 | 0 → 0 → 0 | 0 → 0 → 0 | 0 → 0 → 0 | 1 → 1 → 2 | 1 → 1 → 2 |
+| Gen 113 | Own: margin 2 + W200 | 2 → 0 → 0 | 1 → 0 → 0 | 9 → 6 → 8 | 15 → 16 → 18 | 27 → 22 → 26 |
+|  | Own: cone, margin 3 + W200 | 2 → 1 → 1 | 5 → 0 → 0 | 10 → 5 → 5 | 14 → 11 → 15 | 31 → 17 → 21 |
+
+Blows an hour awake, U = 1 → 3 → 5, nominal (robust):
+
+| Brain | Map | Home | Flat 2 | Flat 4 | Flat 5 |
+|---|---|---|---|---|---|
+| Teacher | Own: margin 2 + W200 | 85 → 67 → 83 (80 → 82 → 114) | 90 → 77 → 79 (97 → 67 → 86) | 95 → 102 → 102 (109 → 120 → 111) | 111 → 102 → 132 (110 → 112 → 135) |
+|  | Own: margin 3 + W200 | 39 → 33 → 59 (55 → 54 → 89) | 52 → 70 → 70 (60 → 76 → 101) | 56 → 71 → 91 (70 → 93 → 103) | 52 → 82 → 72 (68 → 81 → 111) |
+|  | Own: cone, margin 2 + W200 | 101 → 92 → 91 (110 → 88 → 93) | 117 → 107 → 95 (104 → 106 → 102) | 140 → 110 → 129 (126 → 138 → 123) | 148 → 126 → 125 (144 → 144 → 148) |
+|  | Own: cone, margin 3 + W200 | 56 → 41 → 52 (60 → 57 → 59) | 62 → 54 → 61 (65 → 75 → 53) | 57 → 47 → 50 (57 → 75 → 71) | 57 → 59 → 50 (83 → 76 → 95) |
+|  | Walls known: margin 2 + W200 | 21 → 20 → 26 (33 → 24 → 23) | 35 → 32 → 24 (40 → 36 → 36) | 22 → 26 → 20 (29 → 34 → 29) | 19 → 16 → 20 (28 → 27 → 48) |
+| Gen 113 | Own: margin 2 + W200 | 48 → 46 → 56 (46 → 40 → 53) | 61 → 51 → 53 (61 → 56 → 50) | 58 → 58 → 64 (70 → 51 → 64) | 69 → 68 → 83 (60 → 69 → 70) |
+|  | Own: cone, margin 3 + W200 | 34 → 32 → 35 (35 → 27 → 25) | 52 → 38 → 35 (59 → 51 → 40) | 39 → 40 → 37 (43 → 38 → 54) | 42 → 40 → 42 (49 → 53 → 70) |
+
+- The price lifts every arm of the teacher with its own map over the four flats: U = 3 by 0.231–0.364 (robust
+  0.192–0.332), U = 5 by 0.220–0.423 (robust 0.184–0.419), and lowers no flat's mean by more than 0.1 (the most: U = 5
+  with the old map's margin 2 + W200 in flat 5, robust, −0.054 ± 0.154).
+- The four arms' deaths of their 512 episodes: 279 → 187 with U = 3 and 169 with U = 5. With the old map's margin 2 +
+  W200 and U = 3 it dies in none of the 64 episodes at home and in flat 2 (U = 1: 8), in 13 of 32 in flat 4 (24), but
+  still in 20 of 32 in flat 5 (22).
+- The best with its own map is the old map's margin 2 + W200 with U = 3: 0.373 (robust 0.081), 0.290 above U = 1 (robust
+  0.332). The map now costs the teacher 0.648 (robust 0.848; the walls known − its own map, both with U = 3), against
+  0.918 (1.125) with U = 1.
+- U = 5 − U = 3 in the four arms: −0.069, +0.061, −0.013 and +0.059 (robust −0.083, −0.026, +0.071 and +0.227), so
+  neither is better on the whole. In the best arm U = 3 is better both ways, and so it is for generation 113 in both its
+  arms (U = 5 − U = 3: −0.088 and −0.007, robust −0.115 and −0.049). The oracle's way too makes the cells its sensors
+  have not swept 3 times as costly (`UNSEEN_COST`, spider/oracle.py).
+- With the walls known the price changes little: U = 3 +0.020 (robust +0.055), U = 5 +0.016 (+0.017); the deaths, 1 with
+  U = 1, are 1 and 2.
+- Generation 113 gains less: U = 3 +0.140 and +0.188 (robust +0.213 and +0.340), U = 5 +0.052 and +0.181 (+0.098 and
+  +0.290), deaths 27 → 22 and 31 → 17 with U = 3. With the old map's margin 2 + W200 and U = 3 it scores 0.702 (0.597),
+  0.329 above the teacher there (robust 0.516), though it was evolved with U = 1's ways.
+- With the old map's margin 3 + W200 the price raises the blows an hour awake (U = 5 in all 8 cells, at home nominal
+  from 39 to 59), with the cone it mostly cuts them (U = 5 raises 1 and 2 of the 8).
+- The arena traced (home's 2000013, nominal, the cone's margin 3 + W200) lives with U = 3 and 5: +0.703 (7 meals) and
+  +1.369 (8 meals), against −0.828 with U = 1 (its battery empty at 410 s, 1 meal).
+- The rerun of exp103's arm without the flag gives its 32 rows to the digit: the default keeps the old way, and the
+  runs' `--threads 2` changes nothing.
+
+Against the expectations: with U = 5 the teacher beats U = 1 in at least 3 of the 4 arms (50 %: yes, all 4); with the
+cone's margin 3 + W200 by more than 0.1 (50 %: yes, +0.423); with the old map's margin 2 + W200 U = 3 or 5 beats U = 1
+by more than 0.05 (40 %: yes, +0.290 and +0.220); some arm beats the old map's margin 2 + W200 at U = 1 by more than 0.1
+nominal and robust (25 %: yes, four: the old map's and the cone's margin 2 + W200 with U = 3 and 5; the most, the old
+map's with U = 3, by 0.290, robust 0.332); with U = 5 the deaths fall by at least a fifth (40 %: yes, 279 → 169); U = 5
+beats U = 3 in at least 3 of the 4 arms (50 %: no, 2); with the cone's margin 3 + W200 U = 5 raises the blows an hour
+awake in at least 6 of the 8 cells (50 %: no, 2); with the walls known U = 5 is within 0.05 of 1.001 (60 %: yes, 1.017),
+and so is U = 3 (the addition, 80 %: yes, 1.021); generation 113 gains less from U = 5 than the teacher in both its arms
+(60 %: yes, +0.052 against +0.220 and +0.181 against +0.423); the death traced lives with U = 5 (40 %: yes); the rerun
+matches to the digit (95 %: yes).
+
+By the plan's rule: U = 3 and U = 5 both beat U = 1 nominal and robust in all 4 arms, lowering no flat by more than 0.1,
+and with the walls known they cost nothing (+0.020 and +0.016): both are candidates for the default. With them five arms
+beat the old map's margin 2 + W200 at U = 1 nominal and robust (the four above and the cone's margin 3 + W200 with U =
+5, by 0.095 and robust 0.200); the best both ways is the old map's margin 2 + W200 with U = 3, so the candidate is
+`--way-margin 2 --wall-cost 200 --unknown-cost 3` without the cone: the user's call, and the brains that take the way as
+an input (the pupils, generation 113) would need training again.
+
+Filmed (nominal; made on the Mac, the scores match pc1's runs to the digit): the arena traced with U = 5, and a death
+the price leaves. In flat 5's arena 2000012 the old map's margin 2 + W200 with U = 3 has 2 meals by 210 s, then stays
+about the middle rooms, hitting the walls 16 times more by the passages there (19 blows and 100 s touching in all), and
+never docks again: its battery runs out at 561 s (U = 1: at 588 s).
+
+![exp104: the teacher with its own map, the cone, margin 3 + W200 + U5, home's arena 2000013: +1.369, lives, 8 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp104-teacher-own-map-cone-margin-3-wall-cost-200-unknown-cost-5-home-arena-2000013.gif)
+![exp104: the teacher with its own map, margin 2 + W200 + U3, flat 5's arena 2000012: −1.079, its battery empty at 561 s, 2 meals](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp104-teacher-own-map-margin-2-wall-cost-200-unknown-cost-3-flat-5-arena-2000012.gif)
+
+**Conclusions.**
+
+- The detours through the unseen were a common killer of the teacher with its own map: a price on the unseen lifts every
+  arm by 0.22–0.42 over the four flats, cuts its deaths by a third (279 → 187 with U = 3, 169 with U = 5) and costs
+  nothing with the walls known. exp103 traced one such death; this is how common they were.
+- U = 3 is as good as U = 5 for the teacher, and better in the best arm and for generation 113, as the oracle prices the
+  unseen. The candidate default: the old map's margin 2 + W200 + U = 3 (0.373, robust 0.081), the user's call.
+- The map still costs the teacher 0.65 (robust 0.85), most of it now in flats 4 and 5, where it still dies in 13 and 20
+  of 32 episodes. Next in this line: sort flat 5's deaths with U = 3 by what happened (the film's: hitting walls by the
+  passages, never docking again), before another fix.
+- Generation 113 gains from U = 3 too (+0.14 and +0.19), though evolved with U = 1's ways: a teacher, pupil and
+  evolution with U = 3 may gain more (issue 42's ladder, once the default is chosen).
+
+## 105. What kills the teacher in flat 5 (2026-12-15, done: it heads for a lit plate behind a wall)
+
+**Question.** With exp104's best way (the old map, margin 2 + W200 + U = 3) the teacher with its own map lives every
+episode at home and in flat 2, but dies in 13 of flat 4's 32 episodes and 20 of flat 5's. The one death filmed (flat 5,
+2000012, nominal) ate twice by 210 s, then hit the walls 16 more times by the middle rooms' passages and never docked
+again. What happens in the others? Sorting them comes before another fix.
+
+**Setup.** A new tool, `spider.deaths` (an output directory, then score's arguments; it runs score's batches in both
+worlds, the same arenas and noise), takes each episode that dies from its last wake to its death: when it last ate and
+woke, its battery then, the true way from where it woke to each plate lit then (over the true walls, keeping the body's
+radius off them), how far it walked after that, how long it touched and how many blows, and whether it died asleep; and
+draws map_diag's PNG, its way from its last wake. Each death goes to the first class it fits:
+
+1. asleep: it dies asleep;
+2. out of reach: at its last wake no plate lit then is nearer by the true way than its battery carries it at full speed
+   straight ahead (battery × `--life` / the drain × `FORWARD`, about 75 m on a full battery);
+3. stuck: in its last 300 s alive it touched for at least a quarter of the time;
+4. astray: the rest, a lit plate in reach and few touches: its way led it elsewhere.
+
+Then each class's PNGs are looked at for what they share. Flat 5's 16 test arenas, nominal and robust, with exp104's
+flags, on pc2 (it gives the same digits as pc1, where exp104 ran; the code is exp104's, 24c54e1, and the tool, 629a50c);
+the scores must match exp104's to the digit. Flat 4's 16 arenas the same way, for a second look (the Expected is for
+flat 5).
+
+**Expected.**
+
+- The tool reproduces exp104's 32 scores to the digit: 95 %.
+- stuck is the commonest class: 40 %.
+- astray takes at least a quarter of the deaths: 50 %.
+- asleep takes at least a quarter: 25 %.
+- out of reach takes at least a quarter: 25 %.
+- In at least half of the deaths it hits the walls 5 times or more after its last wake: 50 %.
+
+By the result: stuck points at the steering by the passages (the margin, the reflex), astray at the map and the way
+(stray cells, walls not yet seen), asleep at when the teacher wakes (exp97's 2000003), out of reach at which plate it
+picks and when it sets off.
+
+**Actual.** The tool gives all 32 of exp104's scores and lifetimes in each flat to the digit. The deaths by class,
+nominal + robust:
+
+| Flat | Deaths | Asleep | Out of reach | Stuck | Astray |
+|---|---|---|---|---|---|
+| 5 | 10 + 10 | 0 | 0 | 1 + 1 | 9 + 9 |
+| 4 | 5 + 8 | 0 | 0 | 0 + 2 | 5 + 6 |
+
+In flat 5, from its last wake:
+
+- its battery carried it 14 to 75 m (full in 10 of the 20), and a plate lit then was 4.6 to 17.6 m away by the true way;
+- it walked a median 2.5 times that way (1.6 to 5.0), came within 2 m of a lit plate in 19 of the 20 (median 1.31 m) and
+  lay on none;
+- it hit the walls 5 times or more in 16 of the 20 (median 8);
+- 4 never ate, dying at 205 to 318 s on the battery they started with.
+
+Flat 4 is the same: 10 of 13 came within 2 m of a lit plate (median 0.97 m), 11 hit the walls 5 times or more, and the
+median walk was 2.6 times the way.
+
+The PNGs share one picture: the lit plate it makes for is near in a straight line but behind a wall, and it walks along
+that wall, or presses into the corner of its room nearest the plate, till its battery is empty. In flat 5's robust
+2000004 it never eats and dies at 302 s against the wall over plate 1 (the film). In flat 4's nominal 2000003 it presses
+into its room's corner 0.68 m from plate 1 through the wall, 6.6 m by the way round. Once (flat 5's nominal 2000005,
+woken with 14 m of reach) it passed 0.12 m from lit plate 2 without lying down and died on its way to plate 0.
+
+![exp105: the teacher with its own map, margin 2 + W200 + U3, flat 5's arena 2000004 (robust): never eats, its battery empty at 302 s against the wall over plate 1](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp105-teacher-own-map-margin-2-wall-cost-200-unknown-cost-3-flat-5-arena-2000004.gif)
+
+Against the Expected:
+
+- the tool reproduces exp104's 32 scores to the digit (95 %): yes, in both flats;
+- stuck is the commonest class (40 %): no, 2 of 20; astray has 18;
+- astray takes at least a quarter (50 %): yes, 18 of 20;
+- asleep takes at least a quarter (25 %): no, none;
+- out of reach takes at least a quarter (25 %): no, none;
+- at least half hit the walls 5 times or more after the last wake (50 %): yes, 16 of 20.
+
+So it is the map and the way. The teacher dies neither asleep nor short of battery nor stuck, but making for a plate
+through a wall; exp107 asks why its way leads there.
+
+## 106. Exp104's way on fresh arenas (2026-12-15, done: it holds, at under half its test gain)
+
+**Question.** The candidate way of exp102 and exp104 (the old map's margin 2 + W200 + U = 3) was picked on the same 16
+test arenas a flat that measured it: with its own map the teacher's mean over the four flats rose from 0.039 (robust
+−0.290) with the defaults (margin 2, no wall cost, U = 1) to 0.373 (0.081), and +0.290 (0.332) of it came from U = 3.
+Does the gain hold on arenas none of the choices saw?
+
+**Setup.** The 64 development arenas of each of the four flats (`--episodes 64 --first 100`; at home and in flat 2
+exp93's), nominal and robust, exp104's flags otherwise. The arms, each with its own map:
+
+- the teacher: A, the defaults; B, `--way-margin 2 --wall-cost 200`; C, B with `--unknown-cost 3`;
+- exp93's CMA-ES s1 at generation 599 (evolved with A's way): A and C.
+
+20 runs on pc2 at 629a50c, paired arena by arena.
+
+**Expected** (over the four flats' 256 arenas, nominal and robust).
+
+- The teacher's C − A at least half its gain on the test arenas (+0.334, robust +0.371) both ways: 60 %.
+- The teacher's C − B at least half its gain there (+0.290, robust +0.332) both ways: 50 %.
+- With C no flat's mean falls below A's by more than 0.1, for the teacher, nominal and robust: 70 %.
+- The teacher's deaths with C at most two thirds of A's (of 512 episodes): 60 %.
+- Generation 599's C − A above 0 both ways: 55 %.
+
+If the teacher's C keeps at least half its test gain both ways, the candidate stands (the defaults stay the user's
+call); if not, the test arenas flattered it, and ways should be picked on development arenas.
+
+**Actual.** 20 runs at 629a50c on pc2. The teacher's mean by flat, nominal (robust), and its deaths of 64 a flat
+(home/2/4/5):
+
+| Arm | Home | Flat 2 | Flat 4 | Flat 5 | Four flats | Deaths, nominal; robust |
+|---|---|---|---|---|---|---|
+| A | +0.580 (+0.221) | +0.700 (+0.522) | −0.526 (−0.733) | −0.735 (−0.794) | +0.005 (−0.196) | 9/4/32/47; 20/8/44/52 |
+| B | +0.630 (+0.266) | +0.667 (+0.519) | −0.455 (−0.733) | −0.729 (−0.757) | +0.028 (−0.176) | 7/5/31/47; 18/10/45/52 |
+| C | +0.744 (+0.436) | +0.965 (+0.767) | −0.415 (−0.601) | −0.690 (−0.766) | +0.151 (−0.041) | 1/0/28/42; 11/1/37/42 |
+
+Paired arena by arena, ± SE:
+
+| Pair | Home | Flat 2 | Flat 4 | Flat 5 | Four flats |
+|---|---|---|---|---|---|
+| C − A | +0.164 ± 0.094 (+0.214 ± 0.132) | +0.265 ± 0.066 (+0.245 ± 0.085) | +0.111 ± 0.124 (+0.132 ± 0.092) | +0.044 ± 0.096 (+0.028 ± 0.091) | +0.146 ± 0.049 (+0.155 ± 0.051) |
+| C − B | +0.114 ± 0.089 (+0.169 ± 0.123) | +0.297 ± 0.072 (+0.248 ± 0.085) | +0.041 ± 0.114 (+0.132 ± 0.092) | +0.039 ± 0.097 (−0.009 ± 0.091) | +0.123 ± 0.047 (+0.135 ± 0.049) |
+| B − A | +0.049 ± 0.026 (+0.045 ± 0.038) | −0.032 ± 0.019 (−0.003 ± 0.020) | +0.071 ± 0.040 (+0.000 ± 0.038) | +0.006 ± 0.015 (+0.037 ± 0.017) | +0.023 ± 0.013 (+0.020 ± 0.015) |
+
+Generation 599 of exp93's s1:
+
+| Arm | Home | Flat 2 | Flat 4 | Flat 5 | Four flats | Deaths, nominal; robust |
+|---|---|---|---|---|---|---|
+| A | +1.036 (+0.770) | +1.173 (+1.008) | +0.233 (−0.197) | −0.228 (−0.427) | +0.554 (+0.289) | 1/1/11/31; 6/5/26/41 |
+| C | +1.042 (+0.789) | +1.309 (+1.138) | +0.195 (−0.120) | −0.042 (−0.369) | +0.626 (+0.360) | 1/0/14/24; 6/0/28/39 |
+| C − A | +0.005 ± 0.058 (+0.018 ± 0.088) | +0.136 ± 0.051 (+0.130 ± 0.072) | −0.038 ± 0.074 (+0.077 ± 0.100) | +0.186 ± 0.088 (+0.058 ± 0.075) | +0.072 ± 0.035 (+0.071 ± 0.042) | |
+
+The films: home's arena 2000111 (nominal), where the two ways part most. With A the teacher makes for the plate at the
+end of the wall between the two rooms, hits the wall and wanders the left room till its battery is empty at 206 s,
+never docking (−0.747); with C it docks there and at the top plate, and lives the 1800 s with 7 dockings (+1.453).
+
+![exp106: the teacher with its own map and the defaults (A), home's arena 2000111 (nominal): never docks, its battery empty at 206 s](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp106-teacher-own-map-defaults-home-arena-2000111.gif)
+
+![exp106: the teacher with its own map, margin 2 + W200 + U3 (C), home's arena 2000111 (nominal): 7 dockings, lives the 1800 s](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp106-teacher-own-map-margin-2-wall-cost-200-unknown-cost-3-home-arena-2000111.gif)
+
+Against the Expected:
+
+- the teacher's C − A at least half its test gain (+0.167, robust +0.186) both ways (60 %): no, +0.146 ± 0.049
+  (+0.155 ± 0.051), 44 % (42 %) of it;
+- C − B at least half its test gain (+0.145, robust +0.166) both ways (50 %): no, +0.123 ± 0.047 (+0.135 ± 0.049);
+- no flat's mean with C below A's by more than 0.1 (70 %): yes, C − A is above 0 in every flat both ways, flat 5's
+  +0.044 (robust +0.028) the least;
+- the teacher's deaths with C at most two thirds of A's (60 %): no, 162 against 216, three quarters;
+- generation 599's C − A above 0 both ways (55 %): yes, +0.072 ± 0.035 (+0.071 ± 0.042).
+
+So, by the plan's rule, the test arenas flattered the candidate: on fresh arenas it keeps under half its gain there, and
+ways should be picked on development arenas from now on. What it keeps is real: three SE both ways, above 0 in every
+flat. It is U3's: W200 alone gives +0.023 ± 0.013 (+0.020 ± 0.015). Flat 5 gains least; exp107 asks what the teacher
+makes for as it dies. Exp93's CMA-ES brain, evolved with A's way, takes +0.07 from C without retraining.
+
+## 107. What the teacher makes for when it dies (2026-12-15, done: its way runs where its map has no wall)
+
+**Question.** In exp105, 29 of the teacher's 33 deaths in flats 4 and 5 are astray, and the PNGs show it making for a
+lit plate behind a wall. Its way (`fast_reflex.path`) runs over its own map to the plate its memory holds lit nearest in
+a straight line. A cell its map holds as a wall is not forbidden, only dear (W200, scaled by how sure the map is); a
+cell near one costs 21 and an unseen one 3. Which is it:
+
+- (a) its map lacks the wall, and the way runs through the unseen where the wall stands (issue 49's unknown cost);
+- (b) its map holds the wall, but crossing it looks cheaper than the way round (the wall cost, or a doorway its map
+  holds closed, issue 48);
+- (c) it makes for the wrong plate, the nearest in a straight line rather than by the way?
+
+**Setup.** `spider.deaths` now also keeps each robot's brain as it died (its map, its memory of the plates and where it
+stood) and takes from it:
+
+- the plate its memory held lit nearest in a straight line (as `fast_reflex.step` picks it) and whether it was lit;
+- the straight distance and the true way to that plate;
+- its own way there over its map then (`fast_reflex.path` with its flags) and how many of that way's cells its map held
+  as obstacles (crossed);
+- the plate lit then nearest by the true way.
+
+The PNGs now draw its map as it died. Exp105's runs again (flats 4 and 5, the 16 test arenas, nominal and robust,
+exp104's flags) on pc2; the scores and the classes must be exp105's.
+
+**Expected** (over the astray deaths, 29 in exp105).
+
+- Its goal as it died was a lit plate in at least three quarters: 70 %.
+- Its own way crossed a cell its map held as an obstacle (b) in at least a quarter: 35 %.
+- Its own way, crossing none, was shorter than the true way by more than a third (a) in at least half: 55 %.
+- Its goal was not the lit plate nearest by the true way (c) in at least half: 40 %.
+
+By the result: (a) points at the unseen's price, or at a way that looks before it trusts what it has not seen; (b) at
+the wall cost (a sure wall dearer still) or at stray cells closing doorways; (c) at picking the plate by the way's
+length.
+
+**Actual.** At e0299fb on pc2 (`runs/exp107/f4`, `f5`). `spider.deaths` gives exp105's columns to the digit (64 + 64
+rows, no difference), so the new columns describe the same deaths. Over the 29 astray deaths:
+
+| Check | Deaths | Expected | Verdict |
+|---|---|---|---|
+| Its goal was a lit plate | 29 of 29 | at least three quarters: 70 % | yes |
+| (b) its own way crossed a cell its map held as an obstacle | 0 | at least a quarter: 35 % | no |
+| (a) crossing none, shorter than the true way by more than a third | 10 | at least half: 55 % | no |
+| (c) its goal was not the lit plate nearest by the true way | 3 | at least half: 40 % | no |
+
+By flat and world, (a), (c) and the lit goals: flat 5 nominal 4, 0, 9; robust 3, 1, 9; flat 4 nominal 2, 2, 5; robust 1,
+0, 6. Its own way over the true way: median 0.97, from 0.14 to 1.59.
+
+**Beyond the plan: where the way runs.** The snapshots made again on the Mac (the same command; the own way equals pc2's
+to the digit in all 33 deaths with a goal) and each way's cells taken from a copy of `fast_reflex.path`'s A* (its length
+equals the own way in all 33). A cell of the way squeezes if the body cannot be there: nearer than 0.23 m (the body's
+radius 0.28 m less 0.05) to a true wall or post, and more than 0.3 m from where it stood and 0.4 m from the plate.
+
+- In 21 of the 29 astray deaths the way squeezes (flat 5: 14 of 18, flat 4: 7 of 11), and in 16 its cells go inside a
+  true wall; so does it in all 4 stuck deaths. The plan's test for (a) caught 10 of the 21; the other 11 ways are not
+  much shorter than the true one, or longer (e.g. flat 5 robust 2000013: 9.6 m against 13.4 m, 21 cells inside walls).
+- Its map at the squeezes: 250 of the 264 cells unseen, 13 free, 1 weak, none an obstacle.
+- Mostly (15 deaths) the way goes 1–3 cells inside a wall, near walls its map holds: 18 of these 20 cells are 0.1–0.32 m
+  from the nearest cell its map holds as an obstacle. The walls there are mapped only in part (in the film's death,
+  below, with a gap of five cells never seen), and the way's margin, 2 cells (0.2 m), lets it pass nearer to a wall than
+  the body's radius, 0.28 m. In 4 deaths (flat 5 nominal 2000012, robust 2000012 stuck, 2000013 and 2000015) it runs
+  13–21 cells through walls, 8–13 of them more than 0.3 m from any cell its map holds as an obstacle: walls it never
+  mapped.
+- The 8 astray deaths without a squeeze died with a way the body can pass, 0.4–4.9 m long (the true way 0.4–4.6 m): what
+  spent their battery lies earlier than a snapshot at death can see.
+
+**The film's death traced** (flat 5, nominal arena 2000003, the same batch of 16 again on the Mac, its map near the wall
+kept every step; `/tmp/d107/trace.py`). It reproduces the death: 656 s, the same pose, and the map before the last step
+equals the snapshot. In this setup only the sonar and the bumps mark walls in the map (the camera's ranges are off), the
+sonar one cell an echo, on the beam's centre line. Woken full at 331 s with plate 2 the only lit one, it reaches the
+small room under that plate by 450 s and walks to and fro under the room's top wall (from x = −3.9 to −1.6 m) for 200 s.
+As it dies the plate is 1.0 m away straight and 7.8 m by the true way; its last way, 1.5 m, goes up through a gap in the
+mapped wall where five cells stayed exactly zero all 657 steps: never seen, not an echo cancelled out.
+
+![exp107: the teacher in flat 5, nominal arena 2000003](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp107-teacher-own-map-margin-2-wall-cost-200-unknown-cost-3-flat-5-arena-2000003.gif)
+
+Flat 5, nominal arena 2000003 (−0.471, as `deaths.tsv`): it wakes full at 331 s on the right, crosses to the small room
+under plate 2 by 450 s and walks to and fro under its top wall till it dies at 656 s.
+
+**Fixes tried on the snapshots** (`/tmp/d107/route2.py`): the way's price for an unseen cell within the margin of a
+mapped wall raised to the wall's, or for a cell between mapped walls nearer than the body's width. The film's way then
+goes round (7.1 m, the true way 7.8 m), but over the 33 the ways squeeze about as often (flat 5: 16 → 16; flat 4: 9 → 7,
+or 10 with free cells too), through walls not yet seen.
+
+**Conclusions.**
+
+- Not (b): the way never crosses a wall its map holds. Seldom (c): it makes for the right plate. It is (a) in a wider
+  sense than the plan's test: where the way runs, the map has no wall, though the way is often not much shorter than the
+  true one.
+- The map is thin: one cell an echo leaves stretches of walls unseen even after minutes beside them, and the margin lets
+  the way pass nearer than the body. A wider margin was worse in exp104 (issue 48: doorways close on stray cells), and
+  the cone did not help there; pricing the gaps cannot see walls not yet mapped.
+- A denser map: the camera as a range finder (exp77; its blind zone measured on the real robot, `--camera-near`) has
+  never fed the teacher's map: exp108.
+- In 8 of the 29 the way at death is sound: what went wrong lies earlier than a snapshot at death can see.
+
+## 108. The camera's ranges in the teacher's map (2026-12-15, done: they save it, 85 % of knowing the walls)
+
+**Question.** In exp107 the teacher's way at death runs where its map has no wall. Its map's walls come only from the
+sonar's centre line and its bumps, one cell an echo, which leaves stretches of walls unseen after minutes beside them.
+The camera as a range finder (exp77: 7 rays across its 73° field, up to 2 m, off by 5 %; with `--camera-near`, no nearer
+than the floor it sees, measured on the robot: 0.43–0.63 m) has never fed the teacher's map. Would it save the teacher?
+The ranges are assumed, not measured: whether the real camera can tell how far a wall is (e.g. by where the floor meets
+it) is not known. So this asks what such a sensor would be worth; if much, measuring it on the robot comes next.
+
+**Setup.** Exp106's C (the old map's margin 2 + W200 + U = 3, each brain with its own map) on the same 64 development
+arenas of each of the four flats (`--episodes 64 --first 100`), nominal and robust, against D: C with the camera's
+ranges (`--camera-walls`, `--camera-near`; score takes them since 9e2dc77). The teacher, and exp93's CMA-ES s1 at
+generation 599, whose brain gets the ranges through its map only (`fast_reflex` puts them in the map and nowhere else).
+D is paired arena by arena with exp106's C. The new commit changes nothing without the flags: the teacher's C in flat 5
+is run again and must give exp106's to the digit. The ranges draw from the generator the noise draws from, so D's noise
+differs from C's, as between any two arms. 9 runs on pc2 at 9e2dc77.
+
+**Expected** (over the four flats' 256 arenas, nominal and robust). A smoke run before this plan, the teacher on flat
+5's first 4 development arenas, gave D − C +0.690 (robust +0.466), a hint only.
+
+- The teacher's D − C above +0.1 both ways: 55 %.
+- The teacher's deaths with D at most three quarters of C's (162 of 512): 50 %.
+- Of the four flats, flat 5 gains the teacher most, nominal: 40 %.
+- Generation 599's D − C above 0 both ways: 50 %.
+- The teacher's touching time with D below C's, both ways: 60 %.
+
+If the teacher's D − C is above +0.1 both ways, the camera's ranges are worth measuring on the robot; if not, the deaths
+with D (as exp107) tell whether its map is still thin where it dies, or the way fails elsewhere.
+
+**Actual.** 9 runs at 9e2dc77 on pc2 (`runs/exp108`). The teacher's C in flat 5 run again gives exp106's table to the
+digit (all 128 rows, every column). The teacher's mean by flat, nominal (robust), and its deaths of 64 a flat
+(home/2/4/5), D paired arena by arena with C, ± SE:
+
+| Arm | Home | Flat 2 | Flat 4 | Flat 5 | Four flats | Deaths, nominal; robust |
+|---|---|---|---|---|---|---|
+| C (exp106) | +0.744 (+0.436) | +0.965 (+0.767) | −0.415 (−0.601) | −0.690 (−0.766) | +0.151 (−0.041) | 1/0/28/42; 11/1/37/42 |
+| D | +1.125 (+1.080) | +1.169 (+1.116) | +0.714 (+0.596) | +0.475 (+0.413) | +0.871 (+0.801) | 0/0/0/0; 0/0/0/5 |
+| D − C | +0.382 ± 0.050 (+0.645 ± 0.090) | +0.204 ± 0.034 (+0.349 ± 0.063) | +1.128 ± 0.098 (+1.198 ± 0.092) | +1.165 ± 0.096 (+1.179 ± 0.096) | +0.720 ± 0.037 (+0.843 ± 0.043) | |
+
+D does better on 240 of the 256 arenas (robust 243). Generation 599 of exp93's s1:
+
+| Arm | Home | Flat 2 | Flat 4 | Flat 5 | Four flats | Deaths, nominal; robust |
+|---|---|---|---|---|---|---|
+| C (exp106) | +1.042 (+0.789) | +1.309 (+1.138) | +0.195 (−0.120) | −0.042 (−0.369) | +0.626 (+0.360) | 1/0/14/24; 6/0/28/39 |
+| D | +1.302 (+1.266) | +1.342 (+1.240) | +0.808 (+0.747) | +0.608 (+0.465) | +1.015 (+0.929) | 0/0/0/1; 0/0/0/5 |
+| D − C | +0.261 ± 0.050 (+0.477 ± 0.066) | +0.033 ± 0.044 (+0.101 ± 0.048) | +0.614 ± 0.080 (+0.867 ± 0.076) | +0.650 ± 0.073 (+0.834 ± 0.077) | +0.389 ± 0.032 (+0.570 ± 0.034) | |
+
+**Beyond the plan: the walls known.** How much of what its map lacks do the ranges give? The teacher's C with the true
+walls in its map from the start (`--know-walls`, K; 4 runs more, the same arenas):
+
+| Arm | Home | Flat 2 | Flat 4 | Flat 5 | Four flats | Deaths, nominal; robust |
+|---|---|---|---|---|---|---|
+| K | +1.190 (+1.100) | +1.208 (+1.107) | +0.865 (+0.770) | +0.733 (+0.577) | +0.999 (+0.888) | 0/0/0/0; 0/0/1/2 |
+| K − D | +0.065 ± 0.022 (+0.020 ± 0.029) | +0.039 ± 0.023 (−0.008 ± 0.016) | +0.152 ± 0.032 (+0.173 ± 0.040) | +0.258 ± 0.036 (+0.163 ± 0.046) | +0.128 ± 0.015 (+0.087 ± 0.017) | |
+
+K − C is +0.848 ± 0.040 (robust +0.930 ± 0.046), so the ranges give 85 % (91 %) of what knowing the walls gives. The
+teacher an episode, over the 256 arenas, nominal (robust):
+
+| Arm | Meals | Awake | Touching | Blows |
+|---|---|---|---|---|
+| C | 5.87 (5.33) | 382 s (382 s) | 74.2 s (91.0 s) | 11.33 (11.07) |
+| D | 7.47 (7.38) | 314 s (327 s) | 90.5 s (97.1 s) | 7.29 (7.06) |
+| K | 7.50 (7.42) | 313 s (341 s) | 45.8 s (63.3 s) | 2.29 (2.44) |
+
+The films: flat 5's nominal arena 2000160, where D gains most (+3.906). With C the teacher docks once, by 120 s, then
+knocks about the crowded middle below the middle plate (46 blows, touching 171 s) till its battery is empty at 418 s
+(−3.109). With D it docks 7 times and lives the 1800 s with 3 blows (+0.797).
+
+![exp108: the teacher with the sonar's map (C), flat 5's arena 2000160 (nominal): 46 blows, its battery empty at 418 s](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp108-teacher-own-map-sonar-only-flat-5-arena-2000160.gif)
+
+![exp108: the teacher with the camera's ranges in its map too (D), the same arena: 7 dockings, lives the 1800 s](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp108-teacher-own-map-camera-ranges-flat-5-arena-2000160.gif)
+
+Against the Expected:
+
+- the teacher's D − C above +0.1 both ways (55 %): yes, +0.720 ± 0.037 (+0.843 ± 0.043);
+- its deaths with D at most three quarters of C's (50 %): yes, 5 of 512 against 162, all robust and in flat 5;
+- flat 5 gains the teacher most, nominal (40 %): yes, by a hair: +1.165 ± 0.096 against flat 4's +1.128 ± 0.098 (robust,
+  flat 4's +1.198 is above flat 5's +1.179);
+- generation 599's D − C above 0 both ways (50 %): yes, +0.389 ± 0.032 (+0.570 ± 0.034), flat 2's +0.033 ± 0.044 the
+  least;
+- the teacher's touching time with D below C's, both ways (60 %): no, 90.5 s against 74.2 s (robust 97.1 s against 91.0
+  s), though its blows fall by a third.
+
+**Conclusions.**
+
+- The camera's ranges in its map save the teacher: over the four flats from +0.151 to +0.871 (robust −0.041 to +0.801),
+  its deaths from 162 to 5; flats 4 and 5, where it died, gain over 1.1. Exp107's reading holds: its map was too thin.
+- They give 85 % (91 %) of what knowing the walls gives. What is left, K − D +0.128 (+0.087), is mostly flats 4 and 5's,
+  and shows in the touching: D eats as often as K and is awake as long, but touches twice as long (robust half as long
+  again), with three times the blows. Its map still misses or misplaces walls where it walks; where, is a question for
+  the deaths' tools.
+- Generation 599, evolved without the ranges, takes +0.389 (+0.570) from them untaught, to +1.015 (+0.929), above the
+  teacher with them and level with the teacher with the walls known.
+- By the plan's rule, the camera's ranges are worth measuring on the robot: can its camera tell how far a wall is, by
+  where the floor meets it, within 5 % up to 2 m? Until then they are an assumed sense, and the map stays the sonar's by
+  default.
+
+**Beyond the plan: the Ladder's rows** (planned after the conclusions above, before their scores). The Ladder's 16 test
+arenas in its four flats and its command (exp95's: without exp106's
+`--dark-after 4 --dark-when-emptied --way-margin 2 --wall-cost 200 --unknown-cost 3`), with
+`--camera-walls --camera-near`: the teacher and generation 599, 8 runs on pc2 at 9e2dc77. Each is paired arena by arena
+with its Ladder rows: its own map (the teacher exp95, generation 599 exp93's scoring in the fixed world) and the walls
+known (exp96). exp95's teacher in flat 5 is run again without the flags, to confirm the commit gives its numbers.
+
+**Expected** (nominal).
+
+- The teacher with the ranges at least 0.3 above its own map in both flats 4 and 5: 80 %.
+- Its deaths in flats 4 and 5 at most 2 of the 32 (21 with its own map): 75 %.
+- The teacher with the ranges within 0.2 of the walls known in every flat: 40 %.
+- The ranges give at least 70 % of what the walls known give the teacher over the four flats (85 % on exp108's arenas):
+  65 %.
+- Generation 599 with the ranges above its own map in every flat: 55 %.
+
+**Actual (the Ladder's rows).** At 9e2dc77 on pc2 (`runs/exp108/ladder-*`); exp95's teacher in flat 5 run again gives
+its table to the digit (all 32 rows). Nominal (robust), the deaths of the 16 nominal and 16 robust arenas; the
+differences paired arena by arena, ± SE:
+
+| Brain, its walls | Home | Flat 2 | Flat 4 | Flat 5 | Four flats |
+|---|---|---|---|---|---|
+| the teacher, its own map (exp95) | +0.473 (+0.066), 3 + 5 | +0.817 (+0.652), 1 + 2 | −0.594 (−0.917), 11 + 13 | −0.654 (−0.942), 10 + 12 | +0.011 (−0.285) |
+| the teacher, the ranges | +1.183 (+1.107), 0 + 0 | +1.216 (+1.166), 0 + 0 | +0.701 (+0.623), 0 + 0 | +0.341 (+0.310), 3 + 1 | +0.860 (+0.802) |
+| the teacher, the walls known (exp96) | +1.153 (+0.948), 0 + 0 | +1.198 (+1.105), 0 + 0 | +0.759 (+0.061), 0 + 2 | +0.706 (+0.371), 0 + 0 | +0.954 (+0.621) |
+| the ranges − its own map | +0.710 ± 0.168 (+1.041 ± 0.252) | +0.399 ± 0.103 (+0.514 ± 0.181) | +1.295 ± 0.172 (+1.540 ± 0.175) | +0.995 ± 0.197 (+1.252 ± 0.159) | +0.850 ± 0.090 (+1.087 ± 0.106) |
+| the walls known − the ranges | −0.030 ± 0.088 (−0.159 ± 0.086) | −0.019 ± 0.047 (−0.061 ± 0.083) | +0.058 ± 0.083 (−0.562 ± 0.456) | +0.365 ± 0.126 (+0.061 ± 0.156) | +0.094 ± 0.049 (−0.180 ± 0.125) |
+| generation 599, its own map (exp93) | +0.969 (+0.576), 0 + 2 | +1.303 (+0.908), 0 + 1 | +0.399 (−0.029), 0 + 5 | −0.129 (−0.297), 4 + 6 | +0.636 (+0.290) |
+| generation 599, the ranges | +1.261 (+1.248), 0 + 0 | +1.401 (+1.146), 0 + 0 | +0.666 (+0.714), 0 + 0 | +0.557 (+0.370), 0 + 2 | +0.971 (+0.869) |
+| generation 599, the walls known (exp96) | +1.315 (+1.103), 0 + 0 | +1.154 (+1.236), 0 + 0 | +1.021 (+0.773), 0 + 0 | +0.707 (+0.665), 1 + 1 | +1.049 (+0.944) |
+| the ranges − its own map | +0.292 ± 0.120 (+0.671 ± 0.183) | +0.098 ± 0.056 (+0.238 ± 0.172) | +0.266 ± 0.135 (+0.743 ± 0.184) | +0.686 ± 0.123 (+0.666 ± 0.139) | +0.336 ± 0.061 (+0.580 ± 0.087) |
+| the walls known − the ranges | +0.054 ± 0.077 (−0.145 ± 0.114) | −0.247 ± 0.194 (+0.089 ± 0.106) | +0.355 ± 0.190 (+0.059 ± 0.107) | +0.149 ± 0.132 (+0.296 ± 0.177) | +0.078 ± 0.081 (+0.075 ± 0.066) |
+
+Against the Expected:
+
+- the teacher with the ranges at least 0.3 above its own map in both flats 4 and 5 (80 %): yes, +1.295 ± 0.172 and
+  +0.995 ± 0.197;
+- its deaths in flats 4 and 5 at most 2 of the 32 (75 %): no, 3, all in flat 5;
+- the teacher with the ranges within 0.2 of the walls known in every flat (40 %): no, within 0.06 at home and in flats 2
+  and 4, but 0.365 ± 0.126 below them in flat 5;
+- the ranges give the teacher at least 70 % of what the walls known give over the four flats (65 %): yes, 90 % (+0.850
+  of +0.943);
+- generation 599 with the ranges above its own map in every flat (55 %): yes, flat 2's +0.098 ± 0.056 the least.
+
+**Conclusions (the Ladder's rows).** On the Ladder's arenas, with the way's defaults, the ranges lift the teacher as
+much as on exp108's arenas (+0.850 ± 0.090 over the four flats), to within 0.1 of the walls known; what is left is flat
+5's, where it still dies in 3 of the 16. Robust, it is even above the walls known (+0.802 against +0.621), which die
+twice in flat 4. Here it touches as long as with the walls known (63.1 s an episode, nominal, against 64.8 s), so
+exp108's longer touching does not hold everywhere; its blows are 3.8 times theirs (7.23 against 1.88), as in exp108 (3.2
+times). Generation 599 takes +0.336 ± 0.061 (+0.580 ± 0.087) from them untaught, to +0.971, 0.078 ± 0.081 below the
+walls known.
+
+**Beyond the plan: what the gap to the walls known is made of** (K − D above split by the score's terms, from the runs'
+TSVs, after the scores, so with no Expected). A score is the energy taken less the energy spent, less 0.001 a second
+touching, less 0.1 for each blow at full speed (its speed², summed: forage2d's hits). K − D over the four flats' 256
+arenas, nominal (robust), ± SE:
+
+| Term | K − D |
+|---|---|
+| Energy taken − spent | +0.007 ± 0.008 (−0.032 ± 0.012) |
+| Touching | +0.045 ± 0.008 (+0.034 ± 0.005) |
+| Blows | +0.077 ± 0.006 (+0.085 ± 0.007) |
+| Score | +0.128 ± 0.015 (+0.087 ± 0.017) |
+
+- With the ranges the teacher takes as much energy as with the walls known (robust 0.032 more); the touching and the
+  blows are 95 % of the gap (robust 137 %: all of it and more).
+- Its blows are no harder (0.16 of a full-speed blow each, against K's 0.18; robust 0.19 both), only 3.2 times as many
+  (robust 2.9).
+- So what is left is not the way to the chargers but where its map's walls are as it walks: does it hit walls its map
+  does not hold yet (out of the camera's 73°, behind or beside it), or walls its map holds a cell off? Each blow's map
+  at that moment would tell (deaths.py's spy, per blow).
+
+## 109. Whether the teacher's map held what it struck (2026-12-19, done: it did, 97 % with the camera's ranges)
+
+**Question.** In exp108 the camera's ranges cut the teacher's blows an episode from 11.3 (C) to 7.3 (D), but knowing the
+walls (K) cuts them to 2.3. Are D's remaining blows on walls its map still lacks (the senses fail), or on walls its map
+holds (the way or the walk fails)? The answer says whether a better camera or a better way is worth more.
+
+**Setup.** `spider.blows` (7858452) runs score's arenas as score does and, at each blow, takes the true contact point
+and whether the brain's map at its last decision held an obstacle cell within one cell of it. The teacher's C, D and K
+of exp108, flats home, 2, 4 and 5, the same 64 development arenas (`--episodes 64 --first 100`), nominal and robust: 12
+runs on pc2. Checks: the per-arena fitness must equal exp108's `--each` tables, and K's blows must be on the map. The
+brain's pose is the true pose in the sim, so a blow off the map is a map failure, not drift.
+
+**Expected** (pooled over the four flats, both worlds). A trial before this plan on flat 5's first 4 arenas (not the 64
+here) gave on the map: K 100 % (14 blows), D 95 % and 100 % (77), C 64 % and 77 % (87). A hint only, so:
+
+- K's blows on its map: at least 95 %: 90 %.
+- D's blows on its map: at least 80 % (its way or walk fails, not the camera): 70 %.
+- C's share on the map below D's by at least 10 points: 70 %.
+- The checks hold (fitness to the digit as exp108's `--each`): 90 %.
+
+If D's blows are mostly on its map, the next step is the way (its margin to walls the map holds) or the walk, not the
+camera; if mostly off, the map's walls from the camera are too thin.
+
+**Actual.** Blows on the brain's map, of all blows, the four flats pooled (`runs/exp109/<arm>-<flat>/arenas.tsv`):
+
+| Arm | Nominal | Robust |
+|---|---|---|
+| C (sonar only) | 83.1 % of 2901 | 81.5 % of 2833 |
+| D (and the camera's ranges) | 97.9 % of 1865 | 97.3 % of 1808 |
+| K (walls known) | 100 % of 585 | 100 % of 625 |
+
+By flat, nominal: C 80, 80, 85, 85 %; D 94, 99, 98, 99 % (home, 2, 4, 5). Every blow was on a post: the flats' walls
+are posts too.
+
+- K's blows on its map, at least 95 %: yes, 100 %.
+- D's, at least 80 %: yes, 97–98 %.
+- C below D by at least 10 points: yes, by 13–19 points in each flat and world.
+- The checks: fitness and blows equal exp108's `--each` tables to the digit in all 128 arenas of each table there is:
+  D and K in all four flats, C in flat 5 only (exp108 kept C's 64-arena tables for flat 5 alone).
+
+Left: blows an episode by flat, hatched off the brain's map. Right: where C, D and K struck in the home flat, blue on
+the map, red off it.
+
+![exp109: blows on and off the brain's map](images/exp109-blows-on-the-brains-map.png)
+
+**Conclusion.** With the camera's ranges the teacher's map holds almost every post it strikes (98 %), as with the walls
+known (100 %); so D's 4.4 to 10.5 blows an episode, against K's 1.4 to 3.1, are not the senses' failures but the way's
+or the walk's: it runs or rubs along posts it knows. The way's margin round known posts (exp104: margin 3 pays with a
+clean map) and the walk's drift are the next steps for blows, not a better camera. The sim's camera is far kinder than
+the real one, though (Robot-sessions, the ranges session: 35–38 % range error from the colour floor model), so on the
+robot the camera's share will be lower. Why D still blows about three times as often as K with almost the same posts on
+its map is open: K's map has the posts whole from the start, so its way never runs into a post it has seen only in part.
+
+## 110. A teacher that explores while it is fed (2026-12-19, done: it pays only to a newcomer in long lives)
+
+**Question.** Issue #40 asks the robot to explore, not only to find food when it is hungry. In exp87, with strong
+chargers and every charger known, exploring while charged paid in no flat. The case it is for was never tried: a
+newcomer, who knows few chargers or none, with weak ones (a plate holds 0.5 of a battery and refills in 20 to 40
+minutes), so one charger cannot feed it. Does an explorer teacher then beat the digest teacher, who waits on the first
+charger it finds? If it does, it is the teacher to distil a pupil from and to evolve with a curriculum that forgets the
+chargers step by step.
+
+**Setup.** The digest teacher (`fast_reflex.teach`) with `--teach-explore E` (cc8c761): with no plate it holds lit, a
+frontier on its map and its battery above E, it walks to the frontier instead of lying down, and it gets up from a
+plate that stopped charging it. With its battery below E and no plate it holds lit, it goes to the nearest plate it
+holds dark and waits there. `--frontier-turn 1` (077f3c7) picks the frontier block by its distance plus 1 m a radian
+off the heading. Without it the explorer spun on the spot: turning to the nearest block made the camera mark that block
+looked, and the next nearest lay behind it. Two bugs found on the way are fixed:
+
+- The tutor's last plate distance started at 0. So a teacher knowing no charger (`--know-chargers 0`) lay down at its
+  first step and slept all episode. It now starts at inf; with `--know-chargers 1` the scores are unchanged to the
+  digit.
+- The explorer, hungry, saw its dark plates even when it held lit ones. So it slept on the emptied plate under it.
+
+The arms:
+
+- W0 is the digest teacher as in exp108's C.
+- W1 adds `--frontier-turn 1`.
+- X8 is the explorer with E = 0.8, X6 with E = 0.6, both with the turn.
+
+The flats are home, 2, 4 and 5, with `--know-chargers` 0, 0.5 and 1, 30-minute and 2-hour episodes, on the 64
+development arenas (`--episodes 64 --first 100`), nominal and robust: 96 runs. The flags are exp109's C plus `--seconds
+1800` or `7200`. The measure is the score (`--fitness energy`), paired per arena; X against W1 isolates exploring.
+
+A sweep before this plan, on 16 arenas with the first bug fixed but not the second (`runs/x110`), nominal, X8 against
+the waiter W0:
+
+| | home, k0 | home, k0.5 | flat 5, k0 | flat 5, k0.5 |
+|---|---|---|---|---|
+| 30 min | −0.42 vs −0.47 | −0.34 vs −0.04 | −0.68 vs −0.55 | −0.54 vs −0.47 |
+| 2 h | −0.69 vs −0.80 | −0.64 vs −0.14 | −0.95 vs −0.82 | −0.73 vs −0.43 |
+
+After the second fix, home k0.5 2 h: X8 −0.21 against −0.14, with more meals (13.8 against 11.4) and more chargers found
+(2.5 against 2.1), but 12.9 blows an episode against 5.2.
+
+**Expected** (paired, X8 − W1, nominal, by flat; "wins" means by more than twice its standard error):
+
+- With all chargers known (k1), X8 wins in no flat, either length: 85 %. There is nothing to find.
+- 30 minutes, k0: X8 wins in at most one flat of four: 70 %. The episode is too short for a charger found to pay back
+  a refill's wait.
+- 2 hours, k0 or k0.5: X8 wins in at least two flats of four, at either k: 40 %. Its blows may eat what it finds.
+- X6 does worse than X8 in most cells: 65 %. Exploring at a lower battery risks the way back.
+- W1 is at least W0 at k0 in three flats of four: 55 %.
+
+If the explorer wins somewhere, a pupil is distilled from it and evolved with a curriculum on `--know-chargers`. If it
+wins nowhere, the reasons are its blows (more walking in the unknown) or the world, where a newcomer finds its chargers
+while hungry anyway. The next steps would then be the #40 fitness term (the fresh share seen) or longer lives.
+
+**Actual.** All 96 runs (`runs/exp110`), paired per arena against W1, nominal (robust), the mean difference ± its
+standard error; * marks those beyond twice it.
+
+X8 − W1:
+
+| Known, length | home | flat 2 | flat 4 | flat 5 |
+|---|---|---|---|---|
+| k0, 30 min | −0.05 ± 0.05 (−0.07*) | +0.07 ± 0.05 (+0.10) | −0.09 ± 0.03* (−0.09*) | −0.08 ± 0.02* (−0.10*) |
+| k0.5, 30 min | −0.20 ± 0.05* (−0.17*) | −0.21 ± 0.05* (−0.27*) | −0.11 ± 0.04* (−0.13*) | −0.11 ± 0.02* (−0.06*) |
+| k1, 30 min | −0.48 ± 0.03* (−0.41*) | −0.56 ± 0.03* (−0.53*) | −0.21 ± 0.04* (−0.21*) | −0.15 ± 0.04* (−0.15*) |
+| k0, 2 h | +0.13 ± 0.07 (+0.17*) | +0.41 ± 0.08* (+0.22*) | +0.06 ± 0.05 (+0.00) | +0.02 ± 0.02 (+0.00) |
+| k0.5, 2 h | −0.52 ± 0.11* (−0.50*) | −0.85 ± 0.16* (−0.83*) | −0.34 ± 0.09* (−0.27*) | −0.23 ± 0.07* (−0.10) |
+| k1, 2 h | −2.04 ± 0.08* (−1.73*) | −2.21 ± 0.08* (−2.22*) | −0.79 ± 0.12* (−0.74*) | −0.49 ± 0.10* (−0.51*) |
+
+![exp110: the explorers X8 and X6 against the waiter W1, paired, nominal](images/exp110-explorer-minus-waiter.png)
+
+What the explorer does, means of the 64 arenas, nominal, 2 h, W1 against X8:
+
+- Home, k1: it has seen 82 % of the floor against 98 %, been awake 812 s against 1436 s, struck 11.3 times against 30.0,
+  and spent 5.68 batteries against 7.29 for about the same intake (8.22 against 8.38).
+- Home, k0: 0.97 chargers found against 1.50; it lives 3772 s against 4115 s.
+- Flat 2, k0: 1.02 chargers against 2.28; it lives 4193 s against 5375 s, takes 1.48 batteries against 4.19, and strikes
+  0.4 times against 12.8.
+
+In half of flat 2's k0 arenas the two do the same: the explorer never had its battery above 0.8 with no plate lit.
+Its gain comes from a few arenas, up to +2.1 each.
+
+- With all chargers known, X8 wins in no flat: yes. It loses in all 8 cells, by up to 2.2 in 2 h: it explores the
+  whole flat for nothing and strikes much more.
+- 30 minutes, k0, X8 wins in at most one flat: yes, in none. It loses in flats 4 and 5.
+- 2 hours, X8 wins in at least two flats at k0 or k0.5: no. At k0 it wins in flat 2 only (robust in home and 2); at
+  k0.5 it loses in every flat.
+- X6 worse than X8 in most cells: yes, in all 24, each beyond twice its error.
+- W1 at least W0 at k0 in three flats of four: at 30 minutes yes (home −0.02, 2 +0.04, 4 +0.07, 5 +0.08), at 2 h no (2
+  of 4); none beyond twice its error. W1 and W0 differ only when the waiter roams, so only at k0.
+
+Films of flat 2's arena 2000102 at k0, 2 h. The film's batch is the one arena, so it is not the run behind the table's
+row (+1.96 there; issue #52). The explorer: +0.20, 14 dockings, 3 blows. The waiter: −0.66, 11 dockings.
+
+![exp110: the explorer X8, a newcomer in flat 2, 2 h, arena 2000102](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp110-explorer-X8-newcomer-flat-2-2h-arena-2000102.gif)
+
+![exp110: the waiter W1, the same arena](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp110-waiter-W1-newcomer-flat-2-2h-arena-2000102.gif)
+
+**Conclusion.** Exploring while fed pays only where the plan expected least: a newcomer who knows no charger and has
+two hours, and even then only in some flats (2 nominal; home and 2 robust). As soon as the robot knows half the
+chargers, two or so, they keep it alive, and the rest are not worth the walking and the blows. With all known it loses
+up to 2 batteries in 2 h. So the explorer must stop exploring once it knows enough plates; it does not know when.
+That is the next experiment: the teacher stops exploring once it knows N plates (`--teach-explore-until N`). If that
+keeps k0's gain and loses nothing at k0.5 and k1, the pupil needs a sense of how many plates it knows. The blows also
+show the explorer's walk into the unknown is costly: 30 blows against 11 at home, k1. On the side: an arena's score
+depends on the batch it runs in (issue #52), so a film of one arena is not the run of its table's row.
+
+## 111. An explorer that stops once it knows enough plates (2026-12-19, done: stopping at 3 pays)
+
+**Question.** In exp110 exploring while fed paid only to a newcomer who knows no charger, and cost much once it knew
+two or so. Does an explorer that stops exploring once it knows N plates keep the newcomer's gain and lose nothing
+when it knows enough?
+
+**Setup.** exp110's X8 (`--teach-explore 0.8 --frontier-turn 1`) plus `--teach-explore-until N` (4d4f5fa): it explores
+only while its memory knows fewer than N plates, lit or dark. For now the teacher reads that count from its memory,
+which no input shows. If the rule pays, the pupil needs a sense for it. The arms are U1, U2 and U3 (N = 1, 2, 3).
+Everything else is exp110's: flats home, 2, 4 and 5; k0, k0.5 and k1; 30 minutes and 2 hours; the 64 development
+arenas, nominal and robust; 72 runs. Each arm is paired per arena with exp110's W1 and X8 (the same batches).
+
+**Expected** (paired against W1, nominal, by flat; "wins" and "loses" are beyond twice the standard error):
+
+- At k1 (it knows all four plates from the start), every U equals W1 to the digit: 95 %.
+- 2 hours, k0: U2 keeps at least half of X8's gain over W1 in home and flat 2: 55 %.
+- 2 hours, k0.5: U2 loses to W1 in at most one flat: 60 %.
+- U1 at k0 is close to W1, within twice the error, in every flat. Knowing one plate it stops, as the waiter does: 60 %.
+- The best N, summed over the k0 and k0.5 cells at 2 h: 2: 45 %; 3: 30 %; 1: 25 %.
+
+If some N keeps the k0 gain without the k0.5 loss, the next step is a sense of the plates known (a new input), and
+then distilling the explorer into a pupil (`spider.distil` takes the teacher's flags since c584548).
+
+**Actual.** All 72 runs (`runs/exp111`), paired per arena against exp110's W1, nominal (robust), the mean difference
+± its standard error; * marks those beyond twice it. U1 equals W1 to the digit in all 24 tables, and U2 and U3 equal it
+at k1 in all 16: they are left out.
+
+| Known, length | Arm | home | flat 2 | flat 4 | flat 5 |
+|---|---|---|---|---|---|
+| k0, 30 min | X8 | −0.05 ± 0.05 (−0.07*) | +0.07 ± 0.05 (+0.10) | −0.09 ± 0.03* (−0.09*) | −0.08 ± 0.02* (−0.10*) |
+| | U2 | +0.03 ± 0.05 (+0.03) | +0.17 ± 0.04* (+0.18*) | −0.06 ± 0.04 (−0.07*) | −0.06 ± 0.02* (−0.09*) |
+| | U3 | −0.03 ± 0.06 (−0.06) | +0.18 ± 0.06* (+0.20*) | −0.08 ± 0.04* (−0.07*) | −0.07 ± 0.02* (−0.09*) |
+| k0.5, 30 min | X8 | −0.20 ± 0.05* (−0.17*) | −0.21 ± 0.05* (−0.27*) | −0.11 ± 0.04* (−0.13*) | −0.11 ± 0.02* (−0.06*) |
+| | U2 | −0.02 ± 0.03 (−0.02) | +0.01 ± 0.02 (+0.02) | −0.03 ± 0.01* (−0.02) | −0.01 ± 0.01 (−0.01) |
+| | U3 | −0.06 ± 0.05 (−0.01) | +0.00 ± 0.04 (+0.02) | −0.01 ± 0.04 (−0.05) | −0.01 ± 0.02 (−0.02*) |
+| k0, 2 h | X8 | +0.13 ± 0.07 (+0.17*) | +0.41 ± 0.08* (+0.22*) | +0.06 ± 0.05 (+0.00) | +0.02 ± 0.02 (+0.00) |
+| | U2 | +0.29 ± 0.09* (+0.30*) | +0.54 ± 0.09* (+0.39*) | +0.11 ± 0.06 (+0.02) | +0.06 ± 0.03 (+0.02) |
+| | U3 | +0.27 ± 0.11* (+0.22*) | +0.83 ± 0.14* (+0.67*) | +0.10 ± 0.07 (+0.03) | +0.05 ± 0.04 (+0.03) |
+| k0.5, 2 h | X8 | −0.52 ± 0.11* (−0.50*) | −0.85 ± 0.16* (−0.83*) | −0.34 ± 0.09* (−0.27*) | −0.23 ± 0.07* (−0.10) |
+| | U2 | +0.00 ± 0.05 (+0.04) | +0.07 ± 0.04 (+0.05) | −0.01 ± 0.01 (−0.00) | +0.00 ± 0.00 (−0.00) |
+| | U3 | +0.01 ± 0.07 (+0.05) | +0.18 ± 0.10 (+0.20*) | +0.05 ± 0.06 (+0.03) | +0.03 ± 0.04 (−0.02) |
+
+![exp111: the explorers that stop at N plates against the waiter W1, paired, nominal](images/exp111-explorers-that-stop-minus-waiter.png)
+
+What they do, means of the 64 arenas, nominal, flat 2, k0, 2 h, W1, X8, U2 and U3: chargers found 1.02, 2.28, 1.67 and
+2.02; blows 0.4, 12.8, 2.4 and 5.0; lived 4193 s, 5375 s, 5374 s and 5430 s. U3 finds nearly as many chargers as X8,
+lives as long, and strikes less than half as often. At k0.5 it strikes 9.7 times against X8's 26.5 (W1: 7.4).
+
+- At k1 every U equals W1 to the digit: yes, all 12 tables (U1 in all 24).
+- 2 hours, k0, U2 keeps at least half of X8's gain in home and flat 2: yes, more than all of it (+0.29 against +0.13,
+  +0.54 against +0.41).
+- 2 hours, k0.5, U2 loses in at most one flat: yes, in none.
+- U1 at k0 close to W1: yes, the same to the digit. Knowing no plate the waiter explores too, and knowing one it stops:
+  U1 is the waiter.
+- The best N summed over k0 and k0.5 at 2 h: 3 (+1.50; U2 +1.06; U1 0), which I gave 30 %.
+
+**Conclusion.** Stopping at three known plates keeps all of the explorer's gain and drops nearly all of its losses:
+at 2 hours U3 wins in home and flat 2 as a newcomer (+0.27, +0.83) and loses nowhere, beyond twice the error, at
+k0.5 or k1. Exploring past what it needs was what cost X8, mostly by blows. Two weaknesses are left: at 30 minutes in
+flats 4 and 5 a newcomer still loses a little (−0.07), as X8 did (and U3 −0.02, robust, in flat 5 at k0.5), and in
+flats 4 and 5 it gains nothing at 2 h. So the teacher worth copying is U3. The next step is the pupil's sense of
+how many plates it knows (a new input; the teacher then reads it instead of its memory), then distilling U3 into the
+pupil and evolving it with a curriculum on `--know-chargers`.
+
+## 112. The explorer that stops at three plates in flats it was not chosen on (2026-12-19, done: it holds)
+
+**Question.** exp111 chose N = 3 on four flats (home, 2, 4 and 5), so its gain there is partly picked. Does U3 still
+beat the waiter W1 in the six flats not used to choose it?
+
+**Setup.** exp111's arms U3 and exp110's W1, unchanged, in flats 1, 3, 6, 7, 8 and 9 (`worlds/train`); k0 and k0.5
+(at k1 they are the same by construction); 30 minutes (pc1) and 2 hours (pc2); the 64 development arenas, nominal and
+robust; 48 runs, in `runs/exp112/exp112-<arm>-<flat>-k<0|05>-s<sec>.{tsv,txt}`. Paired per arena, U3 against W1.
+
+**Expected** (nominal; "wins" and "loses" beyond twice the standard error):
+
+- 2 hours, k0: U3 wins in at least three of the six flats: 55 %.
+- 2 hours, k0: the mean over the six flats of U3 − W1 is above 0: 80 %.
+- 2 hours, k0.5: U3 loses in at most one flat: 70 %.
+- 30 minutes, k0: U3 loses in at most two flats (it lost in two of four in exp111): 60 %.
+- At 2 hours, k0, the flats with 4 or 5 rooms (1, 6, 8, 9) gain more on average than those with 7 (3, 7): 55 %.
+
+If U3 holds up, it is the teacher for the pupil with a sense of the plates it knows. If it does not, N = 3 was luck of
+the four flats, and the pupil's teacher should be U2, the safer of the two.
+
+**Actual.** All 48 runs (`runs/exp112`). U3 − W1, paired per arena, nominal (robust), ± the standard error; * beyond
+twice it:
+
+| Known, length | flat 1 | flat 3 | flat 6 | flat 7 | flat 8 | flat 9 |
+|---|---|---|---|---|---|---|
+| k0, 30 min | +0.13 ± 0.06* (+0.06) | −0.04 ± 0.04 (−0.05) | +0.05 ± 0.04 (−0.00) | −0.05 ± 0.04 (−0.06) | −0.02 ± 0.05 (−0.04) | +0.07 ± 0.05 (+0.04) |
+| k0.5, 30 min | +0.03 ± 0.04 (+0.06) | +0.03 ± 0.04 (+0.08) | +0.05 ± 0.04 (+0.02) | −0.02 ± 0.03 (−0.06*) | +0.03 ± 0.04 (−0.03) | −0.00 ± 0.03 (+0.03) |
+| k0, 2 h | +0.56 ± 0.15* (+0.40*) | +0.17 ± 0.09 (+0.19*) | +0.31 ± 0.08* (+0.18*) | +0.20 ± 0.08* (+0.17*) | +0.21 ± 0.09* (+0.18*) | +0.41 ± 0.10* (+0.37*) |
+| k0.5, 2 h | +0.20 ± 0.09* (+0.29*) | +0.18 ± 0.08* (+0.26*) | +0.22 ± 0.08* (+0.18*) | +0.08 ± 0.07 (−0.00) | +0.16 ± 0.08* (+0.06) | +0.15 ± 0.07* (+0.18*) |
+
+![exp112: U3 against the waiter W1 in the six held-out flats, paired](images/exp112-stopping-explorer-in-held-out-flats.png)
+
+As a newcomer for 2 hours U3 finds 1.1–1.6 chargers against W1's 0.9–1.0 and sees 38–52 % of the floor against
+29–34 %, for 1–2 more blows.
+
+- 2 hours, k0, U3 wins in at least three of six: yes, in five (flat 3 +0.17 ± 0.09 nominal; robust it wins there too).
+- 2 hours, k0, the mean over six above 0: yes, +0.31.
+- 2 hours, k0.5, U3 loses in at most one flat: yes, in none; it wins in five of six.
+- 30 minutes, k0, U3 loses in at most two flats: yes, in none (it wins in flat 1).
+- The flats of 4 or 5 rooms gain more at 2 hours, k0: yes, +0.37 on average (1, 6, 8, 9) against +0.19 (3, 7).
+
+**Conclusion.** U3's gain is not luck of the four flats it was chosen on. In the six others it is larger: at 2 hours it
+wins as a newcomer in every flat but one (nominal), and, unlike in exp111, also when it knows half the chargers. In
+these smaller flats the fourth plate is perhaps near enough to pay (a guess, not checked). At 30 minutes it neither wins
+nor loses. U3 is the teacher for the pupil (exp113).
+
+## 113. A pupil of the explorer that stops at three plates (2026-12-19, done: it beats its teacher)
+
+**Question.** exp111's U3 teacher explores while fed until it knows three plates, and beats the waiter W1 as a
+newcomer in long lives. Can the brain's network copy it, now that it senses how many plates its memory knows?
+
+**Setup.** A new sense (81fa86c, `planner2d.KNOWN_INPUTS`): the plates its memory knows, lit or dark, over 4 (at most
+1), after the sleep senses (`--plates-known`); with it the teacher reads the count from that input, not the memory, and
+scores the same to the digit (16 arenas of flat 2). Grown into a brain with zero weights, it changes nothing.
+
+DAgger as exp93 (8 rounds of 64 episodes in the training flats, the teacher's share halving from 1, 40 epochs, 16
+held-out episodes), from exp93's CMA-ES champion (`runs/exp93-evolve-from-pupil-s1`, generation 340) grown with the
+sense, in exp111's world: 2 hours, `--know-chargers 0.5`, the map and way flags of exp110. Two teachers, seeds 1 and 2:
+
+- PU: U3 (`--teach-explore 0.8 --frontier-turn 1 --teach-explore-until 3`), `runs/exp113-PU-sS`;
+- PW: W1 (`--frontier-turn 1`), the control, `runs/exp113-PW-sS`.
+
+Added before any result: seed 3 of both, on pc1, which was idle.
+
+The round with the best `test` (rounds.csv) of each is scored as exp111: flats home, 2, 4 and 5, k0 and k0.5, 2 hours,
+the 64 development arenas, nominal and robust. PU against PW, and each against its teacher, paired.
+
+**Expected** (nominal, summed or by flat as said; "wins" and "loses" beyond twice the standard error):
+
+- PU within 0.3 of U3 on average over the 8 cells (each pupil seed): 40 %.
+- PU beats PW at k0 in home and flat 2 (the seeds' mean): 45 %.
+- PU loses to PW at k0.5 in at most one flat: 55 %.
+- PW within 0.3 of W1 on average over the 8 cells: 55 %.
+- PU explores more than PW as a newcomer (the share of the floor seen at k0, home): 70 %.
+
+If PU copies the explorer, it is the start for CMA-ES with a curriculum on `--know-chargers` from 0.5 down to 0. If
+not, the fits (fitN.json) and films show what it misses: the stopping (the new sense) or the exploring itself.
+
+**Actual.** All 6 distils and 48 scores (`runs/exp113-P{U,W}-s{1,2,3}`, `runs/exp113`; s2 on pc2, s3 on pc1). Each
+pupil's champion (its best round test) was scored. Paired per arena, nominal, ± the standard error; * beyond twice it.
+Seeds 1, 2 and 3 in turn:
+
+| Known, flat | U3 − W1 (exp111) | PU − U3 | PW − W1 | PU − PW |
+|---|---|---|---|---|
+| k0, home | +0.27 ± 0.11* | +1.20*, +1.38*, +1.30* | +0.02, +0.09, +0.08 | +1.45*, +1.55*, +1.49* |
+| k0, flat 2 | +0.83 ± 0.14* | +0.88*, +1.00*, +0.82* | −0.09, −0.09, −0.00 | +1.79*, +1.91*, +1.65* |
+| k0, flat 4 | +0.10 ± 0.07 | +0.24, +0.22, +0.30* | +0.06, −0.04, +0.10 | +0.27*, +0.36*, +0.29* |
+| k0, flat 5 | +0.05 ± 0.04 | +0.08, +0.13, −0.07 | −0.03, −0.04, +0.01 | +0.15, +0.21, −0.04 |
+| k0.5, home | +0.01 ± 0.07 | +1.22*, +0.97*, +1.04* | +0.20, +0.27*, +0.25* | +1.03*, +0.72*, +0.80* |
+| k0.5, flat 2 | +0.18 ± 0.10 | +0.84*, +0.75*, +0.61* | +0.25*, +0.22*, +0.21 | +0.76*, +0.71*, +0.58* |
+| k0.5, flat 4 | +0.05 ± 0.06 | +0.52*, +0.37*, +0.33* | +0.22*, +0.19*, +0.05 | +0.35*, +0.22*, +0.34* |
+| k0.5, flat 5 | +0.03 ± 0.04 | +0.27*, +0.40*, +0.12 | +0.27*, +0.22*, +0.23* | +0.03, +0.21*, −0.08 |
+
+Robust, the same signs, a little smaller; PU − PW loses nowhere.
+
+![exp113: the pupils of the explorer and of the waiter, against their teachers and each other](images/exp113-pupils-of-explorer-and-waiter.png)
+
+The pupil of the explorer does not copy it: it beats it, in every seed. As a newcomer at home (k0, nominal, seed 2) it
+stays awake 590 s of its life against U3's 185 s, finds 2.9 chargers against 1.5, eats 15 times against 7 and lives
+102 minutes against 69; it sees 72–78 % of the floor against U3's 49 % and W1's 30 %. The price is the blows: 9
+against U3's 2. In the big flats 4 and 5 as a newcomer it dies sooner than both teachers (21–48 minutes against
+45–58), and still scores no worse, since it gains more energy before.
+
+The films, a newcomer at home, arena 2000112 (the median of PU-s2 − U3 there; each film scores as its table, to the
+digit). The pupil docks in turn at two plates, in the left room and in the middle one, 16 times, and is at 91 % after
+2 hours; it strikes 11 times. U3 docks 6 times, all at the one plate of the left room, and dies at 3779 s.
+
+![exp113: the pupil PU-s2, a newcomer at home, 2 h, arena 2000112](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp113-pupil-PU-s2-newcomer-home-2h-arena-2000112.gif)
+
+![exp113: its teacher U3, the same arena](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp113-teacher-U3-newcomer-home-2h-arena-2000112.gif)
+
+The home flat is the one flat of the ten that the distils did not train in (`SPIDER_FLAT=worlds/train` is flats 1–9,
+`spider/flat.py`'s worlds), and there the pupil gains most over its teacher.
+
+- PU within 0.3 of U3 on average over the 8 cells: no, above it by 0.66, 0.65 and 0.56.
+- PU beats PW at k0 in home and flat 2: yes, by 1.45–1.91 in every seed.
+- PU loses to PW at k0.5 in at most one flat: yes, in none.
+- PW within 0.3 of W1 on average over the 8 cells: yes, +0.11, +0.10 and +0.11.
+- PU sees more of the floor than PW at k0, home: yes, 72–78 % against 31–32 %.
+
+**Conclusion.** DAgger from the explorer gave a brain that explores far more than the teacher and gains more from it:
++1.2 to +1.4 batteries over its teacher and +1.5 over the waiter's pupil as a newcomer at home, the same in three
+seeds. Why the pupil does better than its teacher is not checked. A guess: it explores longer than U3, which stops at
+three plates known while it has seen only some of the flat, and the network, started from a CMA-ES champion, keeps
+that champion's better docking and sleeping. The cost is the blows and, in the big flats, shorter lives; the pupil is
+the start of exp114.
+
+**Note** (after exp116). Why: the pupil was scored without some of the senses it learnt with. Below 0.8, holding no
+plate lit, its teacher senses the plates it holds dark and lies down by the nearest; scored without them, the pupil,
+hungry with its plates dark, senses no plate and explores. Given them (exp116) it copies U3 as a newcomer, within 0.06
+on average over the ten flats; with half the chargers known it still beats U3 by 0.25, without exploring more.
+
+## 114. Evolving the explorer's pupil while it forgets the chargers (2026-12-19, done: evolution gains nothing)
+
+**Question.** exp113's pupil PU explores as a newcomer. Can CMA-ES improve it as a newcomer (k0), and does it help to
+start where it knows half the chargers and forget them gradually, as a robot that lives in the flat?
+
+**Setup.** A new flag (d498753): evolve's `--know-ramp G` fades `--know-chargers` linearly to 0 by generation G; the
+test (every 10 generations, the champion) then judges with none known. CMA-ES as exp93's evolution from the pupil
+(`--hidden 16`, sigma 0.02, `--sleep --plates-known`, the map and way flags of exp110, `SPIDER_FLAT=worlds/train`),
+but 2-hour lives, population 32, 8 episodes, 300 generations, 15 threads each, on pc2. From exp113's PU-s2 champion
+(the best pupil in its round tests and in the first scores):
+
+- R: `--know-chargers 0.5 --know-ramp 150`, `runs/exp114-R-sS`;
+- Z: `--know-chargers 0` from the start, `runs/exp114-Z-sS`;
+
+seeds 1 and 2. The champions are scored as exp113 (home, 2, 4 and 5; k0 and k0.5; 2 hours; 64 development arenas),
+paired against the pupil PU-s2 and each other.
+
+**Expected** (nominal; the seeds' mean; "wins" beyond twice the standard error):
+
+- The champion's test rises above generation 0's in at least three of the four runs: 65 %.
+- Z beats the pupil at k0, averaged over the four flats: 40 %.
+- R beats the pupil at k0, averaged over the four flats: 45 %.
+- R beats Z at k0, averaged over the four flats: 40 %.
+- Neither loses to the pupil by more than 0.1 at k0.5, averaged over the four flats: 60 %.
+
+If evolution gains, the exploring brain is the base for the next steps (the real camera's ranges, the robot). If it
+does not, the pupil is already near what this network can do in this world, and the next gain is in its senses.
+
+**Note while it runs** (generation 17). Generation 0's test is taken after CMA-ES's first step, so it is not the
+pupil's: the pupil itself tests at −0.12 in the same test (16 arenas, 2 hours, none known; its exp113 test of 1.05 was
+with half known). Generation 0 tests at 0.58, 0.28, 0.05 and 0.04 (R-s1, R-s2, Z-s1, Z-s2). The test is noisy: its
+arenas' standard deviation is 1.56, so its standard error is 0.39, and the champion is picked nearly by luck among
+brains within the noise. The first prediction therefore says little; the scores on the 64 development arenas decide.
+
+**Actual (14:30 on 20.12).** Evolution gains nothing: after 300 generations neither champion beats the pupil it started
+from, as a newcomer (k0) or with half the plates known (k0.5), and neither loses to it either. Paired per arena with
+PU-s2 (its exp113 tables: exp117's rescore reproduced the k0.5 ones, and the commits since add flags only), the two
+seeds' mean, averaged over home and flats 2, 4 and 5 (`spider.paired --cells`):
+
+| arms | nominal, k0 | nominal, k0.5 | robust, k0 | robust, k0.5 |
+|---|---|---|---|---|
+| Z − PU-s2 | −0.031 ± 0.067 | −0.026 ± 0.063 | +0.118 ± 0.068 | +0.102 ± 0.062 |
+| R − PU-s2 | −0.037 ± 0.068 | −0.024 ± 0.059 | +0.062 ± 0.067 | +0.148 ± 0.060 |
+| R − Z | −0.006 ± 0.051 | +0.002 ± 0.043 | −0.057 ± 0.050 | +0.046 ± 0.052 |
+
+- Per seed (nominal, against PU-s2, k0 and k0.5): Z-s1 −0.107 ± 0.077 and −0.175 ± 0.072, Z-s2 +0.045 ± 0.076 and +0.122
+  ± 0.072, R-s1 −0.077 ± 0.077 and −0.126 ± 0.070, R-s2 +0.002 ± 0.078 and +0.078 ± 0.067. Only Z-s1 at k0.5 differs
+  beyond twice its error (it loses), and seed 2 is ahead of seed 1 in both arms.
+- Evolution judged its brains half in the robust world (`robust 0.5` in args.json), and the robust world is where the
+  champions lean ahead (+0.06 to +0.15; R at k0.5 beyond twice its error); in the nominal one they lean behind.
+- At k0 the champions eat 0.5–0.6 fewer meals (Z −0.53 ± 0.44, R −0.62 ± 0.42) and strike fewer blows (Z −1.36 ± 0.52, R
+  −0.68 ± 0.41) than the pupil; Z-s2 strikes 2.6 ± 0.4 fewer.
+- The tests (the figure's left; 16 arenas, none known): generation 0 tested 0.58, 0.28, 0.05 and 0.04 (R-s1, R-s2, Z-s1,
+  Z-s2), the champions, each run's best test of 31, 0.66 (generation 299), 0.88 (40), 0.80 (200) and 1.09 (260). The
+  pupil tests at −0.12, yet on the 64 development arenas no champion is above it: as the note while it ran foresaw, a
+  test with a standard error of 0.39 picked each champion by luck.
+
+Judged now:
+
+- The champion's test rises above generation 0's in at least three of the four runs: yes, in all four (65 %); but the
+  best of 31 noisy tests would rise anyway.
+- Z beats the pupil at k0: no, −0.031 ± 0.067 (40 %).
+- R beats the pupil at k0: no, −0.037 ± 0.068 (45 %).
+- R beats Z at k0: no, −0.006 ± 0.051 (40 %).
+- Neither loses to the pupil by more than 0.1 at k0.5: yes, −0.026 and −0.024 (60 %).
+
+By the plan's rule evolution does not gain, so the pupil is already near what this network can do in this world, and the
+next gain is in its senses. Experiments since bear it out: PU's gain over its teachers was its senses (exp116), and one
+more sense, the charge since it lay down, gave a pupil +0.30 (exp126).
+
+![exp114: the tests while evolving the explorer's pupil, and the champions paired per arena against the pupil](images/exp114-evolving-the-pupil.png)
+
+**Lessons.**
+
+- 300 generations of CMA-ES (76,800 two-hour lives a run) did not move a distilled pupil: in this world the network's
+  gains came from what it senses and from the teacher it copies, not from tuning its weights by evolution.
+- A champion is only as good as the test that picks it: with a standard error of 0.39, the pick among brains within 0.1
+  of each other is luck. Telling 0.1 apart takes hundreds of arenas: the scores' 256 at each k still give ± 0.06.
+- Forgetting the plates gradually (R) neither helped nor hurt against knowing none from the start (Z).
+
+## 115. The explorer's pupil in the six other flats (2026-12-19, done: it beats both teachers there)
+
+**Question.** exp113's pupil PU beat its teacher U3 and the waiter W1 in four flats (home, 2, 4, 5). Does it in the six
+others (1, 3, 6, 7, 8, 9), where exp112 scored U3 and W1? It trained in them, as in 2, 4 and 5, but on other arenas.
+
+**Setup.** exp113's three PU champions, scored as exp112 (flats 1, 3, 6, 7, 8, 9; k0 and k0.5; 2 hours; the 64
+development arenas, nominal and robust), 36 runs in `runs/exp115/exp115-PU-sS-<flat>-k<0|05>-s7200.{tsv,txt}`; seed 1
+on the Mac, 2 and 3 on pc1 (pc2 runs exp114). Paired per arena against exp112's U3 and W1 tables.
+
+**Expected** (nominal, the seeds' mean; "wins" and "loses" beyond twice the standard error):
+
+- PU beats W1 at k0 in at least five of the six flats: 65 %.
+- PU beats U3 at k0 on average over the six flats: 70 %.
+- PU loses to W1 at k0.5 in no flat: 70 %.
+- PU − U3 at k0 is larger in the flats of 4 or 5 rooms (1, 6, 8, 9) than in those of 7 (3, 7): 55 %.
+- PU sees more of the floor than U3 at k0 in every flat: 85 %.
+
+If it holds, the pupil is the better explorer in all ten flats, and exp114's evolution starts from a brain that is
+better than its teacher everywhere. If it fails in some flats, their rooms and the films say where it goes wrong.
+
+**Actual.** All 36 runs (`runs/exp115`). The seeds' mean, paired per arena against exp112's tables, nominal, ± the
+standard error; * beyond twice it. The flats' rooms in brackets:
+
+| Flat | k0: U3 − W1 | k0: PU − U3 | k0: PU − W1 | k0.5: PU − U3 | k0.5: PU − W1 |
+|---|---|---|---|---|---|
+| 1 (5) | +0.56 ± 0.15* | +0.78 ± 0.15* | +1.34 ± 0.15* | +0.33 ± 0.10* | +0.54 ± 0.11* |
+| 3 (7) | +0.17 ± 0.09 | +0.19 ± 0.11 | +0.36 ± 0.09* | +0.39 ± 0.12* | +0.56 ± 0.11* |
+| 6 (5) | +0.31 ± 0.08* | +1.10 ± 0.13* | +1.41 ± 0.11* | +0.54 ± 0.10* | +0.76 ± 0.11* |
+| 7 (7) | +0.20 ± 0.08* | +0.44 ± 0.13* | +0.64 ± 0.12* | +0.54 ± 0.11* | +0.63 ± 0.12* |
+| 8 (4) | +0.21 ± 0.09* | +0.91 ± 0.11* | +1.12 ± 0.10* | +0.50 ± 0.11* | +0.66 ± 0.12* |
+| 9 (4) | +0.41 ± 0.10* | +0.70 ± 0.14* | +1.11 ± 0.12* | +0.61 ± 0.12* | +0.75 ± 0.13* |
+| Mean | | +0.69 ± 0.05* | +1.00 ± 0.05* | +0.48 ± 0.04* | +0.65 ± 0.05* |
+
+Robust, the means are +0.47, +0.72, +0.39 and +0.55, each beyond twice its error; PU − U3 at k0 is not beyond it in
+flats 3 and 7. Each seed beats W1 in every cell, nominal.
+
+![exp115: the explorer's pupil PU in the six other flats, against its teacher U3 and the waiter W1](images/exp115-pupil-in-six-other-flats.png)
+
+As a newcomer (k0, nominal) PU sees 55–81 % of the floor against U3's 38–52 % and finds 1.8–2.9 chargers
+against 1.1–1.6. In the flats of 4 or 5 rooms it also lives longer (79–103 minutes against U3's 64–75); in those of 7
+it lives no longer (44–65 against 55–61) and strikes 9–12 times against 3.
+
+- PU beats W1 at k0 in at least five of the six flats: yes, in all six, in every seed.
+- PU beats U3 at k0 on average over the six flats: yes, by 0.69 ± 0.05.
+- PU loses to W1 at k0.5 in no flat: yes; it beats it in all six, by 0.54–0.76.
+- PU − U3 at k0 is larger in the flats of 4 or 5 rooms than in those of 7: yes, +0.87 against +0.32.
+- PU sees more of the floor than U3 at k0 in every flat: yes, in every flat and seed.
+
+Where it does worst, the big flats 4 and 5 (exp113), its robots that find a charger and die anyway die young: at 9–16
+minutes on average (k0, nominal), U3's at 49–52 and W1's at 56–62. Films of a newcomer in flat 4, arena 2000126 (the
+films score as the tables' rows, to the digit): PU-s2 docks once, walks off through the rooms at the top as its battery
+runs down, striking 9 times, and dies at 392 s (−0.78). U3 docks 12 times and lives the 2 hours (−0.12).
+
+![exp115: the pupil PU-s2, a newcomer in flat 4, 2 h, arena 2000126](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp115-pupil-PU-s2-newcomer-flat4-2h-arena-2000126.gif)
+
+![exp115: its teacher U3, the same arena](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp115-teacher-U3-newcomer-flat4-2h-arena-2000126.gif)
+
+Looking into why it walks off, a mismatch was found: the explorer teacher's senses show the plates its memory holds
+dark when its battery is below 0.8, and the pupil learnt with them, but it was scored (exp113, exp115) and evolved
+(exp114) without them. So, hungry, its plates dark, it senses none and explores, where its teacher would lie down by
+one. exp116 scores it with the senses it learnt with.
+
+**Conclusion.** With exp113, the pupil beats its teacher as a newcomer in eight of the ten flats (not in flats 3 and
+5, where it matches it) and with half the chargers known in all ten; it explores far more. Its gain is smallest in the
+flats of 7 rooms, where it strikes most. What it does is not what it was taught, though: exp116 checks whether the
+gain comes from the senses it was scored with.
+
+## 116. The explorer's pupil with the senses it learnt with (2026-12-19, done: the senses were its gain)
+
+**Question.** The explorer teacher's explore battery (0.8) also sets its senses: below it, holding no plate lit, they
+show the plates its memory holds dark, and it goes to the nearest of them and lies down to wait. Its DAgger pupils PU
+learnt with those senses, but exp113–115 tested, scored and evolved them without: there a hungry pupil whose plates
+have gone dark senses no plate at all and explores. Is that where PU's gain over its teacher comes from?
+
+**Setup.** A new flag (78a1e19): `--dark-below B` gives a brain the explorer's senses below battery B. distil now
+records the digest teacher's explore as the run's `dark_below`, so new pupils are tested, scored and evolved with the
+senses they learn with; older runs lack it and score as before. exp113's three PU champions are scored with
+`--dark-below 0.8` (PUd), otherwise as exp113 and exp115: all ten flats (home, 1–9), k0 and k0.5, 2 hours, the 64
+development arenas, nominal and robust. 60 runs, `runs/exp116/exp116-PUd-sS-<flat>-k<0|05>-s7200.{tsv,txt}`: seeds 1
+and 2 on the Mac, 3 on pc1. Paired per arena against the same seed's PU tables (exp113, exp115) and against U3 and W1
+(exp110–112).
+
+Seen before this plan:
+
+- In flats 4 and 5 (k0, nominal), PU's robots that found a charger and died anyway lived 9–16 minutes on average,
+  U3's 49–52 and W1's 56–62.
+- exp115's films of a newcomer in flat 4 (arena 2000126): PU-s2 docks once, walks off through the rooms at the top
+  as its battery runs down and dies at 392 s; U3 docks 12 times and lives 2 hours.
+- A rough check (a script in `/tmp`: PU-s2 driving inside distil's recorder, so with the teacher's senses; the first
+  16 arenas, k0). It spends 95 % of its life below 0.8, sensing a plate, asleep 98–99 % of that time, and lives 51
+  minutes on average both at home and in flat 4. On the same arenas PU-s2's score tables have it living 2 hours in all
+  16 at home and 60 minutes in flat 4 (2 hours in 8, under 10 minutes in 7), U3's 60 and 52 minutes.
+
+**Expected** (nominal, the seeds' mean unless said; "wins" and "loses" beyond twice the standard error):
+
+- PUd loses to PU at k0 at home, in every seed: 90 %.
+- PUd loses to PU on average over the 20 cells (ten flats, k0 and k0.5): 80 %.
+- PUd within 0.3 of U3 on average over the 20 cells: 60 %.
+- PUd beats U3 at k0 at home: 25 %.
+- PUd lives longer than PU at k0 in both flats 4 and 5 (the mean life): 50 %.
+
+If PUd loses to PU and is near U3, the pupil copies its teacher, and its gain was the senses: hungry, its plates
+dark, it explores rather than lies down by one. These worlds reward that: a plate holds half a battery and refills in
+20–40 minutes, and a robot lying down at 0.8 lasts 27. The next teacher then explores while hungry too, and its pupil
+learns with the senses it is scored with. PU stays a valid brain, scored and evolved (exp114) with the same senses
+throughout, but it does what it was not taught. If PUd holds against PU, the senses are not the cause.
+
+**Actual.** All 60 runs (`runs/exp116`). The seeds' mean, paired per arena, averaged over the ten flats, nominal, ±
+the standard error; * beyond twice it:
+
+| Known | PUd − PU | PUd − U3 | PUd − W1 | PU − U3 |
+|---|---|---|---|---|
+| k0 | −0.72 ± 0.03* | −0.06 ± 0.03 | +0.25 ± 0.03* | +0.66 ± 0.04* |
+| k0.5 | −0.29 ± 0.02* | +0.25 ± 0.03* | +0.38 ± 0.03* | +0.54 ± 0.03* |
+| All 20 cells | −0.50 ± 0.02* | +0.10 ± 0.02* | +0.31 ± 0.02* | +0.60 ± 0.03* |
+
+Robust, the same signs: −0.36, +0.06, +0.25 and +0.42 over the 20 cells. PUd loses to PU beyond twice the error in
+19 of the 20 cells (not k0, flat 5: −0.07 ± 0.05).
+
+![exp116: the explorer's pupil scored with the senses it learnt with](images/exp116-pupil-with-its-teachers-senses.png)
+
+As a newcomer (k0, nominal) PUd does what U3 does. It sees 25–63 % of the floor against U3's 26–69 %, finds 0.8–1.7
+chargers against 0.9–2.0 and strikes 1.9–3.6 times against 1.8–5.0; at home it sees 49 % (U3 49 %), eats 6.9 times
+(6.7) and strikes 2.2 times (2.2). In the big flats 3, 4 and 5 it lives longer than PU, by 6.8 ± 4.1, 6.3 ± 3.8 and
+17.0 ± 3.1 minutes; in the other seven, 7–30 minutes less.
+
+With half the chargers known it beats U3 beyond twice the error in eight flats (not 1 and 3), by 0.25 on average: it
+lives longer (in flat 5 59 minutes against 44, in flat 7 91 against 78) and eats more, with about as many blows. That
+is not exploring: it sees as much of the floor as U3 there (32–75 % against 30–76 %). Perhaps it is the docking and
+sleeping of exp93's champion it started from, or that it learnt with half known; not checked.
+
+- PUd loses to PU at k0 at home, in every seed: yes, by 0.93, 1.14 and 1.31.
+- PUd loses to PU on average over the 20 cells: yes, by 0.50 ± 0.02.
+- PUd within 0.3 of U3 on average over the 20 cells: yes, +0.10 ± 0.02.
+- PUd beats U3 at k0 at home: no, +0.17 ± 0.10.
+- PUd lives longer than PU at k0 in both flats 4 and 5: yes, by 6 and 17 minutes on average (in flat 4 within the
+  noise).
+
+**Conclusion.** The senses were the pupil's gain. Given the senses it learnt with, it copies its teacher as a
+newcomer: within 0.06 of U3 on average, with the same share of the floor seen, meals and blows; of its 0.66 over U3
+at k0 it loses all. PU beat its teacher because, scored without the dark plates, hungry with its plates dark, it
+sensed no plate and explored where U3 lies down by a dark plate to wait. In these worlds that pays, so exp117 tests a
+teacher that does it. Once the senses match, DAgger copies the teacher closely, and a pupil is about as good as its
+teacher: improve the teacher, then distil, then evolve. PU stays a valid brain, scored and evolved (exp114) with the
+same senses throughout.
+
+## 117. A teacher that explores while hungry (2026-12-19, done: X0U3 is the next teacher)
+
+**Question.** As exp113–115 scored it, the explorer's pupil PU senses no plate once all its plates have gone dark,
+at any battery, and explores; its teacher U3, hungry, walks to the nearest dark plate and lies down there to wait. PU
+beats U3 by 0.60 on average over the 20 cells (ten flats, k0 and k0.5), and exp116's first cells say the senses are
+why. Does a teacher that does what PU does, as scored, do as well? If so, it is the teacher for the next pupil, which
+then learns with the senses it is scored with.
+
+**Setup.** The digest teacher (`runs/exp93-memory/champion.npz --teach`, as U3) with `--teach-explore 0`: its battery
+is always above E, so it explores while no plate it holds is lit and a frontier is left, and it never senses dark
+plates. With no frontier left (or enough plates known, below) it lies down where it is, and gets up for a plate its
+memory holds lit. The arms:
+
+- X0U3: `--teach-explore 0 --teach-explore-until 3`, with U3's stop at three plates. PU senses the plates it knows
+  (`--plates-known`) and copied that stop above 0.8.
+- X0: `--teach-explore 0`, which never stops.
+
+Everything else is U3's (exp111, exp112) and PU's (exp113, exp115): all ten flats, k0 and k0.5, 2 hours, the 64
+development arenas, nominal and robust. 40 runs, `runs/exp117/exp117-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`: X0U3 on
+pc1 and X0 on the Mac, after exp116. Paired per arena against U3, W1 and the mean of the three PU seeds. A check
+first: U3, run again at this commit in one cell (home, k0, all 64 arenas), must equal exp111's table to the digit.
+The world's noise depends on how many episodes run together (`world2d.py:174`), so a run of fewer arenas differs: U3
+on the first two home arenas alone gave −0.775 and −0.629 where exp111's table has −0.790 and −0.614.
+
+**Expected** (nominal; "wins" and "loses" beyond twice the standard error; averages over the 20 cells):
+
+- X0U3 beats U3 on average: 75 %.
+- X0U3 within 0.3 of PU on average: 55 %.
+- X0U3 beats U3 at home, k0, where PU gained most (+1.29): 80 %.
+- X0 loses to X0U3 on average over the ten k0.5 cells: 75 %. In exp111 the explorer that never stopped (X8) lost to
+  U3 at k0.5, by its blows.
+- At k0, X0U3 beats U3 in neither flat 4 nor flat 5, where PU gained +0.25 and +0.04: 60 %.
+
+Seen after these were written, before the runs: X0U3 on the same two home arenas alone (k0, nominal) scored +0.650
+and +0.137, living the 2 hours with 16 and 15 meals at 3 chargers.
+
+If X0U3 beats U3 and is near PU, it is the next teacher: exp118 distils its pupil, whose senses then match its
+teacher's (distil records `dark_below` 0: none), and CMA-ES evolves that pupil. If X0U3 falls short of PU, the pupil
+does something its teacher's rule lacks, and the per-arena tables and films should show what. If X0 beats X0U3,
+stopping at three plates no longer pays once hunger no longer sends the robot to a dark plate.
+
+**Actual.** All 40 runs (`runs/exp117`). Paired per arena, averaged over the ten flats, nominal, ± the standard
+error; * beyond twice it:
+
+| Known | X0U3 − U3 | X0U3 − PU | X0U3 − W1 | X0 − U3 | X0 − X0U3 |
+|---|---|---|---|---|---|
+| k0 | +0.53 ± 0.04* | −0.13 ± 0.04* | +0.84 ± 0.04* | −0.63 ± 0.03* | −1.17 ± 0.04* |
+| k0.5 | +0.22 ± 0.03* | −0.32 ± 0.03* | +0.34 ± 0.03* | −1.17 ± 0.04* | −1.39 ± 0.04* |
+| All 20 cells | +0.38 ± 0.02* | −0.22 ± 0.03* | +0.59 ± 0.03* | −0.90 ± 0.03* | −1.28 ± 0.03* |
+
+Robust, the same signs: +0.26, −0.16, +0.44, −0.82 and −1.08 over the 20 cells. The check passed: U3 run again at
+this commit (home, k0, all 64 arenas; `runs/chk117/U3-home-full.tsv`) equals exp111's table in all 128 rows.
+
+![exp117: teachers that explore while hungry against U3 and the pupil PU](images/exp117-teachers-that-explore-while-hungry.png)
+
+X0U3 beats U3 beyond twice the error in 14 of the 20 cells and loses in none. The other six are the three biggest
+flats, 3, 4 and 5, at both k, where it is within the noise (−0.01 to +0.19). There, as a newcomer, it sees more of the
+floor than U3 (40–60 % against 26–38 %) and finds more chargers, but dies sooner: it lives 45.0, 29.5 and 20.9
+minutes against U3's 55.4, 51.5 and 45.0, and eats no more often (6.5, 4.3 and 3.1 meals against 5.0, 4.3 and 3.7).
+In the other seven flats it lives longer than U3 (66–110 minutes against 61–91) and eats more (9.5–16.1 meals against
+5.7–10.5). It strikes 2–5 times as often as U3 at k0 (8.5–11.5 blows against 1.8–5.0), as PU does (7.4–11.2), which
+costs little: `--hit 1` prices a blow's weight at 0.1 of a battery, so the film's 9 blows below cost 0.13.
+
+X0U3 loses to PU beyond twice the error in 10 of the 20 cells, 8 of them at k0.5, and beats it in none. At k0.5 PU
+lives longer than X0U3 in all ten flats (by 2–16 minutes) and eats more, seeing about as much of the floor (37–81 %
+against 33–83 %).
+
+X0 loses to both U3 and X0U3 in all 20 cells. It lives 7.4–12.6 minutes, sees more of the floor than any other arm in
+every cell (39–99 %) and strikes 9–26 times. Its meals equal the chargers it found (1.3–3.7, to 0.1): it eats once at
+each and dies exploring before it eats at one again (a plate relights 600–1200 s after it is emptied, half its
+refill). Exploring whenever no plate it knows is lit, at any battery, it walks till the battery is gone.
+
+A film of X0U3 as a newcomer in flat 4, in the arena exp115 filmed (2000126; it scores as its table row, to the
+digit): it docks 3 times in the first 15 minutes, finds all 4 chargers, docks 21 times in all, sleeps 6473 of the
+7200 s and strikes 9 times (+2.85). There U3 docked 12 times at 2 chargers (−0.12), and PU-s2 died at 392 s
+(−0.78). It is a good arena for X0U3: over all of flat 4's arenas it only equals U3 (+0.01 ± 0.09).
+
+![exp117: the teacher X0U3, a newcomer in flat 4, 2 h, arena 2000126](https://raw.githubusercontent.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/master/films/exp117-teacher-X0U3-newcomer-flat4-2h-arena-2000126.gif)
+
+- X0U3 beats U3 on average: yes, by 0.38 ± 0.02.
+- X0U3 within 0.3 of PU on average: yes, −0.22 ± 0.03.
+- X0U3 beats U3 at home, k0: yes, by 1.00 ± 0.17.
+- X0 loses to X0U3 on average over the ten k0.5 cells: yes, by 1.39 ± 0.04.
+- At k0, X0U3 beats U3 in neither flat 4 nor flat 5: yes, +0.01 ± 0.09 and −0.01 ± 0.07.
+
+**Conclusion.** A teacher that explores at any battery until it knows three plates gains over U3 about two thirds of
+what the pupil PU gained (+0.38 against +0.60): everywhere but the three biggest flats, where it dies exploring. So
+exploring while hungry was most of PU's gain. The rest (0.22) is mostly at k0.5 (0.32 there, 0.13 at k0), where PU
+lives longer and eats more without seeing more of the floor: the same unexplained extra as PUd's 0.25 over U3 there
+(exp116), not exploring. The stop at three plates is what keeps the explorer alive: without it (X0) it eats once at
+each charger and dies within 13 minutes. X0U3 is the next teacher; exp118 distils it, and exp119 looks for the
+battery below which it had better stop exploring, for the big flats.
+
+**Later: what the rest is** (2026-12-20; these tables and exp113–116's, nominal, all ten flats). Dying less and
+harvesting more, not exploring more. A plate relights holding a quarter of a battery (half its reserve) 600–1200 s
+after it is emptied, and lying drains 0.3–0.6 of a battery in that time: waiting on one or two plates starves a robot
+slowly. At k0.5, 40 % of U3's robots die within the 2 hours; they found 1.5 chargers and lay asleep 86 % of their
+lives, waiting below 0.8. 32 % of X0U3's die, and those that found fewer than three chargers were asleep 15 % of
+theirs: exploring at any battery, they walk till it is gone. 26 % of PU's die, asleep 30 % of theirs: between the
+two. PU's survivors eat as often as X0U3's (18.1 and 17.7 meals at 3.2 chargers) but take more (6.98 against 6.70
+batteries) and end the 2 hours fuller (0.90 against 0.68). Of PU's 0.32 over X0U3 at k0.5, 0.13 is its fewer deaths
+and 0.16 its survivors; of PUd's 0.25 over U3 there, 0.08 and 0.15 (its survivors end at 0.84 against U3's 0.63).
+Why the pupils' survivors end fuller, the tables do not say. At k0, PU and X0U3 die as often (45 and 46 %), PU's dead
+later (16.8 against 10.9 minutes).
+
+**Later still: traces (plan, 2026-12-20).** To see where X0U3's survivors lose what PU's keep, `planner2d film` now
+writes a trace of every decision (`--trace`, commit 5743b54): the battery, the offspring, lying and charging, and what
+each plate holds (figures of traces: `python -m spider.trace_plot panels` for those over time, `map` for the tracks on
+the flat's map; commit 27505f1). Eight traces, k0.5, nominal, each arena as score ran it: X0U3 and PU-s2 at home in
+2000101, 2000110 (where X0U3 dies after one meal) and 2000118, and in flat 2 in 2000140. In each, PU-s2 lives and ends
+at 0.89–0.95, X0U3 ends at 0.17–0.38 or dies. A full plate wastes its refill (0.75–1.5 batteries an hour), and lying
+drains 1.8 an hour. Both brains' survivors eat at 3.2 chargers on average, so the gap is in how they use the plates they
+find. Expected: X0U3 lets more refill go to waste at full plates than PU-s2 does (85 %); most of that extra is at plates
+it has already eaten from, so it comes back to them too late rather than finding too few (55 %); X0U3 lies uncharged for
+longer (55 %).
+
+**Actual (traces).** All three hold, but the waste is not the gap. In the three arenas where both live, X0U3 wastes
+2.51 against 2.44, 2.45 against 2.37 and 2.54 against 2.35 batteries (2000101, 2000118, flat 2). Nearly all of it, for
+both, is the plate neither finds in the 2 hours (2.34–2.37 each); X0U3's extra (0.08, 0.08 and 0.19) is all at plates
+after its first meal there, where PU-s2 wastes nothing. X0U3 lies uncharged longer: 5878 against 5712, 6030 against
+5927 and 5812 against 5625 s.
+
+What the traces show instead: between rounds both lie on the plate they emptied last, facing its tag. PU-s2 lies on
+until that plate relights, in all 15 of its later rounds, charges there and only then gets up for the other two, lit
+by then: a round every 22 minutes, 18 meals, its battery filled and the rest put into offspring. The teacher gets up as
+soon as its memory holds another plate lit (`fast_reflex.teach`): in 12 of X0U3's 15 rounds that is 0.1–2.2 minutes
+before its own plate relights, and it eats at the other two only, leaving that one to the next round (a round every
+20 minutes). After the first round its battery dips to 0.04–0.16 before a round and gets to 0.84–1 after one, PU-s2's
+to 0.43–0.48 and 1, and the difference waits in X0U3's plates: at the end they hold 1.43–1.47 batteries, PU-s2's
+0.69–0.74. That is 81–92 % of the gaps in what the two take (0.83, 0.77 and 0.95), X0U3's extra waste the rest. The
+energy fitness counts a charge in the battery, not one waiting in a plate: with what is left in the plates added, X0U3
+is ahead by 0.07 in 2000101 and by 0.23 in flat 2, behind by 0.12 in 2000118. In 2000110 X0U3 dies exploring at 406 s
+after one meal; PU-s2 lives.
+
+In flat 2's arena both lie touching on one plate for most of their touching (2174 of X0U3's 2274 s, 2419 of PU-s2's
+2564 s), which costs each about 2.2–2.4 there: that plate's centre is 0.32 m from a post's edge, the robot's radius
+0.28 m.
+
+![Traces of X0U3 and PU-s2 in three arenas: battery, offspring, and each plate's fill (dotted while dark)](images/exp117-traces-X0U3-and-PU-s2.png)
+
+**Conclusion (traces).** The pupil learnt to wait on its plate until it relights, which its teachers' rule does not do
+(the same for U3 and X0U3): so it eats at all its plates each round and its battery stays full. In these arenas, most
+of what that gains by the end of the 2 hours is reserve (X0U3 runs lower, the difference in its plates); X0U3 loses
+only its extra waste (0.08–0.19 in 2 hours) for good. Neither brain finds the fourth plate there, which wastes 2.3–2.4
+batteries in each: the most left to gain by exploring further.
+
+**Rescore (plan, 2026-12-20).** `planner2d score` now also reports what the plates lose while full (`wasted`, and
+`wasted_before`, the part before the robot first charged at that plate) and hold at the end (`left`; commit bfc110d):
+what they held at the start and their refill is what was taken, wasted and left. X0U3, U3 and PU-s1, s2 and s3
+rescored with them at k0.5 at home and in flats 2, 4 and 5 (the fitness comes out as before). Expected: PU's survivors'
+gain over X0U3's survivors in fitness + left is under half their gain in fitness (75 %), and over U3's survivors too
+(60 %); X0U3 wastes under 0.2 a battery more than PU after its first meal at a plate, on average (80 %); for every
+brain, most of the waste is before its first meal at a plate (90 %).
+
+**Rescore (actual).** X0U3, U3 and PU-s1, s2 and s3 (`runs/waste`). PU-s1's four came in after this was first written
+with s2 and s3 alone: the numbers below have all three seeds (those with two end the next paragraph). Every arena's
+fitness comes out as in the first scores, but for 4 of PU-s1's 512, all where the robot dies, which move by up to 0.06.
+The survivors, paired per arena where both live the 2 hours, pooled over the four flats and the three seeds,
+nominal, ± the standard error ("touching" is what touching and blows cost):
+
+| PU − | arenas | fitness | fitness + left | taken | left | wasted | spent | touching |
+|---|---|---|---|---|---|---|---|---|
+| X0U3 | 453 | +0.39 ± 0.04 | −0.10 ± 0.04 | +0.34 ± 0.03 | −0.48 ± 0.01 | +0.15 ± 0.02 | −0.12 ± 0.01 | +0.07 ± 0.03 |
+| U3 | 388 | +0.62 ± 0.05 | +0.11 ± 0.05 | +0.73 ± 0.05 | −0.51 ± 0.01 | −0.22 ± 0.04 | 0.00 ± 0.02 | +0.12 ± 0.03 |
+
+What the plates held at the start and their refill is what was taken, wasted and left, and the fitness is what was taken
+less what was spent and what touching cost. So for a robot that lives the 2 hours, fitness + left is the plates' start
+and refill less what was wasted, spent and paid for touching: energy moved from the plates to the battery does not
+change it, and only what is lost for good lowers it. PU's survivors leave 0.48 less in the plates than X0U3's, and their
+plates waste 0.15 more (all after the first meal at a plate: 0.14 ± 0.01 after it, 0.00 ± 0.02 before), so they take
+0.34 more. Their whole gain in fitness is the plates' store: counting what is still in the plates, X0U3's survivors are
+0.10 ± 0.04 ahead (of PU-s1's by 0.02 ± 0.06, of PU-s2's by 0.04 ± 0.06, of PU-s3's by 0.24 ± 0.08). Over U3, PU's
+survivors find their plates sooner (0.36 ± 0.04 less wasted before the first meal at a plate) but lose 0.14 ± 0.01 more
+after it and pay 0.12 more for touching: +0.11 ± 0.05 in fitness + left. Robust, the same: PU − X0U3 +0.15 ± 0.06 in
+fitness and −0.31 ± 0.05 in fitness + left; PU − U3 +0.37 ± 0.06 and −0.12 ± 0.05. With s2 and s3 alone, as first
+written, X0U3's survivors were 0.14 ± 0.05 ahead in fitness + left, and PU's 0.07 ± 0.06 ahead of U3's.
+
+- PU's survivors' gain over X0U3's in fitness + left is under half their gain in fitness: yes, −0.10 ± 0.04 against
+  their gain of 0.39 ± 0.04 (75 %).
+- The same over U3: yes, +0.11 ± 0.05 against 0.62 ± 0.05 (60 %).
+- X0U3 wastes under 0.2 more than PU after its first meal at a plate: yes, it wastes 0.14 ± 0.01 less where both live,
+  and as much over all arenas (+0.03 ± 0.05) (80 %).
+- For every brain, most of the waste is before its first meal at a plate: yes, 73–80 % of it over all arenas and
+  85–94 % over the survivors (90 %).
+
+![The rescore: PU's survivors' gains over X0U3 and U3 in fitness and in fitness + left, and where the plates' energy goes](images/exp117-rescore.png)
+
+**Conclusion (rescore).** Within 2 hours the energy score pays a brain for emptying the plates' store, which a robot
+that lives on would eat later anyway. For a survivor, fitness + left counts only what is lost for good: by it PU's
+waiting gains nothing over X0U3, as PU's survivors lose more to full plates after their first meal and to touching.
+PX's gain over X0U3 may be the same; its tables (exp118) are older than these stats, so it is rescored as here (exp118,
+below). exp120's and exp122's tables have them, so their Actuals give fitness + left beside the fitness. Plain
+fitness + left cannot be the score: after a robot dies its plates refill, so dying would pay. What to train and judge
+by instead is [issue 54](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/54).
+
+## 118. A pupil of the teacher that explores while hungry (2026-12-19, done: it beats its teacher and PU)
+
+**Question.** exp117's first cells say the teacher that explores at any battery until it knows three plates (X0U3)
+gains over U3 nearly as much as the pupil PU did. Its pupil learns with the senses it is scored with: it never senses
+dark plates, as its teacher. Does it copy its teacher, as PU, given the senses it learnt with, copied U3 (exp116)? If
+so, it does what PU does, without the mismatch.
+
+**Setup.** DAgger as exp113 (8 rounds of 64 episodes in the training flats, the teacher's share halving from 1, 40
+epochs, 16 held-out episodes; 2 hours, `--know-chargers 0.5`; from exp93's CMA-ES champion grown with
+`--plates-known`), with X0U3 as the teacher: `--teach-explore 0 --teach-explore-until 3`. distil records `dark_below`
+0, so the pupil PX senses no dark plates in the distil, the scores and any evolution, like its teacher. Seeds 1 and 3
+on pc1, 2 on the Mac: `runs/exp118-PX-sS`. Each champion (its best round test) is scored as exp116 and exp117: all
+ten flats, k0 and k0.5, 2 hours, the 64 development arenas, nominal and robust. 60 runs,
+`runs/exp118/exp118-PX-sS-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena against X0U3 (exp117), the mean of the
+three PU seeds (exp113, exp115) and U3 (exp111, exp112).
+
+Seen before this plan:
+
+- exp117's X0U3 in 8 of the 20 cells (home and flats 1–3, k0 and k0.5; nominal): it beats U3 by 0.50 ± 0.04 on
+  average and loses to PU by 0.22 ± 0.05. It sees as much of the floor as PU (59–89 % against 58–81 %) and strikes
+  about as often.
+- exp116 in 5 cells, all three seeds: PU with the senses it learnt with is within 0.07 ± 0.05 of U3 on average.
+
+**Expected** (nominal, the seeds' mean, averages over the 20 cells; "wins" and "loses" beyond twice the standard
+error):
+
+- PX within 0.3 of X0U3 on average: 75 %.
+- PX beats U3 on average: 80 %.
+- PX within 0.3 of PU on average: 60 %.
+- PX beats X0U3 on average: 20 %.
+- PX beats U3 at home, k0, in every seed: 80 %.
+
+If PX copies X0U3, the explorer has a pupil whose senses are the same when it learns, is scored and evolves, and
+CMA-ES evolves it next (as exp114, on pc2 once exp114 ends). If it falls short of X0U3, the network misses some of the
+rule, and its fits and films show what. If it beats X0U3 by much, look for another difference between the senses of
+the teacher and of the pupil before trusting the gain.
+
+**Actual.** All 60 runs (`runs/exp118`; the distils `runs/exp118-PX-s{1,2,3}`). The seeds' mean, paired per arena,
+averaged over the ten flats, nominal, ± the standard error; * beyond twice it:
+
+| Known | PX − X0U3 | PX − U3 | PX − PU | X0U3 − U3 (exp117) |
+|---|---|---|---|---|
+| k0 | +0.27 ± 0.04* | +0.81 ± 0.04* | +0.15 ± 0.03* | +0.53 ± 0.04* |
+| k0.5 | +0.39 ± 0.03* | +0.61 ± 0.04* | +0.07 ± 0.02* | +0.22 ± 0.03* |
+| All 20 cells | +0.33 ± 0.03* | +0.71 ± 0.03* | +0.11 ± 0.02* | +0.38 ± 0.02* |
+
+Robust, the same signs: +0.28, +0.54, +0.12 and +0.26 over the 20 cells. Each seed beats X0U3 on its own: s1 by +0.40,
+s2 by +0.33 and s3 by +0.27 (± 0.03 each).
+
+![exp118: the pupil PX against its teacher X0U3, U3 and PU](images/exp118-pupil-of-the-teacher-that-explores-while-hungry.png)
+
+The pupil beats its teacher, as PU beat U3 (exp113). PX beats X0U3 beyond twice the error in 14 of the 20 cells (9 of
+the 10 at k0.5) and loses in none. At k0.5 it lives longer than X0U3 in all ten flats, by 3–16 minutes, and eats more
+(e.g. 17.1 meals against 15.8 at home), at as many chargers (2.2–3.2 against 1.9–3.2) and seeing as much of the floor.
+PX also beats PU, the best brain till now, by 0.11: in 5 of the 20 cells beyond twice the error, losing in none. Like
+its teacher, it gains nothing in the biggest flats as a newcomer: at k0 in flats 4 and 5 it is within the noise of U3
+(+0.17 ± 0.09 and +0.06 ± 0.06) and dies sooner (34.1 and 21.3 minutes against U3's 51.5 and 45.0).
+
+- PX within 0.3 of X0U3 on average: no, it is 0.33 ± 0.03 above, one standard error past (75 %).
+- PX beats U3 on average: yes, +0.71 ± 0.03 (80 %).
+- PX within 0.3 of PU on average: yes, +0.11 ± 0.02 (60 %).
+- PX beats X0U3 on average: yes (20 %).
+- PX beats U3 at home, k0, in every seed: yes, +1.41, +1.32 and +1.43, each beyond twice the error (80 %).
+
+The plan said to look, before trusting a big gain, for another difference between the senses of the teacher and of the
+pupil. There is none to find in the settings: distil recorded `dark_below` 0 (neither senses dark plates) and the same
+flags as the teacher's. The likeliest cause is PU's: it lies on the plate it emptied until the plate relights (exp117's
+traces), and the rescore (exp117, above) finds that PU's gain over X0U3 is all from the store X0U3 leaves in its
+plates. A trace of PX-s1 in exp120's check arena (`runs/trace/trace-PX-s1-home-a2000118.csv`) cannot show it: that arena
+is one of PX's losses. PX starts 0.7 m from plate 3, facing away, eats at plates 2 and 0 by 204 s, then explores on a
+full battery through the bedroom and the bathroom and takes 12 blows; at 504 s, with 0.10 left, it heads east across the
+living room and dies 0.32 m short of plate 3 at 536 s (fitness −0.98, as in its score; X0U3 and PU-s2 live the 2 hours
+there). Over all its arenas (three seeds, 20 cells, nominal) PX lives the 2 hours more often than any brain before it:
+58 % of them at k0 (X0U3 54 %, PU 55 %, U3 26 %) and 75 % at k0.5 (68 %, 74 %, 60 %); its survivors score 0.29 more than
+X0U3's at both and eat 0.5 meals more (17.8 against 17.3 at k0). They lie as long (6540–6560 s of the 7200) and as often
+(13.6–14.1 times) as X0U3's and PU's, but those means cannot tell waiting on a plate from lying down at the next one. PX
+is the best brain so far: CMA-ES evolves it next (as exp114, once pc2 is free), and exp120's W tries the waiting in the
+teacher itself.
+
+![PX-s1 at home in arena 2000118: it eats at plates 2 and 0, explores the bedroom and the bathroom and dies 0.32 m short of plate 3](images/exp118-trace-PX-s1-home-2000118.png)
+
+**Rescore (plan, 2026-12-20).** exp117's rescore finds PU's gain over X0U3 all from the plates' store. PX-s1, s2 and
+s3 are rescored as there (k0.5, home and flats 2, 4 and 5; `runs/waste`, on pc2), paired per arena with X0U3 and with
+PU-s2 and s3 where both live the 2 hours. Expected (nominal, the seeds pooled): PX's survivors' gain over X0U3's in
+fitness + left is under half their gain in fitness (70 %); PX's survivors beat X0U3's in fitness + left (20 %); PX's
+survivors are within 0.15 of PU's in fitness + left (60 %).
+
+**Rescore (actual).** PX-s1, s2 and s3 (`runs/waste`, on pc2), paired with X0U3, U3 and PU-s1, s2 and s3 as in exp117's
+rescore (PU-s1's came in after this was first written with s2 and s3 alone; the numbers with two follow the table).
+PX-s1's and s3's fitness comes out as in their first scores (on pc1) in every arena. PX-s2's, first scored on the Mac,
+comes out the same in 505 of its 512: the Mac's ARM and pc2's x86 round differently, which moves 4 arenas by under 0.001
+and 3 robust ones, where the robot dies, by up to 0.17 (nominal, one arena by 0.0004). The survivors, paired per arena
+where both live the 2 hours, pooled over the four flats and the seeds, nominal, ± the standard error:
+
+| PX − | arenas | fitness | fitness + left | taken | left | wasted | spent | touching |
+|---|---|---|---|---|---|---|---|---|
+| X0U3 | 452 | +0.46 ± 0.04 | −0.04 ± 0.04 | +0.39 ± 0.03 | −0.50 ± 0.01 | +0.11 ± 0.02 | −0.09 ± 0.01 | +0.02 ± 0.03 |
+| PU | 1442 | +0.08 ± 0.02 | +0.07 ± 0.02 | +0.05 ± 0.02 | −0.01 ± 0.00 | −0.03 ± 0.01 | +0.04 ± 0.01 | −0.07 ± 0.02 |
+| U3 | 385 | +0.74 ± 0.05 | +0.21 ± 0.05 | +0.80 ± 0.05 | −0.53 ± 0.01 | −0.28 ± 0.05 | +0.03 ± 0.02 | +0.04 ± 0.03 |
+
+PX's survivors leave 0.50 less in the plates than X0U3's, and their plates waste 0.11 more, all of it after the first
+meal at a plate (0.14 ± 0.01 after it), so they take 0.39 more. As with PU, their whole gain in fitness over X0U3 is the
+plates' store: counting what is left, X0U3's survivors are 0.04 ± 0.04 ahead (per arena, the seeds' mean, 0.05 ± 0.05).
+Over PU the gain is not the store: PX's survivors leave about as much in the plates and pay 0.07 ± 0.02 less for
+touching, so they are ahead by both scores, 0.08 ± 0.02 in fitness and 0.07 ± 0.02 in fitness + left. But the pairs
+share arenas: per arena (the seeds' mean) the gain is 0.06 and 0.05 ± 0.04, and by seed in fitness + left s1
++0.12 ± 0.04, s2 +0.04 ± 0.04 and s3 +0.03 ± 0.04. Robust: PX − X0U3 +0.29 ± 0.05 in fitness and −0.18 ± 0.05 in
+fitness + left; PX − PU +0.12 ± 0.03 in both (per arena +0.15 and +0.14 ± 0.05); PX − U3 +0.51 ± 0.05 and +0.01 ± 0.05.
+With PU-s2 and s3 alone, as first written, PX − PU was +0.12 ± 0.03 in both nominal (per arena +0.11 and +0.10 ± 0.04)
+and +0.21 and +0.20 ± 0.04 robust: PU-s1, the best of PU's seeds in these four flats, takes about half of that away.
+
+The pairing leaves out the arenas where only one of the two lives, and there PX is ahead of X0U3. Each seed lives the 2
+hours in 179 or 180 of the 256 arenas (X0U3 in 163, PU-s1 in 185, PU-s2 and s3 in 176 each, U3 in 138): it lives where
+X0U3 dies in 25–31 arenas, and X0U3 where it dies in 9–14. Against PU it is about even (13–24 arenas either way).
+
+- PX's survivors' gain over X0U3's in fitness + left is under half their gain in fitness: yes, −0.04 ± 0.04 against
+  +0.46 ± 0.04 (70 %).
+- PX's survivors beat X0U3's in fitness + left: no, −0.04 ± 0.04 (20 %).
+- PX's survivors are within 0.15 of PU's in fitness + left: yes, 0.07 ± 0.02 above them (60 %).
+
+![The rescore of PX: its survivors' gains over X0U3 and PU in fitness and in fitness + left, where the plates' energy goes, and who lives the 2 hours](images/exp118-rescore.png)
+
+**Conclusion (rescore).** As with PU, what PX's survivors gain over its teacher's is the plates' store: by
+fitness + left, X0U3's survivors are as good. What the store does not explain is that PX lives the 2 hours more often
+than X0U3 (180 arenas of 256 against 163). Over PU, PX's gain is the same by both scores, as it pays less for touching,
+but small: 0.07 ± 0.02 in fitness + left (per arena 0.05 ± 0.04), as in its fitness at k0.5 over all ten flats
+(+0.07 ± 0.02, above). So PX stays the best brain, by less than its fitness says: under 0.1 over PU, not 0.46 over its
+teacher. How to stop paying a brain for emptying the store is
+[issue 54](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/54).
+
+## 119. How low a battery the explorer explores on (2026-12-20, done: waiting pays at no battery)
+
+**Question.** X0U3 (exp117) explores at any battery until it knows three plates, and beats U3, which explores only
+above 0.8 and below walks to a dark plate it knows to wait there, by 0.38 on average over the 20 cells. At k0 in the
+two biggest flats, 4 and 5, it gains nothing: it lives 29.5 and 20.9 minutes there against U3's 51.5 and 45.0, and
+eats as often (4.3 and 3.1 meals against 4.3 and 3.7). Is there a battery between 0 and 0.8 below which the explorer
+had better stop and wait, keeping X0U3's gain in the small flats and U3's lives in the big ones?
+
+**Setup.** The digest teacher as X0U3 (`runs/exp93-memory/champion.npz --teach --teach-explore-until 3`) with
+`--teach-explore E` for E = 0.2, 0.4 and 0.6: the arms X2U3, X4U3 and X6U3 (X0U3 is E = 0, U3 is E = 0.8). Above E
+it explores as X0U3; below E, with no plate it knows lit, its senses show the plates its memory holds dark, so it walks
+to the nearest and lies down there till it relights, as U3 does below 0.8. Lying drains 0.3 of treading in place
+(`forage2d.LYING_DRAIN`), so a full battery lasts 2000 s lying, and a plate relights 600–1200 s after it is emptied,
+holding a quarter of a battery (this plan first said 1200–2400 s, the whole refill; the predictions were made with
+that): E = 0.2 leaves 400 s of waiting, 0.6 leaves 1200 s. Everything else is exp117's: all ten flats, k0 and k0.5,
+2 hours, the 64 development arenas, nominal and robust. 60 runs on the Mac, after exp118's:
+`runs/exp119/exp119-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena against X0U3 (exp117), U3 (exp111,
+exp112) and the mean of PU's three seeds (exp113, exp115).
+
+Seen before this plan: all of exp117's X0U3 and 11 of X0's 20 cells (exp117), nothing of these arms.
+
+**Expected** (nominal; "wins" and "loses" beyond twice the standard error; averages over the 20 cells):
+
+- Every arm beats U3 on average: 80 %.
+- Some arm beats X0U3 on average: 40 %.
+- The best of X0U3, X2U3, X4U3 and X6U3 on average: X0U3 35 %, X2U3 35 %, X4U3 20 %, X6U3 10 %.
+- At k0, X6U3 lives longer than X0U3 in both flat 4 and flat 5: 85 %.
+- At k0, some arm beats both X0U3 and U3 in flat 4 or in flat 5: 45 %.
+
+If an arm beats X0U3, it is the next teacher, and exp118's distil runs again with it (distil records `dark_below` E,
+so its pupil senses the dark plates when hungry, as its teacher). If none does, waiting on a dark plate pays at no
+battery, X0U3 stays the teacher, and what it loses in the big flats needs a rule that knows the way back to a plate.
+
+**Actual.** All 60 runs (`runs/exp119`). Paired per arena against X0U3 (exp117), U3 (exp111, exp112) and the mean of
+PU's three seeds (exp113, exp115), averaged over the ten flats, nominal, ± the standard error; * beyond twice it:
+
+| Arm (E) | − X0U3, k0 | − X0U3, k0.5 | − X0U3 | − U3 | − PU |
+|---|---|---|---|---|---|
+| X0U3 (0) | — | — | — | +0.38 ± 0.02* | −0.22 ± 0.03* |
+| X2U3 (0.2) | −0.01 ± 0.02 | +0.00 ± 0.00 | −0.00 ± 0.01 | +0.37 ± 0.02* | −0.23 ± 0.03* |
+| X4U3 (0.4) | −0.12 ± 0.03* | −0.04 ± 0.01* | −0.08 ± 0.01* | +0.29 ± 0.02* | −0.30 ± 0.03* |
+| X6U3 (0.6) | −0.29 ± 0.03* | −0.12 ± 0.02* | −0.21 ± 0.02* | +0.17 ± 0.02* | −0.43 ± 0.03* |
+
+Robust, the same: X2U3 ties X0U3 (+0.00 ± 0.01), X4U3 and X6U3 lose to it by 0.06 ± 0.02 and 0.14 ± 0.02; against
+U3 the four arms gain 0.26, 0.26, 0.20 and 0.12, against PU they lose 0.16, 0.16, 0.22 and 0.30.
+
+![exp119: the explorer that stops exploring below a battery E, against U3, by flat at k0, and its life](images/exp119-the-battery-the-explorer-explores-down-to.png)
+
+The higher the battery it stops exploring at, the worse. E = 0.2 changes nothing (X2U3 − X0U3 is −0.002 ± 0.008; it
+wins 2 cells by 0.01 and loses none); E = 0.4 loses 4 cells and E = 0.6 loses 10, 6 of them at k0; neither wins one.
+Stopping sooner, it finds fewer chargers and eats less, and in the seven smallest flats at k0 it lives 4–26 minutes
+less: at home X6U3 finds 2.0 chargers, eats 8.7 times and lives 70.8 minutes, X0U3 2.8, 13.0 and 88.4, U3 1.5, 6.7
+and 68.6. It strikes less (5.3 blows against 9.5), which costs little (exp117).
+
+In the two biggest flats at k0 waiting buys life, not food. X6U3 lives 10.6 ± 4.9 minutes longer than X0U3 in flat 4
+and 14.4 ± 4.6 in flat 5 (40.1 and 35.4 minutes against 29.5 and 20.9; still 11.4 ± 2.1 and 9.7 ± 2.6 less than U3),
+but eats no more (3.9 and 3.3 meals against 4.3 and 3.1) and scores the same: +0.01 ± 0.08 and +0.06 ± 0.06 over
+X0U3, +0.02 ± 0.05 and +0.06 ± 0.05 over U3. No arm beats X0U3 or U3 there beyond twice the error (the closest is
+X4U3 in flat 4: +0.06 ± 0.04 over X0U3 and +0.07 ± 0.08 over U3). Robust, X2U3 and X4U3 beat X0U3 in both flats at
+k0 (by 0.02–0.10) but not U3 (−0.01 to +0.06).
+
+By fitness + left (exp117's rescore; k0.5 at home and in flats 2, 4 and 5, paired per arena where both live the 2
+hours), the order holds: X6U3 − X0U3 is −0.073 ± 0.030 over 147 arenas against −0.080 ± 0.032 by fitness (it wastes
+0.11 ± 0.04 more of the plates' store; robust −0.053 ± 0.029 and −0.057 ± 0.031), and X4U3 − X0U3 is +0.000 ± 0.002
+over 154. 17 of X2U3's 20 tables were made before the scorer wrote the plates' columns, so it is not in this check.
+
+- Every arm beats U3 on average: yes, by 0.37, 0.29 and 0.17.
+- Some arm beats X0U3 on average: no. X2U3 ties it; X4U3 and X6U3 lose.
+- The best of the four on average: X0U3 and X2U3, tied, which I gave 35 % each; X4U3 and X6U3 lose to both.
+- At k0, X6U3 lives longer than X0U3 in both flat 4 and flat 5: yes, by 10.6 ± 4.9 and 14.4 ± 4.6 minutes.
+- At k0, some arm beats both X0U3 and U3 in flat 4 or in flat 5: no; none beats either.
+
+**Conclusion.** Waiting on a dark plate pays at no battery: the explorer had better explore until it knows three plates,
+however hungry. Stopping at 0.2 changes nothing; at 0.4 and 0.6 it finds fewer plates and loses on average. Only in the
+two biggest flats at k0 does stopping at 0.6 buy life (10–14 minutes), and no more meals. X0U3 stays the teacher. What
+it loses in the big flats needs a rule that knows the way back to a plate (exp120, exp122). A newcomer there finds too
+few plates to wait on (X0U3 finds 1.7 and 1.3 chargers at k0 in flats 4 and 5, 2.4–3.1 in the seven smallest), so where
+it explores may matter more there than when it stops
+([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
+
+## 120. A teacher that waits on its plate and looks for the fourth (2026-12-20, done: waiting pays, exploring fed loses)
+
+**Question.** exp117's traces show where the pupil PU gains over its teacher X0U3. Between rounds PU lies on the plate
+it emptied last until that plate relights, so each round it eats at all three plates it knows; X0U3 gets up as soon as
+its memory holds another plate lit, 0.1–2.2 minutes too early, and eats at two. Neither finds the fourth plate there,
+which wastes 2.3–2.4 batteries in 2 hours. Does a teacher that waits as PU does (W) gain what PU gains? Does one that,
+fed, goes on exploring until it knows four plates (F) find the fourth, and does that pay?
+
+**Setup.** X0U3 (`runs/exp93-memory/champion.npz --teach --teach-explore 0 --teach-explore-until 3`) with two new
+rules (`fast_reflex.teach`, commit 2333606):
+
+- W, `--teach-wait 0.3`: on a plate that has charged it since it lay down, it gets up only at the moment the charge
+  stops, for a plate its memory holds lit (or, with F, to explore); after that it lies on until the plate relights and
+  charges it again, unless its battery falls to 0.3.
+- F, `--teach-explore-fed B --teach-explore-fed-until 4`: with no plate it knows lit, it explores while its battery is
+  above B and it knows fewer than four plates, as X0U3 does at any battery below three; then it lies down where it is.
+
+The arms: X0U3W (W), X0U3WF8 (W and F with B = 0.8) and X0U3WF5 (W and F with B = 0.5). Everything else as
+exp117–119: all ten flats, k0 and k0.5, 2 hours, the 64 development arenas, nominal and robust. 60 runs on pc2's spare
+threads, pc1 and the Mac, after the runs queued there: `runs/exp120/exp120-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`.
+Paired per arena against X0U3 (exp117) and the mean of PU's three seeds (exp113, exp115).
+
+Seen before this plan: one arena, home 2000118 at k0.5, nominal, run alone rather than in its batch of 64 (so not
+quite as score runs it; issue #52), with `film --trace` (the figures by `spider.trace_plot`):
+
+- X0U3 scores −0.30 with 13 meals, X0U3W 0.31 with 18. X0U3W eats at all three plates each round: its battery is
+  0.43–0.48 as a round starts and 0.99–1 after it, X0U3's 0.11–0.31 and 0.72–0.76.
+- X0U3WF8 scores −0.36 with 13 meals. F explores once, for 63 s after the first round (the battery 0.99 to 0.80), from
+  plate 0 in the hall into the bathroom and the hall's far end, and it lies down there, not on a plate. From then on
+  it gets to its plates one at a time, as its memory guesses them lit, with 0.02–0.39 left; after a meal its battery
+  falls to 0.3 before the plate relights, so it stops waiting, the rounds never come together again, and its battery
+  never gets above 0.8 again.
+- None of the three finds the fourth plate, 0.7 m east of the start on the living room's east wall: they walk west to
+  the two plates they know and never come back. Exploring goes to the nearest 0.4 m block of floor less than half
+  looked at (`fast_reflex.step`), and from the hall that is not the living room's east side.
+
+![The three teachers' tracks at home in arena 2000118: the fourth plate (3) is never found](images/exp120-check-map.png)
+
+![The three teachers' battery, offspring and plates in arena 2000118](images/exp120-check-traces.png)
+
+**Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3W beats X0U3 on average: 85 %.
+- X0U3W within 0.2 of PU on average, or above it: 65 %.
+- X0U3W beats PU on average: 30 %.
+- X0U3WF8 beats X0U3W on average: 15 %.
+- X0U3WF5 beats X0U3W on average: 25 %.
+- X0U3WF5 eats at more chargers than X0U3W on average: 80 %.
+- X0U3WF5 takes more blows than X0U3W on average: 70 %.
+
+If X0U3W beats X0U3, it is the next teacher: exp118's distil runs again with it, and its pupil is scored as exp118's.
+If an F arm also beats X0U3W, F goes into the teacher too. If F loses, exploring fed has to end on a plate (walking
+back to one it knows to wait there) or look where plates can be (the walls the camera has not faced), not at the
+nearest floor; that is the next rule to try.
+
+**Actual.** All 60 runs (`runs/exp120`). Paired per arena against X0U3 (exp117), U3 (exp111, exp112) and the means of
+PU's three seeds (exp113, exp115) and of PX's (exp118), averaged over the ten flats, nominal, ± the standard error; *
+beyond twice it:
+
+| Arm | − X0U3, k0 | − X0U3, k0.5 | − X0U3 | − U3 | − PU | − PX | − X0U3W |
+|---|---|---|---|---|---|---|---|
+| X0U3W | +0.13 ± 0.02* | +0.20 ± 0.02* | +0.17 ± 0.01* | +0.54 ± 0.03* | −0.06 ± 0.03 | −0.16 ± 0.03* | — |
+| X0U3WF8 | −0.23 ± 0.05* | −0.22 ± 0.05* | −0.22 ± 0.04* | +0.15 ± 0.04* | −0.45 ± 0.04* | −0.56 ± 0.04* | −0.39 ± 0.04* |
+| X0U3WF5 | −0.13 ± 0.06* | −0.19 ± 0.06* | −0.16 ± 0.04* | +0.22 ± 0.04* | −0.38 ± 0.04* | −0.49 ± 0.04* | −0.33 ± 0.04* |
+
+Robust, the same: X0U3W beats X0U3 by 0.12 ± 0.02 and U3 by 0.38 ± 0.03, ties PU (−0.04 ± 0.03) and loses to PX by
+0.16 ± 0.03; X0U3WF8 and X0U3WF5 lose to X0U3W by 0.30 ± 0.03 and 0.24 ± 0.04.
+
+![exp120: the teachers that wait (W) and explore fed (F8, F5) against X0U3 by flat, their life at k0, and the survivors by fitness + left](images/exp120-waiting-and-exploring-fed.png)
+
+X0U3W wins 13 of the 20 cells against X0U3 and loses none. Against PU it ties at k0 (+0.00 ± 0.05) and loses at k0.5
+(−0.12 ± 0.04, one cell lost); against PX it loses 4 cells and wins none. Over X0U3 it eats 0.13 ± 0.06 more meals,
+takes 0.61 ± 0.07 fewer blows and lives 1.2 ± 0.3 minutes longer. It is awake 1.1–1.4 minutes less and lies down 1.3–1.6
+fewer times, so it spends 0.14–0.18 of a battery less, and it takes as much from the plates (−0.02 ± 0.03 at k0,
++0.01 ± 0.03 at k0.5).
+
+Exploring fed finds more plates: both F arms eat at 0.23 ± 0.01 more chargers than X0U3W. X0U3WF8 eats as often
+(+0.01 ± 0.09 meals) and lives nearly as long (2.1 ± 0.4 minutes less), but it takes 3.6 ± 0.2 more blows and touches
+things 3.6 minutes (217 ± 16 s) longer; at k0 it takes 0.35 ± 0.04 more from the plates and spends 0.40 ± 0.03 more. It
+loses 16 cells to X0U3W and wins none. X0U3WF5 dies sooner: it lives 27.6 ± 1.2 minutes less and eats 2.8 ± 0.2 fewer
+meals; at k0 it lives 10–36 minutes less than X0U3W in every flat, about half as long in flats 4 and 5. It loses 9 cells
+and wins none.
+
+By fitness + left (exp117's rescore; k0.5 at home and in flats 2, 4 and 5, paired per arena where both live the 2
+hours, PU's and PX's seeds averaged per arena; "touching" is what touching and blows cost):
+
+| | arenas | fitness | fitness + left | taken | left | wasted | spent | touching |
+|---|---|---|---|---|---|---|---|---|
+| X0U3W − X0U3 | 163 | +0.27 ± 0.05 | +0.05 ± 0.04 | −0.08 ± 0.05 | −0.22 ± 0.03 | +0.29 ± 0.03 | −0.35 ± 0.02 | +0.01 ± 0.03 |
+| X0U3W − PU | 166 | −0.14 ± 0.06 | +0.14 ± 0.06 | −0.41 ± 0.05 | +0.27 ± 0.03 | +0.14 ± 0.04 | −0.22 ± 0.02 | −0.06 ± 0.04 |
+| X0U3W − PX | 166 | −0.19 ± 0.07 | +0.10 ± 0.06 | −0.45 ± 0.06 | +0.29 ± 0.03 | +0.16 ± 0.04 | −0.26 ± 0.02 | −0.00 ± 0.04 |
+| X0U3WF8 − X0U3W | 161 | −0.50 ± 0.13 | −0.61 ± 0.12 | +0.62 ± 0.08 | −0.11 ± 0.04 | −0.51 ± 0.06 | +0.70 ± 0.04 | +0.42 ± 0.07 |
+| X0U3WF5 − X0U3W | 85 | +0.79 ± 0.09 | +0.62 ± 0.08 | +1.41 ± 0.11 | −0.17 ± 0.05 | −1.23 ± 0.09 | +0.49 ± 0.04 | +0.13 ± 0.03 |
+
+X0U3W's survivors take no more than X0U3's and spend 0.35 less, lying on a plate rather than walking; but their plates
+lose 0.29 more of their refill while full, all of it after the robot's first meal there (+0.28 ± 0.03 after,
++0.02 ± 0.02 before): while it waits on one plate, the plates it knows fill up. So by fitness + left X0U3W only ties
+X0U3. The pupils go the other way: PU and PX take 0.41–0.45 more than X0U3W and leave 0.27–0.29 less in the plates, so
+by fitness + left X0U3W is ahead of PU (+0.14 ± 0.06) and ties PX (+0.10 ± 0.06). The F arms' plates waste less only
+before their first meal there (−0.51 ± 0.06 and −1.24 ± 0.09): they find plates sooner. Where X0U3WF8 lives, it takes
+0.62 more, but it spends 0.70 more and pays 0.42 more for touching. X0U3WF5 lives in 87 of the 256 arenas, against
+X0U3W's 171 (X0U3's 163, X0U3WF8's 161, PU's seeds' 176–185, PX's 179–180); in the 85 where both live it takes 1.41
+more, a gain of 0.62 ± 0.08 in fitness + left. Those are the arenas where its exploring went well, so that is what
+exploring fed can bring, not what it brings.
+
+- X0U3W beats X0U3 on average: yes, by 0.17 ± 0.01 (85 %).
+- X0U3W within 0.2 of PU on average, or above it: yes, −0.06 ± 0.03 (65 %).
+- X0U3W beats PU on average: no, it ties it (30 %).
+- X0U3WF8 beats X0U3W on average: no, it loses by 0.39 ± 0.04 (15 %).
+- X0U3WF5 beats X0U3W on average: no, it loses by 0.33 ± 0.04 (25 %).
+- X0U3WF5 eats at more chargers than X0U3W on average: yes, at 0.23 ± 0.01 more (80 %).
+- X0U3WF5 takes more blows than X0U3W on average: yes, 2.36 ± 0.12 more (70 %).
+
+**Conclusion.** Waiting on its plate makes a better teacher by fitness: X0U3W beats X0U3 by 0.17 (13 cells won, none
+lost) and ties PU, as it lies rather than walks. By fitness + left it only ties X0U3, as the plates it knows overflow
+while it waits, and it is ahead of PU and level with PX; which teacher is best by a score that does not pay for emptying
+the plates is [issue 54](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/54). By the plan's rule
+W goes into the teacher: exp123 distils it with the memory's fault fixed (X0U3WK, exp122). Exploring fed, as tried here,
+loses: both arms find more plates, but X0U3WF8 pays more for the walking and the blows than its plates give, and X0U3WF5
+dies in half the arenas X0U3W lives through. Where X0U3WF5 lives, finding plates sooner gains 0.62 by fitness + left, so
+exploring is worth it when the way back is safe: the next rules are going back to a plate as the battery falls (D,
+exp122) and looking where plates can be, at the walls the camera has not faced
+([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
+
+## 121. A teacher that explores fed and goes back to a plate as it gets hungry (2026-12-20, withdrawn: see exp122)
+
+**Question.** Knowing every plate is worth more than anything tried since exp111: U3 that knows all four plates from the
+start (`--know-chargers 1`) beats U3 that knows half (k0.5) by 1.95 ± 0.16 at home and 1.66 ± 0.15 in flat 2, and by
+0.44 ± 0.16 and 0.28 ± 0.15 in the big flats 4 and 5 (nominal, 64 arenas, `runs/exp111`). exp120's F explores while fed
+to find the fourth plate, but in its check arena it lay down where its exploring ended, far from any plate, and its
+rounds never came together again. Does F pay if, as its battery falls, it goes back to the nearest plate it knows and
+waits there?
+
+**Setup.** A new flag, `--dark-fed B N` (planner2d evolve, score, show and film; distil records it; commit c9b1030):
+below battery B, once the memory knows N plates, the senses show the plates the memory holds dark, as `--dark-below`
+does below its battery (exp116). With no plate it knows lit, the digest teacher then walks to the nearest plate it knows
+and lies on it till it relights, rather than lying down where it is; a plate it knows lit still comes first. The arms
+(D): X0U3WF8D, exp120's X0U3WF8 with `--dark-fed 0.8 3`, and X0U3WF5D, X0U3WF5 with `--dark-fed 0.5 3`. Above B, knowing
+fewer than four plates and none lit, they explore; below B they go back to a plate. While they know fewer than three
+plates, X0's exploring at any battery is unchanged. Everything else as exp120: all ten flats, k0 and k0.5, 2 hours, the
+64 development arenas, nominal and robust. 40 runs, X0U3WF8D on the Mac and X0U3WF5D on pc1, after exp120's runs there:
+`runs/exp121/exp121-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena against exp120's arms and X0U3 (exp117).
+
+Seen before this plan: exp120's check (above) and the ceiling; nothing of exp120's results or of these arms. Queued as
+checks: WF5, WF5D and WF8D in exp120's check arena (home 2000118, k0.5, nominal; `runs/chk121`).
+
+**Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3WF8D beats X0U3WF8: 75 %.
+- X0U3WF5D beats X0U3WF5: 65 %.
+- X0U3WF8D or X0U3WF5D beats X0U3W: 35 %.
+- X0U3WF8D or X0U3WF5D beats X0U3: 70 %.
+- X0U3WF8D eats at more chargers than X0U3W: 80 %.
+- The best of X0U3W, X0U3WF8D and X0U3WF5D: X0U3W 55 %, X0U3WF8D 20 %, X0U3WF5D 25 %.
+
+If a D arm beats X0U3W, it is the next teacher: distil runs as exp118 with it (recording `dark_fed`, so the pupil senses
+as its teacher), and its pupil is scored as exp118's. If D beats F but not W, the fourth plate is found too seldom to
+pay for the walking: exploring has to aim where plates can be (the walls the camera has not faced) rather than at the
+nearest floor less than half looked at. If D does not beat F, the checks' traces show why.
+
+**Checks (after the plan).** In exp120's check arena (home 2000118, k0.5, nominal; `film --trace`, `runs/chk121`) all
+three die, while X0U3, X0U3W and X0U3WF8 live the 2 hours there:
+
+| arm | died at | meals |
+|---|---|---|
+| X0U3WF5 | 1318 s | 3 |
+| X0U3WF5D | 1249 s | 3 |
+| X0U3WF8D | 2524 s | 5 |
+
+Each eats at plates 1, 2 and 0 first; the charges stop at 88, 225 and 292 s, and the plates relight 1032, 1035 and 1131
+s later. The memory holds a plate whose charge stopped dark for 889·e^0.3 = 1200 s (the exp93 champion's regrow and
+growth, which the teacher uses): the longest a plate takes to relight (half of a refill of 1200–2400 s).
+
+- WF5 explores fed down to 0.50 and lies down in the open at 452 s. It gets up at 1295 s, for plate 1, with 0.07 left,
+  and dies 23 s later.
+- WF5D: D sends it back to plate 2 at 489 s with 0.38. Lying costs 0.0005/s, so it is empty at 1249 s, 11 s before
+  plate 2 relights. D cannot save F5: exploring down to 0.5 leaves too little to wait out a plate.
+- WF8D shows a fault in the memory. D sends it back to plate 0 at 381 s (0.73), where it lies facing the tag till 1295
+  s, when its memory guesses plate 1 relit. A plate is found dark when the robot is within 0.25 m of it, facing its
+  tag, and has not seen the tag for 4 decisions (`fast_reflex.step`), and each finding started the wait again: so it
+  left plate 0 holding it dark until 2495 s, 1200 s after it got up, though plate 0 relit at 1423 s. It eats at plate
+  1 (to 0.41) and plate 2 (to 0.48); then D keeps it on plate 2, the plate nearest, till plate 0's guess. It gets up
+  at 2499 s with 0.08 and dies 0.12 m short of plate 0 at 2524 s. WF8, which lay down in the open, held plate 0 dark
+  only until 1492 s.
+- W meets the same fault, more mildly: when it gets up from a plate it waited on (its battery at 0.3), its memory holds
+  that plate dark for 1200 s from then, not from the charge's end.
+
+![exp121's checks: the tracks of WF8, WF8D, WF5 and WF5D at home in arena 2000118](images/exp121-check-map.png)
+
+![exp121's checks: battery, offspring and plates of WF8, WF8D, WF5 and WF5D](images/exp121-check-traces.png)
+
+**Withdrawn.** None of the 40 runs ran: they were taken off the queues before any started. The memory's fix and the arms
+without F5 are exp122.
+
+## 122. The teachers with the memory's fault fixed (2026-12-20, done: K pays a little, D more; exploring still loses)
+
+**Question.** exp121's checks found a fault in the memory: a plate found dark again started its wait for the plate to
+relight again, so a robot that had lain by a plate held it dark for 1200 s after it left. With it fixed, does W gain,
+does exploring fed (F8) pay, and does going back to a plate as the battery falls (D) pay?
+
+**Setup.** A new flag, `--keep-relight` (K; planner2d evolve, score, show and film; distil records it; commits d15200a
+and 97165a8): a plate found dark while the memory already holds it dark keeps the relight the memory expects; a charge
+that stops still starts the wait from its end. Off by default, so every brain before scores as it did. As a plate
+relights at most 1200 s after its charge stops, and the teacher's wait is 1200 s, with K the memory's guess is never
+early (for a robot alone). The arms: X0U3WK (exp120's X0U3W with K), X0U3WF8K (exp120's X0U3WF8 with K) and X0U3WF8DK
+(exp121's X0U3WF8D with K). F5 is dropped: exploring down to 0.5 leaves too little to wait out a plate, which K does not
+change. Everything else as exp120: all ten flats, k0 and k0.5, 2 hours, the 64 development arenas, nominal and robust.
+60 runs, X0U3WK on pc1, X0U3WF8K on the Mac and X0U3WF8DK on pc2, each after exp120's runs there:
+`runs/exp122/exp122-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena against exp120's arms, X0U3 (exp117) and
+each other.
+
+Seen before this plan: exp121's checks (above), and exp120's X0U3W in 4 of its 20 cells (home and flat 1, k0 and k0.5;
+nominal, X0U3W − X0U3 +0.21 ± 0.03 and X0U3W − PU −0.07 ± 0.07). Queued as checks: X0U3WK, X0U3WF8K and X0U3WF8DK in
+the check arena (`runs/chk121/chk121b-*`).
+
+**Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3WK beats X0U3W: 50 %.
+- X0U3WK loses to X0U3W: 5 %.
+- X0U3WF8K beats X0U3WF8: 55 %.
+- X0U3WF8DK beats X0U3WF8K: 60 %.
+- X0U3WF8DK beats X0U3WK: 30 %.
+- X0U3WF8DK eats at more chargers than X0U3WK: 75 %.
+- In the check arena, X0U3WF8DK lives the 2 hours: 80 %.
+- The best of the three: X0U3WK 55 %, X0U3WF8K 10 %, X0U3WF8DK 35 %.
+
+If X0U3WK does not lose to X0U3W, K goes into every later teacher and pupil (and exp120's distil, if X0U3W beats X0U3,
+runs with X0U3WK). If X0U3WF8DK beats X0U3WK, it is the next teacher: distil runs as exp118 with it (recording
+`dark_fed` and `keep_relight`, so the pupil senses and remembers as its teacher). If X0U3WF8DK beats X0U3WF8K but not
+X0U3WK, the fourth plate is found too seldom to pay for the walking: exploring has to aim where plates can be (the walls
+the camera has not faced) rather than at the nearest floor less than half looked at. If it does not beat X0U3WF8K, the
+checks' traces show why.
+
+**Checks (after the plan).** In the check arena (`runs/chk121/chk121b-*`; X0U3 lives the 2 hours there with a
+fitness of −0.27 and PU-s2 with +0.53, `runs/trace`):
+
+| arm | lived | meals | fitness | touching |
+|---|---|---|---|---|
+| X0U3WK | 2 hours | 18 | +0.43 | 46 s |
+| X0U3WF8K | 2 hours | 16 | −1.39 | 1023 s |
+| X0U3WF8DK | 5208 s | 12 | −0.65 | 61 s |
+
+K does what it should: after plate 2's charge stops at 1701 s, WF8DK goes on to plate 0 (lit since 1423 s) and eats
+there at 1734 s, where WF8D waited on plate 2 and died. All three then eat at plates 1, 2 and 0 in rounds of
+1220–1440 s and waste nothing at them. What is wasted is plate 3's 2.37 batteries (1.70 till WF8DK dies), 0.7 m east of
+the start, which none of them finds, nor X0U3, PU-s2 or PX-s1. A round's three meals take what the plates refilled
+(0.80–0.87 a battery an hour each), however full the battery, and pay for little more than the round's lying and
+walking: so a battery starts each round about as low as it started the first.
+
+- WK lies on the plate it emptied last until it relights, then eats at all three in about 200 s. It starts every round
+  at 0.44–0.49 and ends it full, the rest going to the offspring (0.58 by the end).
+- WF8K explores fed after its first round, from 0.99 down to 0.80, and lies down where that leaves it: in the bathroom
+  against the toilet (0.27 m from its edge; the body's radius is 0.28 m), from 359 to 1292 s. That is 933 s of its
+  1023 s touching. It starts every later round at 0.13–0.16.
+- WF8DK spends as much exploring, and D takes it back to plate 0 (0.73 at 381 s). It starts its rounds at 0.13, 0.13
+  and 0.06, and dies 0.55 m short of plate 1 at 5208 s.
+
+Judged now:
+
+- In the check arena, X0U3WF8DK lives the 2 hours: no, it dies at 5208 s, 2684 s later than WF8D (80 %).
+
+The 60 runs are queued as planned. WF8K and WF8DK lie down where exploring fed stops, as exp120's WF8 does (the teacher
+lies down where it stands when no plate it knows is lit), so WF8K − WF8 still measures K alone.
+
+![exp122's checks: the tracks of WK, WF8K and WF8DK at home in arena 2000118](images/exp122-check-map.png)
+
+![exp122's checks: battery, offspring and plates of WK, WF8K and WF8DK](images/exp122-check-traces.png)
+
+**Actual (partial, 04:10 on 20.12: X0U3WK and X0U3WF8K done; X0U3WF8DK runs on pc2 till about 06:00).** As expected so
+far: X0U3WK beats X0U3W, if by the least that counts, and X0U3WF8K beats X0U3WF8; the rest waits for X0U3WF8DK. Nominal,
+paired per arena, averaged over the 20 cells (`spider.paired --cells`):
+
+- X0U3WK − X0U3W: +0.02 ± 0.01 (k0 +0.02 ± 0.01, k0.5 +0.03 ± 0.01; won 3 cells, lost none); robust +0.01 ± 0.01. It
+  eats 0.20 ± 0.04 more meals and 0.14 ± 0.03 more blows and lives 0.5 ± 0.3 min longer; it eats at no more chargers and
+  touches no more (+1 ± 2 s).
+- X0U3WK − X0U3: +0.19 ± 0.01 (won 15, lost 0); − PU: −0.03 ± 0.03; − PX: −0.14 ± 0.03 (lost 2).
+- X0U3WF8K − X0U3WF8: +0.08 ± 0.02 (won 2, lost 0); robust +0.04 ± 0.02. It eats 0.53 ± 0.07 more meals, lives 0.9 ± 0.4
+  min longer and touches 26 ± 13 s less.
+- X0U3WF8K − X0U3WK: −0.34 ± 0.03 (lost 14 cells), about as exp120's WF8 − W (−0.39 ± 0.04).
+
+Judged now:
+
+- X0U3WK beats X0U3W: yes, by the least that counts, +0.02 ± 0.01 (50 %).
+- X0U3WK loses to X0U3W: no (5 %).
+- X0U3WF8K beats X0U3WF8: yes, +0.08 ± 0.02 (55 %).
+- The best of the three is not X0U3WF8K (10 %): it loses to X0U3WK by 0.34.
+
+So the memory's fault cost the teacher that waits little, as it would if W seldom finds a plate dark again before it
+relights, and the one that explores fed more. By the plan's rule K goes into every later teacher and pupil, as exp123's
+pupils of X0U3WK already have it. With K, exploring fed still loses to waiting by about as much as in exp120, so the
+fault was not why F lost. X0U3WF8DK is judged when pc2 finishes.
+
+Why none of them finds plate 3 in the check arena is in
+[issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53), from their traces with
+`SPIDER_FLAT=worlds/flat.json python -m spider.plate_sight SEED TRACE.csv ...` (when a trace could read each plate's
+tag, echo its wall and look at the floor in front of it): the teachers stop exploring before they face its wall (at
+three plates known, or with too little battery). Of the teachers, exp121's WF5 and WF5D come nearest, 2.13 m from its
+tag at 452 s; of all the traces only PX-s1 reads it, in the last 10 s before it dies.
+
+![exp122: K paired per arena by flat, WK − W and WF8K − WF8](images/exp122-k-paired.png)
+
+**Actual (complete, 05:34 on 20.12).** Partly as expected: D pays the explorer, but exploring still loses to waiting, so
+by the plan's rule exploring has to aim where plates can be. Worse than the plan knew, it does not even aim at the
+floor: its frontier is the nearest of all the map's 0.4 m blocks less than half looked at, inside the flat or not
+([issue 55](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/55)). Nominal, paired per arena,
+averaged over the 20 cells (`spider.paired --cells`):
+
+- X0U3WF8DK − X0U3WF8K: +0.18 ± 0.03 (won 10 cells, lost none); robust +0.14 ± 0.03 (won 6). D takes it back to a plate
+  as its battery falls, instead of lying down where exploring stops: it touches 164 ± 14 s less, eats 0.26 ± 0.06 more
+  meals and takes 0.25 ± 0.12 fewer blows. It eats at no more chargers (+0.01 ± 0.01) and is awake as long (+4 ± 3 s).
+- X0U3WF8DK − X0U3WK: −0.16 ± 0.03 (won 1, lost 9); robust −0.13 ± 0.03 (lost 7). It eats at 0.27 ± 0.01 more chargers
+  and 0.61 ± 0.07 more meals, so it takes 0.38 ± 0.03 batteries more from the plates; but it is awake 182 ± 6 s longer
+  and spends 0.43 ± 0.02 more. So its energy is −0.05 ± 0.02, its 0.87 ± 0.04 more hits cost 0.09 and its 26 ± 9 s more
+  touching 0.03 (the figure's right), and it dies 105 ± 19 s sooner.
+- X0U3WF8DK − X0U3: +0.03 ± 0.03 (won 3, lost 3).
+- Per awake hour all three take as many blows (74–76); what differs is how long they are awake: X0U3WK 478 s on average,
+  X0U3WF8K 656 s, X0U3WF8DK 660 s.
+- Where exploring finds plates, it pays: at home and in flats 1 and 2, X0U3WF8DK eats at 0.30–0.64 more chargers than
+  X0U3WK and ends 0.10–0.40 batteries richer. In flats 3, 4 and 5 it finds 0.02–0.11 more and ends 0.10–0.30 poorer; in
+  flats 6 to 9, 0.13–0.38 more, and still ends poorer, by up to 0.23 (but in flat 9 at k0.5, +0.07).
+
+Judged now:
+
+- X0U3WF8DK beats X0U3WF8K: yes, +0.18 ± 0.03 (60 %).
+- X0U3WF8DK beats X0U3WK: no, −0.16 ± 0.03 (30 %).
+- X0U3WF8DK eats at more chargers than X0U3WK: yes, +0.27 ± 0.01 (75 %).
+- The best of the three is X0U3WK (55 %): by 0.16 over X0U3WF8DK and 0.34 over X0U3WF8K.
+
+By the plan's rule K goes into every later teacher (exp123's and exp124's have it), and the fourth plate is found too
+seldom to pay for the walking. Where the explorer walks, map_diag's drawing of the teacher's last decision showed in
+exp124's checks: the camera's rays pass through walls (without `--occlude`), so blocks behind a wall or inside a fixture
+are never looked at, and the digest teacher never gives one up. With the nearest unlooked block at every awake second of
+exp122's check traces (`runs/chk121/chk121b-*`) placed in `worlds/flat.json`: it lies outside the flat in 23 % of
+X0U3WF8DK's awake seconds (22 % of X0U3WF8K's, 12 % of X0U3WK's), and inside a fixture (mostly the bath) or a wall in
+another 5 % (11 % of X0U3WK's). The next step is a frontier of only the blocks the robot can reach, behind a flag (issue
+55); then exploring aimed at the walls the camera has not faced ([issue
+53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
+
+![exp122 (20 cells): K, D and exploring paired per arena by flat; X0U3WF8DK − X0U3WK split into its parts](images/exp122-full.png)
+
+**Lessons.**
+
+- Read a rule's target from the code, not from its intent: the plan said "the nearest floor less than half looked at",
+  while the code takes any block, beyond the walls too. Drawing the rule's target on the map (map_diag) showed it at
+  once.
+- Split a difference into its parts: the explorer's extra plates do pay (0.38 batteries), but walking to them costs more
+  (0.43), so a frontier that wastes less walking may turn the sign.
+- The memory's fault (K) cost the teachers little (+0.02 waiting, +0.08 exploring fed): the explorer's losses come from
+  where it walks.
+
+## 123. A pupil of the teacher that waits on its plate (2026-12-20, done: it cannot copy the waiting, and loses)
+
+**Question.** exp120's teacher that lies on the plate it emptied till it relights (X0U3W) beats X0U3 and ties PU, but
+loses to X0U3's pupil PX, which beat its own teacher by 0.33 (exp118). The likeliest cause of that gain was the waiting
+(exp118), which W now does by rule. Does a pupil of X0U3WK (W with exp122's fix of the memory) still gain over its
+teacher, and so beat PX? Or was the waiting all PX had found, so that it only ties PX?
+
+**Setup.** As exp118, with X0U3WK as the teacher: `--teach-explore 0 --teach-explore-until 3 --teach-wait 0.3
+--keep-relight`. distil records `keep_relight`, so the pupil's memory keeps a plate's relight as its teacher's does, in
+the distil and in the scores (`teach_wait` is the teacher's alone). Seed 1 on pc1 after exp122's X0U3WK, seeds 2 and 3
+on the Mac after X0U3WF8K: `runs/exp123-PWK-sS`. Each champion is scored as exp118: all ten flats, k0 and k0.5, 2 hours,
+the 64 development arenas, nominal and robust. 60 runs, each after its distil on the same machine:
+`runs/exp123/exp123-PWK-sS-<flat>-k<0|05>-s7200.{tsv,txt}`. Paired per arena against X0U3WK (exp122), X0U3 (exp117), PX
+(exp118) and PU (exp113, exp115). The tables hold what the plates have left at the end, so fitness + left is compared
+too: at k0.5 at home and in flats 2, 4 and 5, against `runs/waste` (X0U3, PU, PX), where both live the 2 hours.
+
+Queued before exp122's results, to keep the machines busy: exp122's rule puts K into the next distil unless X0U3WK
+loses to X0U3W (5 %). If it does, or if X0U3WF8DK beats X0U3WK, these pupils stay as a check and the distil runs again
+with the teacher exp122 names.
+
+Seen before this plan:
+
+- exp120's X0U3W in all 20 cells (nominal): − X0U3 +0.17 ± 0.01*, − PU −0.06 ± 0.03, − PX −0.16 ± 0.03* (robust
+  +0.12*, −0.04, −0.16*). Where both live the 2 hours (k0.5; home, flats 2, 4 and 5), its gain over X0U3 is
+  +0.27 ± 0.05 in fitness but +0.05 ± 0.04 in fitness + left: mostly the store it empties
+  ([issue 54](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/54)).
+- exp118's rescore, seeds 1 and 3 (the same cells, both alive): PX − X0U3 +0.46 ± 0.05 in fitness and −0.04 ± 0.05 in
+  fitness + left; PX − PU +0.13 ± 0.04 in both.
+
+**Expected** (nominal, the seeds' mean, averages over the 20 cells; "beats" beyond twice the standard error):
+
+- PWK beats X0U3: 85 %.
+- PWK beats X0U3WK: 45 %.
+- PWK within 0.1 of PX: 55 %.
+- PWK beats PX: 25 %.
+- In fitness + left (the seeds pooled, both alive), PWK within 0.1 of X0U3: 60 %.
+
+If PWK beats PX, it is the best brain so far and CMA-ES evolves it next (as exp114). If it ties PX, the waiting was
+what PX had already learnt, and the next gain has to come from the teacher's exploring: aimed where plates can be, the
+walls the camera has not faced ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
+If it loses to PX, its fits and films show what it misses of its teacher. If its gain over X0U3 is in fitness and not in
+fitness + left, it is the store again (issue 54).
+
+**Actual (05:55 on 20.12).** Worse than every expectation: the seeds' mean loses to X0U3, to its teacher X0U3WK and to
+PX, and the best seed only ties X0U3. Paired per arena, averaged over the 20 cells (`spider.paired --cells`; the three
+seeds' mean in each arena):
+
+| PWK − | nominal | cells won, lost | robust | cells won, lost |
+|---|---|---|---|---|
+| X0U3 (exp117) | −0.17 ± 0.03 | 0, 7 | −0.16 ± 0.03 | 1, 8 |
+| X0U3WK, its teacher (exp122) | −0.36 ± 0.03 | 0, 14 | −0.29 ± 0.03 | 0, 10 |
+| PU (exp113, exp115) | −0.39 ± 0.02 | 0, 18 | −0.32 ± 0.02 | 0, 14 |
+| PX (exp118) | −0.50 ± 0.02 | 0, 18 | −0.44 ± 0.02 | 0, 18 |
+
+- By seed (nominal), against X0U3, X0U3WK and PX: seed 1 −0.27 ± 0.03, −0.47 ± 0.04 and −0.61 ± 0.03; seed 2 −0.27 ±
+  0.03, −0.46 ± 0.03 and −0.60 ± 0.03; seed 3 +0.03 ± 0.03, −0.16 ± 0.03 and −0.30 ± 0.03.
+- Against its teacher, the seeds' mean sleeps 1.10 ± 0.12 times fewer, eats 1.63 ± 0.18 fewer meals (at 0.07 ± 0.02
+  fewer chargers) and takes 0.58 ± 0.07 batteries less from the plates; it touches 44 ± 9 s more, is awake as long (+9 ±
+  5 s) and lives as long (−32 ± 75 s).
+- In fitness + left (k0.5 at home and in flats 2, 4 and 5, where both live the 2 hours; the seeds pooled): − X0U3 −0.16
+  ± 0.05 (in fitness −0.02 ± 0.05, as it leaves 0.14 ± 0.02 less on the plates), − X0U3WK −0.21 ± 0.05, − PX −0.10 ±
+  0.03, − PU −0.02 ± 0.03. Seed 3 alone, − X0U3: +0.02 ± 0.06.
+- In the check arena (home, arena 2000118, k0.5; `runs/chk123/`), where X0U3WK lives the 2 hours with +0.43: seed 3
+  lives them with +1.38 (20 dockings); seeds 1 and 2 die at 1776 and 1746 s (−2.01, touching for 1285 s, and −0.99);
+  PX-s1 dies at 536 s.
+
+Judged now:
+
+- PWK beats X0U3: no, −0.17 ± 0.03 (85 %).
+- PWK beats X0U3WK: no, −0.36 ± 0.03 (45 %).
+- PWK within 0.1 of PX: no, −0.50 ± 0.02 (55 %).
+- PWK beats PX: no (25 %).
+- In fitness + left, PWK within 0.1 of X0U3: no, −0.16 ± 0.05 (60 %).
+
+By the plan's rule its fits show what it misses of its teacher. distil's fit (`fit*.json`: the share of decisions with
+every command within 0.1 of the teacher's, over all the rounds' episodes) falls as the pupil drives more: seed 1's from
+0.91 to 0.75–0.83, seed 2's from 0.95 to 0.71–0.79 after round 3, seed 3's from 0.94 to 0.87–0.91; PX's rises from
+0.92–0.95 to 0.96 (the figure's right). On the held-out episodes, which the teacher alone drives and the pupil is never
+trained on, seed 1's falls too, from 0.92 to 0.82. The champions are from rounds 6, 4 and 7 (tests 0.24, 0.34, 0.64).
+
+`spider.distil_fit` (new) shows where they part. It records distil's episodes twice, once with the teacher driving and
+once with the pupil, and sets the pupil's sleep command (output 3 above 0) against the teacher's by what the robot is
+doing (`runs/distil_fit-exp123*.txt`). Asleep and not charging, three quarters or more of the decisions, PX agrees with
+X0U3 in every one whoever drives, and awake in 99.5 % or more (16 episodes each). With its teacher driving, seed 1 would
+get up where W lies on in 5.6 % of those decisions (32 episodes), seed 3 in 2.0 % (16). Driving itself, seed 1 lies on
+where W would get up in 5.2 % of them and stays up where W would lie down in 22 % of its awake decisions; seed 3 in 0.3
+% and 3.4 %. Errors both ways in the same state are what one expects of a label read from something the pupil does not
+sense; seed 3, the best, errs least.
+
+Why: the teacher's waiting reads what the pupil does not sense. Asleep with its battery above 0.3 (`--teach-wait 0.3`,
+`fast_reflex.teach`), on a plate that has charged it since it lay down, W gets up (for a plate its memory holds lit, or
+to explore) only at the decision a charge stops, and else lies on till the plate relights; on one that has not charged
+it, it gets up for a lit plate at once. The pupil senses whether it is asleep and whether it is charging now, but not
+whether it has charged since it lay down, which may be thousands of decisions back, while distil trains its hidden units
+through windows of 50 decisions (`--window 50`). So asleep and not charging, with a lit plate known elsewhere, the same
+inputs get both labels. X0U3, PX's teacher, reads nothing the pupil does not sense, and PX's own waiting (exp118) grew
+from what it senses.
+
+![exp123: PWK paired per arena by flat against X0U3, X0U3WK and PX; distil's fit by round, PX and PWK](images/exp123-pupil.png)
+
+Next: give the pupil what W reads, "charged since it lay down" (a body sense the robot has: its battery has risen since
+it lay down), as a third sleep input behind a flag, and distil again; or let W wait on what the pupil senses.
+
+**Lessons.**
+
+- A teacher's rule must read only what its pupil senses, or what the pupil can carry within distil's window: W's
+  "charged since it lay down" is neither.
+- A fit that falls round by round as the pupil drives more flags such a rule: read `fit*.json` before scoring a pupil in
+  60 cells (here it fell from round 1, before any score ran). `spider.distil_fit` shows where the pupil and its teacher
+  part.
+- One check arena misleads: seed 3 beat its teacher there by 0.95, and over the 20 cells it loses to it by 0.16.
+
+## 124. Whether exploring pays with a good map (2026-12-20, done: the map pays both; with it exploring ties waiting)
+
+**Question.** In exp122's first 8 cells the teacher that explores fed and goes back to a plate as its battery falls
+(X0U3WF8DK) gains more energy than the one that waits on its plate (X0U3WK), +0.09 ± 0.04 batteries an episode, but pays
+more for its blows, 0.11 ± 0.01, and its touching, 0.04 ± 0.02: it strikes 14.3 times an episode against 9.8. Both map
+with the sonar alone. In exp108 the camera's ranges cut that teacher's blows from 11.3 to 7.3 an episode and its deaths
+from 162 to 5, and its map then held 98 % of the posts it struck, against 83 % with the sonar (exp109). Does exploring
+pay once the map is that good: does X0U3WF8DK with the camera's ranges beat X0U3WK with them?
+
+**Setup.** exp122's X0U3WK and X0U3WF8DK with `--camera-walls --camera-near` (C, as exp108: 7 rays across the camera's
+73° field, up to 2 m, off by 5 %, none nearer than `forage2d.WALL_NEAR`): X0U3WKC and X0U3WF8DKC. Everything else as
+exp122: all ten flats, k0 and k0.5, 2 hours, the 64 development arenas, nominal and robust. 40 runs on pc2 after
+exp122's X0U3WF8DK: `runs/exp124/exp124-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`, paired per arena against exp122's arms
+and each other (`spider.paired --cells`). Checks first: both arms in exp122's check arena (home, arena 2000118, k0.5,
+nominal; `runs/chk124/chk124-*`).
+
+The camera's ranges are still an assumed sense: on the robot they wait for the floor detector ([Robot
+sessions](Robot-sessions)). So this asks what a good map is worth to exploring, not which brain goes on the robot.
+
+Seen before this plan: exp122's X0U3WF8DK in 8 of its 20 cells (home and flats 1 to 3, k0 and k0.5), against X0U3WK
+−0.06 ± 0.05 (as above). In the check arena 2 of its 9 blows fall while it explores (at 312 and 358 s); 7 fall within
+0.6 m of one point about 1 m south of plate 2, mostly on its later rounds, where X0U3WK takes all 5 of its own. Per hour
+awake the three teachers strike about as often (74 to 77 blows in those cells): X0U3WF8DK strikes more because it is
+awake longer, 685 s an episode against 475 s, not because exploring strikes more often.
+
+**Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
+
+- X0U3WKC beats X0U3WK: 85 %.
+- X0U3WF8DKC beats X0U3WF8DK: 85 %.
+- X0U3WF8DKC − X0U3WKC above X0U3WF8DK − X0U3WK (the explorer gains more from the map): 50 %.
+- X0U3WF8DKC beats X0U3WKC: 30 %.
+- X0U3WF8DKC's blows over X0U3WKC's under half of X0U3WF8DK's over X0U3WK's: 40 %.
+- In the check arena, X0U3WF8DKC lives the 2 hours: 50 %.
+
+If X0U3WF8DKC beats X0U3WKC, exploring pays once the map holds the walls: the camera's ranges on the robot become what
+makes exploring worth teaching, and the next teacher explores with them once the robot's ranges hold up. If it gains
+more from the map than X0U3WKC but does not beat it, the thin map is part of exploring's cost but not all of it; if it
+does not gain more, the map is not why exploring does not pay. Either way, exploring has to find more for its walking:
+aimed at the walls the camera has not faced, where plates can be ([issue
+53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)).
+
+**Checks (after the plan).** In the check arena (`runs/chk124/chk124-*`; exp122's checks of the same teachers without
+the camera's ranges are `runs/chk121/chk121b-*`):
+
+| arm | lived | meals | fitness | touching | blows |
+|---|---|---|---|---|---|
+| X0U3WK | 2 hours | 18 | +0.43 | 46 s | 5 |
+| X0U3WKC | 2 hours | 17 | +0.87 | 88 s | 9 |
+| X0U3WF8DK | 5208 s | 12 | −0.65 | 61 s | 9 |
+| X0U3WF8DKC | 2 hours | 17 | −0.74 | 248 s | 41 |
+
+With the camera's ranges both teachers find plate 3, 0.7 m east of the start, which none found in exp122's checks. Their
+map changes their way from the ninth second: to plate 2 round the bedroom doorway's east jamb, not to plate 1 across the
+living room. Having emptied plates 2 and 0 they explore for a third (U3), through the bathroom and the bedroom, and find
+plate 3 at 6 minutes; then they know three and stop. Plate 1 they never find (1.57 batteries wasted there), not even
+X0U3WF8DKC, which explores fed for a fourth. Plate 3 refills fastest (1.22 batteries an hour, the others 0.80 to 0.87),
+so X0U3WKC's offspring is 1.13 against X0U3WK's 0.58.
+
+X0U3WF8DKC lives the 2 hours, yet scores below X0U3WF8DK: its 41 blows weigh 7.88 (0.79 of its fitness) and it touches
+for 248 s. 22 of the blows and 120 s of the touching fall in the bathroom, which it enters three times exploring (at 185
+s for a third plate, as X0U3WKC does then; at 2195 and 5560 s fed, for a fourth) and where it is caught in the pocket
+between the toilet, the washbasin and the west wall (about 0.76 by 0.89 m for a body 0.56 m across), where exp122's
+X0U3WF8K lay down. Why it goes there the trace cannot tell: a replay of its camera's looks puts the nearest unlooked
+floor 5 to 6 m east then, by plate 1 and the kitchen block, so it had given those up or its way to them led west ([issue
+55](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/55): the trace should record what the teacher
+goes for). Its other 19 blows: 7 at the bathroom doorway's south jamb, 6 at the bedroom doorway's east jamb, 4 at the
+west end of the kitchen's wall in the hall, 1 each at the kitchen block and the fridge. X0U3WKC strikes 5 times at the
+bedroom doorway's east jamb and 4 elsewhere. The camera's ranges do not stop the blows at wall ends: each of the four
+teachers strikes that jamb 5 to 7 times.
+
+Judged now:
+
+- In the check arena, X0U3WF8DKC lives the 2 hours: yes (50 %), with 17 meals; but at −0.74 it scores below X0U3WF8DK's
+  −0.65.
+
+In this arena X0U3WF8DKC strikes 32 times more than X0U3WKC, against 4 without the camera's ranges: the opposite of the
+fifth item, if the 20 cells say the same. The 40 runs were queued at 04:30, once both checks had run cleanly for a
+minute, not after they ended as "checks first" meant; nothing in the checks argues against them.
+
+![exp124's checks: the four teachers' tracks at home in arena 2000118](images/exp124-check-map.png)
+
+![exp124's checks: the four teachers' battery, offspring and plates](images/exp124-check-traces.png)
+
+**Actual (06:10 on 20.12).** Mostly as expected, but larger: the camera's ranges pay both teachers, +0.56 and +0.74
+batteries an episode, more than the teachers' changes of exp120 to exp122 did (+0.02 to +0.18), and the explorer more
+than the waiter; yet with them exploring only ties waiting, and its excess blows grow. Paired per arena, averaged over
+the 20 cells (`spider.paired --cells`; X0U3WK and X0U3WF8DK from exp122):
+
+| arms | nominal | cells won, lost | robust | cells won, lost |
+|---|---|---|---|---|
+| X0U3WKC − X0U3WK (C, waiting) | +0.56 ± 0.03 | 17, 0 | +0.72 ± 0.04 | 17, 0 |
+| X0U3WF8DKC − X0U3WF8DK (C, exploring) | +0.74 ± 0.04 | 18, 0 | +0.82 ± 0.05 | 18, 0 |
+| X0U3WF8DKC − X0U3WKC (exploring − waiting, with C) | +0.02 ± 0.03 | 5, 6 | −0.04 ± 0.03 | 3, 8 |
+| X0U3WF8DK − X0U3WK (exploring − waiting, without) | −0.16 ± 0.03 | 1, 9 | −0.13 ± 0.03 | 0, 7 |
+| (X0U3WF8DKC − X0U3WKC) − (X0U3WF8DK − X0U3WK) | +0.18 ± 0.04 | 6, 0 | +0.10 ± 0.04 | 3, 2 |
+
+- Per arm (nominal, the 1280 arenas): X0U3WKC lives 6279 s an episode against X0U3WK's 4802 s, X0U3WF8DKC 6181 s against
+  X0U3WF8DK's 4697 s. With the camera's ranges both find more plates (2.94 and 3.39 chargers against 2.56 and 2.83) and
+  eat more (15.3 and 16.7 meals against 11.8 and 12.4). Per episode the waiter strikes a little less (9.6 blows against
+  10.0) and the explorer, up longer (713 s against 660 s), a little more (14.9 against 13.6), but both more lightly
+  (their hits weigh 1.64 and 2.63 against 2.28 and 3.15); they touch longer (135 and 179 s against 107 and 133 s).
+- Exploring − waiting in parts (the figure's right): with the camera's ranges the explorer gains 0.16 ± 0.03 batteries
+  more energy than the waiter (without them −0.05 ± 0.02), as it finds 0.45 ± 0.01 more chargers (0.27 ± 0.01 without).
+  Its blows take that back: it strikes 5.2 ± 0.2 times more an episode (3.6 ± 0.2 without), which costs 0.099 ± 0.004,
+  and its touching costs 0.045 ± 0.010.
+- Per hour awake all four strike 72 to 75 times; the explorer is awake 713 s an episode, the waiter 479 s. As in exp122,
+  it strikes more because it is up longer, and the camera's ranges do not change that.
+- By flat (the figure's left): with the camera's ranges exploring beats waiting at home and in flats 1 and 9 (+0.26 to
+  +0.39), is ahead in flat 2 (+0.23 ± 0.12), ties in flats 6 and 8 and loses in flats 3, 4, 5 and 7 (−0.20 to −0.37).
+  Without them it beats waiting in no flat, is ahead in flat 2 (+0.19 ± 0.11) and loses in flats 3 to 9.
+
+Judged now:
+
+- X0U3WKC beats X0U3WK: yes, +0.56 ± 0.03 (85 %).
+- X0U3WF8DKC beats X0U3WF8DK: yes, +0.74 ± 0.04 (85 %).
+- X0U3WF8DKC − X0U3WKC above X0U3WF8DK − X0U3WK: yes, by 0.18 ± 0.04 (50 %); robust by 0.10 ± 0.04.
+- X0U3WF8DKC beats X0U3WKC: no, +0.02 ± 0.03 (30 %).
+- X0U3WF8DKC's blows over X0U3WKC's under half of X0U3WF8DK's over X0U3WK's: no, 5.2 ± 0.2 against 3.6 ± 0.2 (40 %).
+
+By the plan's rule, the explorer gains more from the map than the waiter but does not beat it: the thin map is part of
+exploring's cost but not all of it. With a good map exploring pays for its walking in energy; it loses what it gains to
+the blows of the time it is up.
+
+The checks, corrected. Their replay of the camera's looks, which put the nearest unlooked floor 5 to 6 m east, ran
+without the flat (no `SPIDER_FLAT`: a map reaching 2.8 m from the start) and was wrong. `spider.map_diag` (9979974)
+shows what X0U3WF8DKC went for in the check arena: at 169 s a frontier block inside the bath, at 2189 s one 0.92 m
+beyond the bathroom's west wall, outside the flat. The frontier is any 0.4 m block the camera has not looked at, behind
+walls and inside fixtures too ([issue 55](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/55)).
+In the check arena X0U3WF8DKC's frontier lies outside the flat in 50 % of its 949 s awake, and in a fixture or a wall in
+3 %; X0U3WKC's in 32 % and 5 %. So it goes into the bathroom for floor that is not there. The 40 runs ran on pc1, pc2
+and the Mac, not on pc2 alone, and ended at 06:04.
+
+![exp124: the camera's ranges paired per arena by flat; exploring − waiting in parts, without and with them](images/exp124-camera.png)
+
+Next: a frontier of the blocks the robot can reach inside the flat (issue 55, behind a flag), then X0U3WF8DKC against
+X0U3WKC again; and the camera's ranges on the robot (the floor detector, [Robot sessions](Robot-sessions)), now the
+sense worth most.
+
+**Lessons.**
+
+- A sense can be worth more than the choice of teacher: the camera's ranges add 0.56 and 0.74 an episode to the two
+  teachers, while exploring instead of waiting moves the score by −0.16 without them and by +0.02 with them.
+- Blows go with the time awake: per hour awake every teacher strikes about as often, whatever it does. A teacher that
+  stays up longer must find more than its blows cost, or strike less an hour.
+- A replay must run in the run's flat (`SPIDER_FLAT`): without it the checks' replay answered for another map.
+
+## 125. The frontier along the way (2026-12-20, done: it pays both; with it exploring beats waiting)
+
+**Question.** In exp124 the camera's ranges paid both teachers, yet with them the explorer (X0U3WF8DKC) only tied the
+waiter (X0U3WKC), +0.02 ± 0.03 batteries an episode, and struck 5.2 times an episode more. Its frontier was the nearest
+0.4 m block the camera had not looked at, as the crow flies: in the check arena it lay outside the flat in 50 % of the
+explorer's 949 s awake, and the explorer went into the bathroom for floor that is not there ([issue
+55](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/55)). Does a frontier the robot can walk to
+make exploring pay?
+
+**Setup.** `--frontier-reach` (6c90b34, `fast_reflex.reach`): the frontier is the unlooked cell, in a block less than
+half looked at, cheapest to walk to over the brain's own map, at the way's prices (`--unknown-cost 3`, `--way-margin
+2`), plus the turn cost (`--frontier-turn 1`). The flood never enters a cell the map holds as an obstacle, nor cuts a
+corner between two, except within the body's radius of where the robot stands. So floor behind a mapped wall, inside a
+mapped fixture or outside the flat's mapped walls is not frontier until the map shows a way to it; where the map is
+still open, the way may still lead out. Off, the code chooses as before: exp124's X0U3WF8DKC in flat 5 at k0, rerun,
+gives the same 128 rows. The arms: exp124's two with the flag, X0U3WKCR and X0U3WF8DKCR; all ten flats, k0 and k0.5, 2
+hours, the 64 development arenas, nominal and robust. 40 runs on the Mac, pc1 and pc2:
+`runs/exp125/exp125-<arm>-<flat>-k<0|05>-s7200.{tsv,txt}`, paired per arena against exp124's arms and each other
+(`spider.paired --cells`). Checks: the four teachers in exp124's check arena (home, arena 2000118, k0.5, nominal) with
+`spider.map_diag`, which now tallies where the frontier the teacher went for lay while it was awake (outside the flat,
+in a fixture, a wall or a closed door, or on the floor; `runs/chk125/`).
+
+Seen before this plan:
+
+- The rerun's arm with the flag (flat 5, k0): +0.04 ± 0.14 nominal (36 arenas won, 28 lost), +0.46 ± 0.12 robust; it
+  lives 3357 s an episode against 1783 s.
+- In a 400 s try in the check arena (a batch of 2, so other noise than score's) the explorer's frontier lay on the floor
+  72 % of its awake time without the flag (outside the flat 17 %, in fixtures and walls 11 %), 99 % with it.
+
+**Expected** (nominal; averages over the 20 cells; "beats" beyond twice the standard error):
+
+- In the check arena, X0U3WF8DKCR's frontier lies outside the flat under 10 % of its time awake: 80 %.
+- X0U3WF8DKCR beats X0U3WF8DKC: 65 %.
+- X0U3WKCR beats X0U3WKC: 55 %.
+- X0U3WF8DKCR beats X0U3WKCR: 40 %.
+- X0U3WF8DKCR strikes under 4.5 times an episode more than X0U3WKCR (exp124's pair: 5.2): 50 %.
+
+If both arms gain, the flag becomes the teachers' and the next pupil learns from them. If the explorer then beats the
+waiter, exploring pays once it goes for floor it can reach, and the next teacher explores fed; if not, exploring must
+also cost fewer blows (it strikes as often an hour as the waiter, but is up longer). If neither gains, the frontier's
+place was not what made exploring lose.
+
+**Actual (12:30 on 20.12).** Every expectation came true: the frontier along the way pays both teachers, the explorer
+(+0.48 batteries an episode) more than the waiter (+0.21), and with it exploring beats waiting by +0.29 ± 0.03, where
+with the frontier as the crow flies it tied (+0.02 ± 0.03, exp124). Paired per arena, averaged over the 20 cells
+(`spider.paired --cells`; X0U3WKC and X0U3WF8DKC from exp124):
+
+| arms | nominal | cells won, lost | robust | cells won, lost |
+|---|---|---|---|---|
+| X0U3WKCR − X0U3WKC (R, waiting) | +0.21 ± 0.02 | 6, 0 | +0.28 ± 0.03 | 8, 0 |
+| X0U3WF8DKCR − X0U3WF8DKC (R, exploring) | +0.48 ± 0.04 | 13, 0 | +0.53 ± 0.04 | 16, 0 |
+| X0U3WF8DKCR − X0U3WKCR (exploring − waiting, with R) | +0.29 ± 0.03 | 12, 5 | +0.21 ± 0.03 | 11, 2 |
+| X0U3WF8DKC − X0U3WKC (exploring − waiting, without; exp124) | +0.02 ± 0.03 | 5, 6 | −0.04 ± 0.03 | 3, 8 |
+
+- Per arm (nominal, the 1280 arenas): with R the waiter lives 6755 s an episode against 6279 s, the explorer 6631 s
+  against 6181 s. Both find more plates (3.05 and 3.61 chargers against 2.94 and 3.39), eat more (16.5 and 18.3 meals
+  against 15.3 and 16.7) and strike less (8.4 and 12.6 blows against 9.6 and 14.9), awake as long as before (481 and 706
+  s against 479 and 713 s). Per hour awake they strike 62.8 and 64.1 times against 72.5 and 75.0: a frontier behind a
+  wall had sent them into it.
+- What they look at: at k0 the explorer sees 0.918 of the floor against 0.875 without R, the waiter 0.814 against 0.788.
+- Exploring − waiting in parts (the figure's bottom right): with R the explorer gains 0.40 ± 0.03 batteries more energy
+  than the waiter (0.16 ± 0.03 without), as it finds 0.56 ± 0.01 more chargers (0.45 ± 0.01 without). Its 4.2 ± 0.1 more
+  blows an episode cost 0.062 ± 0.002 (without R 5.2 cost 0.099), its touching 0.045 ± 0.012, as before.
+- By flat (the figure's bottom left, k0 and k0.5 averaged): with R exploring beats waiting at home and in flats 1, 2, 6,
+  8 and 9 (+0.43 to +0.74), ties in flat 7 (+0.13) and loses in flats 3, 4 and 5 (−0.29 to −0.35), where it lost without
+  R too. These are the three biggest flats (outlines of 78, 97 and 144 m², three to five rooms; the others 44 to 70 m²).
+  There the explorer finds only 0.11 to 0.31 more chargers than the waiter (0.48 to 0.81 elsewhere) and lives 203 to 539
+  s less an episode. The fourth biggest, flat 7 (70 m², three rooms), gains least of the rest (+0.13); in these four the
+  waiter too lives less (4773 to 6831 s; 7085 to 7200 s in the rest) and sees less of the floor (0.55 to 0.72; 0.77 to
+  0.85).
+- The check arena (home, arena 2000118, k0.5, nominal; `runs/chk125/`): X0U3WF8DKCR's frontier lies on the floor 97 % of
+  its 616 s awake, outside the flat 3 % (50 % without R); it scores 2.72 against −0.74, with 16 blows against 41 and 22
+  meals against 17. X0U3WKCR's lies outside 4 % of its 454 s awake (32 % without), and it scores 1.16 against 0.87.
+
+Judged now:
+
+- In the check arena, X0U3WF8DKCR's frontier lies outside the flat under 10 % of its time awake: yes, 3 % (80 %).
+- X0U3WF8DKCR beats X0U3WF8DKC: yes, +0.48 ± 0.04 (65 %).
+- X0U3WKCR beats X0U3WKC: yes, +0.21 ± 0.02 (55 %).
+- X0U3WF8DKCR beats X0U3WKCR: yes, +0.29 ± 0.03 (40 %).
+- X0U3WF8DKCR strikes under 4.5 times an episode more than X0U3WKCR: yes, 4.18 ± 0.14 (50 %).
+
+By the plan's rule both arms gain, so the flag becomes the teachers', and the explorer beats the waiter, so exploring
+pays once it goes for floor it can reach and the next teacher explores fed: exp127's pupils learn from X0U3WF8DKCR and
+X0U3WKCR.
+
+![exp125: the frontier along the way, in the check arena and paired per arena](images/exp125-frontier-along-the-way.png)
+
+Next: the pupils of both teachers (exp127, running), and the teachers under the camera's measured errors instead of a 5
+% noise (exp128).
+
+**Lessons.**
+
+- Where the explorer goes matters as much as whether it explores: the same teacher went from tying the waiter to beating
+  it by 0.29 once its frontier was floor it could walk to.
+- A goal the robot cannot reach costs blows, not only time: going for floor behind walls, both teachers struck about 10
+  times more an hour awake.
+- Exploring fed pays in the flats of one or two rooms, like the robot's home, and loses in the three biggest: there its
+  trips find too few more plates to pay for themselves. A plain battery threshold did not save X0U3 in the big flats
+  (exp119); what might is a bound on how far it goes from the plates it knows.
+
+**Diagnosis (13:20 on 20.12): why exploring loses in the big flats.** `spider.map_diag` on the arena of flat 4 and of
+flat 5 where X0U3WF8DKCR loses most to X0U3WKCR (nominal, 2 hours; `runs/dg125/`):
+
+| arena | brain | fitness | touching | blows | meals |
+|---|---|---|---|---|---|
+| flat 4, k0.5, 2000157 | X0U3WF8DKCR, the explorer | 0.061 | 151 s | 28 | 16 |
+| flat 4, k0.5, 2000157 | X0U3WKCR, the waiter | 2.432 | 48 s | 10 | 19 |
+| flat 5, k0, 2000110 | X0U3WF8DKCR, the explorer | −1.492 | 1488 s | 17 | 17 |
+| flat 5, k0, 2000110 | X0U3WKCR, the waiter | 1.245 | 81 s | 11 | 19 |
+
+- Neither brain finds the fourth plate: in flat 4 plate 3 at (3.25, 1.83), in flat 5 plate 1 at (−0.12, −12.01). So the
+  explorer, which explores fed till it knows four plates (F8), goes on fed trips all its life. In flat 4 its frontier
+  while awake lies on the floor 77 % of the time, on the kitchen counter 10 %, the toilet 8 % and outside the flat 5 %.
+- Both teachers lie on a plate that has charged them since they lay down, as W tells them, while others relight out of
+  sight: in flat 4 the explorer lies on plate 0 from 480 to 1830 s, its battery falling from 0.72 to 0.32 (the plate
+  relights once, at 1020 s), while plates 2 and 1 relight at 720 and 1170 s.
+- In flat 5 it lies so on plate 0 from 2190 to 3540 s, touching all the while: 1350 s of touching, which costs 1.35 of
+  its 2.74 loss to the waiter. The touching counts asleep too (`forage2d.run`: `touched = discs.move(command) & alive`;
+  the blows leave out a robot that lies still), so a robot that lies against something pays as if it pushed it.
+- Over exp125's lives (nominal) the waiter touches 141 s a life on average and the explorer 186 s (medians 61 and 90 s);
+  3.3 and 5.2 % of the lives touch over 500 s.
+
+Whether touching should count while the robot lies still, and whether the plates lie so that exploring can pay in any
+flat, is what the world's audit checks.

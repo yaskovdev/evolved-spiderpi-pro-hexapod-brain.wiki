@@ -98,7 +98,7 @@ within 0.07 of the resident `oracle-seen` (scored before the fixes) at home and 
 5 (at generation 113 within 0.17 in every flat). Their own maps cost them most in the big flats, there mostly for the
 walls not yet seen (exp100).
 With the camera's ranges in its map too (`--camera-walls --camera-near`,
-[exp108](Experiments#108-the-cameras-ranges-in-the-teachers-map-2026-12-15-done-they-save-it-85--of-knowing-the-walls)),
+[exp108](Experiments-101-to-125#108-the-cameras-ranges-in-the-teachers-map-2026-12-15-done-they-save-it-85--of-knowing-the-walls)),
 a sense assumed and not yet measured on the robot (7 rays across the camera's 73°, up to 2 m, 5 % noise), the teacher
 comes within 0.06 of the walls known at home and in flats 2 and 4, and 0.37 below them in flat 5, where it dies in 3 of
 the 16 arenas: over the four flats the ranges give it 90 % of what the walls known give. The CMA-ES's brain, evolved
