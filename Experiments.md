@@ -5245,7 +5245,7 @@ cells each (ten flats, k0 and k0.5) of 64 arenas, nominal and robust, over 21600
 X0U3WF8DKCRMIFOD5KG35E50.
 
 **Expected** (nominal, over the 20 cells unless said; "beats" means by more than twice the standard error), written
-at 05:30, before any of the pilot's results:
+at 05:22, before any of the pilot's results:
 
 - Over 6 hours the B arm scores higher than X0U3WF8DKCRMIFOD5KG35: 55 %; beats it: 25 %; loses to it: 20 %.
 - Over 2 hours it loses to X0U3WF8DKCRMIFOD5KG35: 45 %.
