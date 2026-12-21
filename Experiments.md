@@ -642,7 +642,7 @@ exp154's five stand arenas (flat 3's 2000150, flat 5's 2000153, 2000113 and 2000
 - Its robust stuck deaths in the four flats are fewer than 16 (half of exp144's s1's 32): 40 %.
 - It stands past its plate, as in exp154's films, in at most one of the five arenas filmed: 40 %.
 
-## 157. The walls the camera has not faced, over 6 hours (2026-12-21, running)
+## 157. The walls the camera has not faced, over 6 hours (2026-12-21, done: neither passes; W stays off)
 
 **Question.** exp151's teacher that faces the walls its camera has not (W, issue 53) lost over 2 hours: a plate found
 by facing the walls brought less than the walks to its viewpoints. exp153's cells showed that a plate found pays more
@@ -682,6 +682,48 @@ paired with exp149's B50L05 cells, joining by exp149's rule) if over the 96 runs
 more runs; of the two the higher. If neither passes, W stays off: over 6 hours too the plates on walls not yet faced
 are worth less than the walks that find them, and the plates B50L05 never eats are mostly a matter of its deaths.
 
+**Actual (the pilot, 13:52 on 21.12).** As expected: over 6 hours both W arms score far below B50L05, so neither
+passes and W stays off. Of the Expected 6 of 8 ✓: WI below B50L05 at home ✓ (−4.82 ± 0.57 an arena) and over the 96
+runs ✓ (−5.82 ± 0.44); W10 below it over the 96 runs ✓ (−5.41 ± 0.52); in flat 5 some W arm above it ✗ (WI −5.99 ±
+0.87, W10 −5.27 ± 1.18); WI's loss at home more than 2.16 ✓ (4.82); WI dies in more runs ✓ (37 against 21); in flat 5
+WI knows more plates by the end ✓ (0.995 against 0.980, in the 20 runs both lived); some arm passes ✗. The runs ended
+on pc1 and the Mac by 13:42 (`/tmp/x113/an157.py`).
+
+| arm − B50L05 | 96 runs | flat 5: nominal, robust | flat 4 | home | deaths | plates known: flats 5, 4, home |
+|---|---|---|---|---|---|---|
+| WI | −5.82 ± 0.44 | −8.58*, −3.41* | −7.39*, −5.90* | −4.79*, −4.86* | 37 | 0.995, 1.000, 0.985 |
+| W10 | −5.41 ± 0.52 | −8.27*, −2.26 | −6.62*, −6.43* | −4.02*, −4.86* | 33 | 1.000, 1.000, 1.000 |
+
+(Fitness an arena, paired run by run with B50L05: 11.65 an arena, 21 deaths; * beyond 2 standard errors. Plates
+known by the end in the runs both the arm and B50L05 lived; B50L05 knew 0.980, 0.955 and 0.956 in those paired with
+WI, 0.975, 0.955 and 0.974 in those paired with W10.)
+
+![exp157's pilot](images/exp157-pilot.png)
+
+- W finds the plates sooner: in the runs both lived, the seconds a plate was lit while its floor was looked at and it
+  was not yet known fall to 3157, 1975 and 1969 a run in flats 5, 4 and home with WI (B50L05 in the same runs 4186,
+  6186 and 4001) and to 1868, 1541 and 320 with W10 (4842, 5953 and 2473).
+- Yet it gains less, most of all in the runs it lives: where both lived, WI gains 9.49 an arena against B50L05's
+  16.66 (−7.17 ± 0.43, 59 runs) and W10 9.83 against 16.36 (−6.54 ± 0.43, 61 runs), 4.4 and 4.2 of the loss over the
+  96 runs. The runs only the arm died in (WI 16, W10 14) cost 8.5 and 9.6 each, 1.4 of the loss. The 21 runs B50L05
+  died in WI died in too, with the same fitness: those deaths came before its first viewpoint.
+- Its extra deaths are asleep (WI 25, W10 20 against 15) and on a walk with three or more plates known (9 and 10
+  against 3), most of them at home, where the floor frontier runs out first: WI dies in 15 of the 32 home runs, B50L05
+  in 4.
+- WI's loss at home grows faster than the time: 1.08 an arena over 2 hours (exp151), 4.82 over 6.
+
+**Lessons.**
+
+1. Over 6 hours W pays less than over 2, not more: its cost grows faster than the time, though by the end it knows
+   nearly every plate. What it does once the plates are known is not measured (exp151's films: WI walked 84 to 121 m
+   to viewpoints in 2 hours, with viewpoints still left at the end).
+2. Knowing the plates sooner is not what B50L05 lacks: it knows 0.954 to 0.977 of them by the end in the runs it
+   lives, and the plates it never eats are mostly in the runs it dies in (this plan's "Seen before").
+
+**Decision (13:52).** As set: W stays off (`--frontier-face` stays in the code, off), and its cells do not run. Over
+6 hours too the plates on walls not yet faced are worth less than the walks that find them. The teacher stays
+X0U3WF8DKCRMIFOD5KG35B50L05.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
@@ -700,8 +742,8 @@ one by one, distilled into the brain; the wider picture is on [Goals and plan](G
   over 6 hours as exp144's, once the pupil no longer stands past its plate.
 - **Walls the camera has not faced**
   ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)):
-  exp151's teacher lost by them over 2 hours because nothing said when to stop; patience did not save it (exp155).
-  exp157 runs it over 6 hours.
+  exp151's teacher lost by them over 2 hours because nothing said when to stop; patience did not save it (exp155),
+  and over 6 hours it lost more (exp157): W stays off.
 - **The map:** walls put in the floor close doorways
   ([issue 48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48));
   readings too far map floor past walls
