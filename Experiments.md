@@ -724,7 +724,7 @@ WI, 0.975, 0.955 and 0.974 in those paired with W10.)
 6 hours too the plates on walls not yet faced are worth less than the walks that find them. The teacher stays
 X0U3WF8DKCRMIFOD5KG35B50L05.
 
-## 158. Where the pupil stands: its fit by the plate (2026-12-21, running)
+## 158. Where the pupil stands: its fit by the plate (2026-12-21, done: past its plate, where its teacher backs off)
 
 **Question.** In exp154 the explorer's pupil (exp144's s1) died most often in the robust world standing awake 0.11 to
 0.14 m past the centre of its plate, the plate behind it, pressed to the tag's wall, its commands near nothing, where
@@ -764,6 +764,57 @@ half its teacher's, the pupil does not learn them, and what it is taught by the 
 its teacher commands where it lies down (exp159). If they are rarer, they are what its data lack: exp156's
 `--robust 1` is the first test, and a weight on them the next. If its step there is at least half its teacher's on
 average, the stand comes from few states the mean hides, and films of them with the network's state come next.
+
+**Actual (14:41 on 21.12).** Mostly as expected: the pupils stand past their plate in states their data hold, so what
+they are taught by the plate is to change (exp159, already running). Of the Expected 5 of 6 ✓: with the plate behind
+within 0.10 to 0.15 m the pupil spends 0.32 % of its decisions ✓ (0.43, 0.15 and 0.37 % for s1 to s3); its step
+towards the plate's centre there is 0.007 m against its teacher's 0.109 ✓; it stands there in 81 % of the decisions ✓
+(89, 62 and 93 %); with the plate ahead there its step is 0.042 against 0.118 ✓; its teacher driving, the plate is
+behind there in 0.022 % of the decisions, a fourteenth of the pupil's share ✓; in the nominal world the pupil spends
+there 0.21 %, two thirds of its robust share, not under half ✗. Every other line of the runs repeats exp156's item 7
+line for line (the same seed). The runs ended on the Mac at 14:33 (`/tmp/x113/an158.py`).
+
+| the plate | share (teacher driving) | facing the tag | step: teacher, pupil (m) | stands | lies down: teacher, pupil |
+|---|---|---|---|---|---|
+| ahead, 0 to 0.10 m | 0.35 % (0.31 %) | 0.61 | 0.024, 0.030 | 0.05 | 0.61, 0.64 |
+| ahead, 0.10 to 0.15 | 0.56 % (0.16 %) | 0.75 | 0.118, 0.042 | 0.41 | 0, 0.09 |
+| ahead, 0.15 to 0.25 | 0.36 % (0.27 %) | 0.43 | 0.171, 0.138 | 0.06 | 0, 0 |
+| behind, 0 to 0.10 | 0.13 % (0.18 %) | 0.61 | 0.021, 0.020 | 0.04 | 0.61, 0.58 |
+| behind, 0.10 to 0.15 | 0.32 % (0.022 %) | 0.91 | 0.109, 0.007 | 0.81 | 0, 0.07 |
+| behind, 0.15 to 0.25 | 0.04 % (0.008 %) | 0.64 | 0.117, 0.029 | 0.33 | 0, 0.01 |
+| nominal: behind, 0.10 to 0.15 | 0.21 % (0.012 %) | 0.95 | 0.106, 0.007 | 0.83 | 0, 0.04 |
+
+(The robust world, the pupil driving, the mean of the 3 seeds, unless said; awake, a lit plate within 0.4 m. The step
+is how far a decision's commands take the robot towards the plate's centre; it stands where its commands move it
+under 0.02 m and its teacher's over 0.05 m. Beyond 0.25 m the pupil follows its teacher: 0.22 against 0.23 m ahead.)
+
+![exp158](images/exp158.png)
+
+- The stand is past the plate, facing the tag: 91 % of those decisions face it within FACE_OK, so the robot has gone
+  over the plate's centre towards its tag. There its teacher backs off 0.11 m a decision, the pupil 0.007 m.
+- The pupil gets there 14 times as often as its teacher (0.32 % against 0.022 %), and in the nominal world 17 times
+  (0.21 % against 0.012 %), where it stands as much (83 %) yet died stuck only twice in exp154's 4 flats. In these runs
+  it died in 9, 9 and 8 of the 32 robust episodes (its teacher in 6) and in 3, 2 and 4 nominal ones (its teacher 1).
+- s2 stands short of its plate too: with the plate ahead within 0.10 to 0.15 m, 1.05 % of its decisions, standing in
+  82 % of them (s1 33 %, s3 8 %).
+- Within 0.1 m ahead it asks to lie down as its teacher does (64 % of the decisions against 61 %); within 0.10 to
+  0.15 m it asks in 7 to 9 %, where its teacher never does.
+
+**Lessons.**
+
+1. The pupils have not learnt their teacher's rule past the plate, to back off, though the states are in their data:
+   0.2 to 0.3 % of the decisions they drive, about ten thousand over distil's rounds (an estimate: a pupil drives
+   about 6 of the 8 rounds' 48 training episodes of 21600 decisions). They lie 0.01 to 0.05 m beyond where the
+   teacher lies down with no motion, which fits exp159's reading: the nothing taught there pulls the backing off to
+   nothing.
+2. Standing past the plate kills in the robust world, not in the nominal one, though the pupil stands there as much in
+   both. The share of decisions does not tell how long each stand lasts; something in the robust world keeps it
+   there longer, and these runs do not tell what.
+
+**Decision (14:41).** As set: the states are in the pupil's data and its step there is under half its teacher's, so
+what it is taught by the plate changes first: exp159 (the motion untaught where the teacher lies down), already
+running. If exp159 does not stop the stand, the stands' lengths in each world, with films of the network's state,
+come next.
 
 ## 159. The motion left untaught where the teacher lies down (2026-12-21, distils running)
 
@@ -826,8 +877,9 @@ one by one, distilled into the brain; the wider picture is on [Goals and plan](G
 
 - **The pupil past its plate** (exp154): in the robust world the explorer's pupil dies most often standing awake past
   its plate, pressed to the wall, where its teacher's rule backs onto the plate. exp156's pupil (`--robust 1`) is the
-  first test, exp158 measures how the pupil follows its teacher by the plate, and exp159 leaves untaught the motion
-  where the teacher lies down. This comes before any new teacher is distilled (exp144's Decision).
+  first test. exp158 found the states in its data and not learnt (0.3 % of its decisions, its step there 0.007 m
+  against its teacher's 0.11), and exp159 leaves untaught the motion where the teacher lies down. This comes before
+  any new teacher is distilled (exp144's Decision).
 - **The newest teacher's pupil** (X0U3WF8DKCRMIFOD5KG35B50L05, exp149; patience did not join it, exp153), distilled
   over 6 hours as exp144's, once the pupil no longer stands past its plate.
 - **Walls the camera has not faced**
