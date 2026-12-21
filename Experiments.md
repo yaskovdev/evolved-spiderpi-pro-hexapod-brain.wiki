@@ -1321,7 +1321,7 @@ night (3 running, 37 queued).
 
 ![exp163's s1 per cell against exp144's pupils, with their teacher, and the deaths at k0](images/exp163-s1.png)
 
-## 164. A teacher that looks at a plate held dark once it may have relit (2026-12-21, pilot running)
+## 164. A teacher that looks at a plate held dark once it may have relit (2026-12-21, done: it gambles; not joined)
 
 **Question.** In exp159's films each of the 5 lie-downs the robot died in had nothing to go for: no frontier left, no
 plate held lit, and the plates held dark not shown, as it knew fewer than `--dark-fed`'s 3 (none, 1 or 2; its battery
@@ -1360,6 +1360,44 @@ astray and 3 other; mean energy nominal 9.953, robust 9.354), written at 18:06:
 over 6 hours as exp160's. If it dies less often but scores less, a later look (S = 900 s) is tried against it. If it
 does not die less often, the films say why (the plate it looked at was still dark, or the walk took the battery), and
 the memory has to learn the relight sooner (exp152).
+
+**Actual** (the deaths ended at 19:01 to 19:43 on the Mac; `spider.deaths_compare`, `/tmp/x113/away166.py`, the
+films): 2 of the 5 items as expected. J600 dies 141 times against B50L05's 125 (robust 74 against 66, nominal 67
+against 59; item 1 ✗), asleep 94 against 81 (item 2 ✗) and astray 44 against 41 (item 3 ✓). Paired by arena, its
+energy is −0.29±0.13 below B50L05's in both worlds (robust −0.26±0.21, nominal −0.33±0.17), 2.2 errors (item 4 ✗).
+In flat 1's arena 2000153 it lives the film's 1800 s with 5 meals (item 5 ✓): it lies down at 379 s, its frontier
+lost, as B50L05 does, gets up at 643 s (600 s after it emptied plate 1) with the aim "early", walks 4 m to plate 1,
+which relights at 663 s, docks at 675 s with 0.19 of its battery, and from then lies on its plates and charges at each
+relight (figure, with exp166's R).
+
+![Flat 1's arena 2000153, nominal: B50L05 lies down at 379 s and dies; J600 gets up at 643 s and lives; R explores on](images/exp164-166-films.png)
+
+What it was for, it does: its deaths asleep away from a plate fall from B50L05's 9 to 2. But it dies in 34 arenas
+where B50L05 lives (17 in each world) and lives in 18 where B50L05 dies. In all 34 it last got up from a plate held
+dark that it lay on (within 0.10 m of it), 23 times before 1000 s (the median 724 s, with 0.34 of its battery), and 29
+of the 34 die asleep on the plate it walked to. Of the 18 it saves, 15 were B50L05's deaths asleep on a plate too and
+1 away from one (2000153). Two films where it dies and B50L05 lives (figure) show the gamble. In home's arena
+2000128 both lie down on dark plate 0 at 485 s. B50L05 stays; the plate relights at 1094 s, when it has 0.12 of its
+battery left, and it lives. J600 gets up at 676 s for plate 2 (emptied at 74 s), walks 6.5 m, which takes its
+battery from 0.32 to 0.15, finds the plate still dark and dies there at 1029 s. In flat 1's arena 2000144 it leaves
+dark plate 0 at 649 s for plate 3 (emptied at 47 s, 2.6 m off; its battery from 0.24 to 0.17); plate 0 relights at
+826 s, where B50L05 charges with 0.15 left, and J600 dies on plate 3 at 1012 s.
+
+![exp164's deaths by kind: B50L05 and J600 in flats home, 1, 4, 5 and 8](images/exp164-deaths.png)
+
+![Two arenas where J600 dies and B50L05 lives: it leaves its dark plate for an older one, which is still dark](images/exp164-films-gamble.png)
+
+**Lessons.** For a robot lying away from a plate with nothing to go for, the early look works (2000153). But most
+robots it gets up are lying on a dark plate already, and for them it is a gamble. A plate's dark time is 600 to
+1200 s, so a plate dark for 600 s has seldom relit; the plate the robot leaves may relight first; and the walk takes a
+fifth of a battery that is already low. It lost 34 arenas that way and won 18.
+
+**Decision** (by the plan's): J600 does not die less often, so it does not join the teacher. The films say why: the
+plate it looked at was still dark, and the walk took the battery. The memory cannot learn of a relight sooner without
+seeing the plate. What it can know is which plate is likelier to relight before the battery runs out, the walk
+counted. So two ways remain, both for later: the early look only for a robot lying away from a plate (the 7 deaths it
+saves without the gamble), and choosing the plate to wait at by its chance of relighting in time. exp166's R may
+make the first moot: in its film it does not lie down away from a plate.
 
 ## 166. A teacher that walks to the frontier over any floor when none borders the free (2026-12-21, pilot running)
 
