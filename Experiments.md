@@ -1859,8 +1859,8 @@ both worlds, 4 threads a run (`runs/exp170/X0U3WF8DKCRMIFOD5KG35B50L05<arm>-<fla
 pc1 tasks 81 and 82 (Z60P in flats 5 and 4), the Mac 1297 to 1302 (Z60P in the other 4 flats, Z50 in flats 5 and 4),
 pc2 2925 to 2940 (Z50 in the other 4 flats and Z60U4P at pueue priority 3, Z60 k1 at 2: behind exp169, ahead of the
 cells). Compared by arena with Z60's runs in exp167 (`spider.deaths_compare`, energy paired by arena), the deaths
-asleep away from or by a plate with `spider.deaths_known`, what was lit at the last wake with
-`/tmp/x113/byplate170b.py`. The runs should end by about 05:00 on 22.12.
+asleep away from or by a plate, and what was lit at the last wake, with `spider.deaths_known` (the latter since
+5916f16). The runs should end by about 05:00 on 22.12.
 
 **Expected** (Z60 in exp167: 98 deaths, 66 robust and 32 nominal; 60 asleep, 8 of them away from a plate and 46 by
 one with a frontier left), written at 23:03:
