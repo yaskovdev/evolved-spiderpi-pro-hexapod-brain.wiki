@@ -5337,6 +5337,16 @@ Lessons:
 **Decision (05:45).** B50's cells run: 40 on pc2 (`-g probe`, after exp145's; queued 05:34 to 05:35) and its films
 in exp138's four arenas (`runs/chk146`). B60 and E50A are dropped. The cells' Expected above (05:22) is B50's.
 
+**Added at 07:15 on 21.12, before any of B50's cells was read: what B50 finds.** `spider.deaths` (with plates.tsv,
+3f36457) of X0U3WF8DKCRMIFOD5KG35B50 at k0 over 6 hours in flats 4 and 5 on the Mac
+(`runs/exp146/deaths-X0U3WF8DKCRMIFOD5KG35B50-<flat>-k0`; `--threads 7`, so that only two run at once, about 9 GB
+each), against exp147's X0U3WF8DKCRMIFOD5KG35. Expected (nominal):
+
+- Arena by arena, the fitness and life equal B50's cells' tables: 90 %.
+- By 6 hours its memory knows at least 0.5 plates more than X0U3WF8DKCRMIFOD5KG35's on average, in both flats: 65 %.
+- By 1 hour it already knows at least 0.3 plates more, in both flats: 50 %.
+- It dies in more arenas than X0U3WF8DKCRMIFOD5KG35 in the two flats together: 55 %.
+
 ## 147. Why the explorer dies (2026-12-21, running)
 
 **Question.** exp143's rule sends X0U3WF8DKCRMIFOD5KG35's deaths back to map_diag, which so far has traced four (in
