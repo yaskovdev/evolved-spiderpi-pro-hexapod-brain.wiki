@@ -5201,7 +5201,7 @@ cells of X0U3WF8DKCRMIFOD5KG35, and its films replace S30E50's (`runs/chk145`, e
 `runs/chk142`). X0U3WF8DKCRMIFOD5KG35S30E50 is not run. Of the Expected, the items on X0U3WF8DKCRMIFOD5KG35E50 are
 scored; those on S30E50 are not.
 
-## 146. A teacher that explores fed on a lower battery (2026-12-21, its pilot running)
+## 146. A teacher that explores fed on a lower battery (2026-12-21, running: B50's cells)
 
 **Question.** The big loss in exp145's pilot and in X0U3WF8DKCRMIFOD5KG35's map_diag is plates never found (exp145's
 Lessons): in flat 1's arena 2000107 plate 2, 1.9 m from plate 1, stays lit all 2400 s; in flat 4's 2000144 plates 0,
@@ -5257,6 +5257,49 @@ at 05:22, before any of the pilot's results:
 If the B arm scores higher than X0U3WF8DKCRMIFOD5KG35 over 6 hours and loses to it neither over 6 hours nor over 2, B
 joins the teacher (with E, if exp145's rule adds it, after a pilot of the two together); else B is dropped. E50A
 replaces E50 if it scores higher than E50 over 6 hours and loses to it neither over 6 hours nor over 2.
+
+**Actual (the pilot, 05:45 on 21.12).** As expected, and better for B50: of the pilot's Expected the first ✓ (both
+parts, both arms), the second ✓ for B50 and ✗ for B60 (it lies on the same 3 plates), the third ✓ (all four), the
+fourth ✓ (both arenas). By the rule B50 goes to the cells; B60 and E50A do not.
+
+| arena | arm | score | lived | blows | touching | meals | lay on plates (first by) | energy gained |
+|---|---|---|---|---|---|---|---|---|
+| 2000107 | X0U3WF8DKCRMIFOD5KG35 = B50 = B60 | −0.605 | 1301 s | 4 | 38.9 s | 3 | 3 (150 s), 1 (510 s) | −0.166 |
+| 2000107 | E50 = E50A | −0.554 | 2400 s | 11 | 80.9 s | 9 | 3, 1, 0 (840 s) | 0.627 |
+| 2000144 | X0U3WF8DKCRMIFOD5KG35 = E50A | −0.168 | 1369 s | 1 | 14.0 s | 3 | 4 (30 s), 5 (150 s), 1 (270 s) | −0.054 |
+| 2000144 | E50 | 0.028 | 2400 s | 4 | 29.9 s | 8 | 4, 5, 1 | 0.458 |
+| 2000144 | B50 | 0.987 | 2400 s | 17 | 185.5 s | 14 | 4, 5, 1, 2 (510 s), 3 (660 s), 6 (750 s), 0 (2280 s) | 2.872 |
+| 2000144 | B60 | 0.275 | 2400 s | 3 | 23.9 s | 7 | 4, 5, 1 | 0.599 |
+
+The energy gained and "lay on" are as in exp145's pilot; "first by" is the row (every 30 s) by which its battery had
+first risen there.
+
+- In 2000107 B50 and B60 are X0U3WF8DKCRMIFOD5KG35 at every row to its death at 1301 s: plate 1 runs out under it at
+  540 s with 0.462, below both thresholds, and it never explores fed. E50A is E50 at every row to the end.
+- In 2000144 B50 and B60 part from X0U3WF8DKCRMIFOD5KG35 between 360 s and 390 s, from (−9.66, −0.53) with 0.847:
+  it turns back below 0.8 for plate 1; they explore on. B50 goes down to 0.51 and lies on plate 2 from 480 s, then
+  finds plates 3 and 6 by 750 s with a full battery, and plate 0 at 2280 s. B60 turns back below 0.6 having found
+  none and lies on dark plate 5 from 480 s with 0.511; plate 5 relights by 1050 s, when it has 0.24, and it lives the
+  2400 s, where X0U3WF8DKCRMIFOD5KG35, on dark plate 1, got up for plate 4 and died (the Question).
+- B50's price is touching: 17 blows and 185.5 s (1.89 of the score), where the other arms take 1 to 4 blows in
+  2000144. Its energy gained, 2.87, is nearly five times B60's.
+- E50A in 2000144 is X0U3WF8DKCRMIFOD5KG35 at every row to its death at 1369 s, as the plan's hand reading said:
+  plate 1 is the nearest plate it lasts, so it stays there. E50, which went for plate 5 at 360 to 390 s and lived,
+  had its gain from the walk afford forbids.
+
+![exp146's pilot: battery of X0U3WF8DKCRMIFOD5KG35, E50, B50, B60 and E50A in arenas 2000107 and 2000144](images/exp146-pilot.png)
+
+Lessons:
+
+- One arena splits B50 and B60 completely: at 0.5 the teacher finds all 4 plates it never found, at 0.6 none; and
+  B60 lives by luck, on a dark plate that relit in time. A pilot arena says little; exp143's pilot also gained in both
+  arenas, and its cells lost.
+- The cost of exploring on less battery is blows: in 2000144 B50 took over 4 times the blows of any other arm. Over 6
+  hours they may outweigh what the plates found give.
+- afford keeps the teacher on the nearest plate it lasts; E50's gain in 2000144 came from leaving it.
+
+**Decision (05:45).** B50's cells run: 40 on pc2 (`-g probe`, after exp145's; queued 05:34 to 05:35) and its films
+in exp138's four arenas (`runs/chk146`). B60 and E50A are dropped. The cells' Expected above (05:22) is B50's.
 
 ## 147. Why the explorer dies (2026-12-21, running)
 
