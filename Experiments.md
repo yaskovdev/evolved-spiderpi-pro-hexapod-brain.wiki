@@ -1827,6 +1827,61 @@ plate; UT s1 54 and 42, 82; Z60's energy over both worlds 0.64 ± 0.36 above UT 
 the teacher's) follow. If it dies a fifth more often than its teacher, its fit and films say where it parts from it
 (getting up fed, the walk to the frontier, or lying down short of its plate as exp162's pupil did) before more seeds.
 
+## 170. Waking fed, knowing three plates, all dark (2026-12-21, running)
+
+**Question.** Z60 (exp167) dies 98 times in the 6 flats, 60 of them asleep: 8 away from a plate, all with no frontier
+left, and 52 by a plate, 46 of these with a frontier left, a median 2.9 m from where it lay (`spider.deaths_known`). At
+the last wake before these 46 the nearest lit plate was a median 3.9 m away by the way, yet in 31 every lit plate was
+one it had not found, and 24 of the 31 knew three plates, all dark. 29 of the 31 woke with half a battery or more
+(median 0.69): knowing no lit plate it explores while fed (`--teach-explore-fed 0.50`); below half a battery the dark
+plates are shown (`--dark-fed 0.50 3`), and it walks to one and lies down with a median 0.41 left (about 820 s), which
+the plate's dark outlasts. In 10 a plate it knew was lit, but it woke with 0.23 to 0.42 and the plate it lay on ran dry
+under it; in 5 no plate was lit. Three mends, each one change on Z60, and a diagnostic:
+
+- **Z60P** adds `--dark-idle` (exp149): with no frontier left it is hungry, so the dark plates are shown and it waits
+  by one rather than lying down where it stands (the 8 away from a plate).
+- **Z50** explores fed down to 0.50 rather than 0.60 (`--lit-explore 0.50`), exp167's trend taken a step further
+  (B50L05 dies 140 times, Z80 127, Z60 98). It acts only while a lit plate is known, so on the 31 only by finding the
+  plates sooner.
+- **Z60U4P** explores until four plates are known, at any battery, and shows the dark plates only then
+  (`--teach-explore-until 4 --dark-fed 0.50 4`), with P so that no frontier left still shows them: the 24.
+- **Z60 k1** knows every plate from the start (`--know-chargers 1`): how many of Z60's deaths come of plates not found.
+
+![Z60's 46 deaths asleep by a plate with a frontier left: what was lit at its last wake, how far the frontier and the
+nearest lit plate were, and the battery it woke with against the time it then lay](images/exp170-question.png)
+
+**Seen before this plan** (23:04 on 21.12): exp167's Actual, Z60's deaths.tsv and plates.tsv in the 6 flats (the
+figure), a smoke run of Z60U4P and Z50 in 2 arenas over 300 s (no deaths); none of this plan's runs.
+
+**Setup.** `/tmp/x113/q164.sh deaths` with OUT=exp170 (the letter U sets `--teach-explore-until n` and
+`--dark-fed 0.50 n`; KNOW=1 sets `--know-chargers 1`): `spider.deaths` over 6 hours in flats home, 1, 3, 4, 5 and 8,
+both worlds, 4 threads a run (`runs/exp170/X0U3WF8DKCRMIFOD5KG35B50L05<arm>-<flat>-k0`, `-k1` for the diagnostic).
+pc1 tasks 81 and 82 (Z60P in flats 5 and 4), the Mac 1297 to 1302 (Z60P in the other 4 flats, Z50 in flats 5 and 4),
+pc2 2925 to 2940 (Z50 in the other 4 flats and Z60U4P at pueue priority 3, Z60 k1 at 2: behind exp169, ahead of the
+cells). Compared by arena with Z60's runs in exp167 (`spider.deaths_compare`, energy paired by arena), the deaths
+asleep away from or by a plate with `spider.deaths_known`, what was lit at the last wake with
+`/tmp/x113/byplate170b.py`. The runs should end by about 05:00 on 22.12.
+
+**Expected** (Z60 in exp167: 98 deaths, 66 robust and 32 nominal; 60 asleep, 8 of them away from a plate and 46 by
+one with a frontier left), written at 23:04:
+
+- Z60P's deaths asleep away from a plate fall from 8 to 3 or fewer: 70 %.
+- Z60P dies less often than Z60 (fewer than 98 deaths): 60 %.
+- Z60P's energy, paired by arena with Z60's, is not below it by more than twice the error: 75 %.
+- Z50 dies less often than Z60: 50 %.
+- Z50's deaths asleep by a plate with a frontier left are fewer than 46: 40 %.
+- Z50's energy, paired with Z60's, is above it: 50 %.
+- Z60U4P's deaths asleep by a plate with a frontier left fall to 31 or fewer: 60 %.
+- Z60U4P dies less often than Z60P: 35 %.
+- Z60U4P's energy, paired with Z60P's, is not below it by more than twice the error: 40 %.
+- Z60 knowing every plate dies fewer than 40 times: 50 %.
+
+**Decision** (set now). An arm joins the teacher if it dies less often than Z60 and its energy, paired by arena, is
+not below Z60's by more than twice the error; of those, the one dying least, a tie within 10 deaths going to the more
+energy. If none does, Z60 stays. If Z50 joins and P helps too, Z50P follows. The diagnostic joins nothing: it bounds
+what finding the plates sooner could save. If U4P trades deaths asleep for deaths astray, as exp152's V did, the next
+try is lying down with more battery (`--dark-fed` above 0.50) rather than exploring more.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
@@ -1841,7 +1896,9 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   in 6 flats, 107 knew fewer than every plate). exp167's Z60 (`--lit-explore 0.60`) explores fed while its battery
   spares the walk to a frontier: it dies 98 times, gathers more energy and joins the teacher; its pupil is distilled
   (exp169). Of its 60 deaths asleep, 46 lie by a plate with a frontier left; knowing two plates, both dark, and no
-  frontier, it lies down with no aim, as no dark plate is shown below three known (`--dark-fed`).
+  frontier, it lies down with no aim, as no dark plate is shown below three known (`--dark-fed`). exp170 tries
+  waiting by a dark plate once no frontier is left (P), exploring fed down to 0.50 (Z50) and exploring until four
+  plates are known (U4P).
 - **The frontier cut at doorways**
   ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
   not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor
