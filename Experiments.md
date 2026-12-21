@@ -5258,6 +5258,35 @@ If the B arm scores higher than X0U3WF8DKCRMIFOD5KG35 over 6 hours and loses to 
 joins the teacher (with E, if exp145's rule adds it, after a pilot of the two together); else B is dropped. E50A
 replaces E50 if it scores higher than E50 over 6 hours and loses to it neither over 6 hours nor over 2.
 
+## 147. Why the explorer dies (2026-12-21, running)
+
+**Question.** exp143's rule sends X0U3WF8DKCRMIFOD5KG35's deaths back to map_diag, which so far has traced four (in
+flats 1 and 4; exp143's Question): two late ones, where it lay on its last plate, now dark, and got up for a far plate
+with too little battery, and two early ones, where it explored and missed a plate. exp143's extra deaths with S30 were
+not traced. Which kind are its 57 deaths at k0 over 6 hours, and S30's extra ones? `spider.deaths` (exp105) runs a
+cell's arenas as score does and sorts each death by what happened from its last wake: asleep (it died asleep), out of
+reach (no plate lit when it last woke was within its reach by the true way), stuck (it touched at least a quarter of
+its last 300 s) or astray (the rest: a lit plate within reach, yet it did not get there).
+
+**Seen before this plan.** exp142's and exp143's cells (the deaths per flat, exp143's Actual) and the four map_diag
+traces; nothing of `spider.deaths` on X0U3WF8DKCRMIFOD5KG35.
+
+**Setup.** `/tmp/x113/q147.sh`: `spider.deaths runs/exp147/X0U3WF8DKCR<arm>-<flat>-k0` with exp142's cells' arguments
+(q145.sh's) at k0 over 21600 s, X0U3WF8DKCRMIFOD5KG35 in flats 1, 3, 4 and 5 (38 of its 57 deaths) and
+X0U3WF8DKCRMIFOD5KG35S30 in flats 3 and 5 (24 deaths, 11 where X0U3WF8DKCRMIFOD5KG35 lives), on pc2: a deaths.tsv
+each and a picture of each death's way from its last wake.
+
+**Expected** (nominal unless said):
+
+- Arena by arena, the fitness and life of every run equal its cell's table (exp142's, exp143's), both worlds: 85 %.
+- Out of reach is the commonest of X0U3WF8DKCRMIFOD5KG35's classes over the four cells: 50 %.
+- At least a quarter of its deaths there are asleep: 45 %.
+- In flats 3 and 5 X0U3WF8DKCRMIFOD5KG35S30 dies asleep in more arenas than X0U3WF8DKCRMIFOD5KG35: 85 %; at least 6
+  of its 11 deaths where X0U3WF8DKCRMIFOD5KG35 lives are asleep: 70 %.
+
+The commonest class of X0U3WF8DKCRMIFOD5KG35's deaths is the next fault of the teacher to cut, after exp145's and
+exp146's results.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
