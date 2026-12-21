@@ -5861,8 +5861,14 @@ X0U3WF8DKCRMIFOD5KG35 in flats 1, 3, 4 and 5, exp146's cells, and the nominal ha
 `spider.deaths runs/exp150/X0U3WF8DKCR<arm>-<flat>-k0` with exp149's cells' arguments at k0 over 21600 s, B50L05 and
 N05L05P at home and in flats 1, 4, 5 and 8, 64 arenas, nominal and robust. The Mac runs both arms in flats 4 and 5
 and B50L05 at home and in flat 8 (tasks 1124 to 1129), pc1 N05L05P at home and in flats 8 and 1 and B50L05 in flat 1
-(1015 to 1018), all queued at 09:16 behind exp149's 2-hour cells, both on cd3c639. The deaths are typed as above
-and binned by time (0, 700, 1200, 1500, 2400, 3600, 7200 and 21600 s); the plates found are read from plates.tsv.
+(1015 to 1018), all queued at 09:16 behind exp149's 2-hour cells. The deaths are typed as above and binned by time
+(0, 700, 1200, 1500, 2400, 3600, 7200 and 21600 s); the plates found are read from plates.tsv. At 09:37, before any
+of the runs started, a0012f7 (on the Mac and both PCs; the runs take it) gave plates.tsv two more columns:
+`floor_at`, when the robot's map first held the floor before the plate's tag looked (the blocks 0.3 and 1 m out, so
+its frontier no longer leads there), and `missed`, the seconds the plate was then lit, the robot alive and its memory
+without the plate. That is issue 53's case, counted in every arena. In a check of B50L05 in flat 5 over 1800 s (2
+arenas, both worlds, 40 plates; `/tmp/x113/chkfloor`) the robust 2000101's plate 1, 2.5 m from the start, was held
+looked at 17 s and known only at 453 s (436 s missed); 2 more plates missed 100 s or more.
 
 **Expected** (nominal, the five flats, 320 arenas an arm, unless said), written at 09:20, before any of the runs'
 results:
@@ -5877,11 +5883,19 @@ results:
 - In flats 4 and 5 (the arenas that lived 6 hours) B50L05's share of plates known by 1200 s is within 0.05 of B50's:
   80 %; N05L05P's is more than 0.05 below B50L05's in at least one of them: 50 %.
 
+Written at 09:42, before any of the runs started (B50L05, nominal, every plate of the arenas):
+
+- In flats 4, 5 and 8 at least 1 plate in 10 is missed 300 s or more: 60 %; at home and in flat 1 fewer than 1 in
+  20: 70 %.
+- Of the plates never known in 6 hours in the arenas that lived, at least half had their floor held looked: 50 %.
+
 **What comes next** (set now). The joiner's gap to X0U3WF8DKCRM at k1, split as above over exp149's cells: if the
 part in the arenas where it lives is the larger, finding the plates sooner is the next thing to build (issue 53's
 faced-wall frontier). Otherwise the commonest type of its deaths here picks it. D: the walk priced over the map's way
 rather than the straight line. B: the dark hold's length (exp147's next after L) or N's return in time. A: going back
-to a known plate before the battery runs short while fewer than 3 plates are known. C: L's spare.
+to a known plate before the battery runs short while fewer than 3 plates are known. C: L's spare. Where finding the
+plates sooner is next (added at 09:42), the missed seconds say how: if the big flats miss 1 plate in 10 for 300 s or
+more, the faced-wall frontier; if fewer, exploring more (not otherwise) is what finds them sooner.
 
 ## What the literature says
 
