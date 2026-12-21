@@ -985,6 +985,10 @@ PWF8DKCRSMIFOD5KG35UA, seed 1, grafted (…T), its distil_fit `--events --dock` 
 task at pueue priority 1 (pc/priority.sh), as exp159's and exp161's on pc2, so as not to wait for exp156's scores.
 The distil should end by about 21:00 and the deaths by about 22:15.
 
+Changed at 15:37, before any of its results: s2 and s3 too, on pc2's idle threads, each with its fits but no deaths
+(`SEEDS="2 3" PRIORITY=1`), so that the fit compares 3 seeds with exp159's 3; their deaths come only if s1 passes.
+The Expected below stay s1's; the 3 seeds' fit is told beside them.
+
 **Expected** (against exp144's s1 as exp161's, and against exp159's s1), written at 15:31:
 
 - In the robust world it dies stuck fewer than 16 times (exp144's s1 32): 50 %.
