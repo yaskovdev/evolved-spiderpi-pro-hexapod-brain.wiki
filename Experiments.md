@@ -1859,7 +1859,7 @@ plate; UT s1 54 and 42, 82; Z60's energy over both worlds 0.64 ± 0.36 above UT 
 the teacher's) follow. If it dies a fifth more often than its teacher, its fit and films say where it parts from it
 (getting up fed, the walk to the frontier, or lying down short of its plate as exp162's pupil did) before more seeds.
 
-## 170. Waking fed, knowing three plates, all dark (2026-12-21, running)
+## 170. Waking fed, knowing three plates, all dark (2026-12-21, done: exploring until four plates are known joins)
 
 **Question.** Z60 (exp167) dies 98 times in the 6 flats, 60 of them asleep: 8 away from a plate, all with no frontier
 left, and 52 by a plate, 46 of these with a frontier left, a median 2.9 m from where it lay (`spider.deaths_known`). At
@@ -1914,23 +1914,118 @@ energy. If none does, Z60 stays. If Z50 joins and P helps too, Z50P follows. The
 what finding the plates sooner could save. If U4P trades deaths asleep for deaths astray, as exp152's V did, the next
 try is lying down with more battery (`--dark-fed` above 0.50) rather than exploring more.
 
+**Actual** (the last runs ended at 00:45 on 22.12, the Mac's Z50 in flats 5 and 4; `spider.deaths_compare` and
+`spider.deaths_known`; written at 00:54): 8 of the 10 items as expected, all but Z50's two. Z60P lies down away from a
+plate once against Z60's 8 (item 1 ✓), dies 97 times against 98 (65 robust, 32 nominal; item 2 ✓) and gathers as much
+energy (+0.002 ± 0.034, paired by arena; item 3 ✓). Z50 dies 97 times too (64 and 33; item 4 ✓), but 49 of its deaths
+lie by a plate with a frontier left (item 5 ✗), and its energy is 0.012 ± 0.219 below Z60's (item 6 ✗). Z60U4P dies 87
+times (62 and 25), 20 of them asleep by a plate with a frontier left (item 7 ✓): fewer than Z60P (item 8 ✓), with
+0.435 ± 0.114 more energy than Z60P (item 9 ✓) and 0.437 ± 0.118 more than Z60. Z60 knowing every plate dies 29 times
+(24 and 5; item 10 ✓) and gathers 2.17 ± 0.20 more.
+
+![exp170's deaths in flats home, 1, 3, 4, 5 and 8 by kind, those asleep split by where the robot lay and whether a
+frontier was left, and the energy paired by arena with Z60's](images/exp170-actual.png)
+
+What U4P saves and what it leaves. Its deaths asleep by a plate with a frontier left fall from 46 to 20, but those with
+no frontier left rise from 6 to 28; its deaths astray stay at 34. Where Z60 dies and U4P lives (20 arena-worlds), U4P
+knew 5.6 plates (robust) and 7.0 (nominal) by Z60's death, against Z60's 2.9; of the 9 where U4P dies and Z60 lives, 7
+had no frontier left. Exploring until four plates are known finds more plates, but in 27 arena-worlds the frontier runs
+out first: the robot has looked at all the floor it can reach and still does not know every plate (exp171).
+
+P alone changes almost nothing: Z60P dies where Z60 dies but for one. Its 7 fewer deaths away from a plate turn into
+deaths by one with no frontier left (14 against 6): it waits by a dark plate rather than where it stands, and the plate
+does not relight in time. Z50 dies as often as Z60, but elsewhere: in 47 arena-worlds where Z60 lives, and it lives in
+48 where Z60 dies. Where it lives and Z60 dies, it knew 5.5 plates (robust) by Z60's death against Z60's 3.1; where it
+dies and Z60 lives, 2.9 against 5.4. Exploring fed down to 0.50 changes which plates are found first, and the plates
+found decide who lives.
+
+**Lessons.** Exploring until four plates are known saves deaths (87 against 98), gathers more energy and trades no
+deaths asleep for deaths astray. What it leaves is a frontier that runs out before the plates are found: 28 of its 87
+deaths lie by a dark plate with no frontier left, 27 of them in a flat with plates it does not know. Waiting by a dark
+plate (P) only moves the deaths away from a plate to beside one. Exploring fed a little longer (Z50) shuffles who lives
+without saving any: the plates found decide it. The plates not found cost up to 69 of Z60's 98 deaths.
+
+**Decision** (by the plan's): Z60P, Z50 and Z60U4P each die less often than Z60, with energy not below it by more than
+twice the error; Z60U4P dies least (87; Z60P and Z50 97, and with less energy either way), so U4 and P join the
+teacher, which is now Z60U4P. Z50 does not join, so no Z50P. U4P traded no deaths asleep for deaths astray (34 and 34),
+so lying down with more battery does not follow. Its 28 deaths with no frontier left go to exp171.
+
+## 171. A frontier renewed while the flat has plates the robot does not know (2026-12-22, running)
+
+**Question.** Z60U4P, the teacher since exp170, dies 87 times in the 6 flats; 28 of these deaths lie asleep by a plate
+with no frontier left, and in 27 of them the flat had plates it did not know (1 to 9). A block of 16 cells closes once
+half its cells are looked at, and a cell counts as looked once a camera ray crosses it within 2 m, whereas a tag is read
+only from 2 m or nearer, within the camera's field and at most 60° slantwise: the floor can all count as looked while
+some tags were never faced. Since its last wake, a tag of a plate it did not know lay in the camera's sight in only 1
+of the 28. `--frontier-renew GAP BATTERY` (66c0c70) forgets the floor looked at once no frontier is left, while the
+robot knows fewer plates than its flat has and its battery is BATTERY or more, at most once every GAP seconds (the
+first at any time); the frontier it then finds goes quiet once its battery falls below BATTERY or it knows every plate.
+`--frontier-reopen` (9a07aeb) forgets only the blocks' counts: the floor looked at stays so, and the cells not looked
+at in closed blocks, as along the walls where the camera's rays stopped, are frontier again. Does a frontier renewed
+save these deaths, and at what cost elsewhere? Both are told how many plates the flat has, as an owner could tell the
+robot how many chargers there are. Three arms on Z60U4P, each at most once every 30 minutes:
+
+- **C30b0** forgets all the floor looked at, at any battery.
+- **C30b0r** reopens the closed blocks, at any battery.
+- **C30b30r** reopens them with 0.30 of a battery or more; below, it waits by a dark plate as before.
+
+![U4P's 28 deaths asleep by a plate with no frontier left: the battery it lay down with (or charged to, lying) against
+the time it lay down, with the arms' gates; and where it died, the way to the nearest frontier once the blocks' counts
+are forgotten against the way to the nearest plate it did not know](images/exp171-plan.png)
+
+**Seen before this plan** (00:54 on 22.12): exp170's Actual; U4P's deaths.tsv, plates.tsv and death snapshots in the 6
+flats; films of the first design (`--frontier-renew 1800 0.60`) in flat 1's nominal arena 2000133 and home's 2000161,
+and of C30b0 and C30b0r in home's 2000161; none of this plan's runs. Lying costs a battery in about 2000 s, so the time
+it lay until its death gives the battery it lay down with, or charged to on a plate that relit: 0.30 or more in 15 of
+the 27, 0.60 or more in 1 (the figure, left). The first design, gated at 0.60, renewed for neither film's robot, which
+died as U4P's did (at 1019 s and 1156 s); C30b0 and C30b0r renewed at 414 s in home's (battery 0.45, knowing 2 of 4
+plates), and the robot lived the film's hour. In all 28 snapshots a frontier lies 1.1 to 7.5 m away by the way once
+the blocks' counts are forgotten, and 65 of the 66 plates it did not know have an open way over its own map, the
+nearest 1.6 to 8.9 m away (the figure, right): its map walls off none but one.
+
+**Setup.** `/tmp/x113/q164.sh deaths` with OUT=exp171 (the letter C30 sets `--frontier-renew 1800 B`, b0 and b30 the
+battery B as 0 and 0.30, r `--frontier-reopen`): `spider.deaths` over 6 hours in flats home, 1, 3, 4, 5 and 8, both
+worlds, k0, 4 threads a run (`runs/exp171/X0U3WF8DKCRMIFOD5KG35B50L05Z60U4P<arm>-<flat>-k0`), on pc2 at pueue
+priority 3 (tasks 2941 to 2958: behind exp169's, ahead of exp156's cells). Compared by arena with Z60U4P's runs in
+exp170 (`spider.deaths_compare`, energy paired by arena) and with `spider.deaths_known`. The runs should end by about
+07:00.
+
+**Expected** (Z60U4P in exp170: 87 deaths, 62 robust and 25 nominal; 28 asleep by a plate with no frontier left, 20
+with one left, 34 astray), written at 00:54:
+
+- C30b0r's deaths asleep by a plate with no frontier left fall from 28 to 14 or fewer: 55 %.
+- C30b0r dies less often than Z60U4P (fewer than 87 deaths): 60 %.
+- C30b0r dies in 15 or fewer arena-worlds where Z60U4P lives: 50 %.
+- C30b0 dies more often than C30b0r: 60 %.
+- C30b0 dies astray 39 times or more (5 above Z60U4P): 45 %.
+- C30b30r dies astray less often than C30b0r: 60 %.
+- C30b30r dies less often than Z60U4P: 50 %.
+- The arm dying least gathers energy, paired by arena with Z60U4P's, not below it by more than twice the error: 70 %.
+
+**Decision** (set now). An arm joins the teacher if it dies less often than Z60U4P and its energy, paired by arena, is
+not below Z60U4P's by more than twice the error; of those, the one dying least, a tie within 10 deaths going to the more
+energy. If none does and the renewal trades deaths asleep for deaths astray (its deaths with no frontier left fall, its
+deaths astray rise about as much), the next try gates it by the way rather than by a fixed battery: renew only while
+the battery spares the walk to the frontier and on to a plate. If its deaths with no frontier left do not fall, the
+frontier is not what is missing, and the films of those deaths say what is.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
 
 ## What next
 
-As of 2026-12-21, evening. The plan agreed on 2026-12-10 (a changing world, the frontier, forgetting, a way over the
+As of 2026-12-22, night. The plan agreed on 2026-12-10 (a changing world, the frontier, forgetting, a way over the
 map, a hand-written baseline, a held-out test) ran as experiments 5–9. The way now is a hand-made teacher, its flags
 tested one by one, distilled into the brain; the wider picture is on [Goals and plan](Goals-and-plan), "Where we are".
 
-- **The lazy teacher** (exp166, exp167): the teacher explored only when it knew no lit plate (of B50L05's 140 deaths
-  in 6 flats, 107 knew fewer than every plate). exp167's Z60 (`--lit-explore 0.60`) explores fed while its battery
-  spares the walk to a frontier: it dies 98 times, gathers more energy and joins the teacher; its pupil is distilled
-  (exp169). Of its 60 deaths asleep, 46 lie by a plate with a frontier left; knowing two plates, both dark, and no
-  frontier, it lies down with no aim, as no dark plate is shown below three known (`--dark-fed`). exp170 tries
-  waiting by a dark plate once no frontier is left (P), exploring fed down to 0.50 (Z50) and exploring until four
-  plates are known (U4P).
+- **The lazy teacher** (exp166, exp167, exp170): the teacher explored only when it knew no lit plate (of B50L05's 140
+  deaths in 6 flats, 107 knew fewer than every plate). exp167's Z60 (`--lit-explore 0.60`) explores fed while its
+  battery spares the walk to a frontier: it dies 98 times; its pupil is distilled (exp169). exp170's Z60U4P explores
+  until four plates are known, at any battery, and waits by a dark plate once no frontier is left: it dies 87 times,
+  gathers more energy and is the teacher now. Knowing every plate from the start, Z60 would die 29 times. Of U4P's
+  deaths, 28 lie by a dark plate with no frontier left, 27 in a flat with plates it does not know: exp171 renews the
+  frontier then (`--frontier-renew`, `--frontier-reopen`).
 - **The frontier cut at doorways**
   ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
   not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor
