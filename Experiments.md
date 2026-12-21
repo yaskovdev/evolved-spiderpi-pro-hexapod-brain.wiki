@@ -951,6 +951,17 @@ the second stands item is ✓ (none of its robust deaths ends a stand past its p
 
 ![exp159 s1's stands near its plate against exp144's pupils'](images/exp159-s1-stands.png)
 
+**Added at 16:43, before any of its results:** s1's films in exp154's five stand arenas, as exp156's
+(`BRAIN=runs/exp159-PWF8DKCRSMIFOD5KG35UT-s1/champion.npz OUT=film159 /tmp/x113/qfilm.sh mac "" FLAT ARENA`: q156f.sh
+with the brain and the output as variables; to `runs/film159`), against exp144's s1's (exp154) and exp156's R1
+pupil's. exp144's s1 died in all five, standing by its plate; exp156's pupil lived out four and stalled in flat 3's
+2000150 (320 s awake with its plate behind it, 0.31 to 0.69 m off its centre, then dying empty). Expected:
+
+- It lives out the 900 s filmed in at least four of the five arenas: 65 %.
+- It dies standing awake within 0.4 m of its plate (a stand that ends the film) in none of the five: 75 %.
+- In flat 3's 2000150 it never stays awake with its plate behind it, moving under 0.02 m a decision, for over 60 s
+  at a time (exp156's pupil 320 s): 50 %.
+
 ## 160. The newest teacher's pupil, with the lying motion untaught and without (2026-12-21, distils running)
 
 **Question.** The newest teacher (X0U3WF8DKCRMIFOD5KG35B50L05, exp149) has no pupil yet: it waited for the stand past
