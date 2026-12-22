@@ -87,7 +87,13 @@ too old for it.
   exp179's it took 1, which with the untaught lying motion (U) lost to 0.5. `DRY=1` prints the
   commands. `EXP=exp165 BRAIN=runs/exp160-PWF8…-s1 pc/cells.sh pc2` queues a brain's 20 cells (to
   `runs/EXP/EXP-<name>-<flat>-k<k>-s21600`). Until 22.12 they were `q164.sh`, `q165.sh` and `qcells.sh` in
-  `/tmp/x113`, which the plans of exp163 to exp176 cite: the same commands (their dry runs compared).
+  `/tmp/x113`, which the plans of exp163 to exp176 cite: the same commands (their dry runs compared). `FUSED=1`
+  (since 22.12, [issue 61](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/61)) distils with
+  `--fused-rnn --torch-threads 1`: one fused torch call a window instead of a Python loop over its steps, within
+  1.5e-7 of the loop's loss after 12 Adam steps, its training about three times faster (a smoke on pc2: round 0
+  41.5 s against 14.1 s, round 1 76.8 s against 24.1 s, round 0's fits the same), which should save about an hour a
+  full distil on pc2. New pupil experiments take it; reruns of older ones keep the loop, which gives the old code's
+  bits. The log and `rounds.csv` split each round's seconds into episodes, training and test.
 - **Status**: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` (on the Mac `bash pc/status.sh`): the threads
   busy, the slots, each queued run's id, state (`Waiting`: started by the queue, waiting for threads) and last
   generation. A run's log: `pueue log <id>` (in WSL: `.local/bin/pueue`, with `--cd ~`).
