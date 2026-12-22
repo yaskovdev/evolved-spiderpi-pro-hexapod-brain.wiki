@@ -5001,7 +5001,7 @@ second mend: a robot holding no plate lit explores only while its battery lasts 
 dark and that plate's wait, at any count of plates known (exp203's B). Both are tried on c38e20, which joined in
 exp201.
 
-## 203. A truer relight for the last walk, and exploring only while the wait lasts (2026-12-22, planned)
+## 203. A truer relight for the last walk, and exploring only while the wait lasts (2026-12-22, done: none joins)
 
 **Question.** exp202: of c38e10's 17 deaths asleep, a known plate could have saved 16, the plate lain on 12, and a
 plate not known only 1. Two habits gave those plates up. The last walk took the memory's relight, at least the world's
@@ -5062,6 +5062,57 @@ same trap, if milder:
 - h05 dies more than 150 times in the ten flats: 85 %.
 - h05 dies fewer times than h20: 80 %.
 - t600h05 dies more than 150 times (t600 changes the last walk, not the h line): 80 %.
+
+**Actual** (the last run, pc2's 3681, ended at 23:53 on 22.12; `FETCH=1 PNG=1 bash /tmp/x113/an203.sh`, the plates
+known as each robot died by `/tmp/x113/fig203.py`, the deaths where c38e20 lives by `/tmp/x113/pairs203.py`; written
+at 00:08 on 23.12): 1 of the 8 items as expected, and the Addition's 3 of 3. No arm joins: each dies more than c38e20,
+paired by arena, and has less energy.
+
+| arm | deaths | robust | nominal | paired with c38e20 | not slow | energy, both worlds, paired |
+|---|---|---|---|---|---|---|
+| c38e20 (exp201) | 66 | 51 | 15 | | 26 | 10.617 |
+| t600 | 88 | 65 | 23 | +22 ± 5.1 | 37 | −0.115 ± 0.034 |
+| t900 | 83 | 62 | 21 | +17 ± 4.6 | 35 | −0.084 ± 0.028 |
+| h05 | 407 | 214 | 193 | +341 ± 19.0 | 342 | −3.671 ± 0.195 |
+| h20 | 679 | 347 | 332 | +613 ± 25.1 | 610 | −6.242 ± 0.218 |
+| t600h05 | 405 | 212 | 193 | +339 ± 19.0 | 340 | −3.704 ± 0.196 |
+
+t600 dies 88 times (item 1 ✗), 38 of them asleep (item 2 ✗), and t900 83, 5 ± 2.6 fewer paired by arena (item 3 ✗).
+h05 dies 407 times (item 4 ✗) with 3.671 ± 0.195 less energy an arena (item 5 ✗), and h20 has less still (item 6 ✓).
+t600h05 dies 405 times, not the fewest (item 7 ✗). Not slow, t600 and t900 die 37 and 35 times (item 8 ✗). The
+Addition: h05 dies more than 150 times ✓, fewer than h20 ✓, and t600h05 more than 150 times ✓.
+
+![The deaths in the ten flats of c38e20 and the five arms, robust and nominal by class, and their energy paired by
+arena with c38e20's](images/exp203-ten.png)
+
+The plates each robot knew as it died tell the two mends' costs apart. t600's and t900's extra deaths all knew four
+plates (44 and 40 against c38e20's 22; at every other count as many as c38e20's), in the six flats of four plates the
+whole flat. h05, h20 and t600h05 died knowing a single plate 319, 612 and 319 times: the trap the Addition read.
+
+![How many plates each robot knew as it died, by class, in the ten flats, for c38e20 and the five
+arms](images/exp203-known.png)
+
+The trap of t600 and t900 is in the last walk's test (`spider/fast_reflex.py`): lying on a plate held dark, the robot
+gets up only while the memory expects that plate to relight after its battery runs out lying. With t600 or t900 the
+expected relight is fixed, 600 or 900 s after the memory found the plate dark; once that moment passes and the plate
+is still dark, it counts as relighting at once, and the robot never gets up, though the plate may relight up to 1200 s
+after it went dark. Of t900's 19 deaths where c38e20 lives (robust 12, nominal 7), 18 knew four plates. 11 died
+asleep, 858 to 1058 s after they last woke with 0.39 to 1.0 of a battery, all but one on a dark plate, with a lit plate
+held elsewhere. 8, all robust, died astray 38 to 68 s after getting up with 0.11 to 0.21 of a battery for a last walk
+to a lit plate; why c38e20 lives there, the films will show.
+
+**Lessons.** A fixed relight, the world's shortest or its middle, is wrong for most plates, and the last walk's test
+cannot tell when it has failed: a relight expected in the past keeps the robot lying on. The memory's wait, the
+longest, at least lets it get up. A clock must hold each plate's own dark time. That time is fixed for the episode, so
+one relight seen bounds it from above, and such a bound never fails; exp206's oracle measures what it could save at
+most. The h line counts the memory's hold, at least 1200 s after a miss, more than half a battery of lying, so the
+robot turns back from the plate it ran dry before it finds a second, and dies knowing one: exploring only while the
+wait lasts needs the true wait too.
+
+**Decision** (by the plan's). No arm passes exp149's rule. The films of the deaths of the arm dying fewest, t900,
+where c38e20 lives (19) are queued: pc1 388–406 at 00:05 on 23.12, `runs/film203` (`/tmp/x113/film203-list.txt`:
+flat, seed, world, length). The next mend waits on exp206: if knowing each plate's relight saves at least 10 deaths,
+a clock per plate (exp206's Decision); the h line would then count the clock's wait, not the memory's hold.
 
 ## 204. The pupil of the teacher with the last walk (2026-12-22, planned)
 
