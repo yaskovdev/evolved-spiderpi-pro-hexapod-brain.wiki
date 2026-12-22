@@ -2724,6 +2724,28 @@ at but never mapped sealed a doorway, so it knew two plates of four, both in one
 until they ran dry under it (U4P, which lives in both, knew all four by 506 s). Most of flat 6's band came from
 camera rays at the near limit, which mark nothing but looked on to 2 m: exp181 mends that before any weighing.
 
+**Addition: seeds 2 and 3** (written at 12:06 on 22.12; their deaths in flats 1, 3, 4 and 5 by
+`spider.deaths_compare` against U4P's in `runs/exp170e`, their 20 cells by `spider.paired --cells` against U4P's in
+`runs/exp170`, then the 8 cells of flats 2, 6, 7 and 9 alone; `/tmp/x113/fig177seeds.py`). Seed 1's win is the
+seed's. In flats 1, 3, 4 and 5 seeds 2 and 3 die 62 and 66 times against U4P's 59 (seed 1: 42), 44 and 41 of them
+robust, 18 and 25 nominal; their energy, paired by arena with U4P's over both worlds, is −0.204 ± 0.316 and
+−0.527 ± 0.318 an arena (seed 1: +0.446 ± 0.298). Over the 20 cells each trails U4P's by less than 0.3 in each world:
+−0.136 ± 0.111 and −0.181 ± 0.111 nominal, −0.005 ± 0.125 and −0.115 ± 0.127 robust. In the 8 cells of the flats
+held out of U4's tuning all three seeds trail nominal (−0.295 ± 0.133, −0.215 ± 0.130 and −0.129 ± 0.119) and none
+robust (+0.076, +0.053 and +0.115, each within its error of about 0.14).
+
+![U4P's pupil's three seeds: deaths in flats 1, 3, 4 and 5 against U4P's, and the cells paired with U4P's, over all
+20 and over the 8 held out of U4's tuning](images/exp177-seeds.png)
+
+**Lessons.** The recipe copies its teacher, no better: its three seeds die 42 to 66 times where the teacher dies 59,
+so one seed's 17 fewer deaths said nothing of the recipe (exp156's lesson again). The nominal loss in the held-out
+flats is the recipe's, every seed shows it: in the films above the pupil's map sealed a doorway, which `--look-near`
+mends (exp181), and exp182 distils the teacher that has it.
+
+**Decision.** exp182's pupil is judged against its teacher, U4Pn (its plan's items 2 and 3); against exp177's seed 1
+(item 4) it meets the best of three seeds, so a loss there says little. A pupil that beats its teacher in one seed
+gets seeds 2 and 3 before the win is claimed.
+
 ## 178. Walls the camera has not faced, only until four plates are known (2026-12-22, done: none joins; WIu4 trades)
 
 **Question.** exp151 to exp157's teacher walked to viewpoints of the walls its camera had not faced
@@ -3255,10 +3277,11 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   mend. Z60's pupil copies Z60 too (64 deaths against 68 in flats 1, 3, 4 and 5), dying short of a lit plate more
   often; U4P's pupil copies U4P too (exp177: 88 deaths against 101 in eight flats, energy within the error), but in
   the flats held out of U4's tuning it dies more often nominal, where its films show a doorway sealed by its own map
-  (issue 58, exp181); its seeds 2 and 3 run. Its twin distilled in the robust world alone (exp179) loses there beyond
-  twice the error (61 deaths against 42 in flats 1, 3, 4 and 5, 11 of them stuck against 1), so pupils keep
-  `--robust 0.5`. Weighing the docking (exp161) docks better but dies astray more; leaving the motion untaught while
-  the robot lies too (exp162) docks better but lies down short of the plate.
+  (issue 58, exp181); its seeds 2 and 3 die 62 and 66 times against U4P's 59 in flats 1, 3, 4 and 5 (seed 1: 42),
+  and every seed loses nominal in the held-out flats: the recipe copies its teacher, no better. Its twin distilled in
+  the robust world alone (exp179) loses there beyond twice the error (61 deaths against 42 in flats 1, 3, 4 and 5, 11
+  of them stuck against 1), so pupils keep `--robust 0.5`. Weighing the docking (exp161) docks better but dies astray
+  more; leaving the motion untaught while the robot lies too (exp162) docks better but lies down short of the plate.
 - **exp159's pupil over 6 hours** (exp163): s1 nears its teacher; the cells of s2 and s3 run.
 - **Walls the camera has not faced**
   ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)):
