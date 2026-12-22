@@ -5051,6 +5051,18 @@ Whichever joins, exp204's pupil stays c38e20's; the mend goes to the next pupil.
 runs removed at 22:37. The runs go to `runs/exp203`. Analysis: `FETCH=1 PNG=1 bash /tmp/x113/an203.sh`
 (deaths_compare against exp201's c38e20; the figure exp203-ten.png).
 
+**Addition** (23:40 on 22.12, before any result of h05 or t600h05 was looked at). Seen by then: h20 in the Mac's five
+flats (350 deaths against c38e20's 33 there, 315 of them knowing a single plate) and t600 and t900 in home, 1 and 2
+(6 ± 2.4 and 7 ± 2.6 deaths more than c38e20, paired by arena). h20's trap: the h line counts a plate's wait as the
+memory holds it, at least 1200 s after a miss (0.6 of a battery of lying), so with 0.20 more the robot turns back
+almost at once from the plate it ran dry, and knowing one plate it never finds a second, though one plate refills
+1.04 batteries an hour while lying on it uses 1.80. h05's line is 0.15 lower, still above 0.65 after a miss, so the
+same trap, if milder:
+
+- h05 dies more than 150 times in the ten flats: 85 %.
+- h05 dies fewer times than h20: 80 %.
+- t600h05 dies more than 150 times (t600 changes the last walk, not the h line): 80 %.
+
 ## 204. The pupil of the teacher with the last walk (2026-12-22, planned)
 
 **Question.** exp195: U4Pnc38's pupil copies its teacher (59 deaths a seed in the pupils' eight flats against 63),
