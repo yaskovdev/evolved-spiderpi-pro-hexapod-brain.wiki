@@ -4739,7 +4739,7 @@ still die: the slow robots are now most of what is left, and their last walks ru
 the last walk by the robot's learnt gain, as `--walk-gain` prices the others (exp186); whether a robot at half the
 parquet's pace is one to plan for is a question for the user.
 
-## 200. More to spare for the last walk (2026-12-22, planned)
+## 200. More to spare for the last walk (2026-12-22, done: joins, 73 of 89)
 
 **Question.** In exp199's films the last walk died on the way in 5 of 15: it cost 1.26 to 1.62 times its price as
 the crow flies, more than its 0.05 to spare covered. Does getting up with 0.10 to spare save such walks without
@@ -4764,6 +4764,37 @@ were free, `OUT=exp200 P=5 pc/teacher.sh deaths pc2 "" ARM:FLAT`, paired by aren
 below by twice the paired error), the one with fewer deaths joins the teacher; within the paired error of each other,
 the one with more energy. If neither passes, the last walk is priced by the way to the plate and the robot's learnt
 gain before it is tried again.
+
+**Actual** (the last run ended at 21:45 on 22.12; `spider.deaths_compare --flats` over the ten flats against c38
+(exp193) and c38e05 (exp199), `/tmp/x113/an200.sh`, the deaths on a dark plate by `/tmp/x113/dark199.py e10`; written at
+21:48): 4 of the 4 items as expected. With 0.10 to spare the teacher dies 73 times (robust 58, nominal 15): against
+c38's 89, −16 ± 4.9 paired by arena (item 1 ✓), and against c38e05's 79, −6 ± 3.7 (robust −6 ± 3.2, nominal +0 ± 2.0;
+item 2 ✓). Where c38 lives it dies 4 times, never astray (twice asleep, twice out of reach), where c38e05 died astray
+once (item 3 ✓). Its energy is 0.035 ± 0.025 above c38e05's an arena over both worlds (item 4 ✓) and 0.067 ± 0.026 above
+c38's. None of its deaths is on a dark plate with a lit one held. The gain is in the slow robots: robust below forward
+gain 0.7 it dies 45 times, against 51 for c38 and c38e05; not slow it dies 28 times as c38e05 does (+0 ± 2.4), but 11 of
+them asleep against 5 and 14 astray against 21.
+
+Of the 23 arenas where c38 died asleep and c38e05 astray, c38e10 lives in 5, dies astray in 11, out of reach in 1 and
+asleep in 6, each of the 6 on a dark plate with none held lit. It also lives in 4 arenas where c38 and c38e05 both died
+astray, and dies in 4 where c38e05 lives (twice asleep, twice out of reach).
+
+![The deaths in the ten flats of c38, the teacher with the last walk (c38e05) and with 0.10 to spare (c38e10), robust
+and nominal by class, and their energy paired by arena with c38's](images/exp200-ten.png)
+
+**Lessons.** More to spare is what the slow robots needed: it lives in 10 arenas where c38e05 dies, at the price of 4
+where c38e05 lives, and the robots that are not slow die as often, more of them asleep. The trigger walks for the plate
+expected to relight soonest without asking whether the battery left on arrival lasts until then
+(`spider/fast_reflex.py`); with more left on arrival the robot may reach that plate and die on it waiting, which the 6
+asleep deaths above may be. Films of those 6 (Mac, `runs/film200`, 3000 s each; written at 21:50 and pushed before they
+were queued): in at least 4 of them it got up for a last walk, reached the plate it walked for and died lying on it,
+still dark: 70 %.
+
+**Decision** (by the plan's). Both pass exp149's rule against c38, and c38e10 dies 6 ± 3.7 times fewer than c38e05,
+beyond the paired error though within twice it, with more energy too: the last walk joins with 0.10 to spare, and
+U4Pnc38e10 is the teacher. Next: the films; if they show the robot dying on the plate it walked for, a trigger that
+walks only for a plate relighting before the battery left on arrival ends, against c38e10; else the walk priced at the
+learnt gain. And c38e10 knowing every plate, for what exploring can still save.
 
 ## What the literature says
 
