@@ -3035,6 +3035,26 @@ dies 90 times, not fewer than 88: exp177's pupil's map stays without it. The cut
 third (42, more than 36): the band's other source comes next. Which one is said by U4Pn's cut-off deaths: films of
 two of them, each blind cell put down to the ray that first looked at it.
 
+**Addition** (10:45 on 22.12: the films of two of U4Pn's cut-off deaths, `runs/exp181b` by `spider.blind_why`; its
+cut-off deaths split by the floor they had seen, `spider.deaths_compare`'s new sealed line, against U4P's in
+`runs/exp170e`; their plates from `plates.tsv`). Most cut-off deaths are not the band's. In both films the flat was
+looked over and the frontier gone; of their blind cells the near limit gave only 41 and 25, the margin band before a
+reading 455 and 423, the floor behind the reading 291 and 352 (the pupil's film without the flag: 185, 153 and
+201). Of U4Pn's 42 cut-off deaths only 9 had seen less than 95 % of the floor (sealed: 7 robust, 2 nominal),
+against U4P's 24 of 55: the shorter look unsealed most flats. The other 33 (U4P's 31) died in flats looked over,
+23 of them knowing 3 of their 4 plates, and 28 of them (U4P's 24) with a lit plate whose floor their map held while
+its tag went unread, lit so for 283 s to 12010 s (median 914 s).
+
+![U4P's and U4Pn's deaths in the ten flats: not cut off, cut off sealed (under 95 % of the floor seen), and cut off
+in a flat looked over, with a lit plate's tag unread or without one](images/exp181-cut.png)
+
+So the band's other source could save at most U4Pn's 9 sealed deaths. The 33 in flats looked over need the tags
+read: reading them within 3 m and 75° off, U4P died 47 times in its six flats against 87 (exp173).
+
+**Decision** (changed by the addition). The band waits; the tags' reading comes first: the robot session that
+measures it (`session.py --tags`, [Tags session](Robot-sessions)), then the teacher with the reading measured, or
+tags on wedges if it is no wider than the assumption.
+
 ## 182. The pupil of the teacher whose look stops at the camera's near limit (2026-12-22, planned)
 
 **Question.** With `--look-near` the teacher dies 108 times in the ten flats against U4P's 129, and 77 times against
@@ -3142,7 +3162,9 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   mapped, so the frontier was cut off (issue 58): 55 of U4P's 129 deaths in ten flats and 36 of its pupil's 88 end
   so. `--look-near` stops such a ray's look at its reading: with it U4P dies 108 times against 129, 42 of them cut
   off, and joins as U4Pn; its pupil is distilled anew (exp182). The pupil given the flag without new teaching dies
-  90 times against 88, so its map stays without it. The rest of the band comes next.
+  90 times against 88, so its map stays without it. Of U4Pn's 42 cut-off deaths only 9 had seen less than 95 % of
+  the floor; the other 33 died in flats looked over, 28 with a lit plate whose tag they never read: the rest of the
+  band waits, the tags' reading comes first.
 - **The map:** walls put in the floor close doorways
   ([issue 48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48));
   readings too far map floor past walls
