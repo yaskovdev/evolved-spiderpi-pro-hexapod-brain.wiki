@@ -4280,6 +4280,41 @@ pan (exp193), at the narrow reading, with and without l15: the sweep reads the t
 with a frontier left may lie. The plan's second branch is not reached; l15 at 2 m would have passed it by a hair (1.9
 errors in deaths and in energy), and does not join: under the reading assumed it only costs.
 
+**Addition: the films** (written at 19:14 on 22.12; `/tmp/x113/film194.py`, `film194b.py`; exp196's plan was written
+before any of these films was seen). The films are the deaths runs: at all 60 of the narrow arms' deaths the film's
+battery is at 0.003 or below, and at each of U4Pn's 126 first reads of a plate in these arena-worlds the film has the
+tag in the camera's field within 2 m. For each plate a narrow arm had not read as it died though its map held the
+plate's floor, the script takes the robot's decisions awake with the plate lit and the tag facing the camera within the
+slant and no post between, and gives the plate the first of these classes it has decisions in: in the field within 1.5
+m (unread by the 10 % miss), within 1.5 m beside the field but within 38° of it (where exp193's sweep turns the field),
+in the field 1.5 to 2 m off (where the reading assumed reaches), and within 1.5 m beyond the sweep (only a turn of the
+body reads it); a plate with none was never near.
+
+Most of the narrow arms' deaths passed a tag within 1.5 m with the camera looking aside, where the sweep reaches. Of
+the 38 plates r1.5 passed by, 21 were beside the field within the sweep, 9 in the field beyond 1.5 m, 4 only a turn
+away, 3 in the field within 1.5 m and 1 never near; of l15r1.5's 31, 24, 5, 1, 0 and 1. By the best plate it passed
+by, 18 of r1.5's 30 deaths and 22 of l15r1.5's 30 are the sweep's, 3 and 2 the reach's; the rest were in the field (3,
+r1.5 only), a turn away (2 and 1), never near (1 and 1), knew every plate (1 and 1) or passed no plate by (2 and 3).
+The look stopped at 1.5 m brings the robot nearer the tags but not in front of them: beyond 1.5 m in the field it
+passes 5 plates against 9, beside it within the sweep 24 against 21. U4Pn read 36 of the 38 plates r1.5 passed by, 34
+of them first from 1.5 m or more (median 1.88 m). The sweep looks to each side one decision in four: of the sweep
+deaths' best plates, 12 of 18 (r1.5) and 14 of 22 (l15r1.5) stay within it for 4 decisions or more, and the sum of 1 −
+0.75ⁿ over them, n the decisions within it, is 12.7 and 15.2 tags, were the paths unchanged.
+
+![exp194's films: the plates each narrow arm passed by unread, by what reading them needed; its deaths by the best of
+them; and how far U4Pn was from each tag r1.5 passed by as it first read it](images/exp194-films.png)
+
+**Lessons.** The reach kills through the field's width. A tag on a wall alongside the way is in the field and within
+its slant only while it lies 1.35 to 1.73 times its distance to the side ahead of the camera: within 2 m the camera
+reads such tags on walls up to 1.19 m to the side, within 1.5 m only up to 0.89 m, and for a shorter stretch of the
+way (at 0.8 m to the side 0.19 m of it against 0.31 m). Where U4Pn read the tag from about 1.9 m, the narrow arms come
+level with it unread, and a look matched to the reading brings them nearer the walls, not in front of the tags.
+Turned 38°, the camera reads such a tag within 1.5 m out to 1.44 m to the side: the deaths the narrow reading adds
+are mostly ones the sweep may win back.
+
+**Decision.** Nothing new: exp196, planned before these films, runs the sweep at the narrow reading, and its Expected
+stands as written. Its Actual takes these 30 arena-worlds' deaths one by one.
+
 ## 195. The pupil of the teacher that turns its camera (2026-12-22, planned)
 
 **Question.** The pan joined the teacher (exp193): U4Pnc38 dies 89 times in the ten flats against U4Pn's 108, and 63
