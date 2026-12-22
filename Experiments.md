@@ -2181,7 +2181,7 @@ deaths astray fell but those asleep rose more: the plate did not relight in time
 on while the battery lasts the relight the memory expects, is not run: the memory expects 1200 s, which none of the
 13 robots' battery lasted, so each would walk as Z60U4P does, and lying on saved 1 of L25's 12.
 
-## 173. Reading the tags farther or more slantwise (2026-12-22, running)
+## 173. Reading the tags farther or more slantwise (2026-12-22, done: reading both wider saves 40 of 87 deaths)
 
 **Question.** The camera reads a tag within 2 m and at most 60° off its face: an assumption (Flat-world's table), not
 measured with these tags, and the robot holds its detector to it (`robot/live_brain.py`). At 640 × 480 px across the
@@ -2239,6 +2239,43 @@ measured reading in place of the assumption. If the measured reading is no wider
 and s75 saves more says which change to the flat to propose: bigger tags (r3) or tags on wedges (s75). If r3s75 dies
 73 times or more, the plates go unfound because the frontier does not lead near them rather than because their tags
 are misread: the measuring waits, and the frontier's mends (exp171) go on.
+
+**Actual** (the last run ended at 04:04 on 22.12 on the Mac; `/tmp/x113/an173.sh`:
+`spider.deaths_compare`, `spider.deaths_known` and `/tmp/x113/an173.py`; `/tmp/x113/astray173.py`;
+`/tmp/x113/fig173.py`; written at 04:08): 6 of the 7 items as expected. In the six flats r3 dies 73 times (51 robust,
+22 nominal; item 1 ✓), s75 64 (46 and 18; item 2 ✓) and r3s75 47 (32 and 15; item 4 ✓), against Z60U4P's 87 (62 and
+25): reading farther saves fewer than reading more slantwise (item 3 ✗). Paired by arena with Z60U4P's over both
+worlds, the energy is 0.513 ± 0.148 above it with r3, 0.709 ± 0.142 with s75 and 1.095 ± 0.159 with r3s75 (item 7 ✓).
+r3s75's deaths with plates it did not know fall from 71 to 28 (item 5 ✓), and of the 39 arena-worlds where Z60U4P died
+having looked at an unknown plate's floor, it lives the 6 hours in 30 (item 6 ✓; r3 in 21, s75 in 23).
+
+![exp173: the deaths by kind and the energy paired by arena with Z60U4P's (top); the deaths by what each knew of the
+plates as it died, and where Z60U4P died, how often each arm lives (bottom)](images/exp173-actual.png)
+
+Where Z60U4P had never looked at an unknown plate's floor (32 deaths), r3 and s75 live in 6 each and r3s75 in 14;
+where it knew every plate (16), in 3, 0 and 4. The arms die where Z60U4P lives 16 times (r3; 7 knowing every plate),
+6 (s75) and 8 (r3s75; 5 knowing every plate). Where Z60U4P dies and r3s75 lives (32 robust, 16 nominal), Z60U4P knew
+2.97 and 3.19 plates by then, r3s75 4.78 and 5.88. Both kinds of death fall with r3s75: asleep from 49 to 22, astray
+from 34 to 22. r3 trades them (asleep 34, astray 36), s75 cuts both (35 and 26). Of Z60U4P's 17 deaths astray making
+for no plate, r3 lives in 6, s75 in 7 and r3s75 in 9. Its deaths asleep by a plate with a frontier left and every lit
+plate unknown fall from 10 to 1.
+
+**Lessons.** How far and how slantwise the camera reads decides more deaths than any mend of the teacher so far:
+reading both wider saves 40 of Z60U4P's 87 deaths, where exploring fed and until four plates are known saved 53 of
+B50L05's 140 between them. Knowing every plate from the start, Z60 dies 29 times (exp170). The plates go unfound
+mostly because their tags go unread from where the robot looked, not because the frontier keeps away: where it had
+looked at an unknown plate's floor, r3s75 lives in 30 of 39. Slant counts for more than reach: s75 adds 1 m² of
+floor before a tag where r3 adds 5.2 m², yet saves more (23 deaths against 14); a robot walking along a wall sees its
+tags slantwise (exp168's note). The world's assumed 2 m and 60° is thus one of the largest unknowns: every mend of the
+teacher is weighed in it.
+
+**Decision** (by the plan's): r3s75 dies 47 times, 72 or fewer, so the next robot session measures the reading: the
+[Tags session](Robot-sessions#tags-session-how-far-and-how-slantwise-the-camera-reads-a-tag-prepared-2026-12-22)
+(`session.py --tags`, about 12 minutes, a 16 cm tag on a wall and a tape), and the world takes the measured reading in
+place of the assumption; the teacher's baselines are run again in it. If the measured reading is no wider than the
+assumption, s75 saves more than r3 (64 deaths against 73, its energy 0.709 against 0.513 above Z60U4P's), so the
+change to the flat to propose is tags on wedges, turned 15° from the wall either way. Until the session the teacher's
+mends go on in the assumed world.
 
 ## 174. Exploring until every plate is known (2026-12-22, done: the waits' deaths go, more die exploring)
 
@@ -2497,11 +2534,12 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   be found; exploring until every plate is known (exp174, the count told) saves them, but more die exploring (19 to 33
   astray): not joined. exp176 explores until the count only above a battery floor.
 - **The tags' reading** (exp173): the camera reads a tag within 2 m and 60° off its face by assumption, never
-  measured. 71 of Z60U4P's 87 deaths come with plates it did not know; exp173 weighs reading them farther (3 m) or
-  more slantwise (75°), to say whether measuring the real camera's reading comes before the teacher's next mends. The
-  measuring is ready: `session.py --tags` (12 min on the robot) and `robot/tag_reach.py`
+  measured. 71 of Z60U4P's 87 deaths come with plates it did not know; reading them within 3 m and 75° off, it dies
+  47 times (exp173), more slantwise alone 64, farther alone 73: more than any mend of the teacher. So the next robot
+  session measures the reading: `session.py --tags` (12 min on the robot) and `robot/tag_reach.py`
   ([Tags session](Robot-sessions)); the same detector on drawn frames reads a 16 cm tag to about 4 m head-on and
-  3-3.5 m at 60° if the image is sharp, half as far with 1.5 px of blur.
+  3-3.5 m at 60° if the image is sharp, half as far with 1.5 px of blur. If the real reading is no wider than the
+  assumption, tags on wedges are the change to the flat to propose.
 - **The frontier cut at doorways**
   ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
   not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor
