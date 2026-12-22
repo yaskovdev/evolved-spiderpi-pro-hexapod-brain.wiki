@@ -4852,6 +4852,38 @@ traded deaths asleep for deaths on a walk; the memory holds a plate dark for the
 on often pays. So exp202 first counts, in c38e10's deaths lying where no known plate was to relight in time, how often
 one truly relit in time, and only then chooses between exploring and a less pessimistic relight for the last walk.
 
+## 202. What could have saved the robots that die asleep (2026-12-22, planned)
+
+**Question.** exp201's note: before exploring rather than lying on, count what could have saved the robots that die
+asleep. c38e10 (exp200, ten flats, k0) dies asleep 17 times, 13 of them with no frontier left over the floor its map
+holds free, only over cells it does not (cut off, issue 58). At a lie-down with L seconds of lying left (lying keeps
+the battery × 2000 + t constant), a plate d m off as the crow flies, walked at f times the price (WALK, 50 s of lying a
+metre, and PACE, 8 s a metre; f for the true way's and the gain's toll), could have saved the robot only if it was
+truly lit at some moment from the earliest arrival, t0 + 8fd, to the last moment the battery left after the walk
+lasts lying there, t0 + L − 42fd, whenever it got up. No policy knows when a plate truly relights, so the count bounds
+what a last walk (to a plate the memory knows) or a search (for one it does not) could save. Which could save more?
+
+**Seen before this plan** (22:32 on 22.12): exp200's six films (`runs/film200`, the deaths after a last walk) and this
+count over them (`/tmp/x113/hope202.py`). At the first lie-down since the last charge (each as a charge stopped,
+with 0.32 to 1.0 of a battery), a known plate could have saved 1 (flat 9's robust 2000147: plate 3, held dark,
+relit in time), only a plate not known 5, none 0, the same at f 1 and 2. In 4 of the 6 the battery was short of the
+memory's wait (1200 s). Of the other 11 (`runs/film202`, pc2 3623–3633, `/tmp/x113/q202f.sh`), only their rows in
+deaths.tsv (9 of them cut off).
+
+**Expected** (written at 22:32), of the 11 films not seen, at the first lie-down since the last charge, at f 1:
+
+- A known plate could have saved at most 3: 70 %.
+- Only a plate not known could have saved at least 5: 60 %.
+- None could have saved at most 3: 65 %.
+- At least 7 lay down with the battery short of the relight the memory expected (hopeless): 65 %.
+
+**Decision** (set now). Over all 17: if only a plate not known could have saved at least 9, most of them cut off, the
+next mend is a search when hopeless. When the battery lasts no wait the memory holds and no floor frontier is left,
+the walls the camera has not faced become the frontier (W's viewpoints, issue 53), giving up the gamble on its own
+plate. If a known plate could have saved at least 6, the last walk takes the world's shortest dark time (600 s) for
+the plates it may walk to, instead of the memory's. Else the deaths asleep are left to the tags' reading (the Tags
+session).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
