@@ -523,6 +523,34 @@ long. They show what kills a robot that knows every plate and its clock at the r
 for the 5 robust. The 25 at gain 0.50 are the slow robots' pace (exp186, exp187), not the clock: to the report, with
 the question whether a robot at half the parquet speed is one to plan for.
 
+**Addition: the films** (all 18 ended by 00:47 on 23.12; written at 00:52; `/tmp/x113/meals206.py`,
+`/tmp/x113/rise206.py` and `/tmp/x113/ends206.py`, drawn by `/tmp/x113/fig206f.py`). In the 9 arena-worlds ko walked
+to 184 meals of a mean 0.292 of a battery, k1 to 151 of 0.326; a plate relights at 0.25 and holds 0.5 at most, and
+ko's meals pile up just above the relight. Within 5 s of a charge stopping ko got up for a plate held lit 52 times
+against k1's 29, and for the frontier about as often (74 and 72): knowing the clock, it walks to a plate as soon as
+it relights, for a quarter of a battery. In the longest film (8 robust, seed 2000108) ko ate 52 meals against 41,
+walked 348 m against 223 m and died at 13489 s; in 8 of the 9 ko died with more in the plates than k1's plates held
+at that moment. All 4 nominal deaths end with the last walk: ko got up with 0.28 to 0.34 of a battery, every plate
+held dark, lay down at the plate it walked to with 0.06 to 0.17 and died 8 to 90 s before that plate relit. The last
+walk's test asks only that the battery last the walk with less than 0.20 to spare (exp201); under the memory's clock,
+the world's longest dark time, the plate walked to was lit on arrival in 23 of 25 (exp198), but under the true clock
+the walk goes to a plate that relights too late. Every plate dark at once is what eating each as it relights leaves.
+For scale, c38e20 not knowing the plates (film203's 19 films, other arena-worlds) got up for a plate held lit as a
+charge stopped only 6 times, but its meals were small too: a mean 0.320, 20 of 181 at 0.45 or more. It comes back
+from exploring as its battery runs down, to the nearest plate held lit, refilled to about two thirds of its store.
+
+![exp206's films: the meals walked to by size, and what the robot got up for within 5 s of a charge stopping, for ko
+and k1 in the same 9 arena-worlds and c38e20 at k0 for scale](images/exp206-films.png)
+
+**Lessons.** The guess holds. Knowing the clock, the teacher eats each plate as soon as it relights, a quarter of a
+battery for each walk of about 8 m, and keeps every plate near empty. The last walk, made for the memory's long clock,
+takes it under the true clock to a plate that relights too late. A clock could pay only with a rule that lets a plate
+fill before the walk to it (not tried). The teacher's own meals are small too, 0.32 of a plate's 0.5: walking to
+fuller plates is a harvesting mend, not the exploring one this work is after.
+
+**Decision.** No run now. Fuller meals goes to the report as an idea, with the question whether to spend runs on
+harvesting while the exploring mend waits on the Tags session.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
