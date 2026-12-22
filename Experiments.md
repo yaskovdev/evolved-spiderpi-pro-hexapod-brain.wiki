@@ -5114,6 +5114,41 @@ where c38e20 lives (19) are queued: pc1 388–406 at 00:05 on 23.12, `runs/film2
 flat, seed, world, length). The next mend waits on exp206: if knowing each plate's relight saves at least 10 deaths,
 a clock per plate (exp206's Decision); the h line would then count the clock's wait, not the memory's hold.
 
+**Addition: the films** (written at 00:31 on 23.12; `/tmp/x113/film203.py`). The films of t900's 19 deaths where c38e20
+lives and c38e20's films of the same arenas were moved from pc1 (388 to 425) to pc2 at 00:11 on 23.12, before any had
+started, with the same commands byte for byte (pc2's 3722 to 3759, `runs/film203`). In all 19 the two robots live
+alike until one decision: both lie on the plate they ran dry last (0.00 to 0.10 m off it, dark for 203 to 599 s), with
+0.24 to 0.40 of a battery. There c38e20 gets up for its last walk, its memory expecting the plate to relight after its
+battery runs out lying, and in all 19 it eats at the plate it made for, 28 to 411 s later. t900 lies on: it expects the
+relight 900 s after the plate went dark, while its battery lasts.
+
+8 (5 nominal, 3 robust) died lying. Their plates stayed dark 972 to 1183 s, 72 to 283 s longer than t900 expected, and
+they died 14 to 124 s before the relight, as the battery ran out (lying, a battery lasts 2000 s; at the parting it
+would have lasted till the relight in none of them). The trap the Actual read decided none of them: as the expected
+relight passed they had 0.08 of a battery at most, 26 s awake, and c38e20's walks from there took 62 s or more. 6, all
+robust, got up 42 to 291 s before the relight t900 expected, with 0.11 to 0.21 of a battery, as the memory's wait at
+another plate lapsed (the memory then holds that plate lit); they made for it, 2.5 to 5.2 m off, and died on the way 36
+to 66 s later, 0.25 to 2.13 m short. Each of those plates had relit 84 to 483 s before its wait lapsed, 3 of them
+before the parting, and lying on, 5 of the 6 would have outlasted their own plate's relight by 110 to 168 s (the
+sixth's had not relit when its film ended). 1, robust, got up the same way 63 s after c38e20 set out, with 0.26, ate
+403 s later and died 1355 s after getting up. 4 (2 nominal, 2 robust) ate where they lay, their plate relit 671 to 723
+s after it went dark, and died 1624 to 2794 s after the parting, of later decisions.
+
+![t900's 19 deaths where c38e20 lives, from the decision where the two part: t900 to its death (a dot where it eats, a
+triangle where it gets up), c38e20 to its next meal, and the relight of the plate lain on, as t900 expected it and
+as it came](images/exp203-films.png)
+
+**Lessons.** The fixed relight is wrong both ways, plate by plate: 72 to 283 s too early for the 8 that lay on till
+they died, 177 to 229 s too late for the 4 that ate where they lay. The 8 died of the guess at the parting, not of the
+trap: once the battery would not last till the plate relit, only getting up then, with a quarter to two fifths of a
+battery, carried a robot to another plate. The 6 walks died of the memory's own guess for the plate they made for: it
+held that plate dark long after it relit, so they learnt of it with too little battery for a slow robot's walk.
+Knowing the true relights answers both: the 8 would get up at the parting, their plate relighting after the battery
+runs out, and the 6 would hold the plate they made for lit as it relit, 3 of them by the parting.
+
+**Decision.** Nothing new: exp206, planned before these films, measures what knowing each plate's relight saves at
+most. A clock must then hold the relight of every plate known, the one walked to as well as the one lain on.
+
 ## 204. The pupil of the teacher with the last walk (2026-12-22, planned)
 
 **Question.** exp195: U4Pnc38's pupil copies its teacher (59 deaths a seed in the pupils' eight flats against 63),
@@ -5214,6 +5249,34 @@ where nothing else is left to do: with the floor's frontier spent and fewer than
 the walls its camera has not faced. Unlike exp190's glance, it costs nothing to the robots still exploring or charging;
 like it, it rests on the faced marks (issue 60), so on the reading's envelope that the Tags session measures. It goes
 to the report as the question for the pause.
+
+**Addition: the films** (written at 00:33 on 23.12; `/tmp/x113/film205.py`). The first queue gave each arena as its
+number, which pc/teacher.sh took for the world's seed, so every film would have failed; they were requeued with the
+seeds (pc/teacher.sh takes either since 6e24479) and moved from the Mac (1707 to 1721) to pc1 (373 to 387) at 00:03 on
+23.12, before any had started, with the same commands byte for byte. In the 15 films the floor's frontier ran out at a
+median 607 s with a median 0.31 of a battery (0.06 the least), and the robot lived a median 194 s more. For each of the
+17 plates whose floor the map held and whose tag it never read, the script sorts the robot's decisions awake with the
+plate lit by what reading the tag needed, as in exp194's films: in the camera's field, within 2 m, clear and within
+the slant, 4 plates (for 1 or 2 decisions each); beside the field within the pan's reach, 1; only a turn of the body
+away, 5; within 2 m and clear but too slantwise, 2; a post between, 5; never near, none. By the best plate each passed
+by, the 15 deaths are 4 in the field, 1 the pan's, 4 a turn away, 2 too slantwise and 4 behind a post.
+
+Replayed over the films, W's look (which c38e20 does not run) had marked 12 of the 17 tags' walls faced before the
+floor's frontier ran out; 3 walls were held and still unfaced as the robot died, and 2 were not held at all. A walk to
+the walls not faced, once the floor's frontier is spent, would reach at most 5 of the 17 plates, in 5 of the 15 deaths.
+
+![exp205's films: the 17 plates c38e20 passed by unread with its floor all seen, by what reading them needed; its 15
+deaths by the best of them; and each unread tag's wall as W's look marks it](images/exp205-films.png)
+
+**Lessons.** The floor all seen, what these robots lacked was a reading of the walls, not more floor: 12 of the 17
+walls had been faced by W's measure with their tags still unread, 5 behind a post, 3 a turn away, 3 in the field for a
+decision or two and 1 too slantwise. On the loose marks (issue 60) the mend the plan named reaches at most 5 plates. It
+needs the marks to mean "a tag here would have been read", the reading's envelope, which only the Tags session
+measures.
+
+**Decision.** The exploring mend waits on the Tags session: with the envelope measured, the faced marks become the
+walls read (issue 60), and the robot, its floor's frontier spent with fewer than four plates known, walks to the walls
+not read. To the report.
 
 ## 206. How much knowing when each plate relights is worth to the teacher (2026-12-22, planned)
 
