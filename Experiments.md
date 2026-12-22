@@ -2067,6 +2067,27 @@ not from its rooms alone.
 alone, so U4 stands, the count stays four, and these cells are the teacher's for its pupil (exp177's and exp179's are
 paired with them). Flat 7's loss goes to the deaths in flats 6, 7 and 9, added here when they end.
 
+**Held-out deaths** (the last ended at 06:24 on 22.12 on the Mac; `FETCH=1 PNG=1 bash /tmp/x113/an170h.sh`; written at
+06:41). Over the four held-out flats U4P dies 42 times and Z60 43 (robust 35 and 36, nominal 7 and 7), and its energy
+is +0.015 ± 0.036 an arena above Z60's (both worlds). Robust, U4P dies asleep 15 times against 22, astray 18 against 13
+and stuck 2 against 1. By flat, the deaths and the energy: flat 2 6 and 6, −0.020 ± 0.026; flat 6 11 and 12, +0.190 ±
+0.112, of which +0.178 from the 3 arena-worlds where Z60 dies and U4P lives; flat 7 10 and 10, in the same arena-worlds
+(U4P asleep 1, astray 7, stuck 2; Z60 4, 5 and 1), −0.092 ± 0.043; flat 9 15 and 15, −0.017 ± 0.070.
+
+![exp170's deaths in the four held-out flats by kind, and U4P's energy paired by arena with Z60's](images/exp170h-four.png)
+
+Flat 7 is lost where both live: −0.091 of its −0.092 comes from the 118 arena-worlds where both live, and in only 19
+of them U4P gathers more. The cells' `--each` tables hold the same arenas (seeds 2000100 to 2000163, the same energy in
+each), so they tell where it went (`/tmp/x113/each_life.py`). Where both live, U4P takes 0.069 ± 0.060 battery less
+from the plates an arena, spends 0.020 ± 0.018 more, pays 0.010 more for touching (4.2 s more awake and 0.06 more
+blows), and the plates' store holds 0.063 ± 0.034 more when the 6 hours end (at k0.5 0.071 ± 0.035). Its meals, the
+plates it eats from, its time awake and the floor it sees are the same as Z60's. So most of flat 7's loss is charge
+left in the plates at the end, which the energy score counts as lost
+([issue 54](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/54)), not deaths nor exploring's
+cost. Lesson: two runs that die alike may still differ in energy; where both live, the whole-life columns tell why.
+Since 19b753f every row of `deaths.tsv` carries them (meals, metres walked and score's taken, spent, left, asleep,
+seen, contact_awake and hits), and `spider.deaths_compare` prints their differences where both runs live.
+
 ## 171. A frontier renewed while the flat has plates the robot does not know (2026-12-22, done: it trades; not joined)
 
 **Question.** Z60U4P, the teacher since exp170, dies 87 times in the 6 flats; 28 of these deaths lie asleep by a plate
@@ -2779,8 +2800,9 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   deaths in 6 flats, 107 knew fewer than every plate). exp167's Z60 (`--lit-explore 0.60`) explores fed while its
   battery spares the walk to a frontier: it dies 98 times; its pupil copies it (exp169). exp170's Z60U4P explores
   until four plates are known, at any battery, and waits by a dark plate once no frontier is left: it dies 87 times,
-  gathers more energy and is the teacher now; in the four flats that chose nothing it ties Z60 but for flat 7, which
-  it loses (exp170's held-out check). Knowing every plate from the start, Z60 would die 29 times. Of U4P's
+  gathers more energy and is the teacher now; in the four flats that chose nothing it ties Z60 (42 deaths against
+  43), and it loses flat 7 only by the charge it leaves in the plates at the end (exp170's held-out check). Knowing
+  every plate from the start, Z60 would die 29 times. Of U4P's
   deaths, 28 lie by a dark plate with no frontier left, 27 in a flat with plates it does not know: exp171's renewed
   frontier (`--frontier-renew`, `--frontier-reopen`) saved them but, followed with no plate held lit, left as many
   astray; followed only with a plate to go back to (exp175, `--frontier-renew-way`), it saves one death and costs
