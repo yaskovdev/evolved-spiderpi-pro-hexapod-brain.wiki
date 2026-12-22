@@ -4194,7 +4194,7 @@ sweep before its next distillation (exp195). c38 is within twice the paired erro
 proposes the pan before wedges. c38s75 is below s75 by 12 ± 9.1 deaths, not twice the error, so the report does not say
 the two add up, though their energies do (+0.285 ± 0.102).
 
-## 194. U4Pn's look stops where the tags are read (2026-12-22, planned)
+## 194. U4Pn's look stops where the tags are read (2026-12-22, done: the look wins back 36 of 162)
 
 **Question.** The brain marks the floor looked at out to 2 m (`forage2d.TAG_REACH`), the reading it assumes, whatever
 the camera reads. With the tags read only within 1.5 m (exp192's r1.5), U4Pn died 270 times in the ten flats against
@@ -4235,6 +4235,50 @@ reaches the session measures, walking or standing. Else the look must be the mea
 session measures it walking as well as standing. If l15 at r1.5 wins back less than half, the reach kills by more than
 the look: films of arenas where r1.5 dies and U4Pn lives show how, and a teacher that stands still to read
 (exp192's Decision) is next.
+
+**Actual** (the last run ended at 18:56 on 22.12; `spider.deaths_compare --flats` over the ten flats against U4Pn's
+exp181 runs and r1.5's exp192 runs, `/tmp/x113/an194.sh`; written at 19:02): 3 of the 9 items as expected. The look that
+stops at 1.5 m wins back 36 of r1.5's 162 deaths. l15 at r1.5 dies 234 times (robust 152, nominal 82) against r1.5's
+270 (163, 107): −36 ± 15.9 paired by arena, 2.3 errors (item 1 ✓), but more than 189, 140 and 108 (items 2, 3 and 4
+✗) and 82 times nominal (item 6 ✗). Its energy is above r1.5's by +0.669 ± 0.157 an arena over both worlds (item 5
+✓), still 1.702 ± 0.136 below U4Pn's. Not slow it dies 163 times against r1.5's 203 and U4Pn's 58 (−40 ± 14.8 and
++105 ± 12.9 paired). l15 at 2 m dies 129 times (92, 37) against U4Pn's 108 (item 7 ✓), +21 ± 10.8 paired, 1.9 errors
+(item 8 ✗), and its energy is 0.258 ± 0.134 below U4Pn's, also 1.9 errors (item 9 ✗); not slow 77 against 58.
+
+The win is all in the deaths cut off from the frontier. r1.5 is cut off 126 times (robust 66, nominal 60) against
+U4Pn's 42, and l15 at r1.5 88 times (50, 38): the look matched to the reading keeps a frontier over the floor whose
+tags it has not read, as meant, and wins back 38 of the 84 cut-off deaths beyond U4Pn's. r1.5's other 78 extra deaths
+come with a frontier left (144 against U4Pn's 66), and l15 leaves them as they were (146). Where both live (902 of
+1280 arena-worlds) l15 at r1.5 walks 18.8 ± 2.2 m more a life than r1.5, eats 1.9 ± 0.29 meals more and lies 150 ± 18
+s less: the frontiers it keeps send it back to look. At 2 m the shorter look trades one death for another: it is cut
+off 32 times against U4Pn's 42, but dies 97 times with a frontier left against 66. Where both live (1103) it walks
+11.3 ± 1.8 m more a life for 0.63 ± 0.17 meals more: it walks back to floor whose tags it had read.
+
+![U4Pn's deaths in the ten flats with the tags read within 1.5 m (r1.5), the look stopped there too (l15r1.5) and the
+look stopped at 1.5 m with the tags read within 2 m (l15), robust and nominal by class, and their energy paired by
+arena with U4Pn's](images/exp194-ten.png)
+
+![The same with the tags read within 1.5 m, paired with r1.5](images/exp194-r15.png)
+
+The check before the runs (Mac tasks 1565 and 1581, `runs/check194`): `l20` and the reach unset give U4Pn's
+`deaths.tsv` and `plates.tsv` in flat 6 byte for byte. l15 at 2 m's flats 8 and 9 moved from the Mac (1579, 1580) to
+pc2 (3525, 3526) at 18:39. The films the Decision asks for were queued at 18:51: on pc1, 90 films to `runs/film194` of
+30 arena-worlds drawn from the 52 where, not slow, r1.5 and l15 at r1.5 both die while U4Pn and k1 live, each as U4Pn,
+r1.5 and l15 at r1.5, with the robot's memory 2 s before each narrow arm's death.
+
+**Lessons.** A narrow reading kills two ways: the brain holds floor looked at whose tags it has not read, so no
+frontier leads back to them, and the robot passes tags by while frontiers are still open elsewhere. A look matched to
+the reading mends half the first and none of the second. The cut-off deaths beyond U4Pn's (84 of the 162) were in
+exp192's runs before this plan, and bounded what a look could win; 75 % on winning 81 back was too much, and items 2,
+3 and 6 were one bet. A look shorter than the reading is not free either: the floor it read but holds unlooked costs
+walks.
+
+**Decision** (by the plan's). l15 at r1.5 wins back less than half of the 162: the reach kills by more than the look.
+The films are running (above). The teacher that stands still to read needs the reach standing, which only the Tags
+session measures: without it, its reading would be a guess. Meanwhile exp196 runs the teacher as it is now, with the
+pan (exp193), at the narrow reading, with and without l15: the sweep reads the tags beside the way, where the deaths
+with a frontier left may lie. The plan's second branch is not reached; l15 at 2 m would have passed it by a hair (1.9
+errors in deaths and in energy), and does not join: under the reading assumed it only costs.
 
 ## 195. The pupil of the teacher that turns its camera (2026-12-22, planned)
 
