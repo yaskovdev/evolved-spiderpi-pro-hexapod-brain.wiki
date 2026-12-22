@@ -137,21 +137,23 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
 
 - Done: the battery, plates that run dry and relight, sleeping on a plate to charge (exp64; [Foraging](Foraging)). The
   servos' heat was measured on the robot and modelled (Foraging, "Fatigue").
-- Now: the teacher X0U3WF8DKCRMIFOD5KG35B50L05Z60U4Pnc38e10 (exp200) explores fed while its battery spares the walk to a
+- Now: the teacher X0U3WF8DKCRMIFOD5KG35B50L05Z60U4Pnc38e20 (exp201) explores fed while its battery spares the walk to a
   frontier (exp167) and, hungry, until it knows four plates; once no frontier is left it waits by a dark plate (exp170);
   its look stops at the camera's near limit (exp181); awake and away from the plates it knows, it turns its camera
   ahead, right, ahead and left, 38° to a side, instead of its body (exp193); lying on a plate whose relight comes after
   its battery ends, it gets up for a last walk to the plate expected to relight soonest once the battery only just lasts
-  the walk and 0.10 more (exp199, exp200). It dies 73 times in the ten flats, against 89 without the last walk (exp193),
-  U4Pn's 108 and U4P's 129, with more energy, and never asleep on a dark plate while it holds a lit one. Knowing every
-  plate from the start the last walk with 0.05 to spare dies 46 times (exp199; with 0.10 not yet run), as U4Pn does
-  (exp187): finding the plates is now worth about 27 of the teacher's deaths, against 62 of U4Pn's. Of the 73, 45 are
-  slow robots, robust below forward gain 0.7: at the robust world's clip, half the parquet speed, U4Pn dies in 23 of 30
-  arena-worlds even knowing every plate; whether such a robot is one to plan for is a question for the user. In 6 films
-  of its deaths asleep where the last walk with 0.05 to spare died astray, the last walk it died on cost 1.2 to 2.5
-  times its price, the way longer than the crow's metres and the robot slower, and in 3 of them the plate it walked for
-  was to relight only after even the battery priced to be left (exp200): the next try prices the walk by the way at the
-  learnt gain and asks for the relight in time.
+  the walk and 0.20 more (exp199 to exp201). It dies 66 times in the ten flats, against 73 with 0.10 to spare (exp200),
+  89 without the last walk (exp193), U4Pn's 108 and U4P's 129, with more energy, and never asleep on a dark plate while
+  it holds a lit one. Knowing every plate from the start the last walk with 0.05 to spare dies 46 times (exp199), as
+  U4Pn does (exp187): finding the plates is now worth about 20 of the teacher's deaths, against 62 of U4Pn's. Of the
+  66, 40 are slow robots, robust below forward gain 0.7: at the robust world's clip, half the parquet speed, U4Pn dies
+  in 23 of 30 arena-worlds even knowing every plate; whether such a robot is one to plan for is a question for the
+  user. Getting up with more to spare kills more (exp201: with 0.40 and 0.99, 94 and 89 deaths; where c38e10 lives,
+  they die asleep on the dark plate walked to). Of the deaths asleep, a known plate could have saved 16 of 17, the
+  plate lain on 12, and a plate not known only 1 (exp202): the memory holds a plate dark for the world's longest dark
+  time, and the robot gets up from a plate about to relight, to explore or for a last walk. exp203 tries a last walk
+  that expects the world's shortest dark time, and exploring only while the battery lasts the wait at the nearest
+  plate held dark.
   The planner's mends since exp171 trade one death for another: what one saves astray dies asleep by a dark plate, or
   the other way round, and none dies less at gain 0.7 or more; turning the body to the walls not yet faced kills more
   (exp190). What the camera reads decides more than any mend: read within 3 m and 75° off their face, the tags save 32
@@ -178,7 +180,9 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
   against 68), and U4P's too (exp177: 88 deaths against 101 in eight flats, energy within the error). U4Pn's pupil
   copies its teacher's energy and cells but dies 95, 98 and 118 times on three seeds against 82 in eight flats
   (exp182, exp185): 0.5 to 1 times an episode it lies on for about 1000 s where its teacher gets up as a charge stops.
-  exp191 does not teach the sleep at the decisions while it gets up, and exp195 distils the teacher with the sweep.
+  Not teaching the sleep at the decisions while it gets up ties and joins the recipe (Ut), but the late get-ups stay
+  (exp191); the pupil of the teacher with the sweep copies it (exp195: 59 deaths a seed against 63 in eight flats), and
+  exp204 distils c38e20, the teacher with the last walk.
 - Next: the pupil getting up where a plate runs dry under it (exp177's held-out flats); the frontier cut at doorways
   ([#58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58); `--frontier-border` takes a
   closed block's unlooked cells beside an open block for frontier: more deaths in exp168); walls the camera has not
