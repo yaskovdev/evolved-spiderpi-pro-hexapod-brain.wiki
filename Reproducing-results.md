@@ -51,9 +51,22 @@ to `gaits/`, with its numbers in the commit message.
 | `memory1` (+ `self-model1`) | `runs/planner2d-ablation-reflex-with-memory`, generation 1410 | Mac | 2026-12-09 20:36 | [80c9d0d](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/tree/80c9d0d) (+ 1594d5d's `--agent reflex`) | [832e8a5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/832e8a5) | `python -m spider.planner2d evolve --agent reflex --run runs/planner2d-ablation-reflex-with-memory --model runs/planner2d-self-model/model.npz --population 64 --episodes 8 --generations 1500 --sigma 0.3 --meal 0.5 --near 1 --robust 0.5 --device cpu --threads 6`; the model: `runs/planner2d-self-model` (now `gaits/self-model1.npz`) |
 | `memory2` (+ `self-model1`) | `runs/planner2d-reflex-with-memory-changing-world-from-memory1`, generation 820 | Mac | 2026-12-10 02:53 | [e07ef0a](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/tree/e07ef0a) | [1dfe79c](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/1dfe79c) | `python -m spider.planner2d evolve --agent reflex --changing --init gaits/memory1.npz --run runs/planner2d-reflex-with-memory-changing-world-from-memory1 --model gaits/self-model1.npz --population 64 --episodes 8 --generations 1500 --sigma 0.1 --meal 0.5 --near 1 --robust 0.5 --device cpu --threads 6` (experiment 5a; resumed at generation 1184 on 225a84e, after the champion) |
 | `memory3` (+ `self-model1`) | `runs/planner2d-reflex-with-memory-frontier-and-path-changing-world-from-5b`, generation 930 | Mac | 2026-12-10 05:40 | [9eb4a49](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/tree/9eb4a49) | [8da17d5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/8da17d5) | `python -m spider.planner2d evolve --agent reflex --changing --frontier --path --init runs/planner2d-reflex-with-memory-and-frontier-changing-world-from-memory1/champion.npz --model gaits/self-model1.npz --meal 0.5 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500 --threads 4 --device cpu --run runs/planner2d-reflex-with-memory-frontier-and-path-changing-world-from-5b` (experiment 7b; the start: experiment 5b's champion, generation 0 of its run from `gaits/memory1.npz` on 5937c19, resumed on 225a84e and 4c031fb, not in the repository) |
+| `exp93-memory` (the teacher's memory, with its world) | `runs/exp90-mean-gen443` (exp90's s6, the population's mean at generation 443) with the forgetting params `[log(expm1(889/60)), 0.3]`: regrow 889 s, growth 0.3 (exp93) | Mac | 2026-12-15 | — | [1b2da8e](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/1b2da8e) | none: see the notes |
+| `pupil-start` (the pupils' start brain) | `runs/exp93-evolve-from-pupil-s1` (exp93's CMA-ES from the pupil, generation 340), recovered to within 0.003 a weight | Mac | 2026-12-21 14:07 (the smoke it was recovered from) | — | [4d6e452](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/4d6e452) | none: see the notes |
 
 Notes:
 
+- `exp93-memory` is the brain whose memory the hand-made teacher (`--teach`) and every pupil's graft use; the
+  runs read it as `runs/exp93-memory`: write `champion.npz` from its `params` and `args.json` from its `world`. Lost
+  on 22.12 with every run ([Computing on PCs](Computing-on-PCs), the loss of 22.12), it was recovered from the Mac's
+  `/tmp/x113/known`, a copy grown with the plates-known input on 19.12 at 20:30 (args.json and champion.npz only):
+  its w_in (16 × 48) less column 31, the known input's, all zeros, gives the 822 params, and the args.json there
+  equals in all 64 keys the one a distil running at the loss held in memory.
+- `pupil-start` is the `--init` of every pupil since exp130 (`pc/pupil.sh`). Lost on 22.12 too, it was recovered
+  from a distil smoke of 21.12 (the Mac's `/tmp/x113/smoke159`: one epoch on two episodes of 300 s, 120 windows,
+  so a single Adam step at lr 0.003): its `round0.npz`, the brain grown with the plates-known and charged inputs,
+  less those two columns of w_in (31 and 32) gives the 822 params, each within 0.003 of the lost one's (an Adam
+  step moves a weight by less than lr); the forgetting params are not trained, so exact. Its world is exp93-memory's.
 - `turn1` starts from `runs/mod-gpu-small/champion.npz`, which is `mod2`: use `--start gaits/mod2.npz`.
 - `omni2` and `omni3` come from the same run, `sense-omni1`: it was first run to generation 1500 (`omni2`), then
   resumed to 2500 (`omni3`).

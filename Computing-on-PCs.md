@@ -171,6 +171,16 @@ too old for it.
   pc1 (`runs/bits182`), but on the Mac 1 of the 128 arena-worlds differed (robust 2000145: both live, energy 8.038
   against 8.026), presumably the network's arithmetic on the Mac's ARM. Compare a pupil's runs by arena on the PCs,
   or count the Mac's differences as noise.
+- **Links in a worktree (the loss of 22.12)**: `pc/same_bits.sh` and the worktrees of edits link `.venv` and `runs` to
+  the main clone's. Until 1b2da8e `.gitignore` held `.venv/` and `runs/`, which match directories, not links, so
+  `git add -A` in a worktree added the two links, and 1de0173 (the pan, exp193) tracked them. Git takes ignored files
+  as expendable: checking that commit out (the Mac's pull and `pc/pull.sh`, at 17:01) put each link where its
+  directory stood and deleted the directory, every run and venv on the three machines. 1b2da8e untracks the links and
+  ignores `.venv` and `runs` without the slash, links too (`tests/test_ignore.py`); add a commit's files by name, not
+  by `git add -A`. Recovered: the teacher's brain exactly (`gaits/exp93-memory.npz`: a copy grown with plates-known
+  was in the Mac's /tmp, its all-zero column taken out), the venvs (pinned to the versions in the PCs' uv caches) and
+  the logs of the runs going then. Lost: every other run, among them the baselines (exp181, exp187 and exp188, rerun
+  from 17:30) and the pupils' start brain (`runs/exp93-evolve-from-pupil-s1`).
 - Start brains and results are not in git: send start brains with `pc/send.sh` (before 20.12: `scp` a tar of
   `runs/<name>` via `C:/Users/<user>/spider/` and unpack it in WSL's clone); results come back with `pc/fetch.sh` (see
   Running).

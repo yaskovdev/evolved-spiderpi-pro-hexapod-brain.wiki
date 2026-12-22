@@ -3985,6 +3985,27 @@ if its late get-ups fell below half of U's, the next pupil mend is the next miss
 teacher stays up by its plate); else the pupil needs an input to tell the stop by (whether it was charging at the last
 decision, as the teacher's own state holds). Else films of a Ut death where U lives show what the untaught sleep does.
 
+**Lost** (at 17:01 on 22.12, with every run: [Computing on PCs](Computing-on-PCs), the loss of 22.12). The three
+distils had done six of their eight rounds when they were stopped at 17:20 (their logs are on pc2 in `~/rescue`). U's
+seeds (`runs/exp182d`, `runs/exp185d`) and the pupils' start brain (`runs/exp93-evolve-from-pupil-s1`) are lost too,
+so exp191 waits for a new start brain, and U's seeds are distilled again from it before Ut's.
+
+**Run again** (planned at 17:40 on 22.12, before any of its results). The start brain is recovered to within 0.003
+a weight (`gaits/pupil-start.npz`, commit 4d6e452, [Reproducing results](Reproducing-results)). Seed 1 of U and of
+Ut are distilled from it on pc2 ahead of the reruns of exp181, exp187, exp188, exp192 and exp193:
+`EXP=exp191 S=1 TAGS="U Ut" P=4 FLATS="1 3 4 5 2 6 7 9" pc/pupil.sh pc2 "" MIFOD5KG35B50L05Z60U4Pn`.
+Seeds 2 and 3 would end after 22:40, when the machines may be off, so they wait. The items stand, each judged
+against the new U seed of its number in place of the old (exp182's and exp185's): seed 1 alone until seeds 2 and 3
+are in. Two more, for the start brain:
+
+- Round 0, the teacher driving alone, gives Ut s1 the epoch-0 loss of the lost run (0.6174, in `~/rescue` on pc2)
+  within 0.01: 85 %.
+- U s1 dies again between 85 and 128 times in the eight flats (the old seeds' 95 to 118, widened by 10): 80 %; within
+  10 of exp182's 95: 45 %.
+
+Either way Ut is judged against the new U seeds. If round 0's loss is off by more, or U s1 dies outside 85 to 128
+times, the pupils' old numbers (exp182 to exp191) no longer stand for the new start brain, and the report says so.
+
 ## 192. U4Pn's deaths over the tags' reading, narrower and wider (2026-12-22, planned)
 
 **Question.** The tags' reading is the one lever found for the deaths with plates unknown (exp173, exp188), but its
@@ -4024,6 +4045,13 @@ the report proposes bigger tags before wedges; if more, wedges first; else eithe
 than r3, the reach matters: the session measures the reading walking as well as standing (blur halves the reach on
 drawn frames), the camera's model takes both, and a teacher that stands still to read is the next mend to try.
 
+**Run again** (17:30 on 22.12). The runs were lost at 17:01, with every run ([Computing on PCs](Computing-on-PCs), the
+loss of 22.12): the Mac's and pc1's done, pc2's half done, none of them looked at. All 40 run again on pc2, with the
+baselines lost too: U4Pn's ten flats (exp181's) and r3s75's (exp188's) on pc2, s75's flats 1, 2, 3, 4 and 6 on pc1
+and the others on pc2, k1's (exp187's) on the Mac, a teacher's runs being the same bits on each machine. U4Pn's
+must give exp181's 108 deaths again, 77 in the six flats and 31 in the four held out, and r1.5s45's flat 5 the 25
+nominal deaths its log had printed before the loss, line for line: the check of the teacher's brain recovered.
+
 ## 193. U4Pn turns its camera, not its body, to either side (2026-12-22, planned)
 
 **Question.** U4Pn passed tags by that its camera, looking ahead, never had in its field (exp190's films: 38 of 38),
@@ -4036,7 +4064,7 @@ robots, at no cost in turns, and does it add to a wider reading (wedges)?
 
 **Seen before this plan** (16:55 on 22.12): exp189's and exp190's Actuals and the new tests; none of this plan's runs.
 
-**Setup.** `--pan D` (letter `cD`; commit to come): the brain's commands get a fifth column, the camera's turn off the
+**Setup.** `--pan D` (letter `cD`; commit 1de0173): the brain's commands get a fifth column, the camera's turn off the
 body's heading for its next look, which the world clips to ±38° (`forage2d.PAN_LIMIT`). The camera's rays, its
 reading of the tags, the map's look and walls follow the turned camera; the bearing it gives is off the body's heading,
 so the memory places a tag where it is. The teacher turns it ahead, right, ahead and left, a decision (1 s) each, while
@@ -4067,6 +4095,9 @@ memory is the teacher's, gets the same sweep before its next distillation. Then 
 wedges if c38 is within twice the paired error of s75, and says the two add up if c38s75 is below s75 by more than
 twice the error. Else the pan stays off, and films of arenas where c38 dies and U4Pn lives show what the side looks
 cost.
+
+**Queued** (17:30 on 22.12, after the loss of every run at 17:01: [Computing on PCs](Computing-on-PCs)) as planned,
+with the baselines run again as in exp192's note: U4Pn's (exp181's) on pc2, s75's on pc1 and pc2, k1's on the Mac.
 
 ## What the literature says
 
