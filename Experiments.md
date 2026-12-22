@@ -3077,7 +3077,7 @@ read: reading them within 3 m and 75° off, U4P died 47 times in its six flats a
 measures it (`session.py --tags`, [Tags session](Robot-sessions)), then the teacher with the reading measured, or
 tags on wedges if it is no wider than the assumption.
 
-## 182. The pupil of the teacher whose look stops at the camera's near limit (2026-12-22, done: it dies more, cut off)
+## 182. The pupil of the teacher whose look stops at the camera's near limit (2026-12-22, done: dies more, tags unread)
 
 **Question.** With `--look-near` the teacher dies 108 times in the ten flats against U4P's 129, and 77 times against
 87 in the six flats U4 was tuned in, its energy above U4P's (exp181), so by exp181's Decision `n` joins the teacher:
@@ -3160,6 +3160,35 @@ dies asleep knowing 3 of 4 plates and U4Pn knew all 4 (pc2 3219 to 3222 by the n
 `runs/exp182f`), with its map drawn by `spider.map_diag` as its frontier ran out and as it died, say how the map got
 cut off. Its cells trail by less than 0.3 in each world, so the flats past the eight are not needed. U4Pn's pupil is
 not yet the newest teacher's pupil.
+
+**Addition: the films** (written at 13:22 on 22.12; `/tmp/x113/film182.py`, `unread182.py`, `unread182b.py`,
+`fig182films.py`). No map was cut off. In both films the pupil had looked over the floor, 3761 and 3947 free cells,
+all but 9 and 12, and its last aim at a frontier was at 584 s in flat 1 and 779 s in flat 9. What frontier its map
+held at death lay at or in the walls: 15 cells in flat 1, 93 % of them within 0.1 m of a true surface and 8 in the
+outer wall (the camera's readings past the walls, issue 57), none in flat 9. That is what the Actual's "cut off"
+counted. What the pupil missed was a plate's tag. In flat 1 it knew plates 3, 2 and 0 by 241 s, and its map held
+plate 1's floor from 106 s, but it never read its tag: plate 1 was lit for 1136 s of its life so held. Its last
+frontier aim gone, it went to a plate held dark, lay down at 626 s with 0.31 and died asleep at 1242 s, on plate 0
+gone dark, with plates 3 and 2 relit by then. U4Pn read plate 1's tag at 107 s and knew all four. In flat 9 it knew
+plates 0, 1 and 2 by 277 s and held plate 3's floor from 616 s, lit for 826 s of its life so held, but never read its
+tag; it lay down by a plate held dark at 795 s with 0.32 and died at 1441 s. U4Pn read plate 3's tag first, at 181 s.
+
+![exp182's films: the pupil's map as it dies in flat 1's arena 2000134 and flat 9's 2000115, each with a lit plate
+whose floor its map held and whose tag it never read](images/exp182-films.png)
+
+The same lottery kills U4Pn. Where the pupil dies and U4Pn lives, a plate's floor held and its tag unread is in 13 of
+the 36 robust deaths and 12 of the 21 nominal; where U4Pn dies and the pupil lives, in 16 of 30 and 6 of 14. Over
+all 512 arenas a world, the pupil ends its lives with 81 such plates robust and 75 nominal, U4Pn with 68 and 68:
+paired by arena +0.025 ± 0.020 and +0.014 ± 0.023, within twice the error. Tags are almost never read before their
+floor is held (1 or 2 cases). The pupil's 57 deaths where U4Pn lives against U4Pn's 44 where it lives are about 1.3
+errors apart.
+
+**Lessons.** The pupil reads tags no worse than its teacher; its routes differ, and a route that passes a plate
+without reading its tag kills either of them. The Actual's cut-off deaths were frontier cells at or in the walls, not
+floor sealed off behind a doorway.
+
+**Decision.** Seeds 2 and 3 (exp185) say whether seed 1's 95 deaths are the seed's or the recipe's. What both brains
+need is the tags' reading: the robot session that measures it stays first.
 
 ## 183. The teacher sets out sooner for a lit plate far along its way (2026-12-22, done: neither joins, more die)
 
