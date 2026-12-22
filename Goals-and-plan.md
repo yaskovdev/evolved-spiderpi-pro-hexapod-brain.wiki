@@ -141,10 +141,12 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
   frontier (exp167) and, hungry, until it knows four plates; once no frontier is left it waits by a dark plate
   (exp170); its look stops at the camera's near limit (exp181); awake and away from the plates it knows, it turns its
   camera ahead, right, ahead and left, 38° to a side, instead of its body (exp193). It dies 89 times in the ten flats,
-  against U4Pn's 108 and U4P's 129, with more energy. Knowing every plate from the start U4Pn would die 46 times
-  (exp187): finding the plates is worth at most 62 deaths, 49 of them in the robust arena-worlds at forward gain 0.7 or
-  more and the nominal ones. The rest are slow robots: at the robust world's clip, half the parquet speed, it dies in
-  23 of 30 arena-worlds even knowing every plate; whether such a robot is one to plan for is a question for the user.
+  against U4Pn's 108 and U4P's 129, with more energy. Knowing every plate from the start it would die 53 times
+  (exp197) and U4Pn 46 (exp187): finding the plates is now worth at most 36 of the teacher's deaths, against 62 of
+  U4Pn's. Of the 53, 35 are slow robots, robust below forward gain 0.7: at the robust world's clip, half the parquet
+  speed, U4Pn dies in 23 of 30 arena-worlds even knowing every plate; whether such a robot is one to plan for is a
+  question for the user. Most of the others die asleep on a dark plate while the memory holds a lit one 2 to 5 m away,
+  a death of the teacher's own (exp152, exp197) that exp198's films look into.
   The planner's mends since exp171 trade one death for another: what one saves astray dies asleep by a dark plate, or
   the other way round, and none dies less at gain 0.7 or more; turning the body to the walls not yet faced kills more
   (exp190). What the camera reads decides more than any mend: read within 3 m and 75° off their face, the tags save 32

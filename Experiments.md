@@ -4438,7 +4438,7 @@ the look follows it (`--look-reach`, letter `l`); bigger tags are not asked for.
 the session measures one, the teacher runs at it before any tags change. Until the session the teacher stays U4Pnc38
 with its look at the reading assumed (2 m), and its pupil (exp195) is distilled as planned.
 
-## 197. How much finding the plates is still worth to the teacher with the pan (2026-12-22, planned)
+## 197. How much finding the plates is still worth to the teacher with the pan (2026-12-22, done: 36 of 89)
 
 **Question.** The pan joined the teacher (exp193): U4Pnc38 dies 89 times in the ten flats against U4Pn's 108, and 42
 of its 89 deaths knew every plate as they died, against 26 of U4Pn's. Knowing from the start where every plate is,
@@ -4473,6 +4473,103 @@ gated on the way ahead (looking aside only while a look ahead would add nothing 
 Else the pan's price is the knocks alone, which the robot will show once its brain turns the camera
 ([issue 62](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/62)), and the teacher's next
 step waits on the Tags session.
+
+**Queued** (20:06 on 22.12, commit 094588e): flats 1 to 4 on pc1, tasks 338 to 341, and home, 5, 6, 7, 8 and 9 on
+the Mac, tasks 1595 to 1600, all at priority 1.
+
+**Actual** (the last run ended at 20:24 on 22.12; `spider.deaths_compare --flats` over the ten flats against U4Pn
+knowing every plate (k1, exp187's runs) and against c38 (exp193), `/tmp/x113/an197.sh`; written at 20:35): 5 of the
+7 items as expected. Knowing every plate, the teacher with the pan dies about as often as U4Pn: 53 times (robust 46,
+nominal 7) against k1's 46 (43, 3), +7 ± 6.7 paired by arena (robust +3 ± 5.9, nominal +4 ± 3.2): fewer than 54
+(item 1 ✓), not fewer than 46 (item 2 ✗), within twice the paired error (item 3 ✓). Not slow it dies 18 times
+against k1's 9, +9 ± 5.0 (item 4 ✗), 15 of the 18 asleep against 5 of the 9. Where both live (1208 of 1280
+arena-worlds) it hits walls 1.02 ± 0.26 times more a life than k1 (item 5 ✓), touches them 26 ± 4.5 s more awake,
+lies 42 ± 14 s more, walks 5.0 ± 1.3 m less and eats 0.14 ± 0.06 meals more. Its energy is 0.026 ± 0.073 below
+k1's an arena over both worlds (item 6 ✓; robust +0.036 ± 0.122, nominal −0.087 ± 0.081). Paired with c38 it dies
+36 ± 9.1 fewer times (robust −19 ± 7.4, nominal −17 ± 5.2; item 7 ✓) and stores 0.622 ± 0.095 more an arena. Cut
+off from the frontier it dies 4 times, against c38's 25 and k1's 7.
+
+So a better exploring can still save at most 89 − 53 = 36 of the teacher's deaths, against 62 of U4Pn's (exp187).
+Of the 53 it dies knowing every plate, 35 are robust below forward gain 0.7, where k1 dies 37 and c38 51: the slow
+robots die whatever they know. The pan's knocks are paid for in the score: it takes 0.1 of a battery a knock and
+0.001 a second of touching (`--hit 1` and `--collision 0.01` over a 600 s life), some 0.13 a life where both live,
+and there c38k1 takes 0.04 ± 0.02 more from the plates and spends 0.11 ± 0.03 less, its energy level with k1's.
+
+![The deaths in the ten flats of U4Pn knowing every plate (k1), the teacher with the pan knowing every plate (c38k1)
+and not (c38), robust and nominal by class, and their energy paired by arena with k1's](images/exp197-ten.png)
+
+**The death on a dark plate** (beyond the items; `/tmp/x113/dark197.py`). Most of the asleep deaths are of one kind,
+with the pan or without: the robot lies down on a dark plate and dies there while its memory holds a plate lit that
+is lit, 1.9 to 5.6 m away when it knows every plate. Alike: with 4 meals, dead before 2000 s.
+
+| Run | Asleep deaths | On a dark plate, a lit one held | Of them alike |
+|---|---|---|---|
+| U4Pn knowing every plate (k1, exp187) | 16 | 10 | 6 |
+| c38 knowing every plate (c38k1) | 17 | 15 | 9 |
+| U4Pn (exp181) | 54 | 16 | 9 |
+| c38 (exp193) | 42 | 22 | 15 |
+
+Of c38k1's 26 deaths where k1 lives, 14 are asleep and 13 of them are such. The alike ones run the same way. The
+robot eats 4 meals on the plate it starts on, which then goes dark, and gets up on it at 352 to 635 s with 0.80 to
+0.996 of a battery, no plate in the flat lit then, 1.8 to 5.1 m from the plate held lit at the end. It walks 13 to
+29 m in 110 to 220 s, touching walls 21 to 52 s with 1 to 8 blows, lies down on a dark plate at 541 to 855 s and dies
+there 550 to 930 s later without getting up. In seven of c38k1's nine U4Pn lives, knowing every plate and not (home
+nominal and robust 2000127, flat 1 nominal 2000135 and robust 2000149, flat 8 nominal 2000100 and robust 2000123,
+flat 9 robust 2000100); c38 not knowing dies in two of them (flat 1 nominal 2000135, flat 8 robust 2000123) at the
+same second, so knowing changed nothing there. It looks like exp152's death: there, in 37 of 47 deaths asleep the
+memory flipped another plate lit a median 633 s after the lie-down, 349 s after the plate had truly relit, when the
+battery no longer lasted the walk to it (`--lit-afford`: 0.05 and 0.025 a metre), so that the senses hid it; neither
+a shorter dark hold nor exploring rather than waiting for a relight the battery does not last (`--dark-lasts`) passed.
+
+**Lessons.** Where finding the plates is moot the pan costs knocks, not deaths: 1.02 ± 0.26 more a life, which its
+meals pay for in the score and the real robot will pay for in its servos (issue 62). Item 4 (65 %) took k1's 9
+not-slow deaths for the pan's floor, but the pan's extra ones are asleep, and 13 of the 14 asleep where k1 lives are
+the death on a dark plate. That death is the teacher's own, not exploring's: U4Pn knowing every plate dies it 10
+times. exp152 found its likely mechanism and no mend; since then the teacher learnt to explore, and of the deaths
+left once every plate is known and the robot is not slow, it is now most. The bound for exploring fell from 62 to 36:
+the pan found most of what knowing every plate gives.
+
+**Decision** (by the plan's). c38k1 dies 7 ± 6.7 times more than k1, within twice the error: the pan's price is the
+knocks alone (issue 62), and the teacher's next step on exploring waits on the Tags session. Beyond the plan: the
+death on a dark plate is a mend apart, so films of all of them knowing every plate (exp198) check that it is exp152's
+and measure what a mend must beat: how long before the memory's flip the plate had truly relit, and whether the
+battery as it lay down lasted the relight its memory expected.
+
+## 198. Why the teacher dies on a dark plate with a lit one held (2026-12-22, planned)
+
+**Question.** Knowing every plate, the teacher with the pan dies asleep 17 times in the ten flats, 15 of them lying on
+a dark plate while its memory holds a plate lit that is lit (exp197); U4Pn knowing every plate dies so 10 times of 16.
+exp152 found such deaths in an older teacher: its memory flipped the plate lit a median 633 s after the robot lay
+down, 349 s after the plate had truly relit, when the battery no longer lasted the walk there (`--lit-afford` hid
+it). Is it the same death now? What would a mend have to beat: how long before the memory's flip had the plate
+relit, and did the battery the robot lay down with last the relight its memory expected? And in the seven arenas
+where c38k1 dies alike and U4Pn knowing every plate lives, what does U4Pn do instead?
+
+**Seen before this plan** (20:40 on 22.12): exp197's runs and their deaths' lines, exp152's Actual, the teacher's
+rule (`fast_reflex.teach`) and the trace's columns; no film of these arenas.
+
+**Setup.** Films with every plate known, `KNOW=1 OUT=film198 FLEN=S [FILM_WORLD=robust] pc/teacher.sh films mac ""
+ARM:FLAT:ARENA`, each 20 s longer than the life in the deaths run, on the Mac: c38k1's 15 deaths on a dark plate
+(arm `MIFOD5KG35B50L05Z60U4Pnc38`), k1's 10 (`MIFOD5KG35B50L05Z60U4Pn`), and U4Pn knowing every plate in the seven
+arenas, as long as c38k1's films there. `/tmp/x113/film198.py` reads the traces: the plate it dies making for (the
+deaths' goal), when its memory flipped it lit (held) and when it truly relit (dark), the battery as it lay down and
+at the flip against `--lit-afford`'s line (0.05 and 0.025 a metre of lit_near), and the relight its memory expected
+as it lay down (relight) against what the battery lasts lying (2000 s a battery).
+
+**Expected** (written at 20:40):
+
+- Each death film dies within a second of its deaths run: 90 %.
+- In at least 20 of the 25 deaths the memory flips that plate lit only after the robot lay down, with the battery
+  below `--lit-afford`'s line from then on: 75 %.
+- The plate had truly relit a median 200 s or more before the memory flipped it: 70 %.
+- As it lay down, the battery lasted the relight its memory expected in at most 8 of the 25: 65 %.
+- In at least 5 of the seven arenas U4Pn lies down after its wake with more battery than c38k1: 55 %.
+
+**Decision** (set now). If items 2 and 3 hold, it is exp152's death, and the mend is a last walk: lying on a plate
+whose relight its memory expects after its battery ends, the teacher gets up while the battery still lasts the walk
+to the plate held dark whose relight it expects soonest, a gamble taken only by a robot its memory says will die
+waiting; it is built as a teacher flag and judged over the ten flats by exp149's rule. Else the films show another
+death, and its mend is designed from them.
 
 ## What the literature says
 
