@@ -144,12 +144,12 @@ too old for it.
   six-hour episodes in a flat took up to 9.7 GB on pc2; 16 one-hour episodes in flat 5 peak at 0.88 GB since, 1.97 GB
   before. Since 23a2329 (21.12) the gate bounds the memory too, as it does the threads: a run starts only when its
   memory fits the machine's budget, 3/4 of its memory (pc2 94 GB, pc1 23, the Mac 27) or the GB in `~/.spider-memory`.
-  A run takes `-m GB` (its peak) if given, else its module's (`spider.deaths` and `spider.distil` 8 GB: pc2's 64 threads
-  let 16 deaths runs of 4 threads go at once, 4 to 6 GB each). Held is what each run let in and each other
-  `python -m spider.*` process holds now (resident, with the processes under it), or its peak if more: one that grows
-  past its peak keeps the next runs out, but runs let in together are bounded only by their peaks, so give a bigger one
-  `-m`. `pc/status.sh` prints the memory held. On 21.12 a distil took 2 GB in its round 1 and 3 GB in round 4 on pc2,
-  6.4 GB in round 4 on the Mac.
+  A run takes `-m GB` (its peak) if given, else its module's (`spider.deaths` 6 GB, `spider.distil` 8: pc2's 64
+  threads let 16 deaths runs of 4 threads go at once, 3 to 5.5 GB each; at 8 GB each, on 22.12, 11 of them kept 20
+  threads idle). Held is what each run let in and each other `python -m spider.*` process holds now (resident, with
+  the processes under it), or its peak if more: one that grows past its peak keeps the next runs out, but runs let in
+  together are bounded only by their peaks, so give a bigger one `-m`. `pc/status.sh` prints the memory held. On 21.12
+  a distil took 2 GB in its round 1 and 3 GB in round 4 on pc2, 6.4 GB in round 4 on the Mac.
 - Start brains and results are not in git: send start brains with `pc/send.sh` (before 20.12: `scp` a tar of
   `runs/<name>` via `C:/Users/<user>/spider/` and unpack it in WSL's clone); results come back with `pc/fetch.sh` (see
   Running).
