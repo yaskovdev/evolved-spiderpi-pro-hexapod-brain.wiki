@@ -4796,6 +4796,23 @@ U4Pnc38e10 is the teacher. Next: the films; if they show the robot dying on the 
 walks only for a plate relighting before the battery left on arrival ends, against c38e10; else the walk priced at the
 learnt gain. And c38e10 knowing every plate, for what exploring can still save.
 
+**Films** (Mac 1661–1666, `runs/film200`, 3000 s each; `/tmp/x113/film200.py`; written at 22:07): the item as expected,
+6 of 6. In each film the robot's last lying down ends a last walk, 0.02–0.09 m from the plate it walked for, and it dies
+there without charging, within a second of its death row; in 3 of them (home, flats 2 and 3) earlier last walks had
+charged it. The trigger priced each final walk to leave about 196 s of lying (the top of the 0.10 band), but the walk
+cost 1.17–2.47 times its price: the robot walked 1.2–2.1 times the crow's metres, its learnt forward gain 0.58–0.85. It
+arrived with 2–93 s left. The relight its memory expected there came later than that in all 6: in 3 within the 196 s
+priced (60–104 s), so a true price would have had it get up in time, if its memory was right; in the other 3 beyond them
+too (355–509 s), so only asking for the relight within the battery left on arrival would have kept it from that walk.
+
+![c38e10's final last walk in the 6 films: the lying seconds left on arrival as priced and as walked, and the relight
+its memory expected there](images/exp200-films.png)
+
+**Decision** (the films'). Both mends: the next try prices the last walk by the way the robot will walk, at its learnt
+gain, instead of the crow's metres at the full gain, and walks only for a plate relighting before the battery so priced
+runs out. Where no plate does, what to do instead (lie on, or explore for a plate not yet known) is that plan's
+question.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
