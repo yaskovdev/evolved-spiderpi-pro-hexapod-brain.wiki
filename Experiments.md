@@ -3582,6 +3582,44 @@ user whether a robot at half the parquet speed is one to plan for (exp186's ques
 the mends of exploring are compared at gain 0.7 and above as well as over all. Else the slow robots die of plates
 found too late, as the rest do, and the tags' reading stays the lever for them too.
 
+## 188. How much of the plates' finding the tags' reading gives U4Pn (2026-12-22, planned)
+
+**Question.** Knowing every plate from the start, U4Pn dies 9 times in the robust arena-worlds at forward gain 0.7
+or more and the nominal ones, against 58 (exp187): there a better finding of the plates could save up to 49 deaths.
+Of the 43 deaths there that k1 saved in the first seven flats to end, 27 died asleep, 29 had seen 95 % of the floor
+or more, and 20 knew three of their flat's four plates: the robot looked the flat over, never read the fourth
+plate's tag and died by a plate held dark. The mends of the exploring tried on U4P die there as often or more
+(exp171, exp175, exp180: 54 to 62 times against U4P's 54 in six flats), and none of the arms on U4Pn (exp183, exp184,
+exp186) dies less there either. Only the tags' reading did: read within 3 m and 75° off the tag's face (exp173's
+r3s75), U4P died 22 times there, read 75° off alone (s75, tags on wedges) 32. The camera's reading, 2 m and 60° by
+assumption, has never been measured (the Tags session in [Robot sessions](Robot-sessions)). How much of the 49 does
+the reading close for U4Pn, and how much is left to the exploring?
+
+**Seen before this plan** (14:01 on 22.12): exp187's, exp181's and exp173's runs; none of this plan's.
+
+**Setup.** U4Pn with the tags read within 3 m and 75° (`TAGS=r3s75`) and 75° alone (`TAGS=s75`),
+`TAGS=.. OUT=exp188 P=3 pc/teacher.sh deaths HOST "" MIFOD5KG35B50L05Z60U4Pn:F`, flats 1, 2, 3, 4 and 6 on pc1 and
+5, 7, home, 8 and 9 on the Mac, 6 hours, both worlds, k0, to `runs/exp188` (the names end in -r3s75 and -s75; r3s75
+pc1 tasks 185 to 189 and Mac 1430 to 1434, s75 190 to 194 and 1435 to 1439, queued at 14:02).
+Compared by arena with U4Pn's exp181 runs and k1's exp187 runs by `spider.deaths_compare --flats` (its gain bands).
+
+**Expected** (U4Pn in the ten flats: 108 deaths, 58 of them at gain 0.7 or more and nominal, 50 below 0.7; k1: 9
+and 37), written at 14:01:
+
+- r3s75 dies fewer than 80 times in the ten flats: 75 %. Fewer than 65: 50 %.
+- r3s75 dies fewer than 30 times at gain 0.7 or more and nominal: 65 %. 19 or fewer, within 10 of k1's 9: 30 %.
+- s75 dies fewer than 40 times there: 60 %.
+- r3s75 dies 37 or more times below gain 0.7, as k1 does: 65 %.
+- r3s75's energy, paired by arena with U4Pn's over both worlds, is above it by more than twice the error: 90 %.
+  s75's: 75 %.
+
+**Decision** (set now). If r3s75 dies 19 times or fewer at gain 0.7 or more and nominal, the tags' reading is
+nearly all a better finding of the plates could win there: the Tags session comes before any further mend of the
+exploring, and the report asks for it. Else the arena-worlds there where k1 lives and r3s75 dies are the exploring's
+own: their deaths are profiled (plates known, floor seen, cut off, tags passed by) to pick the next mend. s75's
+number goes to the report as what tags on wedges would give, should the session find the reading no wider than
+assumed.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
