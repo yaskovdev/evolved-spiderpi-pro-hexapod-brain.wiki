@@ -79,7 +79,9 @@ too old for it.
   letters that `pc/teacher_flags.sh` turns into flags (a table at its head), e.g. `MIFOD5KG35B50L05Z60U4P`, the teacher
   since exp170: `OUT=exp175 P=3 pc/teacher.sh deaths pc2 "" ARM:FLAT...` its deaths over six hours in the flats (`all`
   for home and 1 to 9; `ARM:FLAT:ARENA`, as `U4PWIu4:1:133`, runs that one arena in both worlds at 1 thread, a smoke
-  run), `films` the film of an arena and `cells` its score at k0 and k0.5 with `--each` tables (exp149's cells).
+  run), `films` the film of an arena and `cells` its score at k0 and k0.5 with `--each` tables (exp149's cells). An
+  arena is one of score's, as `133` or as its seed `2000133`, in both (since 23.12; before, `films` took only the seed
+  and failed at the start on `133`, and `deaths` took only `133` and on the seed would have run another arena).
   `EXP=exp176 pc/pupil.sh pc2 "" ARM` queues the arm's pupil as exp169's: the distil, the graft of exp93-memory's
   forgetting, two `distil_fit`s and its deaths in flats 1, 3, 4 and 5 (`FLATS`), each after the one it needs (`-a`);
   `TEACHER_HOST` adds the teacher's deaths there, `CELLS=1` its 20 cells after the graft. It distils with distil's own
