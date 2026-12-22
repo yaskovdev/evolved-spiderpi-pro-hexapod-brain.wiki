@@ -4275,6 +4275,45 @@ the U seed lives show what the sweep costs the copy, and until they explain it t
 **Queued** (18:56 on 22.12, commit 5057848): pc2 tasks 3575 to 3610 at priority 2, twelve a seed (distil, graft, the
 two fits and the deaths in the eight flats). The distils run beside exp191's seeds, so they end after 22:40.
 
+## 196. The teacher with the pan where the tags are read within 1.5 m (2026-12-22, planned)
+
+**Question.** If the robot's camera reads the tags only within 1.5 m, U4Pn dies 270 times in the ten flats against
+108 (exp192), and a look that stops at 1.5 m wins back only 36 of the 162 (exp194). Since then the pan joined the
+teacher (exp193): the camera sweeps ±38° and the deaths with a tag passed by fell from 49 to 29. The Tags session
+decides whether the robot needs bigger tags; what it is worth depends on how the teacher as it is now, U4Pnc38, lives
+with the narrow reading. Does the sweep, which reads more of the floor the robot passes, win back what the narrow
+reading costs? And, since the sweep also marks more floor looked at out to 2 m, does a look stopping at 1.5 m help it
+more than it helped U4Pn?
+
+**Seen before this plan** (18:59 on 22.12): all of exp194 (l15 at r1.5 234 deaths, robust 152 and nominal 82,
+against r1.5's 270, −36 ± 15.9 paired; energy +0.669 ± 0.157; l15 at 2 m 129 against U4Pn's 108, +21 ± 10.8) and
+exp193's Actual; none of exp194's films (pc1, runs/film194) and none of this plan's runs.
+
+**Setup.** Two arms on U4Pnc38 with the tags read within 1.5 m (`TAGS=r1.5`), k0, both worlds, 6 hours, ten flats,
+to `runs/exp196`: `c38` (U4Pnc38, the teacher) and `c38l15` (with `--look-reach 1.5`, exp194's letter):
+`TAGS=r1.5 OUT=exp196 pc/teacher.sh deaths HOST "" MIFOD5KG35B50L05Z60U4Pnc38[l15]:F`, c38 on the Mac and c38l15 on
+pc1 after its films. Both are paired by arena with r1.5 (exp192) and c38 at 2 m (exp193), and c38l15 with l15 at
+r1.5 (exp194) and with c38 at r1.5, by `spider.deaths_compare --flats`.
+
+**Expected** (r1.5: 270 deaths, 163 robust and 107 nominal, 203 not slow; c38 at 2 m: 89, 38 not slow), written at
+18:59:
+
+- c38 at r1.5 dies fewer times than r1.5, paired by arena, by more than twice the error: 80 %.
+- c38 at r1.5 wins back at least half of r1.5's 162 deaths beyond U4Pn's (dies 189 times or fewer): 40 %.
+- c38l15 at r1.5 dies fewer times than c38 at r1.5, paired by arena, by more than twice the error: 55 %.
+- c38l15 at r1.5 dies 189 times or fewer: 55 %. Within 50 of c38 at 2 m (139 or fewer): 15 %.
+- c38l15 at r1.5's energy, paired by arena, is above c38 at r1.5's by more than twice the error: 60 %.
+
+**Decision** (set now). If c38l15 at r1.5 dies 139 times or fewer, the sweep with a look matched to the reading makes
+a 1.5 m reading nearly as safe as 2 m: the Tags session measures the reach and the look follows it, with no need for
+bigger tags. Else, if c38l15 at r1.5 dies fewer than c38 at r1.5 by more than twice the paired error, the look follows
+the reading (as exp194 says) but the reach still kills: the report asks the session for bigger tags as well as the
+measures walking and standing, and the teacher that stands still to read waits for the standing measure. Else films
+of arenas where c38l15 at r1.5 dies and c38 at 2 m lives, beside exp194's.
+
+**Queued** (19:00 on 22.12, commit 5057848): c38 on the Mac, tasks 1582 to 1591, and c38l15 on pc1, tasks 331
+to 340, both at priority 1 in the flats' order 5, 7, 8, 9, 4, 6, 3, 2, 1 and home.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
