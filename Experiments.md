@@ -3872,6 +3872,44 @@ against U4Pn's (exp182). Else, if an arm's deaths with a tag passed by fall to 2
 films of its new deaths show what the turns cost, and a cheaper glance follows. Else films show why the tags a turn
 away were still not read.
 
+## 191. The pupil not taught the sleep while it gets up (2026-12-22, planned)
+
+**Question.** exp185's three seeds of U4Pn's pupil die 95, 98 and 118 times in eight flats against U4Pn's 82; 0.5 to
+1 times an episode the pupil lies on for about 1000 s where its teacher gets up as a charge stops. At every stop the
+teacher calls to get up once and then to lie on at the two decisions of getting up, where the world ignores the call
+(`forage2d`: the robot lies down only once it has got up) and whose inputs are nearly the stop's. Does a pupil not
+taught the sleep at those decisions get up late less often and die less?
+
+**Seen before this plan** (15:38 on 22.12): exp185's Actual and fits; `fast_reflex.teach`, whose `stopped` holds only
+at the decision the charge stops, so at the two after it, with the battery above the wait (0.3) on a plate that has
+charged the robot, it says "lie on"; none of this plan's runs.
+
+**Setup.** `spider.distil --skip-rising-sleep` (commit 545eb28): the sleep output is not taught at the decisions where
+the robot senses itself asleep and, alive, senses itself awake within the next two (`forage2d.WAKE` over the decision's
+second): the two decisions of getting up. The motion is taught as U's (`--skip-lying-motion`).
+`spider.distil_fit --events` now also prints at what share of the decisions getting up the teacher calls to lie on.
+Three seeds of U4Pn's pupil, tag Ut, else as exp182's and exp185's:
+`EXP=exp191 S=1 TAGS=Ut P=2 FLATS="1 3 4 5 2 6 7 9" pc/pupil.sh pc2 "" MIFOD5KG35B50L05Z60U4Pn`, and S=2 and S=3,
+without cells, to `runs/exp191-*`, `runs/fit191-*` and `runs/exp191d`.
+Each seed is compared with U's seed of the same number (s1 in `runs/exp182d`, s2 and s3 in `runs/exp185d`) by
+`spider.deaths_compare --flats` (the energy paired by arena over both worlds), and in the fits.
+
+**Expected** (U's seeds: 95, 98 and 118 deaths, 103.7 on average; nominal asleep 18, 19 and 22; late get-ups as a
+charge stops, the pupil driving, 0.875 an episode over the six fits; U4Pn 82), written at 15:38:
+
+- The teacher, driving, calls to lie on at 0.8 or more of the decisions getting up, in each fit: 80 %.
+- Ut's late get-ups as a charge stops, over its six fits, fall below half of U's (0.44 an episode): 50 %.
+- Ut's seeds die fewer times than U's on average (below 103.7): 65 %. By 10 or more (93.7 or fewer): 35 %.
+- Ut's seeds die asleep nominal fewer times than U's on average (19.7): 60 %.
+- The mean over the seeds of Ut's energy, each paired by arena with U's seed of its number, is above U's: 60 %; not
+  below it by more than twice its error: 85 %.
+
+**Decision** (set now). If Ut's seeds die no more often than U's on average and their energy is not below U's by more
+than twice the error, `--skip-rising-sleep` joins the pupil's recipe (`pc/pupil.sh`'s default tag becomes Ut). Then,
+if its late get-ups fell below half of U's, the next pupil mend is the next miss in the fits (its lie-downs where the
+teacher stays up by its plate); else the pupil needs an input to tell the stop by (whether it was charging at the last
+decision, as the teacher's own state holds). Else films of a Ut death where U lives show what the untaught sleep does.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
