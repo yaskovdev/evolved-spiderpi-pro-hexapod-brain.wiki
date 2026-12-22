@@ -152,6 +152,18 @@ too old for it.
   the processes under it), or its peak if more: one that grows past its peak keeps the next runs out, but runs let in
   together are bounded only by their peaks, so give a bigger one `-m`. `pc/status.sh` prints the memory held. On 21.12
   a distil took 2 GB in its round 1 and 3 GB in round 4 on pc2, 6.4 GB in round 4 on the Mac.
+- **Speed**: profile a slow tool before speeding it up. `pc/submit.sh HOST -l prof-NAME spider.profile
+  runs/prof/NAME.prof spider.MODULE ARGS...` (d332036) runs the module under cProfile, writes its stats and prints the
+  functions with the most time (only the main thread is timed, and numba's compiled code counts to the Python function
+  that calls it). On 22.12 a deaths run (64 six-hour arenas in flat 8, 4 threads) took 1360 s on pc2
+  (`runs/prof/deaths-f8.txt`): 172 s compiling numba's functions anew, which every commit touching any `spider/*.py`
+  forced, and most of the rest in the reflex's frontier. d831a6f keeps each robot's last frontier while nothing it
+  reads has changed (deaths runs 1.6 to 2.1 times faster with the same deaths, byte for byte: exp170e's flat 7 on the
+  Mac 31:40 to 15:28 min); eb89326 keys numba's cache on the modules its functions can read and the ones they import
+  (`spider.numba_key`), so a change elsewhere keeps it; 8281928 compiles the deaths' true way lengths and the oracle's
+  gaps (the gaps 6 times faster on one thread of pc2, 21 on all the Mac's; the same bits on both). After the first two
+  the same run took 460 s on the Mac (`runs/prof/deaths-f8-kept.txt`): the reflex 146 s, its walls (`wall_ranges`)
+  100 s, the moves 79 s.
 - Start brains and results are not in git: send start brains with `pc/send.sh` (before 20.12: `scp` a tar of
   `runs/<name>` via `C:/Users/<user>/spider/` and unpack it in WSL's clone); results come back with `pc/fetch.sh` (see
   Running).

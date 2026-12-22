@@ -162,8 +162,10 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
   copies its teacher within the error on 3 seeds and over the 20 cells (exp160, exp165), now that `--skip-lying-motion`
   ends its standing past its plate (exp159); leaving the motion untaught while the robot lies too made the pupil lie
   down short of its plate and die there (exp162, not kept). exp167's teacher's pupil copies it too (exp169: 64 deaths
-  against 68); the newest teacher's is being distilled (exp177, and exp179 in the robust world alone).
-- Next: the newest teacher's pupil (exp177, exp179); the frontier cut at doorways
+  against 68), and the newest teacher's too (exp177: 88 deaths against U4P's 101 in eight flats, energy within the
+  error; exp179 distils it in the robust world alone).
+- Next: the newest teacher's pupil over seeds 2 and 3 (exp177) and its twin (exp179); the pupil getting up where a
+  plate runs dry under it (exp177's held-out flats); the frontier cut at doorways
   ([#58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58); `--frontier-border` takes a
   closed block's unlooked cells beside an open block for frontier: more deaths in exp168); walls the camera has not
   faced, where plates can be

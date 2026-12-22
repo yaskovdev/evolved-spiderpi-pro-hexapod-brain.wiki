@@ -2624,7 +2624,7 @@ those astray fall by 19: no floor. The next mends of U4P's walks astray are the 
 the user's) and the renewed frontier (exp175, which did not join either). Meanwhile exp178 tries, in the simulation,
 to find the plates sooner by facing the walls the camera has not faced while the memory knows fewer than four.
 
-## 177. The pupil of the teacher that explores until it knows four plates (2026-12-22, planned)
+## 177. The pupil of the teacher that explores until it knows four plates (2026-12-22, done: 88 deaths to U4P's 101)
 
 **Question.** exp170's Z60U4P, the teacher now, explores until it knows four plates, at any battery, before it waits by
 a dark plate: in flats 1, 3, 4 and 5 it dies 59 times against Z60's 68, and none of its deaths lie by a plate with a
@@ -2678,6 +2678,45 @@ compared by arena with U4P's (`runs/exp170e`) by `spider.deaths_compare`. Expect
 - Its energy, paired by arena with U4P's over both worlds, is not below it by more than twice the error: 45 %.
 
 No decision of its own: it adds the four flats to the Actual's deaths, so that the pupil is judged in eight flats.
+
+**Actual** (the last cell ended at 08:56 on 22.12 on pc2; `FETCH=1 PNG=1 bash /tmp/x113/an177.sh`, the held-out and
+the eight flats by `spider.deaths_compare` against `runs/exp170e`; written at 09:05): all 6 items as expected, and
+both held-out ones. In flats 1, 3, 4 and 5 the pupil dies 42 times, against Z60's pupil's 64 (item 1 ✓) and U4P's
+59: 30 times robust and 12 nominal, against U4P's 44 and 15 (item 2 ✓). Its energy, paired by arena with U4P's over
+both worlds, is above it, +0.446 ± 0.298 an arena (robust +0.744 ± 0.472, nominal +0.148 ± 0.365; item 3 ✓), and
+above Z60's pupil's by +0.836 ± 0.311. It dies asleep by a plate with a frontier left, every lit plate unknown, 5
+times, each knowing four plates: none knowing fewer (item 4 ✓). Its fit robust: where the teacher gets up as a charge
+stops, the pupil does too at once in 0.995 (nominal 0.998; item 5 ✓). Over the 20 cells, paired with U4P's, it does
+not trail: +0.000 ± 0.101 an arena nominal and +0.189 ± 0.125 robust (item 6 ✓). In flats 2, 6, 7 and 9 it dies 46
+times against U4P's 42 (at most 50 ✓), and its energy is below U4P's by 0.282 ± 0.157, 1.8 errors (✓).
+
+![exp177's pupil's deaths in the eight flats by kind, robust and nominal, against U4P's, and its energy paired by
+arena with U4P's](images/exp177-actual.png)
+
+Robust the pupil finds more plates. Where U4P dies and it lives (29 arenas in flats 1, 3, 4 and 5) it knew 4.66
+plates by U4P's death, U4P 2.86, and its deaths asleep fall from U4P's 23 to 7 (astray 18 to 22). Over the eight
+flats it dies 60 times robust against U4P's 79, but 28 times nominal against 22: in the held-out flats 16 times
+against 7, 14 of them asleep. Its energy there is −0.653 ± 0.219 nominal and +0.090 ± 0.222 robust, and over the
+eight +0.082 ± 0.169 (robust +0.417 ± 0.261, nominal −0.252 ± 0.213). Of the 14 held-out arenas where it dies
+nominal and U4P lives, it knew 2.21 plates by its death, U4P 4.21, and its frontier was cut off (inf) in 13. In 7 it
+lay down on a lit plate that ran dry under it, while its memory held another lit 1.8 to 6.1 m off; in 5 it lay by a
+dark plate holding none lit, the unlooked floor 0.9 to 3.4 m off over floor its map did not hold free (issue 58). Over
+the eight flats U4P dies on a plate that ran dry, holding another lit, 9 times robust and 2 nominal; the pupil once
+robust and 9 times nominal. Its fit shows the same: where the teacher gets up as a charge stops, the pupil lies on
+0.28 times an episode robust and 0.16 nominal (32 episodes of 6 hours each), 927 and 863 s after each.
+
+**Lessons.** Distilled as Z60's, U4P's pupil copies what U4 adds: none of its deaths lies by a plate knowing fewer
+than four, and in four of the six flats U4 was tuned in it dies less often than its teacher, both worlds. In the four
+held out of U4's tuning its energy is within twice the error over both worlds but loses nominal, by two ways of dying
+asleep: it lies on where a plate it charges on runs dry, which the fit sees too, once in 200 times the teacher gets
+up, for 15 minutes; and it knows fewer plates, its frontier cut off by its own map. One seed says little (exp156):
+seeds 2 and 3 say whether the nominal loss in the held-out flats is the recipe's or seed 1's.
+
+**Decision** (by the plan's): the second and third hold, so U4P's pupil is the newest teacher's pupil and its seeds 2
+and 3 follow (queued at 08:34, while the machines were idle: the Mac 1359 to 1366 and pc1 137 to 144, at 0.5 by the
+change note; their cells by `pc/cells.sh` once grafted). No teacher joined meanwhile (exp176, exp178, exp180). Beyond
+the rule: a film of one of the 7 arenas (flat 9's 150) says what the pupil reads as a charge stops on a plate that ran
+dry, before weighing those moments in the distil.
 
 ## 178. Walls the camera has not faced, only until four plates are known (2026-12-22, done: none joins; WIu4 trades)
 
@@ -2910,7 +2949,9 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
 - **The newest teacher's pupil** (exp165, exp169, exp177, exp179): UT (`--skip-lying-motion`, exp159) copies B50L05 on
   3 seeds and over s1's 20 cells, within the error, dying asleep where its teacher dies astray: the teacher is what to
   mend. Z60's pupil copies Z60 too (64 deaths against 68 in flats 1, 3, 4 and 5), dying short of a lit plate more
-  often; U4P's pupil is distilled (exp177), and its twin in the robust world alone (exp179). Weighing the docking
+  often; U4P's pupil copies U4P too (exp177: 88 deaths against 101 in eight flats, energy within the error), but in
+  the flats held out of U4's tuning it dies more often nominal, lying on where a plate runs dry while it holds another
+  lit; its seeds 2 and 3 run, and its twin in the robust world alone (exp179). Weighing the docking
   (exp161) docks better but dies astray more; leaving the motion untaught while the robot lies too (exp162) docks
   better but lies down short of the plate.
 - **exp159's pupil over 6 hours** (exp163): s1 nears its teacher; the cells of s2 and s3 run.
