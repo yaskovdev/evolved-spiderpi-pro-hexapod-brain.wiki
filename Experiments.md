@@ -5088,7 +5088,7 @@ loop's): pc2 tasks 3686 to 3721, twelve a seed (distil, graft, the two fits and 
 `runs/exp204-*`, `runs/fit204-*` and `runs/exp204d`. Analysis: `FETCH=1 PNG=1 bash /tmp/x113/an204.sh` (each seed
 against c38e20 and exp195's c38 pupil of its number, then the seeds as one).
 
-## 205. How much finding the plates is still worth to the teacher with 0.20 to spare (2026-12-22, done: 26 of 66, most of them tags passed by)
+## 205. How much finding the plates is still worth to the teacher with 0.20 to spare (2026-12-22, done: 26 of 66)
 
 **Question.** Knowing from the start where every plate is, c38e05 died 46 times (exp199), so a better exploring could
 save at most about 20 of c38e20's 66 deaths. But more to spare for the last walk (exp200, exp201) mends deaths that
