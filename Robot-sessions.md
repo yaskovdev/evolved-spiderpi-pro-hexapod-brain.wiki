@@ -549,6 +549,12 @@ Why: the flat world reads a plate's tag nearer than 2 m and less than 60° off i
 `tag_camera.py`'s note from the drift session (a 3.5 cm tag read to about 0.8 m at scale 1, 1.2 m at scale 2) gives,
 by the tag's size in the image, about 3.7 m head-on for a 16 cm tag, and nothing off its face.
 
+What it needs: a 16 cm tag printed on A4 (`python robot/print_tag.py tag.pdf`, printed at 100 %: the page's 100 mm
+line checks the scale; matte paper, kept flat), stood on its bottom edge against a plain wall, which holds the tag's
+centre 11 cm above the floor; a tape measure; free floor 5 m out from the wall (4 m will do: the 5 m film is skipped)
+and 2.9 m along it; a light one can dim. The kit's 3.5 cm tags will not do: the drift session read one to about
+0.8 m, and the world assumes 2 m.
+
 How: `python3 session.py --tags` (19 steps, about 12 min): films of 4 s with the arm at 550:91:450, treading in place,
 the camera's exposure fixed at 10 ms as `body_server.py` reads it, the robot facing a 16 cm tag on a plain wall (its
 centre 10-15 cm high) from 1, 2, 3, 4 and 5 m head-on, 2, 3 and 4 m at 45°, 1, 2 and 3 m at 60° and 1 and 2 m at 75°
