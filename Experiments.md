@@ -3947,7 +3947,7 @@ the tags a turn away went unread. The glance closes until the Tags session measu
 faced marks should keep within too (issue 60). Next, exp192 maps U4Pn's deaths over the reading's reach and slant, so
 that the session's measure turns into the teacher's deaths at once, including if the reading is narrower than assumed.
 
-## 191. The pupil not taught the sleep while it gets up (2026-12-22, planned)
+## 191. The pupil not taught the sleep while it gets up (2026-12-22, done: a tie, it joins; late get-ups not mended)
 
 **Question.** exp185's three seeds of U4Pn's pupil die 95, 98 and 118 times in eight flats against U4Pn's 82; 0.5 to
 1 times an episode the pupil lies on for about 1000 s where its teacher gets up as a charge stops. At every stop the
@@ -4009,6 +4009,36 @@ times, the pupils' old numbers (exp182 to exp191) no longer stand for the new st
 Seeds 2 and 3 were queued at 18:40 after all, as pc2 had threads to spare (`S=2` and `S=3`, `P=0`, tasks 3527 to 3574:
 a distil, a graft, two fits and eight deaths runs for each seed of U and of Ut); they end overnight if the machines
 stay on.
+
+**Actual** (22:49 on 22.12; `FETCH=1 PNG=1 bash /tmp/x113/an191.sh`): 5 of 10. Ut ties U, and it gets up late more
+often, not less. Its seeds die 87, 98 and 104 times in the eight flats against U's 115, 101 and 86 (96.3 against
+100.7 on average; paired by arena −28 ± 11.0, −3 ± 10.0 and +18 ± 10.2). Its energy, each seed paired by arena with
+U's seed of its number over both worlds, is +0.253 ± 0.170, −0.075 ± 0.151 and −0.322 ± 0.164: −0.048 ± 0.098 on
+average. Over its six fits, the pupil driving, it gets up late as a charge stops 0.995 times an episode against U's
+0.708. U4Pn, the teacher, dies 82 times.
+
+![exp191: Ut against U seed by seed: deaths, energy, late get-ups](images/exp191-seeds.png)
+
+- The teacher, driving, calls to lie on at 0.8 or more of the decisions getting up, in each fit: ✓ (0.969 to 0.971
+  in all twelve).
+- Ut's late get-ups fall below half of U's (0.354 an episode, against the new seeds): ✗ (0.995 against 0.708).
+- Ut's seeds die fewer times than U's on average: ✓ (96.3 against 100.7). By 10 or more: ✗.
+- Ut's seeds die asleep nominal fewer times than U's on average: ✗ (18.3 against 17.0).
+- Ut's energy above U's, averaged over the seeds: ✗ (−0.048 ± 0.098). Not below by more than twice its error: ✓.
+- Round 0 gives Ut s1 the lost run's epoch-0 loss within 0.01: ✓ (0.6129 against 0.6174).
+- U s1 dies between 85 and 128 times: ✓ (115). Within 10 of exp182's 95: ✗.
+
+The new start brain holds: round 0's loss and U s1's deaths are within their bands, so exp182's to exp191's old
+numbers stand for it (the new U seeds die 100.7 times on average against the old 103.7).
+
+**Lessons.** The seeds differ more than the arms: U's three die 86 to 115 times and Ut's paired difference runs from
+−28 to +18, so one seed (exp191's first preview, −28) said little. Leaving the sleep untaught at the two decisions of
+getting up does not stop the late get-ups: the pupil then takes its sleep there from the decisions around them, lying
+on while charging, which say to lie on.
+
+**Decision.** By the rule, Ut joins the pupil's recipe on a tie: `pc/pupil.sh`'s default tag becomes Ut. As the late
+get-ups did not fall below half of U's, the next pupil mend is an input to tell the stop by: whether the robot was
+charging at the last decision, as the teacher's own state holds.
 
 ## 192. U4Pn's deaths over the tags' reading, narrower and wider (2026-12-22, done: narrower kills 2.5 times as many)
 
@@ -4315,7 +4345,7 @@ are mostly ones the sweep may win back.
 **Decision.** Nothing new: exp196, planned before these films, runs the sweep at the narrow reading, and its Expected
 stands as written. Its Actual takes these 30 arena-worlds' deaths one by one.
 
-## 195. The pupil of the teacher that turns its camera (2026-12-22, planned)
+## 195. The pupil of the teacher that turns its camera (2026-12-22, done: it copies its teacher, 59 deaths to 63)
 
 **Question.** The pan joined the teacher (exp193): U4Pnc38 dies 89 times in the ten flats against U4Pn's 108, and 63
 against 82 in the pupils' eight flats (1, 3, 4, 5, 2, 6, 7 and 9). The pupil copies the teacher's walking and lying;
@@ -4353,6 +4383,35 @@ the U seed lives show what the sweep costs the copy, and until they explain it t
 
 **Queued** (18:56 on 22.12, commit 5057848): pc2 tasks 3575 to 3610 at priority 2, twelve a seed (distil, graft, the
 two fits and the deaths in the eight flats). The distils run beside exp191's seeds, so they end after 22:40.
+
+**Actual** (22:49 on 22.12; `FETCH=1 PNG=1 bash /tmp/x113/an195.sh`): 6 of 6. The pupil keeps the sweep and copies
+its teacher. Its seeds die 58, 58 and 62 times in the eight flats (robust 43, 46 and 48, nominal 15, 12 and 14)
+against its teacher's 63 (49 and 14) and exp191's U seeds' 115, 101 and 86. Paired by arena with its teacher, each
+seed dies −5 ± 7.0, −5 ± 7.7 and −1 ± 8.4 times, and the three as one gather +0.004 ± 0.101 of energy over both
+worlds: a pupil as good as its teacher. Paired with U's seed of its number, each dies 57 ± 10.0, 43 ± 9.3 and 24 ± 9.3
+times fewer, with +0.976 ± 0.140, +0.746 ± 0.138 and +0.402 ± 0.150 of energy (+0.708 ± 0.084 as one, the teacher's
++0.704 ± 0.113). Not slow (robust at forward gain 0.7 and above, and nominal) it dies 28, 28 and 31 times against the
+teacher's 23 and the U seeds' 66, 59 and 45.
+
+![exp195: deaths by world and kind, and energy against U, of c38's pupil, c38 and U4Pn](images/exp195-deaths.png)
+
+- Averaged over the seeds, the pupil dies fewer times than exp191's U seeds: ✓ (59.3 against 100.7). Fewer by 10 or
+  more: ✓.
+- Averaged, it dies 85 times or fewer: ✓ (59.3).
+- Its energy, paired with the U seed of its number, is above it, averaged over the seeds: ✓ (+0.708 ± 0.084). No
+  seed's is below by more than twice the error: ✓ (the least +0.402 ± 0.150).
+- Where both live, the pupil hits walls more times a life than the U seed of its number, in each seed: ✓ (+1.76 ±
+  0.09, +1.80 ± 0.09 and +1.34 ± 0.08).
+
+**Lessons.** The pan's gain passes to the pupil whole: the camera turning aside half the time does not make the
+teacher harder to copy, while U4Pn's pupil dies 19 times more than its teacher (100.7 against 82). The recipe is the
+same (U), so the difference is in the teacher; why is not measured here. In the fits, the pupil driving, c38's pupil
+gets up late as a charge stops 0.44 times an episode against U's 0.71 (U's seed 1 at 1.22 in both its fits), the
+stops as many (52 to 66 an episode against 47 to 65). The hits are the pan's price, its teacher's too (+2.0 to +2.4
+a life against U).
+
+**Decision.** By the rule, the next pupils are the newest teacher's, c38e10 (exp200; with the last walk), and the
+robot's brain turns servo 21 (issue 62) before a pupil runs on the robot.
 
 ## 196. The teacher with the pan where the tags are read within 1.5 m (2026-12-22, done: the sweep wins back 150 of 162)
 
@@ -4813,7 +4872,7 @@ gain, instead of the crow's metres at the full gain, and walks only for a plate 
 runs out. Where no plate does, what to do instead (lie on, or explore for a plate not yet known) is that plan's
 question.
 
-## 201. Getting up sooner for the last walk (2026-12-22, planned)
+## 201. Getting up sooner for the last walk (2026-12-22, done: 0.20 joins, 66 deaths to 73)
 
 **Question.** The films under exp200 asked for a true price for the last walk and a check that the plate walked for
 relights before the battery so priced runs out. But lying, the robot's battery (in seconds of lying) and the time
@@ -4852,6 +4911,29 @@ traded deaths asleep for deaths on a walk; the memory holds a plate dark for the
 on often pays. So exp202 first counts, in c38e10's deaths lying where no known plate was to relight in time, how often
 one truly relit in time, and only then chooses between exploring and a less pessimistic relight for the last walk.
 
+**Actual** (the last run ended at 22:57 on 22.12; `FETCH=1 PNG=1 bash /tmp/x113/an201.sh`, the deaths asleep where
+c38e10 lives by `/tmp/x113/asleep201.py`; written at 23:03): 2 of the 5 items as expected. At 22:37 the runs not yet
+started (Mac 1678–1686, pc1 357–359) were moved to pc2 (3634–3645), the same commands byte for byte, to finish
+sooner. c38e20 dies 66 times (robust 51, nominal 15) against c38e10's 73, 7 ± 3.3 fewer paired by arena: it dies in
+no arena where c38e10 lives robust, and lives in 7 where c38e10 dies (items 1 and 2 ✓). Its energy is 0.056 ± 0.028
+above c38e10's an arena over both worlds. c38e40 dies 94 times (+21 ± 5.9) and c38e99 89 (+16 ± 5.8), 23 more than
+c38e20 (item 3 ✗); not slow they die 43 and 36 times against c38e10's 28 (item 4 ✗), and their energy is below by
+0.158 ± 0.051 and 0.117 ± 0.051 (item 5 ✗). The rise is asleep: robust 10 for c38e10, 13 for c38e20, 37 and 32 for
+c38e40 and c38e99. In each of the 23 and 19 arenas where they die asleep and c38e10 lives, the robot woke on a dark
+plate with 0.24 to 0.53 of a battery, walked 3.1 to 9.3 m and died lying on a dark plate: the last walk, got up with
+that much to spare, left a plate for another that did not relight in time.
+
+![The deaths in the ten flats of c38e10 and of the last walk getting up with 0.20, 0.40 and 0.99 to spare, robust and
+nominal by class, and their energy paired by arena with c38e10's](images/exp201-ten.png)
+
+**Lessons.** A little more spare pays for the walk's overrun: c38e20's gain is robust below forward gain 0.7 (45
+deaths to 40, astray 35 to 25). More gives up the plate the robot lies on, whose relight the memory expects late (the
+world's longest dark time) but which often comes sooner: exp202's count over c38e10's deaths asleep says the same, the
+plate lain on would have relit in time in 12 of 17. So the last walk wants a truer relight more than a larger spare.
+
+**Decision** (by the plan's). c38e20 passes exp149's rule against c38e10, the only arm to: the last walk gets up with
+0.20 to spare, and U4Pnc38e20 is the teacher. exp203 tries its mends on c38e20.
+
 ## 202. What could have saved the robots that die asleep (2026-12-22, planned)
 
 **Question.** exp201's note: before exploring rather than lying on, count what could have saved the robots that die
@@ -4883,6 +4965,116 @@ the walls the camera has not faced become the frontier (W's viewpoints, issue 53
 plate. If a known plate could have saved at least 6, the last walk takes the world's shortest dark time (600 s) for
 the plates it may walk to, instead of the memory's. Else the deaths asleep are left to the tags' reading (the Tags
 session).
+
+**Actual** (the 11 films, pc2 3623–3633, ended at 22:28 on 22.12; counted by `/tmp/x113/hope202b.py`, drawn by
+`/tmp/x113/stops202.py`; written at 23:08): 1 of the 4 items as expected. hope202.py, whose numbers are seen before
+this plan, had two bugs: it left out the plate the robot lies on, and it read the relights only until the film's end.
+hope202b.py takes each plate's true dark time, half its period, from the world's seed (`rng([seed, 59])`, periods
+1200 to 2400 s); it hits the 44 relights the films show within 0.9 s. Of the 11 films not seen, at f 1, a known plate
+could have saved 10 (item 1 ✗): the plate the robot lay on 9, another known plate 1. Only a plate not known could
+have saved 1 (item 2 ✗), none 0 (item 3 ✓); 3 lay down hopeless (item 4 ✗), and 9 were cut off. The 6 seen, counted
+again: its own plate 3, another known plate 3, only a plate not known 0. Over all 17: its own plate 12, another known
+plate 4, only a plate not known 1, none 0 (7 hopeless, 13 cut off); at f 2, its own 12, another known 1, only a plate
+not known 4.
+
+![c38e10's 17 deaths asleep in exp200, from the first lie-down after the last charge: the lying left then, the death,
+the true relight of the plate lain on, and what could have saved each](images/exp202-lying.png)
+
+The films show how the robots came to lie there. 11 of the 17 got up at once as their plate ran dry under them, with
+0.59 to 0.99 of a battery, to explore: 7 knew 3 plates and explored under U4 at any battery, down to 0.16 to 0.48; 4
+knew 4 or more and explored while fed, down to the 0.50 line. Each then walked to a plate held dark, with less battery
+than its wait, while lying on would have outlasted its own plate's relight: that came 709 to 1139 s after the charge
+stopped, and the battery left then lasted 1192 to 1996 s of lying. The other 6 lay on, with 0.25 to 0.45 of a
+battery; 5 of them took a last walk and died. 13 of the 17 took a last walk.
+
+![What each of the 17 did from its last charge stopping to its death, with the battery at each change: lying,
+exploring, walking to a plate held dark or lit, and the last walk](images/exp202-stops.png)
+
+**Lessons.** The deaths asleep do not want a search: a plate not known could have saved only 1 of the 17. They start
+with exploring away from a plate about to relight (11 of 17), and end with a last walk that gives up the plate lain
+on (13 of 17), when lying on would have saved 12. The memory holds a plate found dark for at least the world's
+longest dark time (1200 s), twice the shortest, so the robot leaves a plate as if it were gone for good.
+
+**Decision** (by the plan's). A known plate could have saved 16 of the 17, at least 6: the last walk takes the world's
+shortest dark time, 600 s, for the plates it may walk to and for the one it lies on (exp203's A). The films add a
+second mend: a robot holding no plate lit explores only while its battery lasts the walk to the nearest plate held
+dark and that plate's wait, at any count of plates known (exp203's B). Both are tried on c38e20, which joined in
+exp201.
+
+## 203. A truer relight for the last walk, and exploring only while the wait lasts (2026-12-22, planned)
+
+**Question.** exp202: of c38e10's 17 deaths asleep, a known plate could have saved 16, the plate lain on 12, and a
+plate not known only 1. Two habits gave those plates up. The last walk took the memory's relight, at least the world's
+longest dark time (1200 s) after the memory found a plate dark, so the robot got up from a plate that would relight
+sooner for another that did not (13 of the 17 took a last walk). And as its plate ran dry under it, the robot got up
+at once to explore, at any battery while it knew fewer than four plates (U4) and while fed beyond, then lay down on
+another plate held dark with less battery than its wait (11 of 17). exp201 put c38e20 in c38e10's place, so both
+mends are tried on it. Which of them, or both, makes c38e20 die less?
+
+The arms, each c38e20 (`MIFOD5KG35B50L05Z60U4Pnc38e20`) and its letters (commit 66f6405):
+
+- t600 (`--dark-last-relight 600`): the last walk expects a plate the memory found dark to relight 600 s after it was
+  found dark, the world's shortest dark time, instead of at the memory's wait: both for the plate lain on (whether to
+  get up at all) and for the plates it may walk to (which relights soonest). Lying on past those 600 s, it no longer
+  gets up for a last walk.
+- t900: the same at 900 s, the middle of the world's dark times (600 to 1200 s): a dose.
+- h05 (`--dark-reserve-any 0.05`): holding no plate lit, the robot turns back to wait when its battery falls below the
+  walk to the nearest plate held dark, plus that plate's wait as the memory holds it (less the walk's own time), plus
+  0.05, at any count of plates known (`--dark-reserve` did so only from four plates on). From a plate just run dry,
+  with 0.93 of a battery, it explores about 54 s, then lies back down on it.
+- h20: the same with 0.20.
+- t600h05: both mends.
+
+Each in the ten flats at k0, both worlds, paired by arena with exp201's c38e20: 66 deaths, robust 51 (asleep 13, out
+of reach 5, stuck 1, astray 32) and nominal 15 (asleep 9, stuck 1, astray 5); not slow 26.
+
+**Expected** (written at 23:12, before any run ended):
+
+- t600 dies fewer than 66 times: 70 %.
+- t600 dies asleep at most 15 times, robust and nominal, against c38e20's 22: 50 %.
+- t900 dies no fewer times than t600: 55 %.
+- h05 dies fewer than 66 times: 55 %.
+- h05's energy is not below c38e20's by more than twice the error (it explores less, so it may know fewer plates and
+  eat less): 50 %.
+- h20's energy is below h05's: 65 %.
+- t600h05 dies the fewest of the five arms: 40 %.
+- Not slow, no arm dies more than 3 times above c38e20's 26: 45 %.
+
+**Decision** (set now), exp149's rule: of the arms dying fewer than c38e20 with energy not below by more than twice
+the error, the one dying fewest joins the teacher; within the error of each other, the one with more energy. If none
+passes, films of the deaths of the arm dying fewest, where c38e20 lives, show what its mend costs before another try.
+Whichever joins, exp204's pupil stays c38e20's; the mend goes to the next pupil.
+
+**Queued** (23:10 on 22.12, commit 66f6405, `OUT=exp203 P=3 pc/teacher.sh deaths HOST "" ARM:FLAT...`): pc2 tasks
+3646 to 3685 (t600, t900, h05 and t600h05, ten flats each, home and 1 to 9 in that order), the Mac's 1678 to 1682
+(h20 in home, 5, 7, 8 and 9) and pc1's 357 to 361 (h20 in 1, 2, 3, 4 and 6); pueue gave again the ids of exp201's
+runs removed at 22:37. The runs go to `runs/exp203`. Analysis: `FETCH=1 PNG=1 bash /tmp/x113/an203.sh`
+(deaths_compare against exp201's c38e20; the figure exp203-ten.png).
+
+## 204. The pupil of the teacher with the last walk (2026-12-22, planned)
+
+**Question.** exp195: U4Pnc38's pupil copies its teacher (59 deaths a seed in the pupils' eight flats against 63),
+and its Decision made the newest teacher's the next pupils: c38e20 since exp201, the last walk getting up with 0.20
+to spare. exp191 made Ut the pupils' recipe. In the eight flats (1, 3, 4, 5, 2, 6, 7 and 9) c38e20 dies 51 times,
+12 ± 4.0 fewer than c38 paired by arena. Does its pupil keep that gain, dying less than c38's pupil?
+
+**Expected** (written at 23:12):
+
+- Averaged over its three seeds, the pupil dies fewer than c38's pupil's 59 times: 55 %.
+- Averaged, it dies at most 56 times (c38e20's 51 and a tenth): 45 %.
+- No seed's energy is below c38e20's by more than twice the error: 45 %.
+- The seeds' deaths span at most 15: 40 %.
+
+**Decision** (set now). If, averaged over the seeds, the pupil dies fewer than c38's pupil and no seed's energy is
+below its teacher's by more than twice the error, the pupil keeps the last walk: the next pupil mend is exp191's (an
+input telling whether the robot was charging at the last decision), on the teacher of the day. Else films of arenas
+where the pupil dies and c38e20 lives show whether it misses the last walk, before the next pupil.
+
+**Queued** (23:11 on 22.12, commit 66f6405): `EXP=exp204 S=SEED P=4 FUSED=1 FLATS="1 3 4 5 2 6 7 9" pc/pupil.sh pc2
+"" MIFOD5KG35B50L05Z60U4Pnc38e20` for seeds 1 to 3, the first pupils trained with FUSED (their bits are not the
+loop's): pc2 tasks 3686 to 3721, twelve a seed (distil, graft, the two fits and the deaths in the eight flats), to
+`runs/exp204-*`, `runs/fit204-*` and `runs/exp204d`. Analysis: `FETCH=1 PNG=1 bash /tmp/x113/an204.sh` (each seed
+against c38e20 and exp195's c38 pupil of its number, then the seeds as one).
 
 ## What the literature says
 
