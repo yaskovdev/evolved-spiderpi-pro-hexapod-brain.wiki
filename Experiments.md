@@ -3119,7 +3119,7 @@ eight say where.
 
 **Actual** (the last run ended at 12:21 on 22.12 on pc2; `spider.deaths_compare` and `spider.deaths_known` over the
 eight flats against U4Pn's runs on pc2, exp181's and, for flats 5 and 7, exp183's reruns; `spider.paired --cells` over
-the 20 cells; written at 12:45): 4 of the 7 items as expected. The pupil dies 95 times in the eight flats, 69 robust
+the 20 cells; written at 12:35): 4 of the 7 items as expected. The pupil dies 95 times in the eight flats, 69 robust
 and 26 nominal, against U4Pn's 82 (63 and 19) and exp177's pupil's 88 (60 and 28) (item 1 ✗). Nominal it dies more
 than a fifth more often than U4Pn, 26 times against 22 at most (item 2 ✗). Its energy, paired by arena with U4Pn's
 over both worlds, is −0.125 ± 0.157 an arena (item 3 ✓; robust −0.257 ± 0.233, nominal +0.007 ± 0.210), and paired
