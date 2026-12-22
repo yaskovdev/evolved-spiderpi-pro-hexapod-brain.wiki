@@ -300,7 +300,7 @@ runs out, and the 6 would hold the plate they made for lit as it relit, 3 of the
 **Decision.** Nothing new: exp206, planned before these films, measures what knowing each plate's relight saves at
 most. A clock must then hold the relight of every plate known, the one walked to as well as the one lain on.
 
-## 204. The pupil of the teacher with the last walk (2026-12-22, planned)
+## 204. The pupil of the teacher with the last walk (2026-12-22, done: not kept, 65 deaths to 59, and it dies stuck)
 
 **Question.** exp195: U4Pnc38's pupil copies its teacher (59 deaths a seed in the pupils' eight flats against 63),
 and its Decision made the newest teacher's the next pupils: c38e20 since exp201, the last walk getting up with 0.20
@@ -324,6 +324,46 @@ where the pupil dies and c38e20 lives show whether it misses the last walk, befo
 loop's): pc2 tasks 3686 to 3721, twelve a seed (distil, graft, the two fits and the deaths in the eight flats), to
 `runs/exp204-*`, `runs/fit204-*` and `runs/exp204d`. Analysis: `FETCH=1 PNG=1 bash /tmp/x113/an204.sh` (each seed
 against c38e20 and exp195's c38 pupil of its number, then the seeds as one).
+
+**Actual** (the last run, pc2's 3721, ended at 01:05 on 23.12; `FETCH=1 PNG=1 bash /tmp/x113/an204.sh`, the figure by
+`/tmp/x113/fig204.py`): 1 of 4. The pupil does not keep the last walk, and it dies stuck. Its seeds die 68, 64 and 62
+times in the eight flats (robust 51, 43 and 50, nominal 17, 21 and 12), 64.7 on average, against c38's pupil's 58, 58
+and 62 (59.3, exp195) and their teacher's 51 (42 and 9). Paired by arena with c38e20, each seed dies +17 ± 7.1, +13 ±
+8.1 and +11 ± 7.3 times (c38's pupil +7 ± 6.7, +7 ± 7.0 and +11 ± 7.8) and gathers −0.301 ± 0.113, −0.168 ± 0.123 and
+−0.190 ± 0.112 of energy over both worlds (−0.219 ± 0.091 as one; c38's pupil −0.095 ± 0.093). Not slow (robust at
+forward gain 0.7 and above, and nominal) it dies 35, 37 and 30 times against its teacher's 18 and c38's pupil's 28, 28
+and 31.
+
+By kind, a seed dies asleep 22.3 times on average (c38's pupil 23.7; the teachers c38 28 and c38e20 15), stuck 12.7
+(9, 20 and 9; c38's pupil 4.0; the teachers 2 and 1), astray 27.7 (29.7; 33 and 32) and out of reach 2.0 (2.0; 0 and
+3). A death is stuck when the robot touched for at least a quarter of its last 300 s alive. The nine seeds trained by
+the loop died stuck 1 to 6 times each (exp191's pupils of U4Pn 5, 6 and 1 with U and 5, 4 and 5 with Ut; exp195's 3, 3
+and 6), these three, the first trained fused (issue 61), 9 to 20. Their 38 are in six of the eight flats, most in
+flats 4 (12) and 3 (9), none in 6 and 9, and at every gain (robust 11 below 0.7, 6 from 0.7 to 1 and 12 at 1 and
+above; nominal 9).
+
+![exp204: deaths in the pupils' eight flats by kind, each pupil seed a bar, the stuck ones numbered: U4Pn's pupils
+(exp191, U and Ut, trained by the loop), c38's (exp195, the loop) and c38e20's (exp204, fused), and the teachers c38
+and c38e20](images/exp204-kinds.png)
+
+- Averaged over its three seeds, the pupil dies fewer times than c38's pupil's 59: ✗ (64.7 against 59.3).
+- Averaged, it dies at most 56 times: ✗ (64.7).
+- No seed's energy is below c38e20's by more than twice the error: ✗ (seed 1's −0.301 ± 0.113; seeds 2 and 3 within).
+- The seeds' deaths span at most 15: ✓ (62 to 68).
+
+**Lessons.** The last walk did not pass to the pupil: it cut its teacher's deaths asleep in these flats from c38's 28
+to 15, while c38e20's pupil dies asleep 22.3 times a seed, as c38's pupil does (23.7). And this pupil dies stuck three
+times as often as the nine before it. Two things changed at once, the teacher (its last walk) and the training
+(fused), so which of them makes the stuck deaths is not known. The recipe alone is not it: exp191's Ut pupils died
+stuck as rarely as its U ones (though c38's pan with Ut is new here too). The fused training gave the loop's loss
+within 1.5e-7 over 12 Adam steps, but over a whole distil its pupils part ways like seeds, and all three dying stuck
+more often than all nine is not a seed's luck (were the twelve alike, 1 chance in 220).
+
+**Decision.** The plan's rule sends films of the arenas where the pupil dies and c38e20 lives. A film of a pupil the
+training spoilt would mislead, so first exp207 trains c38e20's pupil by the loop, exp204's commands less `FUSED=1`. If
+its seeds die stuck at most 6 times a seed on average, the fused training is to blame (issue 61 reopened, pupils by
+the loop until it is mended) and exp204's rule judges exp207's pupil instead; else the films (`pc/pupil_films.sh`) of
+the stuck and asleep deaths where c38e20 lives, from both pupils.
 
 ## 205. How much finding the plates is still worth to the teacher with 0.20 to spare (2026-12-22, done: 26 of 66)
 
@@ -550,6 +590,35 @@ fuller plates is a harvesting mend, not the exploring one this work is after.
 
 **Decision.** No run now. Fuller meals goes to the report as an idea, with the question whether to spend runs on
 harvesting while the exploring mend waits on the Tags session.
+
+## 207. c38e20's pupil trained by the loop (2026-12-23, planned)
+
+**Question.** exp204's pupils of c38e20, the first trained fused (issue 61), die stuck 9, 20 and 9 times in the eight
+flats, while each of the nine pupils trained by the loop before died stuck 1 to 6 times. Is the fused training to
+blame, or the teacher (its last walk, or its pan with the recipe Ut)? The pupil of the same teacher by the same recipe,
+trained by the loop, tells them apart.
+
+**Expected** (written at 01:10 on 23.12, before any run):
+
+- The loop's seeds die stuck at most 6 times a seed on average: 30 %.
+- Averaged over the seeds, the loop's pupil dies fewer times than exp204's fused one (64.7): 65 %.
+- Averaged, it dies fewer times than c38's pupil (59.3, exp195): 30 %.
+- It dies asleep at most 19 times a seed on average (c38e20 15, c38's pupil 23.7, exp204's 22.3): 25 %.
+- No seed's energy is below c38e20's by more than twice the error: 45 %.
+
+**Decision** (set now). If the loop's seeds die stuck at most 6 times a seed on average, the fused training is to
+blame: issue 61 is reopened, pupils are trained by the loop until it is mended, and exp204's rule judges this pupil
+(averaged, fewer deaths than c38's pupil and no seed's energy below c38e20's by more than twice the error: the next
+pupil mend is exp191's input, whether the robot was charging at the last decision; else films of where it dies and
+c38e20 lives). Else the teacher makes the stuck deaths: films (`pc/pupil_films.sh`) of the stuck and asleep deaths
+where c38e20 lives, from both pupils, before the next pupil.
+
+**Queued** (01:11 on 23.12, commit 6e24479): `EXP=exp207 S=SEED P=4 FLATS="1 3 4 5 2 6 7 9" pc/pupil.sh pc2 ""
+MIFOD5KG35B50L05Z60U4Pnc38e20` for seeds 1 to 3, exp204's commands less `FUSED=1` (their dry runs differ only by
+`--fused-rnn --torch-threads 1`): pc2 tasks 3760 to 3795, twelve a seed (distil, graft, the two fits and the deaths in
+the eight flats), to `runs/exp207-*`, `runs/fit207-*` and `runs/exp207d`. Analysis: `FETCH=1 PNG=1 bash
+/tmp/x113/an207.sh` (each seed against c38e20, exp204's fused pupil and exp195's c38 pupil of its number, then the
+seeds as one, and the kinds a seed; the figure by `/tmp/x113/fig204.py` with exp207's group).
 
 ## What the literature says
 
