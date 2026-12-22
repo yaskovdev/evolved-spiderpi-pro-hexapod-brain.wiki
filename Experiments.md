@@ -2074,7 +2074,8 @@ and stuck 2 against 1. By flat, the deaths and the energy: flat 2 6 and 6, −0.
 0.112, of which +0.178 from the 3 arena-worlds where Z60 dies and U4P lives; flat 7 10 and 10, in the same arena-worlds
 (U4P asleep 1, astray 7, stuck 2; Z60 4, 5 and 1), −0.092 ± 0.043; flat 9 15 and 15, −0.017 ± 0.070.
 
-![exp170's deaths in the four held-out flats by kind, and U4P's energy paired by arena with Z60's](images/exp170h-four.png)
+![exp170's deaths in the four held-out flats by kind, and U4P's energy paired by arena with
+Z60's](images/exp170h-four.png)
 
 Flat 7 is lost where both live: −0.091 of its −0.092 comes from the 118 arena-worlds where both live, and in only 19
 of them U4P gathers more. The cells' `--each` tables hold the same arenas (seeds 2000100 to 2000163, the same energy in
