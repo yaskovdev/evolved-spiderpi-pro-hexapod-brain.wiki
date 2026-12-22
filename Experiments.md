@@ -2718,6 +2718,12 @@ change note; their cells by `pc/cells.sh` once grafted). No teacher joined meanw
 the rule: a film of one of the 7 arenas (flat 9's 150) says what the pupil reads as a charge stops on a plate that ran
 dry, before weighing those moments in the distil.
 
+Added at 09:37 on 22.12: the films of flat 9's arena 150 and flat 6's 140 (`runs/exp177f`) say the moments are not
+the cause. In both the pupil's map held no frontier from about 5 minutes on (345 and 301 s): a band of cells looked
+at but never mapped sealed a doorway, so it knew two plates of four, both in one part of the flat, and lived on them
+until they ran dry under it (U4P, which lives in both, knew all four by 506 s). Most of flat 6's band came from
+camera rays at the near limit, which mark nothing but looked on to 2 m: exp181 mends that before any weighing.
+
 ## 178. Walls the camera has not faced, only until four plates are known (2026-12-22, done: none joins; WIu4 trades)
 
 **Question.** exp151 to exp157's teacher walked to viewpoints of the walls its camera had not faced
@@ -2903,6 +2909,68 @@ plates without the walk (exp173).
 left to the tags' reading (exp173, the Tags session). The film was due (v10's 103 against WIu4's 100): the gate works
 as meant.
 
+## 181. A look that stops at the camera's near limit (2026-12-22, planned)
+
+**Question.** Of the 14 held-out arenas where exp177's pupil dies nominal and U4P lives, its frontier was cut off in
+13: none left over the floor its map held free, while floor it never mapped was left (issue 58). Its films in two of
+them (`runs/exp177f`) show why: by a doorway a band of cells looked at but never mapped (map_diag's lavender "blind"
+cells) seals the next room, and with `--frontier-free` no frontier is left from about 5 minutes on. Most of the band
+comes from camera rays at the near limit: with `--camera-near` a ray whose reading is no farther than the nearest the
+camera sees (0.43 m at the sides, 0.63 m ahead) marks nothing in the map, yet the robot's look went on through what
+stood there to the tags' reach, 2 m. With `--look-near` (28f2d7c, letter `n`) such a ray looks no farther than its
+reading. Does the teacher die less often with it, and does exp177's pupil, its map made with it?
+
+U4P's deaths are cut off too: `spider.deaths_compare` now counts the deaths whose frontier over the floor held free
+was gone while one over any floor was left (`frontier` inf and `frontier_loose` finite in deaths.tsv). Of U4P's 87
+deaths in the six flats U4 was tuned in, 31 are (21 robust, 10 nominal); of its 42 in the four held out, 24 (17 and
+7); of exp177's pupil's 88 in its eight flats, 36 (18 and 18), against U4P's 42 of 101 there.
+
+**Seen before this plan** (09:37 on 22.12): exp177's Actual and films; the pupil's map in its two filmed arenas just
+before no frontier was left, without and with `--look-near` (`/tmp/x113/blind_why.py`: map_diag's film, each blind
+cell put down to the camera ray that first looked at it); none of this plan's runs.
+
+- Flat 6, arena 2000140, at 303 s (no frontier from 301 s on, dead asleep at 6579 s, knowing two of the four plates):
+  539 blind cells, 185 of them looked at first by a ray at the near limit, 71 of those in the doorway; 1 frontier
+  cell. With `--look-near` 333 blind cells, 25 from rays at the near limit, 10 in the doorway, and 120 frontier
+  cells, the doorway's among them; a frontier to go for to the end.
+- Flat 9, arena 2000150, at 347 s (no frontier from 345 s on, dead asleep at 4088 s, knowing two of four): 776 blind
+  cells, 11 in the doorway from rays at the near limit; 3 frontier cells. With it 759, none of the doorway's from
+  them, and 168 frontier cells. Most of flat 9's band is the margin a ray leaves free of marks before its reading
+  (`--camera-margin 0.35`, 430 cells), which is meant.
+
+![The pupil's map in arena 2000140 of flat 6 at 303 s, without and with --look-near: blind cells lavender, frontier
+orange](images/exp181-smoke.png)
+
+**Setup.** U4P with `--look-near` (MIFOD5KG35B50L05Z60U4Pn): `OUT=exp181 P=2 pc/teacher.sh deaths HOST ""
+MIFOD5KG35B50L05Z60U4Pn:<flat>`, all ten flats, k0, 6 hours, to `runs/exp181`: the Mac 1376 and 1377 (flats 5 and 7,
+where U4P's exp170e runs were the Mac's, which does not give the PCs' results) and pc2 3119 to 3126 (the other
+eight). exp177's pupil (…U4PUT-s1) scored as in exp177d with `--look-near`, to `runs/exp181d` (…U4PUTn-s1): the Mac
+1378 and 1379 (flats 7 and 9, as exp177d's) and pc2 3127 to 3132 (flats 1, 3, 4, 5, 2 and 6; exp177d's 2 and 6 ran on
+pc1, which gives pc2's results). Compared by arena with U4P's (`runs/exp170e`) and the pupil's own (`runs/exp177d`) by
+`spider.deaths_compare` and `spider.deaths_known`. The runs should end by about 10:45.
+
+**Expected** (U4P in the ten flats: 129 deaths, 87 in the six, 62 robust and 25 nominal, and 42 in the four, 35 and
+7; 70 asleep, 53 astray; 55 cut off. exp177's pupil in its eight: 88 deaths, 36 cut off), written at 09:37:
+
+- U4Pn dies cut off less often than U4P in the ten flats (fewer than 55 times): 85 %; at most half as often (27
+  times or fewer): 45 %.
+- It dies fewer than 87 times in the six flats: 55 %.
+- It dies fewer than 42 times in the four held out: 50 %.
+- Its energy, paired by arena with U4P's over both worlds in the ten flats, is above U4P's: 55 %; by more than twice
+  the error: 25 %.
+- It dies astray more often than U4P in the ten flats (more than 53 times): 55 %.
+- The pupil with it dies cut off fewer than 36 times in its eight flats: 80 %.
+- It dies fewer than 88 times there: 55 %.
+- Its energy, paired by arena with its own without (exp177d), is not below it by more than twice the error: 80 %.
+
+**Decision** (set now). If U4Pn dies fewer than 87 times in the six flats, its energy not below U4P's by more than
+twice the error, `n` joins the teacher, and its pupil is distilled anew by exp177's recipe. If the pupil with it dies
+fewer than 88 times in its eight flats, its energy not below its own by more than twice the error, the pupil's map is
+made with `--look-near` from now on (the flag is the map's: the network is the same). If the cut-off deaths fall by
+less than a third (U4Pn more than 36), the band's other source comes next: the margin before a reading, or a blind
+cell taken for frontier once no other is left. If they fall and the deaths do not, films of arenas where U4Pn dies
+and U4P lives say what the new frontier costs.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
@@ -2964,6 +3032,10 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   only while the battery spared the way on to a known plate (`--face-way`): the deaths astray fell back to U4P's (38
   against 34), but the battery a wait at a dark plate needs went with them (v40: 95 deaths, its energy above U4P's
   by nearly three errors). W stays off; the tags' reading comes first.
+- **The look at the camera's near limit** (exp181): a camera ray reading an object nearer than the camera sees
+  marked nothing, but looked on through it to 2 m, and by doorways the next room's floor was left looked at, never
+  mapped, so the frontier was cut off (issue 58): 55 of U4P's 129 deaths in ten flats and 36 of its pupil's 88 end
+  so. `--look-near` stops such a ray's look at its reading.
 - **The map:** walls put in the floor close doorways
   ([issue 48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48));
   readings too far map floor past walls
