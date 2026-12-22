@@ -2722,6 +2722,49 @@ rule holds). If it loses robust, R1 and U do not add up: the next pupils keep U 
 pupil without U. One seed says little (exp156's lesson): a result within twice the error is no result, and seeds 2
 and 3 decide.
 
+## 180. Viewpoints only while the battery spares the walk back to a known plate (2026-12-22, planned)
+
+**Question.** exp178's WIu4 walked to the viewpoints of the walls its camera had not faced once no floor frontier was
+left, and died astray where U4P died asleep: woken on a dark plate with 0.6 to 1.0 of its battery, making for no
+plate, it walked 20 to 47 m from viewpoint to viewpoint until its battery ran out. With `--face-way B` (6388b86,
+letter `v`) a viewpoint is frontier only while the battery, less B, spares the walk to it and on, as the crow flies,
+to the nearest plate the memory knows, lit or dark (a metre costs 50 s of lying, 0.025 of a battery). Does WIu4 so
+gated keep what the viewpoints find and lose fewer robots astray?
+
+The plate is any the memory knows, not one held lit as exp178's Decision put it: U4 explores hungry while it knows
+fewer than four plates, as when it wakes on a dark plate knowing no lit one. Gated by a plate held lit, the viewpoints
+would be quiet just then, and WIu4 would be U4P; gated by any known plate, it keeps the battery to walk back to the
+dark plate and wait there for the relight, as U4P does.
+
+**Seen before this plan** (06:14 on 22.12): exp178's runs so far, not its Actual. In flats home, 1, 3, 4 and 8 WIu4
+died 81 times (asleep 14, astray 63, 48 of them making for no plate) against U4P's 68 (asleep 41, astray 24, 10 making
+for no plate); W3u4 died 96 times, and Wu4 29 times in home (U4P 14). WIu4 can join only by dying at most 5 times in
+flat 5, where U4P died 19 times, so exp178's rule leads here, and the runs start before its Actual.
+
+**Setup.** `OUT=exp180 P=2 pc/teacher.sh deaths HOST "" <arm>:<flat>` for MIFOD5KG35B50L05Z60U4PWIu4 with v10
+(`--face-way 0.10`: 0.10 of a battery, 200 s of lying, kept beyond the walk) and v40 (0.40, 800 s), in flats home, 1, 3,
+4, 5 and 8, k0, 6 hours, to `runs/exp180` (pc2 tasks 3088 to 3095: v10's six flats and v40's 1 and 3; pc1 130 and 131:
+v40's 4 and 5; the Mac 1343 and 1344: v40's home and 8). Compared by arena with WIu4 (`runs/exp178`) and U4P
+(`runs/exp170`) by `spider.deaths_compare` (with the energy, paired) and `spider.deaths_known`: `FETCH=1 PNG=1 bash
+/tmp/x113/an180.sh`. The runs should end by about 11:30. At 06:20 pc2's first ten went without the arm (in
+`$A{v10:home,…}` bash expands the braces before the variable): killed within minutes, their dirs deleted, queued again;
+`pc/teacher.sh` now refuses an empty arm.
+
+**Expected** (U4P in the six flats: 87 deaths, 49 asleep and 34 astray; energy 10.972; WIu4 as seen above), written
+at 06:14:
+
+- WIu4v40 dies fewer than 87 times: 30 %. WIu4v10: 20 %.
+- Each arm dies less often than WIu4 in the six flats: 65 %.
+- Each arm dies astray less often than WIu4, and asleep more often: 70 %.
+- Each arm's astray deaths making for no plate are fewer than half of WIu4's: 60 %.
+- Some arm's energy, paired by arena over both worlds, above U4P's: 35 %; by more than twice the error: 15 %.
+- v40 dies less often than v10: 55 %.
+
+**Decision** (set now). An arm that dies fewer than 87 times, its energy not below U4P's by more than twice the
+error, joins: the teacher is U4PWIu4 with it (of the two, the fewer deaths; within 10 of each other, the more energy).
+Otherwise W stays off, and finding the plates sooner is left to the tags' reading (exp173, the Tags session); if an
+arm dies no less often than WIu4, a film of arena 133 of flat 1 shows first whether the gate works as meant.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
