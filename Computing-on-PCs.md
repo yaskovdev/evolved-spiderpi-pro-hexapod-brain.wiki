@@ -75,6 +75,15 @@ too old for it.
   is then at the Mac's HEAD, pushed (on 21.12 a pull run on the Mac instead left pc2 behind, and exp161's distil
   failed on its new flag). Args with spaces or shell characters are not supported. A run queued again resumes from
   its `es.pkl`.
+- **The teacher and its pupil** (since 22.12): `pc/teacher.sh` queues the hand-made teacher's runs, its arm named by
+  letters that `pc/teacher_flags.sh` turns into flags (a table at its head), e.g. `MIFOD5KG35B50L05Z60U4P`, the teacher
+  since exp170: `OUT=exp175 P=3 pc/teacher.sh deaths pc2 "" ARM:FLAT...` its deaths over six hours in the flats (`all`
+  for home and 1 to 9), `films` the film of an arena and `cells` its score at k0 and k0.5 with `--each` tables (exp149's
+  cells). `EXP=exp176 pc/pupil.sh pc2 "" ARM` queues the arm's pupil as exp169's: the distil, the graft of
+  exp93-memory's forgetting, two `distil_fit`s and its deaths in flats 1, 3, 4 and 5 (`FLATS`), each after the one it
+  needs (`-a`); `TEACHER_HOST` adds the teacher's deaths there. `DRY=1` prints the commands. Until 22.12 they were
+  `q164.sh` and `q165.sh` in `/tmp/x113`, which the plans of exp164 to exp175 cite: the same commands (their dry runs
+  compared).
 - **Status**: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` (on the Mac `bash pc/status.sh`): the threads
   busy, the slots, each queued run's id, state (`Waiting`: started by the queue, waiting for threads) and last
   generation. A run's log: `pueue log <id>` (in WSL: `.local/bin/pueue`, with `--cd ~`).
