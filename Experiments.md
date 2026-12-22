@@ -2350,6 +2350,60 @@ by a dark plate need the plates found sooner (exp173's tags, exp174's count). Ot
 where C30b0rw05 dies and Z60U4P lives say what is missing. Either way, the report asks whether the robot may be told how
 many plates its flat has: the renewal stops once its memory knows as many (`renew[r, 0]`).
 
+## 176. A battery floor under the hungry exploring (2026-12-22, planned)
+
+**Question.** Hungry, below half a battery, U4P explores while it knows fewer than four plates, at any battery
+(`--teach-explore 0 --teach-explore-until 4`). Exploring on until the flat's own count (exp174's UN) saved its deaths
+asleep by a plate with a frontier left in flats 3, 4 and 5, but more died exploring: in 8 arena-worlds where U4P lived,
+UN woke on a dark plate with 0.70 to 1.00 of a battery (7 of them) and explored until the battery ran out. U4P's own
+17 deaths astray making for no plate are the same walk, knowing fewer than four. Would a floor under the hungry
+exploring keep the saves and stop the walks? With `--teach-explore X`, below X the senses show the plates it holds dark
+whatever it knows: it goes back to the nearest and waits there (exp110's X8 was such a floor, at 0.8).
+
+- **U4PX35**: U4P with `--teach-explore 0.35`, in the six flats; it needs no count.
+- **UNX35**: UN with `--teach-explore 0.35` in flats 3, 4 and 5 (U6PX35, U7PX35, U10PX35), exp174's rule's next try;
+  in home and flats 1 and 8, N is 4 and UNX35 is U4PX35.
+
+With U4P (exp170) and UN (exp174) they make two by two in flats 3, 4 and 5: the count, and the floor. Why 0.35: in
+the smoke films the walk back to the nearest dark plate took up to 0.19 of a battery, and a plate relights 600 to
+1200 s after it runs out, while lying drains a battery in 2000 s; much lower, the robot would lie down with too little
+left for the wait. Distil passes the floor to the pupil's senses (`dark_below`), so a teacher with it needs no new
+sense.
+
+**Seen before this plan** (03:48 on 22.12): exp174's Actual and its deaths astray (`/tmp/x113/astray174.py`); 8 smoke
+films (nominal, 1800 s; pc2 tasks 2997 to 3004, `runs/smoke176`) of UN and UNX35 in 4 arena-worlds where UN died
+astray and U4P lived (flat 4's arenas 2000104, 2000105 and 2000140, flat 5's 2000161). UN's films die at exp174's
+times (1294, 1091, 963 and 1167 s). UNX35 turns for a dark plate at 0.35 in all four and lies down with 0.16 to 0.32;
+it eats again in three and lives the 1800 s in two. In 2000140 the walk back took 0.19 and it dies asleep at 1227 s;
+in 2000161 it eats, explores again from 0.43 and dies asleep at 1657 s. None of this plan's runs.
+
+**Setup.** `OUT=exp176 P=2 pc/teacher.sh deaths pc2 ""` with the arms `MIFOD5KG35B50L05Z60U4PX35` in flats home, 1,
+3, 4, 5 and 8, and `MIFOD5KG35B50L05Z60U<N>PX35` in flats 3, 4 and 5 (the letter Xn: `pc/teacher_flags.sh`, 4fe7203):
+`spider.deaths` over 6 hours, both worlds, k0, 4 threads a run, into
+`runs/exp176/X0U3WF8DKCRMIFOD5KG35B50L05Z60U<n>PX35-<flat>-k0`; pc2 at pueue priority 2, after exp175. Compared by
+arena with exp170's U4P and exp174's UN (`spider.deaths_compare`, energy paired by arena; `spider.deaths_known`).
+The runs should end by about 07:00.
+
+**Expected** (U4P in the six flats: 87 deaths, 62 robust and 25 nominal; 34 astray, 17 of them making for no plate;
+49 asleep, 20 by a plate with a frontier left; energy 10.972. In flats 3, 4 and 5: U4P 45 deaths, 19 astray and 23
+asleep; UN 50, 33 astray and 14 asleep), written at 03:48:
+
+- U4PX35 dies astray fewer times than U4P (fewer than 34): 85 %.
+- U4PX35 dies astray making for no plate fewer than 10 times (U4P 17): 70 %.
+- U4PX35 dies asleep more often than U4P (more than 49): 75 %.
+- U4PX35 dies less often than U4P (fewer than 87): 35 %.
+- U4PX35's energy, paired by arena, is above U4P's: 40 %.
+- UNX35 dies astray fewer than 25 times in flats 3, 4 and 5 (UN 33): 75 %.
+- UNX35 dies less often than U4P in flats 3, 4 and 5 (fewer than 45): 30 %.
+- UNX35 dies less often than U4PX35 in flats 3, 4 and 5: 45 %.
+
+**Decision** (set now). If U4PX35 dies fewer than 87 times and its energy, paired by arena, is not below U4P's by more
+than twice the error, it joins: U4PX35 is the teacher. If UNX35 dies less often than both U4P and U4PX35 in flats 3, 4
+and 5, its energy not below either's by more than twice the error, the report asks whether the robot may be told its
+flat's plate count. If U4PX35's deaths asleep rise by at least as many as its deaths astray fall, the floor spends the
+battery the wait needs: no floor, and the next mends of U4P's walks astray are the tags' reading (exp173) and the
+renewed frontier (exp175). Otherwise the films of U4PX35's new deaths come first.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
