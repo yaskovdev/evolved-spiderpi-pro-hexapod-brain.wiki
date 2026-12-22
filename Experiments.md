@@ -4236,6 +4236,45 @@ session measures it walking as well as standing. If l15 at r1.5 wins back less t
 the look: films of arenas where r1.5 dies and U4Pn lives show how, and a teacher that stands still to read
 (exp192's Decision) is next.
 
+## 195. The pupil of the teacher that turns its camera (2026-12-22, planned)
+
+**Question.** The pan joined the teacher (exp193): U4Pnc38 dies 89 times in the ten flats against U4Pn's 108, and 63
+against 82 in the pupils' eight flats (1, 3, 4, 5, 2, 6, 7 and 9). The pupil copies the teacher's walking and lying;
+its memory and the camera's sweep stay hand-made, the teacher's own. Does U4Pnc38's pupil keep the pan's gain over
+U4Pn's pupil, or does a camera looking aside half the time, and the walls it meets more often, make the teacher harder
+to copy?
+
+**Seen before this plan** (18:55 on 22.12): exp192's and exp193's Actuals (in the eight flats c38 dies 63 times, robust
+49 and nominal 14, against U4Pn's 82, 63 and 19: paired −19 ± 8.4; energy +0.480 ± 0.130), exp194's l15 at r1.5 in the
+ten flats, the rounds 0 to 3 of exp191's seed 1 (U and Ut) and the smoke distillation with the pan (pc2 tasks 3523
+and 3524: the pupil's film turns the camera ±38° awake and looks ahead lying); none of this plan's runs.
+
+**Setup.** `distil --pan 38` (commit 5057848; the teacher's letter `c38` gives it): the teacher drives with the sweep,
+the pupil's rounds keep it, and the grafted pupil carries it in its args.json into every run of it. Three seeds,
+`EXP=exp195 S=N TAGS=U P=2 FLATS="1 3 4 5 2 6 7 9" pc/pupil.sh pc2 "" MIFOD5KG35B50L05Z60U4Pnc38` for N = 1, 2
+and 3: each distilled from the pupils' start brain as exp191's U seeds are (`gaits/pupil-start.npz`, distil
+`--skip-lying-motion`), grafted, fitted and run by `spider.deaths` at k0 over 6 hours in the eight flats to
+`runs/exp195d`. Each seed is paired by arena with exp191's U seed of its number (U4Pn's pupil, the same start brain
+and recipe), and with the teacher (exp193's c38) and U4Pn (exp181), by `spider.deaths_compare --flats`. The runs end
+after 22:40: overnight if the machines stay on, else after the pause.
+
+**Expected** (U4Pn's pupils of the lost start brain died 95, 98 and 118 times in the eight flats against the
+teacher's 82, 22 more on average; exp191's new U seeds are not in yet), written at 18:55:
+
+- Averaged over the seeds, the pupil dies fewer times than exp191's U seeds: 70 %. Fewer by 10 or more: 40 %.
+- Averaged, it dies 85 times or fewer, the teacher's 63 and the old pupils' 22: 40 %.
+- Its energy, paired by arena with the U seed of its number over both worlds, is above it, averaged over the seeds:
+  70 %. No seed's is below by more than twice the error: 80 %.
+- Where both live, the pupil hits walls more times a life than the U seed of its number, in each seed: 75 %.
+
+**Decision** (set now). If, averaged over the seeds, the pupil dies no more often than exp191's U seeds and no seed's
+energy is below by more than twice the error, the pupil keeps the sweep: the next pupils are U4Pnc38's, and the
+robot's brain turns servo 21 (issue 62) before a pupil runs on the robot. Else films of arenas where the pupil dies and
+the U seed lives show what the sweep costs the copy, and until they explain it the sweep stays the teacher's alone.
+
+**Queued** (18:56 on 22.12, commit 5057848): pc2 tasks 3575 to 3610 at priority 2, twelve a seed (distil, graft, the
+two fits and the deaths in the eight flats). The distils run beside exp191's seeds, so they end after 22:40.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
