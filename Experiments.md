@@ -3734,6 +3734,35 @@ those tags with the camera as assumed: exp190 tries a glance, a turn to a wall t
 robot stands, without the walk W makes, on U4Pn. Else the tags passed by need a walk or a wider reading: no further mend
 of the exploring before the Tags session, and the work turns to the pupil (exp185) and the speed.
 
+**Actual** (written at 15:07 on 22.12). 5 of 5 held. In 30 of the 36 deaths U4Pn had stood where a turn would have
+read a tag it passed by, for a median 27 s: the camera as assumed reads them if the robot turns, so exp190 tries the
+glance.
+
+- deaths.tsv and plates.tsv's old columns are exp181's in all ten flats ✓ (90 %).
+- `faced` is 0 for 376 of the 390 plates never known by the death or the end (96.4 %; the other 14 for 1 or 2 s) ✓
+  (80 %).
+- Of the 36 deaths with a tag passed by, 30 had a plate passed by placed ✓ (55 %), so 27 or more too ✓ (25 %). Over
+  all 108 deaths, 49 had a tag passed by and 40 of them a plate passed by placed.
+- The plates passed by and placed (34 of the 43 passed by in the 36 deaths) were placed for a median 27 s, quartiles
+  18 to 40 s ✓ (60 %).
+
+![exp189: deaths with a tag passed by and where U4Pn stood](images/exp189-placed.png)
+
+*Left: of the deaths with a plate whose floor the map held and whose tag was never read, those with such a plate a turn
+away at some decision (green). Right: the seconds each plate passed by was a turn away, over all 108 deaths.*
+
+Lessons:
+
+- The tags passed by are missed by the heading, not by the reach or the slant: the robot stood a turn away from them
+  for half a minute, looking the other way, mostly as it first held their floor (`placed_at` near `floor_at`).
+- At the first decision placed, 28 of the 30 robots knew fewer than four plates (11 none, 11 one, 4 two, 2 three;
+  `/tmp/x113/count189.py`), so a glance while fewer than four are known, U4's own count, reaches them.
+- 6 of the 36 were never placed: for them only a walk (W) or a wider reading helps.
+- The mirror holds: a tag within the field is read (`faced` 0 for 96 % of the plates never known).
+
+**Decision** (by the rule): 30 of the 36 had a plate passed by placed, 18 or more, so exp190 tries a glance on U4Pn: a
+turn on the spot to a wall the camera has not faced, without the walk W makes.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
