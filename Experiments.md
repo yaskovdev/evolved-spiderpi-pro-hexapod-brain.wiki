@@ -1950,6 +1950,26 @@ twice the error; Z60U4P dies least (87; Z60P and Z50 97, and with less energy ei
 teacher, which is now Z60U4P. Z50 does not join, so no Z50P. U4P traded no deaths asleep for deaths astray (34 and 34),
 so lying down with more battery does not follow. Its 28 deaths with no frontier left go to exp171.
 
+**Held-out check** (planned at 02:00 on 22.12, before any of its runs). U4P's flags were chosen in flats home, 1, 3, 4,
+5 and 8; flats 2, 6, 7 and 9 never chose anything. Flat 2 has 3 plates, so U4's "until four are known" is never met
+there: knowing no lit plate, U4P explores at any battery until no frontier is left. U4P's 20 cells (exp149's score: the
+ten flats at k0 and k0.5, 64 arenas, 6 hours, `--each` tables; `/tmp/x113/q164.sh cells`, k0 on pc1 and k0.5 on the Mac
+at priority 1, behind the running experiments; to
+`runs/exp170/exp170-X0U3WF8DKCRMIFOD5KG35B50L05Z60U4P-<flat>-k<k>-s21600.tsv`) are paired arena by arena with Z60's
+cells (exp169's) by `spider.paired --cells`. They are also the cells U4P's pupil will be paired with.
+
+**Expected** (written at 02:00):
+
+- Over the 20 cells U4P gathers more energy than Z60: 75 %; by more than twice the error: 50 %.
+- Over the 8 held-out cells (flats 2, 6, 7 and 9) it gathers more: 60 %.
+- In flat 2 at k0 it gathers less: 50 %.
+- It gains more over Z60 at k0 than at k0.5 (knowing half the plates from the start, U4 is met sooner): 65 %.
+
+**Decision** (set now). If U4P is not below Z60 by more than twice the error over the held-out cells, U4 stands and
+these cells are the teacher's for its pupil. If it is below, or in flat 2 alone, "four" is fitted to the training flats:
+the count to explore until becomes the flat's own (its plates, one per 12 m² of rooms) before the next teacher is
+distilled.
+
 ## 171. A frontier renewed while the flat has plates the robot does not know (2026-12-22, running)
 
 **Question.** Z60U4P, the teacher since exp170, dies 87 times in the 6 flats; 28 of these deaths lie asleep by a plate
