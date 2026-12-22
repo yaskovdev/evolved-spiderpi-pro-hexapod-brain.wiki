@@ -4100,6 +4100,48 @@ cost.
 **Queued** (17:30 on 22.12, after the loss of every run at 17:01: [Computing on PCs](Computing-on-PCs)) as planned,
 with the baselines run again as in exp192's note: U4Pn's (exp181's) on pc2, s75's on pc1 and pc2, k1's on the Mac.
 
+## 194. U4Pn's look stops where the tags are read (2026-12-22, planned)
+
+**Question.** The brain marks the floor looked at out to 2 m (`forage2d.TAG_REACH`), the reading it assumes, whatever
+the camera reads. With the tags read only within 1.5 m (exp192's r1.5), U4Pn died 270 times in the ten flats against
+108, 162 ± 14.4 more paired by arena: the floor 1.5 to 2 m off is held looked at while its tags go unread, so no
+frontier leads back to them. Does a look that stops where the camera reads win those deaths back? And what does a look
+shorter than the reading cost, if the brain takes the camera to read less far than it does (a cautious measure)?
+
+**Seen before this plan** (18:17 on 22.12): exp192's r1.5 in all ten flats (270 deaths: robust 163, nominal 107;
+paired with U4Pn's, +162 ± 14.4) and k1's (exp187) run again (46, as before); none of this plan's runs.
+
+**Setup.** `--look-reach M` (letter `lN`, N/10 m; commit 5cb599f): the brain's look, the walls it faces and its
+glances go no farther than M m; for U4Pn only the look counts, as it neither faces walls nor glances. Unset, the walks
+are the same bits (each limit is the least of infinity and its own), and `l20`, the look's own reach, must give U4Pn's
+bits: checked on flat 6 (Mac task 1565, to `runs/check194`). Two arms on U4Pn, k0, both worlds, 6 hours, ten flats,
+to `runs/exp194`: `l15` with the tags read within 1.5 m (`TAGS=r1.5`, the names end in -r1.5; Mac tasks 1566 to
+1575), and `l15` with the reading assumed, 2 m (flats 1, 2, 3, 4 and 6 on pc1, tasks 236 to 240; 5, 7, home, 8 and 9
+on the Mac, 1576 to 1580): `[TAGS=r1.5] OUT=exp194 pc/teacher.sh deaths HOST "" MIFOD5KG35B50L05Z60U4Pnl15:F`,
+queued at 18:17. The first is paired by arena with r1.5 (exp192: the same camera, the look out to 2 m), and both with
+U4Pn (exp181), by `spider.deaths_compare --flats`.
+
+**Expected** (U4Pn: 108 deaths in the ten flats, 81 robust and 27 nominal, 58 not slow; r1.5: 270, 163 and 107),
+written at 18:17:
+
+- l15 at r1.5 dies fewer times than r1.5, paired by arena, by more than twice the error: 90 %.
+- l15 at r1.5 wins back at least half of r1.5's 162 deaths beyond U4Pn's (dies 189 times or fewer): 75 %. Dies 140
+  times or fewer: 45 %. Fewer than U4Pn's 108: 7 %.
+- l15 at r1.5's energy, paired by arena, is above r1.5's by more than twice the error: 85 %.
+- Nominal, l15 at r1.5 dies 50 times or fewer: 55 %.
+- l15 at 2 m dies more times than U4Pn: 55 %; more, paired by arena, by more than twice the error: 25 %.
+- l15 at 2 m's energy is below U4Pn's by more than twice the error: 40 %.
+
+**Decision** (set now). If l15 at r1.5 wins back at least half of r1.5's 162 deaths, the look must stop where the
+camera reads: `--look-reach` goes with the reading wherever it is set, and the Tags session's measure sets both (the
+report says so with exp192's ask). Then, if l15 at 2 m dies no more than U4Pn by more than twice the paired error and
+its energy is not below U4Pn's by more than twice the error, a look shorter than the reading costs little: l15 joins
+the teacher until the session (the pupil gets it at its next distillation), and the robot takes the shorter of the
+reaches the session measures, walking or standing. Else the look must be the measured reach as near as can be, and the
+session measures it walking as well as standing. If l15 at r1.5 wins back less than half, the reach kills by more than
+the look: films of arenas where r1.5 dies and U4Pn lives show how, and a teacher that stands still to read
+(exp192's Decision) is next.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
