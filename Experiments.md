@@ -2798,7 +2798,7 @@ not distance.
 more deaths astray (34 to 74): the viewpoints are walked with too little battery, so exp180 gates them by the battery
 (planned at 06:14 and running since 06:16).
 
-## 179. U4P's pupil distilled in the robust world alone (2026-12-22, planned)
+## 179. U4P's pupil distilled in the robust world alone (2026-12-22, done: loses robust; pupils keep 0.5)
 
 **Question.** exp156's pupil, distilled in the robust world alone (`--robust 1`, R1), beat exp144's (0.5) over 6
 hours robust by 0.576 ± 0.084 an arena and did not lose nominal, so `pc/pupil.sh` distils with it now; but it was
@@ -2828,6 +2828,31 @@ the recipe for the next pupils (exp177's seeds stay 0.5 to compare with its s1; 
 rule holds). If it loses robust, R1 and U do not add up: the next pupils keep U at 0.5 (exp177's) and R1 waits for a
 pupil without U. One seed says little (exp156's lesson): a result within twice the error is no result, and seeds 2
 and 3 decide.
+
+**Actual** (the last run ended at 09:32 on 22.12 on pc2; `FETCH=1 PNG=1 bash /tmp/x113/an179.sh`, figure
+`/tmp/x113/fig179.py`; written at 09:41): 2 of the 5 items as expected. Over the 20 cells, paired with exp177's
+pupil, UR1 loses robust, −0.295 ± 0.127 an arena, by more than twice the error (items 1 and 2 ✗; no cell won, 1
+lost), and nominal −0.198 ± 0.101, just within twice the error (item 3 ✓; 2 cells lost). In flats 1, 3, 4 and 5 it
+dies 61 times against UT's 42: 42 robust (asleep 15, out of reach 1, stuck 8, astray 18) against 30 (7, 0, 1, 22)
+and 19 nominal against 12 (item 4 ✗); its energy there, paired with UT's over both worlds, is −0.319 ± 0.269. Its
+fit robust: where the teacher gets up as a charge stops, it gets up at once in 0.997 (item 5 ✓).
+
+![exp179's deaths in flats 1, 3, 4 and 5 by kind against exp177's pupil (UT) and U4P, and over the 20 cells UR1's
+energy paired by arena with UT's, each world](images/exp179-actual.png)
+
+What R1 changed is not where the fit looks. Driving in the fit robust, UR1 stands past its plate 0.09 times an
+episode against UT's 0.41 and lies down where the teacher stays up 1.69 times against 3.09, as exp156's R1 did; it
+matches the teacher awake as UT does (within 0.1 in 0.773 of the decisions, UT 0.770). The deaths it adds are stuck
+(11 against 1) and cut off (issue 58: 17 robust and 10 nominal, against UT's 5 and 3): its map shuts it out of rooms
+more often, and over the cells it eats 1.9 fewer meals an arena robust and lives 515 ± 185 s less.
+
+**Lessons.** For U4P's pupil the robust world alone does not add to the untaught lying motion: one seed loses robust
+beyond twice the error, where exp156's three seeds of an older teacher's pupil (…G35), without U, won. The fit's
+standing and lying improve as they did there, so its loss lies elsewhere: in where it walks, which the fit at the
+plate does not see.
+
+**Decision** (by the plan's): it loses robust beyond twice the error, so R1 and U do not add up: the next pupils keep
+U at 0.5, as exp177's, and `pc/pupil.sh` distils at 0.5 again (`ROBUST`). R1 waits for a pupil without U.
 
 ## 180. Viewpoints only while the battery spares the walk back to a known plate (2026-12-22, done: deaths asleep again)
 
@@ -3018,10 +3043,11 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   3 seeds and over s1's 20 cells, within the error, dying asleep where its teacher dies astray: the teacher is what to
   mend. Z60's pupil copies Z60 too (64 deaths against 68 in flats 1, 3, 4 and 5), dying short of a lit plate more
   often; U4P's pupil copies U4P too (exp177: 88 deaths against 101 in eight flats, energy within the error), but in
-  the flats held out of U4's tuning it dies more often nominal, lying on where a plate runs dry while it holds another
-  lit; its seeds 2 and 3 run, and its twin in the robust world alone (exp179). Weighing the docking
-  (exp161) docks better but dies astray more; leaving the motion untaught while the robot lies too (exp162) docks
-  better but lies down short of the plate.
+  the flats held out of U4's tuning it dies more often nominal, where its films show a doorway sealed by its own map
+  (issue 58, exp181); its seeds 2 and 3 run. Its twin distilled in the robust world alone (exp179) loses there beyond
+  twice the error (61 deaths against 42 in flats 1, 3, 4 and 5, 11 of them stuck against 1), so pupils keep
+  `--robust 0.5`. Weighing the docking (exp161) docks better but dies astray more; leaving the motion untaught while
+  the robot lies too (exp162) docks better but lies down short of the plate.
 - **exp159's pupil over 6 hours** (exp163): s1 nears its teacher; the cells of s2 and s3 run.
 - **Walls the camera has not faced**
   ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)):
