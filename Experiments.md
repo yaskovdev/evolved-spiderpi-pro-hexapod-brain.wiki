@@ -4678,6 +4678,32 @@ if the films show the walks taken but run out on the way, the walk is priced by 
 gain (as `--walk-gain` prices it), or given more to spare, and tried again; if the walks are not taken, the trigger
 is mended first.
 
+## 200. More to spare for the last walk (2026-12-22, planned)
+
+**Question.** In exp199's films the last walk died on the way in 5 of 15: it cost 1.26 to 1.62 times its price as
+the crow flies, more than its 0.05 to spare covered. Does getting up with 0.10 to spare save such walks without
+losing more where the robot would have lived waiting?
+
+**Seen before this plan** (21:11 on 22.12): exp199's 15 films, and none of exp199's deaths runs.
+
+**Setup.** `--dark-last 0.10` (letter `e10`): exp199's arm with twice the spare, so the robot gets up some 100 s of
+lying sooner, for a walk that may cost up to 1.6 to 2.6 times its price at 7 to 2.5 m. The arm
+`MIFOD5KG35B50L05Z60U4Pnc38e10` (c38e10) dies in the ten flats not knowing the plates (k0) on pc2, where 22 threads
+were free, `OUT=exp200 P=5 pc/teacher.sh deaths pc2 "" ARM:FLAT`, paired by arena with c38 (exp193) and c38e05
+(exp199) by `spider.deaths_compare`.
+
+**Expected** (written at 21:11):
+
+- c38e10 dies fewer times than c38's 89: 75 %.
+- It dies fewer times than c38e05: 60 %.
+- It dies astray where c38 lives fewer times than c38e05 does: 55 %.
+- Its energy is not below c38e05's by twice the paired error: 85 %.
+
+**Decision** (set now). Of c38e05 and c38e10, those that pass exp149's rule against c38 (fewer deaths, the energy not
+below by twice the paired error), the one with fewer deaths joins the teacher; within the paired error of each other,
+the one with more energy. If neither passes, the last walk is priced by the way to the plate and the robot's learnt
+gain before it is tried again.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
