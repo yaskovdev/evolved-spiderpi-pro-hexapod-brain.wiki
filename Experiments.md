@@ -3332,6 +3332,40 @@ than twice the error, it joins the teacher: its 20 cells run against U4Pn's (exp
 exp182's Actual. Else films of two arenas where it dies and U4Pn lives say why: the plate it chose still dark, the
 walk dearer than priced, or a choice that flips as the battery falls on the way.
 
+## 185. Seeds 2 and 3 of U4Pn's pupil (2026-12-22, planned)
+
+**Question.** exp182's pupil of U4Pn, seed 1, dies 95 times in the eight flats against its teacher's 82, most of the
+extra nominal (26 against 19), yet ties it on energy and over the 20 cells. Its films (exp182's Addition) show no map
+sealed: it passed plates without reading their tags, a lottery that kills U4Pn too where the pupil lives, 44 deaths
+against the pupil's 57, about 1.3 errors apart. exp177's seeds of U4P's pupil died 42, 62 and 66 times where U4P died
+59 (exp177's Addition): one seed says little. Is seed 1's 95 the seed's or the recipe's?
+
+**Seen before this plan** (12:50 on 22.12): exp182's Actual and its films, exp177's seeds; none of this plan's runs
+(their distils started at 12:42).
+
+**Setup.** exp182's recipe (exp177's) with seeds 2 and 3: `EXP=exp185 S=2 CELLS=1 P=2 FLATS="1 3 4 5 2 6 7 9"
+pc/pupil.sh pc2 "" MIFOD5KG35B50L05Z60U4Pn` and the same with `S=3`, queued at 12:42 on pc2: distils 3229 and 3261,
+grafts 3230 and 3262, fits 3231, 3232, 3263 and 3264, deaths in the eight flats 3233 to 3240 and 3265 to 3272
+(`runs/exp185d`), cells 3241 to 3260 and 3273 to 3292 (`runs/exp185`). exp182's distil took 114 minutes, so the
+deaths should end by about 15:00 and the cells by about 16:00. Compared by `spider.deaths_compare` with U4Pn's runs on
+pc2 (exp181's, and exp183's reruns for flats 5 and 7) and with seed 1's (`runs/exp182d`); the cells by
+`spider.paired --cells` against U4Pn's in `runs/exp182`.
+
+**Expected** (U4Pn in the eight flats: 82 deaths, 63 robust and 19 nominal; seed 1: 95, 69 and 26), written at 12:50:
+
+- The mean of seeds 2 and 3 is over 82 deaths: 60 %.
+- The mean of the three seeds is 87 or fewer: 40 %.
+- Each of seeds 2 and 3 dies more often nominal than U4Pn's 19: 55 %.
+- The energy of each, paired by arena with U4Pn's over both worlds, is not below it by more than twice the error:
+  70 %.
+- Each trails U4Pn's cells by less than 0.3 in each world: 70 %.
+- The three seeds span 15 deaths or more: 50 %.
+
+**Decision** (set now). If the three seeds' mean is within 5 of 82 and no seed's energy is below U4Pn's by more than
+twice the error, the recipe copies U4Pn: the seed with the fewest deaths in flats 1, 3, 4 and 5 (those U4 was tuned
+in) becomes the newest teacher's pupil, flats 2, 6, 7 and 9 its check, and it is the brain for the robot until the
+tags' reading changes the teacher. Else the seeds' fits and `spider.deaths_known` say what the distil misses.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
