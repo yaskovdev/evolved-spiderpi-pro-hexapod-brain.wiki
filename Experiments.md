@@ -4006,7 +4006,11 @@ are in. Two more, for the start brain:
 Either way Ut is judged against the new U seeds. If round 0's loss is off by more, or U s1 dies outside 85 to 128
 times, the pupils' old numbers (exp182 to exp191) no longer stand for the new start brain, and the report says so.
 
-## 192. U4Pn's deaths over the tags' reading, narrower and wider (2026-12-22, planned)
+Seeds 2 and 3 were queued at 18:40 after all, as pc2 had threads to spare (`S=2` and `S=3`, `P=0`, tasks 3527 to 3574:
+a distil, a graft, two fits and eight deaths runs for each seed of U and of Ut); they end overnight if the machines
+stay on.
+
+## 192. U4Pn's deaths over the tags' reading, narrower and wider (2026-12-22, done: narrower kills 2.5 times as many)
 
 **Question.** The tags' reading is the one lever found for the deaths with plates unknown (exp173, exp188), but its
 envelope, 2 m and 60° off the tag's face, is assumed, never measured. On drawn frames the detector reads a 16 cm tag
@@ -4053,7 +4057,56 @@ must give exp181's 108 deaths again, 77 in the six flats and 31 in the four held
 nominal deaths its log had printed before the loss, line for line: the check of the teacher's brain recovered. It
 held at 17:46: the 25 lines came out the same to the byte.
 
-## 193. U4Pn turns its camera, not its body, to either side (2026-12-22, planned)
+**Actual** (the last run ended at 18:44 on 22.12; `spider.deaths_compare --flats` over the ten flats against U4Pn's
+exp181 runs, `/tmp/x113/an192.py` by the arena's forward gain and by kind where k1 lives; written at 18:52): 9 of the
+12 items as expected. A narrower reading kills far more than a wider one saves. Reading the tags within 1.5 m, U4Pn
+dies 270 times in the ten flats (robust 163, nominal 107), within 45° of the tag's face 257 times (162, 95), and with
+both 476 (259, 217), against 108 (81, 27) (items 4 to 7 and 9 ✓); paired by arena with U4Pn's deaths, +162 ± 14.4,
++149 ± 13.2 and +368 ± 19.9. Within 3 m it dies 91 times (69, 22), −17 ± 8.5 (item 1 ✓), as often as within 75°
+(s75, exp188: 90; item 2 ✗), and with both 76 (r3s75). s45 dies fewer times than r1.5, 257 against 270 (item 8 ✗).
+Paired by arena with U4Pn's over both worlds, the energy is +0.293 ± 0.099 an arena for r3 (item 3 ✓), +0.439 ± 0.086
+for s75, +0.718 ± 0.097 for r3s75 and +1.062 ± 0.111 for k1; −2.370 ± 0.134 for r1.5, −2.230 ± 0.138 for s45 and
+−5.065 ± 0.176 for r1.5s45 (item 10 ✓).
+
+Not slow (gain 0.7 or more, and nominal: 1180 arena-worlds), U4Pn dies 58 times, r3 47, s75 41, r3s75 30 and k1 9, but
+r1.5 203, s45 198 and r1.5s45 395 (item 11 ✓). Below gain 0.7 (100 arena-worlds) U4Pn dies 50 times, r3 44, s75 49
+and r3s75 46, but r1.5 67, s45 59 and r1.5s45 81 (item 12 ✗): a wider reading saves none of the slow robots, and a
+narrower one kills more of them too.
+
+![U4Pn's deaths in the ten flats over the tags' reach and slant, robust and nominal by class, and their energy paired
+by arena with U4Pn's](images/exp192-ten.png)
+
+![The deaths over the reach and the slant, all and not slow, each with its deaths paired by arena with
+U4Pn's](images/exp192-grid.png)
+
+Where k1 lives and the robot is not slow, U4Pn dies 55 times, 36 of them with a tag passed by (a plate's floor held
+looked at, its tag unread); r1.5 196 times with 181, s45 194 with 177, r1.5s45 388 with 373; r3 42 with 22, s75 37
+with 15 and r3s75 26 with 7. The other kinds (knowing every plate, cut off, exploring) stay at 3 to 11 deaths each in
+every arm: the reading moves the tags passed by alone. Counted as in issue 58 (no frontier left over the floor held
+free), r1.5 dies cut off 126 times against U4Pn's 42: the look marks the floor held looked at out to 2 m, the tags 1.5
+to 2 m off go unread there, and no frontier leads back to them (exp194's question).
+
+![The deaths at gain 0.7 or more and nominal where k1 lives, by kind, over the tags' reading](images/exp192-kinds.png)
+
+The baselines run again after the loss came out as before it: U4Pn 108 (77 in the six flats, 31 in the four held
+out), s75 90 (41 not slow), r3s75 76 (30) and k1 46 (9). s75's flats home, 7 and 9 moved from pc2 to the Mac at 18:00
+(tasks 1562 to 1564), a teacher's runs being the same bits on each machine.
+
+**Lessons.** The reading's envelope is lopsided: half a metre less reach or 15° less slant kills two and a half times
+as many robots, while a metre more or 15° more saves 17 or 18 of the 108, and both 32. The flats are mapped by a look
+that assumes 2 m, so a camera that reads less leaves tags unread on floor the map holds looked at. Should the robot read
+less than assumed, the teacher would die more than twice as often as the simulator says: the Tags session's measure
+matters more than any mend that comes before it. At the wide end the reach and the slant buy the same (r3 and s75
+within one death paired by arena), and neither saves the slow robots.
+
+**Decision** (by the plan's). r3 against s75, paired by arena over both worlds: r3 dies where s75 lives 34 times and
+lives where s75 dies 33 times, +1 ± 8.2 (not slow +6 ± 7.1): the report says either, bigger tags or wedges. r1.5 dies
+179 times more than r3 (paired +179 ± 14.9), 30 or more: the reach matters, so the session measures the reading
+walking as well as standing, the camera's model takes both, and a teacher that stands still to read is the next mend
+to try. Before it, exp194 (planned at 18:17, after r1.5's ten flats) tries the mend the cut-off count points to: a
+look that stops where the tags are read.
+
+## 193. U4Pn turns its camera, not its body, to either side (2026-12-22, done: the pan joins the teacher)
 
 **Question.** U4Pn passed tags by that its camera, looking ahead, never had in its field (exp190's films: 38 of 38),
 and turning the body to the walls cost more battery than the tags it read gave back (exp190). The arm's base turns the
@@ -4099,6 +4152,47 @@ cost.
 
 **Queued** (17:30 on 22.12, after the loss of every run at 17:01: [Computing on PCs](Computing-on-PCs)) as planned,
 with the baselines run again as in exp192's note: U4Pn's (exp181's) on pc2, s75's on pc1 and pc2, k1's on the Mac.
+
+**Actual** (the last run ended at 18:41 on 22.12; `spider.deaths_compare --flats` over the ten flats against U4Pn's
+exp181 runs and s75's exp188 runs, `/tmp/x113/an193.py` by the arena's forward gain and by kind where k1 lives;
+written at 18:53): 9 of the 11 items as expected. The pan joins the teacher. c38 dies 89 times in the ten flats (robust
+65, nominal 24) against U4Pn's 108 (81, 27) and s75's 90 (items 1, 2 and 9 ✓); paired by arena with U4Pn's, −19 ±
+10.0, 1.9 errors (item 5 ✗). Not slow it dies 38 times against 58 (items 3 and 4 ✓), −20 ± 8.5 paired. Its energy,
+paired by arena with U4Pn's over both worlds, is +0.414 ± 0.110 an arena (items 6 and 7 ✓). Where k1 lives and the
+robot is not slow, c38 dies 36 times, 16 of them with a tag passed by (item 8 ✓; U4Pn 36 of 55). c38s75 dies 78 times
+(60, 18), fewer than s75 (item 10 ✓), −12 ± 9.1 paired by arena with s75's (item 11 ✗); its energy is above s75's by
++0.285 ± 0.102 and above U4Pn's by +0.724 ± 0.113.
+
+The pan reads the tags beside the way: of U4Pn's 36 deaths with a tag passed by (not slow, where k1 lives), c38 lives
+in 28 and c38s75 in 31, where s75, reading wider without the pan, lives in 20. The deaths it leaves are mostly with
+every plate known: 42 of c38's 89 and 45 of c38s75's 78, against 26 of U4Pn's 108 (tags passed by 29 and 14 against
+49). Its gain lies where the robot is not slow: from gain 0.7 to 1 it dies 10 times against U4Pn's 24, at 1 and above
+4 against 7, nominal 24 against 27, and below 0.7 51 against 50.
+
+![U4Pn's deaths in the ten flats turning its camera to either side (c38), with the tags read within 75° (c38s75) and
+reading within 75° alone (s75), robust and nominal by class, and their energy paired by arena with
+U4Pn's](images/exp193-ten.png)
+
+![The same deaths and k1's by the robust arena's forward gain, and nominal, by class](images/exp193-kinds.png)
+
+It costs the body. Looking aside at half its decisions, c38 meets walls it has not seen ahead: where both live (1131
+of 1280 arena-worlds) it hits them 1.27 ± 0.14 times more a life than U4Pn and touches them awake 31 ± 2.7 s longer
+(c38s75 1.04 ± 0.22 and 29 ± 4 s; s75 0.12 ± 0.28 and 2 ± 4 s). Those arenas still eat 0.74 ± 0.18 meals more and
+hold +0.208 of its energy difference. c38s75's flats home, 2, 6, 7 and 9 moved from pc2 to pc1 at 18:00 (tasks 231 to
+235).
+
+**Lessons.** Turning the camera, not the body, reads the tags beside the way at no cost in turns: it saves more of the
+robots that passed tags by than reading 15° wider does, and what kills after it is less finding the plates than living
+on them. Its price is the walls: the look ahead is the robot's eye for its way, and a camera turned aside half the time
+lets the robot walk into walls it has not seen, which on the real robot means wear. A sweep that looks ahead when the
+way ahead is not held free might keep the reading and lose the hits.
+
+**Decision** (by the plan's). c38 dies fewer than 108 times and its energy is above U4Pn's: the pan joins the teacher
+(U4Pnc38). The robot's brain turns servo 21 as its commands say
+([issue 62](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/62)), and the pupil gets the same
+sweep before its next distillation (exp195). c38 is within twice the paired error of s75 (−1 ± 9.3), so the report
+proposes the pan before wedges. c38s75 is below s75 by 12 ± 9.1 deaths, not twice the error, so the report does not say
+the two add up, though their energies do (+0.285 ± 0.102).
 
 ## 194. U4Pn's look stops where the tags are read (2026-12-22, planned)
 
