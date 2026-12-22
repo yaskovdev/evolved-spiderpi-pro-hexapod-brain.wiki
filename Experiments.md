@@ -5088,7 +5088,7 @@ loop's): pc2 tasks 3686 to 3721, twelve a seed (distil, graft, the two fits and 
 `runs/exp204-*`, `runs/fit204-*` and `runs/exp204d`. Analysis: `FETCH=1 PNG=1 bash /tmp/x113/an204.sh` (each seed
 against c38e20 and exp195's c38 pupil of its number, then the seeds as one).
 
-## 205. How much finding the plates is still worth to the teacher with 0.20 to spare (2026-12-22, planned)
+## 205. How much finding the plates is still worth to the teacher with 0.20 to spare (2026-12-22, done: 26 of 66, most of them tags passed by)
 
 **Question.** Knowing from the start where every plate is, c38e05 died 46 times (exp199), so a better exploring could
 save at most about 20 of c38e20's 66 deaths. But more to spare for the last walk (exp200, exp201) mends deaths that
@@ -5121,6 +5121,48 @@ knowing every plate (the slow robots' walks, the waits at dark plates), with fil
 
 **Queued** (23:20 on 22.12, commit 66f6405): the Mac's tasks 1683 to 1688 (home, 5, 6, 7, 8 and 9) and pc1's 362 to
 365 (1 to 4). Analysis: `FETCH=1 PNG=1 bash /tmp/x113/an205.sh` (the figure exp205-k1.png).
+
+**Actual** (the last run ended at 23:45 on 22.12; `spider.deaths_compare --flats` over the ten flats,
+`/tmp/x113/kinds205.py` and `/tmp/x113/passed205.py` for why c38e20 died where knowing every plate it lives; written
+at 23:49): 6 of the 6 items as expected. Knowing every plate, c38e20 dies 40 times in the ten flats against c38e05's
+46 (items 1 and 2 ✓): robust 39 (9 asleep, 24 astray, 5 stuck, 1 out of reach) against 40 (36 astray, 4 stuck),
+nominal 1 (out of reach) against 6 (astray). Paired by arena with c38e05 knowing every plate, its deaths are 6 ± 2.8
+below (item 3 ✓, by 0.4), not slow 5 against 9 (item 4 ✓; −4 ± 2.4), and its energy +0.007 ± 0.017 an arena (item 5
+✓). Paired with c38e20 not knowing the plates, it dies 26 ± 7.5 times fewer (item 6 ✓): it lives in 41 arena-worlds
+where c38e20 dies (27 robust, 14 nominal) and dies in 15 where c38e20 lives (all robust, 11 of them slow); not slow,
+5 deaths against 26 (−21 ± 5.4); energy +0.524 ± 0.087 an arena. 35 of its 40 deaths are robust and slow (forward gain
+below 0.7).
+
+![c38e20 knowing every plate (c38e20k1) against c38e05 knowing every plate (c38e05k1) in the ten flats: deaths robust
+and nominal by class, and the energy paired by arena](images/exp205-k1.png)
+
+By the Decision, the 41 arena-worlds where c38e20 dies and knowing every plate it lives were profiled from its
+deaths.tsv and plates.tsv as in exp188 (figure; films below). In 25 a plate's floor was held and its tag never read
+(the tag passed by, issue 53: 7 robust and not slow, 10 nominal, 8 slow); in 9 it knew every plate (the relights'
+lottery, exp206's question); 3 were cut off and 4 still had a frontier, exploring. In 15 of the 25 the map was done:
+the floor all seen, no frontier left, two or three of the flat's four plates known (flats home, 1, 2, 8 and 9), so U4
+(explore until four are known) had nowhere left to go; 11 of the 15 died asleep. Of the 27 tags passed by in the 25,
+14 were a turn away (exp189's placed: turned to the tag where it stood, the camera would have had it within the reach
+and the slant, for 7 to 37 s) and 13 never were.
+
+![The 41 arena-worlds where c38e20 dies and knowing every plate it lives, by why c38e20 died (it knew every plate, a
+tag passed by, cut off, exploring) and by class: robust not slow, nominal, robust slow](images/exp205-kinds.png)
+
+**Lessons.** What a better exploring can still save the teacher is 26 of its 66 deaths, and at gain 0.7 or more and
+nominal 21 of its 26: there, not finding the plates is nearly all that still kills it. Slow, knowing every plate saves
+little (40 deaths to 35): the slow robots die of their pace. The tags passed by are the main kind again, 25 of the 41,
+as they were for U4Pn before the pan (exp188: 36 of 55). 15 robots died after seeing the whole floor, knowing two or
+three plates of four: U4's count was not reached, but the frontier is the floor's, and the floor had been seen from
+where the tags could not be read.
+
+**Decision** (by the plan's). 26 is 25 or more, so the next teacher mend after exp203 is an exploring one. Films of the
+15 arena-worlds where the map was done with a tag never read (queued at 23:48: the Mac's tasks 1707 to 1721, nominal and
+robust as they died, to `runs/film205`, with the robot's memory 20 s after the unread plate's floor was first held and
+60 s before it died) show where it stood and what its map held of the tag's wall. The mend they point to acts only
+where nothing else is left to do: with the floor's frontier spent and fewer than four plates known, the robot walks to
+the walls its camera has not faced. Unlike exp190's glance, it costs nothing to the robots still exploring or charging;
+like it, it rests on the faced marks (issue 60), so on the reading's envelope that the Tags session measures. It goes
+to the report as the question for the pause.
 
 ## 206. How much knowing when each plate relights is worth to the teacher (2026-12-22, planned)
 
