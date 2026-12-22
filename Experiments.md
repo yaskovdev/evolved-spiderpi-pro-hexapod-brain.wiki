@@ -2354,7 +2354,7 @@ battery lasts to find them; U4P's four is as good a stop as the flat's own count
 astray rise by 14 (19 to 33) and its deaths asleep fall by 9 (23 to 14), so the next try explores until the count only
 above a battery floor (`--teach-explore X`): exp176.
 
-## 175. The renewed frontier only with a plate to go back to (2026-12-22, running)
+## 175. The renewed frontier only with a plate to go back to (2026-12-22, done: the same deaths, more energy)
 
 **Question.** exp171's renewal (`--frontier-renew 1800 0 --frontier-reopen`, C30b0r) shows the frontier again while the
 flat has plates the robot does not know. With it, the deaths asleep with no plate held lit as the robot died fell from
@@ -2415,6 +2415,41 @@ deaths of it the one gathering the most energy. If none joins and C30b0rw05's de
 by a dark plate need the plates found sooner (exp173's tags, exp174's count). Otherwise the films of the arena-worlds
 where C30b0rw05 dies and Z60U4P lives say what is missing. Either way, the report asks whether the robot may be told how
 many plates its flat has: the renewal stops once its memory knows as many (`renew[r, 0]`).
+
+**Actual** (the last run ended at 04:51 on 22.12 on pc2; `/tmp/x113/an175.sh`: `spider.deaths_compare`,
+`spider.deaths_known` and the deaths split by the plate held lit; `/tmp/x113/fig175a.py`; written at 04:56): 7 of the
+10 items as expected. C30b0rw05 dies 87 times (61 robust, 26 nominal): fewer than C30b0r's 94 (item 4 ✓), but as
+often as Z60U4P (item 5 ✗). With no plate held lit as it died, it dies astray 17 times (item 1 ✓) and asleep 21 (item
+2 ✓, by one; item 3 ✗). Its deaths are Z60U4P's but for one each way: it lives in one arena-world where Z60U4P dies
+asleep (robust) and dies asleep in one where Z60U4P lives (nominal). It lives the 6 hours knowing every plate in 653
+arena-worlds against 591 (item 6 ✓; C30b0r 662). Its energy, paired by arena with Z60U4P's over both worlds, is 0.263
+± 0.064 above it (items 7 and 8 ✓; C30b0r's 0.407 ± 0.086). C10b0rw05 dies in the very arena-worlds C30b0rw05 dies in
+(87; item 9 ✗), its energy 0.002 ± 0.002 below. C30b0rw50 dies 88 times (item 10 ✓), one more asleep; its energy is
+0.221 ± 0.067 above Z60U4P's. The smoke run pending at the plan: in flat 1's arena 133, C30b0rw05 dies asleep by its
+dark plate in both worlds (at 858 s and 676 s), where C30b0r died astray.
+
+![exp175: the deaths in the six flats by kind and by what the memory held lit as the robot died (left); the energy
+paired by arena with Z60U4P's (right)](images/exp175-actual.png)
+
+The renewed frontier is there but quiet where the robot dies asleep: of C30b0rw05's 48 deaths asleep by a plate, 47
+have a frontier left (Z60U4P: 20 of 48). In 30 of these 47, every plate lit at the last wake was one it did not know
+(Z60U4P: 10), and in 20 of the 30 it knew fewer than four plates.
+
+**Lessons.** Gated by the battery, the renewal leaves the deaths as they were (one saved, one cost): every death
+exp171's renewal saved, and every one it cost, came from following the renewed frontier where the gate now stops it,
+with no plate held lit or one too far to go back to. With one held lit, the renewed frontier finds plates sooner in the
+lives (62 more arena-worlds knowing every plate, about two thirds of C30b0r's energy gain), but there the robot has a
+plate to go back to and lives anyway. The deaths lie where the memory holds nothing lit, and there neither waiting by
+the dark plate (Z60U4P: 22 asleep) nor exploring (C30b0r: 46 astray) is right without knowing where a lit plate is:
+the plates must be found before the robot needs them, as exp173's wider reading does (it saves 40 of the 87). How
+often the frontier is renewed (every 10 or 30 minutes) changes nothing. The rule asked for fewer deaths and did not
+say what a tie with more energy does: the next rules should.
+
+**Decision** (by the plan's): no arm dies fewer than 87 times, so none joins. C30b0rw05's deaths asleep with no plate
+held lit are 21, 18 or more: the renewal helps only where a plate is held lit, and the waits by a dark plate need the
+plates found sooner: exp173's reading (the Tags session) and the count (the report asks whether the robot may be told
+how many plates its flat has). C30b0rw05's energy at equal deaths is to be weighed again when the teacher's baselines
+are run in the measured world (exp173's decision).
 
 ## 176. A battery floor under the hungry exploring (2026-12-22, planned)
 
@@ -2527,8 +2562,10 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   gathers more energy and is the teacher now. Knowing every plate from the start, Z60 would die 29 times. Of U4P's
   deaths, 28 lie by a dark plate with no frontier left, 27 in a flat with plates it does not know: exp171's renewed
   frontier (`--frontier-renew`, `--frontier-reopen`) saved them but, followed with no plate held lit, left as many
-  astray; exp175 follows it only with a plate to go back to (`--frontier-renew-way`). In 13 of its 34 deaths astray it
-  walked straight from a dark plate for a lit one and died short; priced dearer (exp172), the walk was given up, but
+  astray; followed only with a plate to go back to (exp175, `--frontier-renew-way`), it saves one death and costs
+  one, but finds plates sooner (0.263 ± 0.064 more energy): the deaths lie where nothing is held lit, and there the
+  plates must be found before the robot needs them (exp173). In 13 of U4P's 34 deaths astray it walked straight
+  from a dark plate for a lit one and died short; priced dearer (exp172), the walk was given up, but
   the robot died lying on, its plate relighting too late, and more died where the walk would have saved them: not
   joined. In flats 3, 4 and 5, with 6 to 10 plates, 10 of its deaths lie by a dark plate while lit ones are still to
   be found; exploring until every plate is known (exp174, the count told) saves them, but more die exploring (19 to 33
