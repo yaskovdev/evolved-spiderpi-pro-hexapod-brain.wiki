@@ -2667,7 +2667,7 @@ U4's exploring, before more seeds. If its cells trail by more than 0.3 in a worl
 Changed at 05:26 on 22.12, before any results: by exp156's decision this pupil and the seeds its rule adds keep
 distil's 0.5 (`ROBUST=0.5 pc/pupil.sh`), so that they compare; exp179 distils its twin with `--robust 1`.
 
-## 178. Walls the camera has not faced, only until four plates are known (2026-12-22, planned)
+## 178. Walls the camera has not faced, only until four plates are known (2026-12-22, done: none joins; WIu4 trades)
 
 **Question.** exp151 to exp157's teacher walked to viewpoints of the walls its camera had not faced
 (`--frontier-face`) and found the plates sooner, but walked on to them for hours once it knew every plate and lost:
@@ -2712,6 +2712,34 @@ If none joins and the arm with the fewest deaths trades deaths asleep for more d
 walked with too little battery: exp180 gates them as exp175 gated the renewed frontier (only while the battery spares
 the walk to the viewpoint and on to a plate held lit). Otherwise W stays off with `--face-until` too, and finding the
 plates sooner is left to the tags' reading (exp173, the Tags session).
+
+**Actual** (the last run ended at 06:49 on 22.12 on pc2; `FETCH=1 PNG=1 bash /tmp/x113/an178.sh`; written at 06:50):
+4 of the 9 items as expected. No arm dies fewer than 87 times: WIu4 dies 100 times, W3u4 118 and Wu4 223 (items 1 to
+3 ✗). WIu4's energy, paired by arena over both worlds, is above U4P's, +0.123 ± 0.064 an arena (item 4 ✓), but by
+less than twice the error (item 5 ✗); W3u4's is −0.238 ± 0.207 and Wu4's −2.163 ± 0.280. Each arm dies astray more
+often than U4P (74, 82 and 189 against 34; item 6 ✓) and asleep less often (21, 30 and 25 against 49; item 7 ✓). At
+WIu4's deaths 0.58 unknown plates a death had their floor held, not fewer than at U4P's 0.54 (58 in 100 deaths; item
+8 ✗). The dearer the viewpoints, the fewer the deaths: 100, 118 and 223 (item 9 ✓).
+
+![exp178's deaths in the six flats by kind, robust and nominal, and each arm's energy paired by arena with
+U4P's](images/exp178-six.png)
+
+WIu4 dies where U4P lives in 21 arena-worlds (20 astray, 1 stuck) and lives where U4P dies in 8 (all asleep). In
+those 8, by U4P's death WIu4 knew 4.9 plates on average and U4P 1.9; in the 21 both knew about 3. Of WIu4's 74 deaths
+astray, 56 make for no plate (U4P's: 17 of 34): it dies walking to viewpoints. It loses flat 1 (21 deaths against 14,
+all 21 astray) and flat 8 (19 against 14), and ties the others (home 14 and 14, flat 3 14 and 12, flat 4 13 and 14,
+flat 5 19 and 19). Where both live (660 of the 768 arena-worlds) it gathers more: those arenas hold +0.130 of its
++0.123.
+
+**Lessons.** Facing the walls finds the plates: where U4P dies and WIu4 lives, WIu4 knew more than twice the plates,
+and where both live it gathers more. But walked at any battery once the floor frontier is spent, the viewpoints kill:
+most of WIu4's deaths astray make for no plate. Pricing the viewpoints lower (3 m dearer, or at par) only sends the
+robot to them sooner, while the floor frontier is still open, and kills more. What the viewpoints cost is battery,
+not distance.
+
+**Decision** (by the plan's): no arm joins. The arm with the fewest deaths, WIu4, trades deaths asleep (49 to 21) for
+more deaths astray (34 to 74): the viewpoints are walked with too little battery, so exp180 gates them by the battery
+(planned at 06:14 and running since 06:16).
 
 ## 179. U4P's pupil distilled in the robust world alone (2026-12-22, planned)
 
@@ -2840,8 +2868,10 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
 - **Walls the camera has not faced**
   ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)):
   exp151's teacher lost by them over 2 hours because nothing said when to stop; patience did not save it (exp155),
-  and over 6 hours it lost more (exp157): W stays off. exp178 faces them only until four plates are known
-  (`--face-until 4`), at three prices.
+  and over 6 hours it lost more (exp157): W stays off. exp178 faced them only until four plates are known
+  (`--face-until 4`), at three prices: none joined; WIu4 (viewpoints only once no floor frontier is left) found more
+  plates and gathered more energy, but died astray walking to viewpoints (100 deaths against 87). exp180 walks them
+  only while the battery spares the way on to a known plate (`--face-way`).
 - **The map:** walls put in the floor close doorways
   ([issue 48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48));
   readings too far map floor past walls
