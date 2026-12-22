@@ -5122,6 +5122,45 @@ knowing every plate (the slow robots' walks, the waits at dark plates), with fil
 **Queued** (23:20 on 22.12, commit 66f6405): the Mac's tasks 1683 to 1688 (home, 5, 6, 7, 8 and 9) and pc1's 362 to
 365 (1 to 4). Analysis: `FETCH=1 PNG=1 bash /tmp/x113/an205.sh` (the figure exp205-k1.png).
 
+## 206. How much knowing when each plate relights is worth to the teacher (2026-12-22, planned)
+
+**Question.** exp202: of c38e10's 17 deaths asleep, the plate lain on would have relit in time in 12, but the memory's
+wait (889 s from a plate run dry, 1200 s after a miss, where the world's dark times are 600 to 1200 s) said it would
+not. exp203 guesses better with one number for every plate (t600, t900) and, in home, 1 and 2, loses. But each plate
+refills at its own constant rate, drawn once per arena, so its dark time is its own and fixed, and a robot could learn
+it from what it sees. How many of c38e20's 66 deaths could knowing when each plate relights save, alone and with every
+plate known?
+
+**Setup.** An oracle, `--know-relight` (letter o): the memory holds each plate it knows that is truly dark till its
+true relight, the world's, so it sees a plate lit again at once, and the last walk weighs the true relights; of the
+plates lit it keeps its own hold (as after eating). The arms, c38e20o (`MIFOD5KG35B50L05Z60U4Pnc38e20o`) in the ten
+flats, 6 hours, both worlds:
+
+- o, not knowing the plates (k0), against exp201's c38e20: 66 deaths, robust 51 and nominal 15, asleep 22, astray
+  37, not slow 26.
+- ko, knowing every plate (k1), against exp205's c38e20 knowing every plate.
+
+Paired by arena by `spider.deaths_compare --flats`, the not-slow line as printed.
+
+**Seen before this plan** (23:40 on 22.12): exp201, exp202 and its films, exp203's t600 and t900 in home, 1 and 2 and
+its h20 in the Mac's five flats. Not exp205, whose Mac runs have ended, nor h05.
+
+**Expected** (written at 23:40):
+
+- o dies fewer than 66 times: 85 %.
+- o dies at most 56 times, the clock saving at least 10: 60 %.
+- Paired by arena, o's deaths are below c38e20's by more than twice their error: 55 %.
+- o dies asleep at most 11 times, half c38e20's 22: 50 %.
+- o's energy is not below c38e20's by more than twice the error: 90 %.
+- ko dies fewer times than c38e20 knowing every plate (exp205): 75 %.
+- The clock saves fewer deaths knowing every plate than not (exp205's less ko's below 66 less o's): 55 %.
+
+**Decision** (set now). 66 less o's deaths is the most that knowing the plates' clocks can save, and ko's deaths what
+neither finding the plates nor their clocks can (Goals, the report). If the clock saves 10 or more, the next teacher
+mend learns each plate's dark time from what the robot sees (from finding it dark to seeing it lit again), after films
+of arenas where c38e20 dies and o lives show which habit the clock changes. Else the plates' clocks are not the
+problem, and films of ko's deaths show what is.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
