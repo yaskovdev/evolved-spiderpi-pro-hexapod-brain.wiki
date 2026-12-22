@@ -3487,6 +3487,53 @@ if its deaths fall below gain 0.7 but rise at gain 1 or more, a one-sided price 
 Else pricing is not what kills the slow robots: films of two slow arenas say what does, and the report asks the user
 whether a robot at half the parquet speed is one to plan for (a narrower robust spread of the gains).
 
+## 187. How much finding the plates is worth to U4Pn (2026-12-22, planned)
+
+**Question.** The goal is a robot that explores of itself, and the teacher's mends since exp171 trade deaths asleep
+for deaths astray. How many of U4Pn's deaths come of plates not found, so how many could a better exploring save at
+most? exp170 measured it for Z60 in six flats: knowing from the start where every plate is (`--know-chargers 1`: the
+place, not whether it is lit, as a robot that has lived in the flat would know), Z60 died 29 times against 98. U4Pn
+explores until it knows four plates, looks no farther than its camera's near limit (exp181) and dies 108 times in the
+ten flats, 26 of them knowing every plate as they died (table). The slow robots, robust forward gain below 0.7, die in
+50 of their 100 arena-worlds, 18 of them knowing every plate, and exp186's films found them lying at plates held dark
+with a battery that could last neither the wait nor the walk. Does U4Pn knowing every plate from the start still die
+in the slow arena-worlds?
+
+U4Pn's deaths in the ten flats (exp181) by world and the arena's forward gain, and how many knew every plate as they
+died (`/tmp/x113/known187.py`):
+
+| arena-worlds | number | deaths | knowing every plate | asleep | astray | stuck |
+|---|---|---|---|---|---|---|
+| robust, gain below 0.7 | 100 | 50 | 18 | 17 | 33 | 0 |
+| robust, 0.7 to 1 | 170 | 24 | 5 | 12 | 11 | 1 |
+| robust, 1 or more | 370 | 7 | 0 | 7 | 0 | 0 |
+| nominal | 640 | 27 | 3 | 18 | 8 | 1 |
+
+**Seen before this plan** (13:41 on 22.12): exp181's deaths.tsv and plates.tsv of U4Pn, exp186's films; none of this
+plan's runs.
+
+**Setup.** U4Pn knowing every plate, `KNOW=1 OUT=exp187 P=3 pc/teacher.sh deaths HOST "" MIFOD5KG35B50L05Z60U4Pn:F`,
+flats 1, 2, 3, 4 and 6 on pc1 (tasks 180 to 184) and 5, 7, home, 8 and 9 on the Mac (1425 to 1429), 6 hours, both
+worlds, to `runs/exp187` (the names end in -k1), queued at 13:39. Teachers' runs are the same byte for byte on the
+three machines (exp183), so U4Pn's exp181 runs are the baseline: compared by arena by `spider.deaths_compare --flats`
+and by gain band by `/tmp/x113/known187.py`.
+
+**Expected** (U4Pn: 108 deaths, 81 robust and 27 nominal), written at 13:41:
+
+- It dies fewer than 54 times in the ten flats, half of U4Pn's: 80 %. Fewer than 40: 55 %.
+- In the robust arena-worlds below gain 0.7 it dies fewer than 25 times, half of U4Pn's 50: 50 %.
+- In those at gain 1 or more it dies twice or less (U4Pn 7): 60 %.
+- Nominal it dies 8 times or fewer (U4Pn 27): 65 %.
+- In the 26 arena-worlds where U4Pn died knowing every plate it still dies in 13 or more: 60 %.
+- Its energy, paired by arena with U4Pn's over both worlds, is above it by more than twice the error: 85 %.
+
+**Decision** (set now). The deaths it keeps are those finding the plates cannot mend: 108 less its deaths is the most
+a better exploring can save, for Goals and plan and the report. If it still dies in 25 or more of the 100 slow robust
+arena-worlds, the slow robots die of the plates' supply against their pace, not of exploring: the report asks the
+user whether a robot at half the parquet speed is one to plan for (exp186's question, now with this number), and
+the mends of exploring are compared at gain 0.7 and above as well as over all. Else the slow robots die of plates
+found too late, as the rest do, and the tags' reading stays the lever for them too.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
