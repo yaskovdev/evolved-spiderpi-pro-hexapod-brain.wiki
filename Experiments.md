@@ -4024,6 +4024,50 @@ the report proposes bigger tags before wedges; if more, wedges first; else eithe
 than r3, the reach matters: the session measures the reading walking as well as standing (blur halves the reach on
 drawn frames), the camera's model takes both, and a teacher that stands still to read is the next mend to try.
 
+## 193. U4Pn turns its camera, not its body, to either side (2026-12-22, planned)
+
+**Question.** U4Pn passed tags by that its camera, looking ahead, never had in its field (exp190's films: 38 of 38),
+and turning the body to the walls cost more battery than the tags it read gave back (exp190). The arm's base turns the
+camera ±38° freely, at rest and in the camera's walking pose (servo 21, [Robot sessions](Robot-sessions), 13.12), so
+the camera can cover 150° without the body turning. A tag on a wall beside the way is read only from 30° off the
+heading (its slant limit, 60°) to the field's edge, 36.5°, and not at all beyond 1.2 m to the side; turned 38°, the
+camera reads it out to 74.5° and 1.9 m. Does a camera looking to either side in turn read those tags and save those
+robots, at no cost in turns, and does it add to a wider reading (wedges)?
+
+**Seen before this plan** (16:55 on 22.12): exp189's and exp190's Actuals and the new tests; none of this plan's runs.
+
+**Setup.** `--pan D` (letter `cD`; commit to come): the brain's commands get a fifth column, the camera's turn off the
+body's heading for its next look, which the world clips to ±38° (`forage2d.PAN_LIMIT`). The camera's rays, its
+reading of the tags, the map's look and walls follow the turned camera; the bearing it gives is off the body's heading,
+so the memory places a tag where it is. The teacher turns it ahead, right, ahead and left, a decision (1 s) each, while
+it is awake and farther than 1 m from every plate it knows; lying, or nearer a known plate, it looks ahead, so that
+docking, a plate's check and the dark count go as before. Assumed: the servo costs no battery, the turn is done (in
+about 0.2 s) before the next look, the image is as sharp as looking ahead, and the camera swings round the body's
+centre. Two arms on U4Pn (exp181's, k0, both worlds, 6 hours, ten flats): `c38`, and `c38` reading tags within 75° of
+their face (`TAGS=s75`, exp188's wedges). `OUT=exp193 P=1 pc/teacher.sh deaths HOST ""
+MIFOD5KG35B50L05Z60U4Pnc38:F`, c38 in flats 1, 2, 3, 4 and 6 on pc1 and home, 5, 7, 8 and 9 on the Mac, c38s75 in all
+ten on pc2, to `runs/exp193`. Compared by arena with U4Pn (exp181) and s75 (exp188) by `spider.deaths_compare --flats`
+(the deaths paired by arena with their error, as in exp190's Actual), and by kind where k1 (exp187) lives, as in exp190.
+
+**Expected** (U4Pn in the ten flats: 108 deaths, 58 not slow, at gain 0.7 or more and nominal, of which 55 where k1
+lives: 36 with a tag passed by; s75 90, not slow 41), written at 16:55:
+
+- c38 dies fewer than 108 times: 70 %. 90 or fewer: 35 %.
+- Not slow, c38 dies fewer than 58 times: 70 %. 41 or fewer: 30 %.
+- Paired by arena, c38's deaths are below U4Pn's by more than twice their error: 40 %.
+- c38's energy, paired by arena with U4Pn's over both worlds, is above it by more than twice the error: 45 %; not
+  below it by more than twice the error: 85 %.
+- Not slow, where k1 lives, c38 dies with a tag passed by 25 times or fewer: 55 %.
+- c38 dies fewer times than s75 (90): 35 %.
+- c38s75 dies fewer times than s75: 60 %; below it, paired by arena, by more than twice the error: 30 %.
+
+**Decision** (set now). If c38 dies fewer than 108 times and its energy is not below U4Pn's by more than twice the
+error, the pan joins the teacher (U4Pnc38): the robot's brain turns servo 21 as its commands say, and the pupil, whose
+memory is the teacher's, gets the same sweep before its next distillation. Then the report proposes the pan before
+wedges if c38 is within twice the paired error of s75, and says the two add up if c38s75 is below s75 by more than
+twice the error. Else the pan stays off, and films of arenas where c38 dies and U4Pn lives show what the side looks
+cost.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
