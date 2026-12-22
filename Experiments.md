@@ -4634,6 +4634,50 @@ runs out, once the battery only just lasts the walk (as `--lit-afford` prices it
 dark whose relight the memory expects soonest, the senses show that plate and the teacher gets up for it. It is
 judged over the ten flats against U4Pnc38 (exp193) by exp149's rule (exp199).
 
+## 199. The teacher's last walk (2026-12-22, planned)
+
+**Question.** Lying on a dark plate, most often the one it emptied last, the teacher dies waiting for a relight its
+memory expects after its battery runs out, while a plate it emptied sooner has relit (exp198: the plate a last walk
+would have reached was lit in 23 of 25 such deaths). Does getting up for that plate once the battery only just lasts
+the walk mend these deaths without new ones on the way, and does it join the teacher by exp149's rule?
+
+**Seen before this plan** (21:06 on 22.12): exp198's films and Actual, the deaths of c38 (exp193) and c38k1 (exp197),
+and the flag's test; no run with the flag.
+
+**Setup.** `--dark-last 0.05` (letter `e05`, commit a635222). Lying on a plate held dark whose relight the memory
+expects after its battery would run out lying (2000 s a battery), with another plate held dark whose relight it
+expects sooner, once the battery lasts the walk to the soonest of them as `--lit-afford` prices it (0.025 a metre as
+the crow flies) with less than 0.05 to spare, the senses show that plate and the teacher gets up for it; up, it keeps
+walking there till it lies down again or a plate held lit is shown. Unset, the flag gives the same bits by
+construction. The arm `MIFOD5KG35B50L05Z60U4Pnc38e05` (c38e05) dies in the ten flats not knowing the plates (k0,
+paired with c38) and knowing every plate (k1, paired with c38k1), `OUT=exp199 P=N pc/teacher.sh deaths HOST ""
+ARM:FLAT`: flats 1 to 4 on pc1 and the others on the Mac, k0 at priority 2 and k1 at 1. And films knowing every
+plate of c38k1's 15 deaths on a dark plate (exp198's list), each 300 s longer than the life it died, `KNOW=1
+OUT=film199 FLEN=S [FILM_WORLD=robust] pc/teacher.sh films mac "" ARM:FLAT:ARENA` at priority 3: whether the robot
+got up for a last walk (the trace's aim `last`), and where the walk ended. Deaths paired by arena with
+`spider.deaths_compare` (`/tmp/x113/an199.sh`); the deaths on a dark plate with a lit one held counted as in exp197
+(`/tmp/x113/dark197.py`).
+
+**Expected** (written at 21:06):
+
+- c38e05 dies fewer times than c38's 89 in the ten flats: 75 %.
+- It dies at most 79 times: 50 %.
+- Its deaths asleep on a dark plate with a lit one held fall from c38's 22 to at most 11: 55 %.
+- It dies astray at least 3 times where c38 lives (a last walk run out on the way): 50 %.
+- Its energy is not below c38's by twice the paired error: 85 %; it is above: 60 %.
+- Knowing every plate it dies fewer times than c38k1's 53: 80 %; at most 45 times: 50 %.
+- Knowing every plate it lives the whole 6 hours in at least 10 of the 15 arenas where c38k1 died on a dark plate:
+  50 %.
+- In at least 13 of the 15 films the robot gets up for a last walk: 80 %; in at least 11 the walk ends with a charge
+  at the plate it walked to: 60 %.
+
+**Decision** (set now). By exp149's rule over the ten flats not knowing the plates: if c38e05 dies fewer times than
+c38 and its energy is not below c38's by twice the paired error, the last walk joins the teacher, U4Pnc38e05 is the
+teacher a pupil learns from next, and c38e05 less c38e05 knowing every plate is what exploring can still save. Else,
+if the films show the walks taken but run out on the way, the walk is priced by the path and the robot's learnt
+gain (as `--walk-gain` prices it), or given more to spare, and tried again; if the walks are not taken, the trigger
+is mended first.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
