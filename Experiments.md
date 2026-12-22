@@ -4354,7 +4354,7 @@ the U seed lives show what the sweep costs the copy, and until they explain it t
 **Queued** (18:56 on 22.12, commit 5057848): pc2 tasks 3575 to 3610 at priority 2, twelve a seed (distil, graft, the
 two fits and the deaths in the eight flats). The distils run beside exp191's seeds, so they end after 22:40.
 
-## 196. The teacher with the pan where the tags are read within 1.5 m (2026-12-22, planned)
+## 196. The teacher with the pan where the tags are read within 1.5 m (2026-12-22, done: the sweep wins back 150 of 162)
 
 **Question.** If the robot's camera reads the tags only within 1.5 m, U4Pn dies 270 times in the ten flats against
 108 (exp192), and a look that stops at 1.5 m wins back only 36 of the 162 (exp194). Since then the pan joined the
@@ -4392,6 +4392,51 @@ of arenas where c38l15 at r1.5 dies and c38 at 2 m lives, beside exp194's.
 
 **Queued** (19:00 on 22.12, commit 5057848): c38 on the Mac, tasks 1582 to 1591, and c38l15 on pc1, tasks 331
 to 340, both at priority 1 in the flats' order 5, 7, 8, 9, 4, 6, 3, 2, 1 and home.
+
+**Actual** (the last run ended at 19:47 on 22.12; `spider.deaths_compare --flats` over the ten flats against r1.5's
+exp192 runs and against c38 at r1.5, `/tmp/x113/an196.sh`; written at 19:53): 6 of the 6 items as expected, two by a
+hair. With the sweep the narrow reading costs little. c38 at r1.5 dies 144 times (robust 97, nominal 47) against
+r1.5's 270 (163, 107): −126 ± 15.9 paired by arena (item 1 ✓), and 189 times or fewer (item 2 ✓). c38l15 at r1.5
+dies 120 times (83, 37): −24 ± 11.6 paired with c38 at r1.5, 2.1 errors (item 3 ✓), −150 ± 15.9 with r1.5 and
+−114 ± 14.5 with l15 at r1.5 (exp194); 189 and 139 times or fewer (items 4 and 5 ✓). Its energy is above c38 at
+r1.5's by +0.255 ± 0.122 an arena over both worlds, 2.1 errors (item 6 ✓). Against c38 at 2 m (exp193) c38l15 at
+r1.5 dies +31 ± 10.3 more, robust +18 ± 7.7 and nominal +13 ± 6.9, with 0.802 ± 0.115 less energy; not slow it dies
+65 times against c38's 38 and U4Pn's 58 (+27 ± 9.1 paired with c38).
+
+The sweep wins in both ways a narrow reading kills (exp194's Lessons). Cut off from the frontier, r1.5 dies 126
+times, c38 at r1.5 64 and c38l15 at r1.5 48 (c38 at 2 m 25); with a frontier left, 144, 80 and 72 (c38 at 2 m 64).
+So 23 of the 31 deaths c38l15 at r1.5 dies beyond c38 at 2 m are cut off, and 39 of its 48 cut-off deaths are
+asleep; the look stopped at 1.5 m saves the robust ones (39 to 24) but not the nominal (25 to 24). Where both live
+(1081 of 1280 arena-worlds) c38l15 at r1.5 walks 12.6 ± 1.8 m more a life than c38 at r1.5, eats 1.0 ± 0.2 meals
+more and lies 100 ± 14 s less: as in exp194, the frontiers it keeps send it back to look. The slow robots die as
+before: below gain 0.7 (100 robust arena-worlds) c38 at r1.5 dies 60 times, c38l15 at r1.5 55 and c38 at 2 m 51.
+
+Against exp194's films (seen after this plan; `/tmp/x113/an196b.py`): of the 30 filmed arena-worlds where r1.5 died,
+c38 at r1.5 lives in 26, in 15 of the 18 where the best plate r1.5 passed by lay beside the field within the sweep
+and in 11 of the other 12; of l15 at r1.5's 30, c38l15 at r1.5 lives in 25, in 20 of 22 and in 5 of 8. The sweep
+saves the deaths the films gave it, and most of the others too: a robot that reads one plate sooner walks another way.
+
+![The deaths in the ten flats with the tags read within 1.5 m: U4Pn (r1.5), its look stopped there too (l15r1.5),
+the teacher with the pan (c38r1.5), its look stopped there too (c38l15r1.5) and the pan with the tags read within 2 m
+(c38), robust and nominal by class, and their energy paired by arena with r1.5's](images/exp196-r15.png)
+
+![The same for the pan's three arms, paired with c38 at r1.5](images/exp196-c38.png)
+
+c38l15's flats 2, 1 and home moved from pc1 (tasks 338 to 340, removed while queued) to the Mac (1592 to 1594) at
+19:16, the same command byte for byte; pc1 ran flats 5, 7, 8, 9, 4, 6 and 3 (331 to 337).
+
+**Lessons.** The camera's sweep does most of what bigger tags would: at a 1.5 m reading the teacher with it dies 144
+times against 270 without it, and with its look stopped at the reading 120, 31 ± 10.3 more than at 2 m. Items 2 and
+5 (40 % and 15 %) were too timid: exp194's films, seen after this plan, put most of the narrow reading's deaths
+beside the field within the sweep, and exp193's Actual already said as much, the sweep cutting the deaths with a tag
+passed by from 49 to 29. The look matched to the reading helps the sweep about as much in share as it helped U4Pn
+(17 % of 144 against 13 % of 270), not more; items 3 and 6 passed by 2.1 errors, a hair.
+
+**Decision** (by the plan's). c38l15 at r1.5 dies 120 times, 139 or fewer: the sweep with a look matched to the
+reading makes a 1.5 m reading nearly as safe as 2 m. The Tags session measures the reach, walking and standing, and
+the look follows it (`--look-reach`, letter `l`); bigger tags are not asked for. A reach below 1.5 m is untested: if
+the session measures one, the teacher runs at it before any tags change. Until the session the teacher stays U4Pnc38
+with its look at the reading assumed (2 m), and its pupil (exp195) is distilled as planned.
 
 ## What the literature says
 
@@ -4442,7 +4487,10 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   reading: `session.py --tags` (12 min on the robot) and `robot/tag_reach.py` ([Tags session](Robot-sessions)); the same
   detector on drawn frames reads a 16 cm tag to about 4 m head-on and 3-3.5 m at 60° if the image is sharp, half as far
   with 1.5 px of blur. If the real reading is no wider than the assumption, tags on wedges are the change to the flat to
-  propose.
+  propose. Narrower costs more than wider wins: read within 1.5 m, the tags kill 162 more of U4Pn's (exp192), a look
+  stopped there too wins back 36 (exp194), but the camera's sweep (exp193) wins back most: U4Pnc38 at 1.5 m dies 144
+  times, with its look stopped at 1.5 m 120, 31 ± 10.3 more than its 89 at 2 m (exp196). So the look follows the
+  reach the session measures (`--look-reach`), and bigger tags are not needed unless the reach is below 1.5 m, untried.
 - **The frontier cut at doorways**
   ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
   not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor

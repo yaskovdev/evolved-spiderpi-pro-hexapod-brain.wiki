@@ -150,8 +150,9 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
   (exp190). What the camera reads decides more than any mend: read within 3 m and 75° off their face, the tags save 32
   of U4Pn's 108 deaths (exp188); read within 1.5 m, they kill 162 more (exp192), and a look stopped there too wins back
   only 36 of them (exp194). The films of those deaths show the tags passed within 1.5 m beside the camera's field,
-  where the sweep reaches: exp196 runs the teacher with the sweep at that reading. The next robot session measures how
-  far the real camera reads the tags, walking and standing.
+  where the sweep reaches, and the teacher with the sweep wins most of them back: at 1.5 m it dies 144 times, with its
+  look stopped there too 120, 31 ± 10.3 more than at 2 m (exp196). So no bigger tags are needed if the real camera
+  reads to 1.5 m: the next robot session measures how far it reads the tags, walking and standing, and the look follows.
 - Next: the brain's waits as good as the teacher's (exp123, exp126: a pupil copies the waiting only once it senses the
   charge since it lay down).
 
