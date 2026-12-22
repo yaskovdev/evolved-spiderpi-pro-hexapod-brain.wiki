@@ -4813,6 +4813,40 @@ gain, instead of the crow's metres at the full gain, and walks only for a plate 
 runs out. Where no plate does, what to do instead (lie on, or explore for a plate not yet known) is that plan's
 question.
 
+## 201. Getting up sooner for the last walk (2026-12-22, planned)
+
+**Question.** The films under exp200 asked for a true price for the last walk and a check that the plate walked for
+relights before the battery so priced runs out. But lying, the robot's battery (in seconds of lying) and the time
+until a plate's expected relight both fall by a second a second, so whether a plate relights before the battery left
+on arrival ends does not change while it waits. Getting up sooner only spares it the walk's overrun, and gives up the
+chance that its own plate relights sooner than its memory expects. Then a larger spare does what a true price would:
+with 0.20 to spare (about 396 s of lying at the start of the walk), the 3 films whose plate was to relight 60–104 s
+after arrival would have arrived with some 206–266 s left by each walk's own cost; the other 3 (355–509 s) die
+whatever the spare, and the check alone would only change where (lying on its own plate). Does getting up sooner
+lower the deaths, and how soon is best?
+
+**Seen before this plan** (22:22 on 22.12): exp200's deaths and films; none of this plan's runs has ended.
+
+**Setup.** `--dark-last 0.20`, `0.40` and `0.99` (letters `e20`, `e40` and `e99`; 0.99 gets up as soon as its own
+plate's relight is beyond the battery, a battery never holding more) on U4Pnc38: c38e20, c38e40 and c38e99, the ten
+flats not knowing the plates (k0). Mac 1667–1686 (c38e20, c38e40) and pc1 350–359 (c38e99), both idle,
+`OUT=exp201 P=5 pc/teacher.sh deaths HOST "" ARM:all`, paired by arena with c38e10 (exp200) by
+`spider.deaths_compare` (`FETCH=1 PNG=1 bash /tmp/x113/an201.sh`).
+
+**Expected** (written at 22:22):
+
+- c38e20 dies fewer times than c38e10's 73: 65 %.
+- The arm dying least dies at least 5 times fewer than c38e10: 45 %.
+- c38e99 dies at most 3 times more than c38e20: 60 %.
+- Not slow (robust at forward gain 0.7 and above, and nominal), no arm dies more than 3 times above c38e10's 28: 65 %.
+- No arm's energy is below c38e10's by twice the paired error: 80 %.
+
+**Decision** (set now). Of the three, those passing exp149's rule against c38e10 (fewer deaths, the energy not below by
+twice the paired error), the one dying least joins the teacher; within the paired error of each other, the one with
+more energy, then the smaller spare. If none passes, the overrun is not what kills: films of c38e20's deaths after a
+last walk. Either way, the hopeless case next (exp202): where no known plate relights before the battery runs out, it
+explores for a plate not yet known instead of lying on.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
