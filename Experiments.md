@@ -1822,7 +1822,7 @@ border could come back as a fallback, once no other frontier is left (as exp166'
 only), with its places looked at face-on; it waits, as it could save at most 8 of Z60's 98 deaths. The larger share
 comes first: Z60's 46 deaths asleep by a plate with a frontier left, and exp169's pupil. 
 
-## 169. The pupil of the teacher that explores fed (2026-12-21, distil running)
+## 169. The pupil of the teacher that explores fed (2026-12-21, done: it copies its teacher)
 
 **Question.** exp167's Z60 (B50L05 with `--lit-explore 0.60`) explores fed while its battery spares the walk to a
 frontier: it dies 98 times against B50L05's 140 in the 6 flats and gathers more energy, so it joins the teacher. The
@@ -1858,6 +1858,35 @@ plate; UT s1 54 and 42, 82; Z60's energy over both worlds 0.64 ± 0.36 above UT 
 **Decision** (set now). If the first two hold, Z60's pupil is the one to beat: seeds 2 and 3 and s1's 20 cells (with
 the teacher's) follow. If it dies a fifth more often than its teacher, its fit and films say where it parts from it
 (getting up fed, the walk to the frontier, or lying down short of its plate as exp162's pupil did) before more seeds.
+
+**Actual** (the last deaths run ended at 03:56 on 22.12 on pc2; `/tmp/x113/an169.sh`: `spider.deaths_compare`,
+`spider.deaths_known` and the fits; `/tmp/x113/fig169.py`; written at 04:02): all 5 items as expected. The pupil dies
+41 times robust and 23 nominal, 64 in all against UT s1's 96 (item 1 ✓) and its teacher's 45 and 23 (item 2 ✓):
+15, 11, 18 and 20 times in flats 1, 3, 4 and 5, Z60 12, 12, 17 and 27. Its energy, paired by arena with Z60's over both
+worlds, is 0.229 ± 0.332 above it (item 3 ✓; robust 0.160 ± 0.463, nominal 0.299 ± 0.477), and 0.866 ± 0.344 above
+UT s1's. Where the teacher gets up as a charge stops, the pupil too at once in 0.999 of the times (0.998 with
+`--robust 0`; item 4 ✓). 59 of its deaths knew fewer than every plate, against UT s1's 82 (item 5 ✓).
+
+![exp169: the deaths by kind of Z60, UT s1 and Z60's pupil in flats 1, 3, 4 and 5, and the pupils' energy paired by
+arena with Z60's](images/exp169-actual.png)
+
+The kind of death moves the other way from exp165's: robust, the pupil dies asleep 17 times (Z60 26) and astray 24
+(Z60 18). Where Z60 dies and the pupil lives (24 robust, 19 nominal), Z60 died asleep in 32 of the 43, knowing 3.1 and
+2.8 plates, the pupil by then 5.1 and 6.5: it had found more plates. Its 31 deaths astray: 19 woke with 0.06 to 0.36
+of a battery, mostly on a dark plate, and died 2 to 12 m on the way to a lit plate they held; 8 woke with 0.53 to 0.86
+and died exploring, 18 to 34 m on, with no plate held lit; 4 others. Z60's 24 split 12, 9 and 3, UT s1's 26 split 19,
+4 and 3: both pupils set off low for a lit plate and die short of it 19 times, the teacher 12.
+
+**Lessons.** Distilled as UT was, the pupil copies the teacher that explores fed, within the error, in deaths and
+energy, and knows more plates by the end: the recipe carries a new teacher's behaviour without change. Both pupils die
+more often than their teachers walking low for a lit plate (19 against 12). Lying on a plate, L05's senses show them a
+lit plate only if the battery lasts its walk with 0.05 to spare, as they show the teacher; perhaps a pupil walks a
+little less straight and spends that margin on the way. Where the pupils lose, it is on such margins.
+
+**Decision** (by the plan's): the first two hold, so Z60's pupil is the one to beat. Its seeds 2 and 3 and s1's cells
+were to follow, but the teacher has since become Z60U4P (exp170, which joined after this plan), and exp165 found the
+seeds spread about 5 deaths around their teacher. So the order goes on with the newest teacher (exp165's: s1 and its
+20 cells, then seeds 2 and 3): U4P's pupil, exp177. Z60's pupil, 64 deaths, is what U4P's has to beat.
 
 ## 170. Waking fed, knowing three plates, all dark (2026-12-21, done: exploring until four plates are known joins)
 
@@ -2404,6 +2433,46 @@ flat's plate count. If U4PX35's deaths asleep rise by at least as many as its de
 battery the wait needs: no floor, and the next mends of U4P's walks astray are the tags' reading (exp173) and the
 renewed frontier (exp175). Otherwise the films of U4PX35's new deaths come first.
 
+## 177. The pupil of the teacher that explores until it knows four plates (2026-12-22, planned)
+
+**Question.** exp170's Z60U4P, the teacher now, explores until it knows four plates, at any battery, before it waits by
+a dark plate: in flats 1, 3, 4 and 5 it dies 59 times against Z60's 68, and none of its deaths lie by a plate with a
+frontier left knowing fewer than four plates (Z60's pupil: 10, all knowing three). Its pupil senses the plates its
+memory knows over four (`KNOWN_SCALE`, at most 1), and its scores read U4P's `--dark-fed 0.50 4` from its args.json,
+so the senses carry what U4 needs. Distilled as Z60's (exp169), does U4P's pupil copy it, in its deaths and over the
+20 cells?
+
+**Seen before this plan** (04:04 on 22.12): exp169's Actual; U4P's deaths in flats 1, 3, 4 and 5 (exp170); none of
+U4P's 20 cells (exp170's held-out check, still running) and none of this plan's runs.
+
+**Setup.** `EXP=exp177 CELLS=1 P=3 pc/pupil.sh pc2 "" MIFOD5KG35B50L05Z60U4P` on pc2 at pueue priority 3 (tasks 3014
+to 3041): the pupil PWF8DKCRSMIFOD5KG35B50L05Z60U4PU-s1 distilled as exp169's (6 threads, 21600 s,
+`--skip-lying-motion`), grafted (…U4PUT-s1), its distil_fit `--events --dock` in each world
+(`runs/fit177-…-r<1|0>.txt`), `spider.deaths` at k0 over 6 hours in flats 1, 3, 4 and 5 (`runs/exp177d`) and its 20
+cells (`pc/cells.sh`, new in f0b4c1f: exp149's score with `--each` tables, as `/tmp/x113/qcells.sh` queued them for
+exp165; to `runs/exp177`). Compared by arena with U4P's deaths (exp170) and Z60's pupil's (exp169d) by
+`spider.deaths_compare` and `spider.deaths_known`, the cells with U4P's
+(`runs/exp170/exp170-X0U3WF8DKCRMIFOD5KG35B50L05Z60U4P-<flat>-k<k>-s21600`) by `spider.paired --cells`. The distil
+should end by about 10:00, the deaths by about 11:30 and the cells by about 13:30.
+
+**Expected** (in flats 1, 3, 4 and 5: U4P dies 44 times robust and 15 nominal, 55 of them knowing fewer than every
+plate; Z60's pupil 41 and 23, 59, its energy 0.390 ± 0.310 below U4P's over both worlds), written at 04:04:
+
+- The pupil dies less often than Z60's pupil, both worlds together (fewer than 64 deaths): 55 %.
+- It dies no more than a fifth more often than U4P in each world (52 robust and 18 nominal or fewer): 35 %.
+- Its energy, paired by arena with U4P's over both worlds, is not below it by more than twice the error: 45 %.
+- It dies asleep by a plate with a frontier left, every lit plate unknown, knowing fewer than four plates at most 3
+  times (U4P none, Z60's pupil 10): 60 %.
+- Its fit (robust, pupil driving): where the teacher gets up as a charge stops, the pupil too at once in 0.95 or more
+  (Z60's pupil: 0.999): 80 %.
+- Over the 20 cells, paired with U4P's, it trails by under 0.3 in each world (exp165's UT s1: 0.088 robust, 0.273
+  ahead nominal): 50 %.
+
+**Decision** (set now). If the second and third hold, U4P's pupil is the newest teacher's pupil: its seeds 2 and 3
+follow (exp165's order), and a teacher that joins meanwhile (exp176) is distilled after them in the same order. If it
+dies a fifth more often than U4P, its deaths asleep knowing fewer than four plates and its fit say whether it learnt
+U4's exploring, before more seeds. If its cells trail by more than 0.3 in a world, the flats past the four say where.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
@@ -2416,7 +2485,7 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
 
 - **The lazy teacher** (exp166, exp167, exp170): the teacher explored only when it knew no lit plate (of B50L05's 140
   deaths in 6 flats, 107 knew fewer than every plate). exp167's Z60 (`--lit-explore 0.60`) explores fed while its
-  battery spares the walk to a frontier: it dies 98 times; its pupil is distilled (exp169). exp170's Z60U4P explores
+  battery spares the walk to a frontier: it dies 98 times; its pupil copies it (exp169). exp170's Z60U4P explores
   until four plates are known, at any battery, and waits by a dark plate once no frontier is left: it dies 87 times,
   gathers more energy and is the teacher now. Knowing every plate from the start, Z60 would die 29 times. Of U4P's
   deaths, 28 lie by a dark plate with no frontier left, 27 in a flat with plates it does not know: exp171's renewed
@@ -2441,10 +2510,11 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   but die more often (169 against 140; with Z60, 111 against 98): taken for frontier all along, the border's cells
   along walls change the whole run's exploring, and a robot walking along a wall sees its tags too slantwise. Not
   joined; as a fallback once no other frontier is left it could save at most 8 of Z60's 98 deaths, so it waits.
-- **The newest teacher's pupil** (exp165): UT (`--skip-lying-motion`, exp159) copies B50L05 on 3 seeds and over s1's
-  20 cells, within the error, dying asleep where its teacher dies astray: the teacher is what to mend. Weighing the
-  docking (exp161) docks better but dies astray more; leaving the motion untaught while the robot lies too (exp162)
-  docks better but lies down short of the plate.
+- **The newest teacher's pupil** (exp165, exp169, exp177): UT (`--skip-lying-motion`, exp159) copies B50L05 on 3 seeds
+  and over s1's 20 cells, within the error, dying asleep where its teacher dies astray: the teacher is what to mend.
+  Z60's pupil copies Z60 too (64 deaths against 68 in flats 1, 3, 4 and 5), dying short of a lit plate more often;
+  U4P's pupil is distilled (exp177). Weighing the docking (exp161) docks better but dies astray more; leaving the
+  motion untaught while the robot lies too (exp162) docks better but lies down short of the plate.
 - **exp159's pupil over 6 hours** (exp163): s1 nears its teacher; the cells of s2 and s3 run.
 - **Walls the camera has not faced**
   ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)):

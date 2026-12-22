@@ -81,9 +81,10 @@ too old for it.
   for home and 1 to 9), `films` the film of an arena and `cells` its score at k0 and k0.5 with `--each` tables (exp149's
   cells). `EXP=exp176 pc/pupil.sh pc2 "" ARM` queues the arm's pupil as exp169's: the distil, the graft of
   exp93-memory's forgetting, two `distil_fit`s and its deaths in flats 1, 3, 4 and 5 (`FLATS`), each after the one it
-  needs (`-a`); `TEACHER_HOST` adds the teacher's deaths there. `DRY=1` prints the commands. Until 22.12 they were
-  `q164.sh` and `q165.sh` in `/tmp/x113`, which the plans of exp164 to exp175 cite: the same commands (their dry runs
-  compared).
+  needs (`-a`); `TEACHER_HOST` adds the teacher's deaths there, `CELLS=1` its 20 cells after the graft. `DRY=1` prints
+  the commands. `EXP=exp165 BRAIN=runs/exp160-PWF8…-s1 pc/cells.sh pc2` queues a brain's 20 cells (to
+  `runs/EXP/EXP-<name>-<flat>-k<k>-s21600`). Until 22.12 they were `q164.sh`, `q165.sh` and `qcells.sh` in
+  `/tmp/x113`, which the plans of exp163 to exp176 cite: the same commands (their dry runs compared).
 - **Status**: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` (on the Mac `bash pc/status.sh`): the threads
   busy, the slots, each queued run's id, state (`Waiting`: started by the queue, waiting for threads) and last
   generation. A run's log: `pueue log <id>` (in WSL: `.local/bin/pueue`, with `--cd ~`).
