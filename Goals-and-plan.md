@@ -118,7 +118,7 @@ walking brain needs MuJoCo.
 
 ## Where we are
 
-By the four points of the goal, as of 2026-12-21. The tests that drive the work are on the [Experiments](Experiments)
+By the four points of the goal, as of 2026-12-22. The tests that drive the work are on the [Experiments](Experiments)
 page.
 
 **The main aim now: a brain that lives in a flat on the plates it finds.** The robot lives in the flat world: ten flats
@@ -137,13 +137,13 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
 
 - Done: the battery, plates that run dry and relight, sleeping on a plate to charge (exp64; [Foraging](Foraging)). The
   servos' heat was measured on the robot and modelled (Foraging, "Fatigue").
-- Now: the teacher X0U3WF8DKCRMIFOD5KG35B50L05Z60 (exp167) explores fed while its battery spares the walk to a
-  frontier, and dies 98 times in 6 flats against exp149's 140 (60 asleep against 87), with more energy. Most of its
-  deaths still knew fewer than every plate (83): 46 of its 60 asleep lie by a plate with a frontier left, and knowing
-  two plates, both dark, with no frontier, it lies down with no aim. Checking a dark plate early (exp164), walking to a
-  frontier over any floor (exp166) and taking a closed block's border for frontier (exp168) did not join it. Of the
-  46, 31 knew no lit plate (24 knew three, all dark): exp170 tries waiting by a dark plate once no frontier is left,
-  exploring fed down to half a battery, and exploring until four plates are known.
+- Now: the teacher X0U3WF8DKCRMIFOD5KG35B50L05Z60U4P (exp170) explores fed while its battery spares the walk to a
+  frontier (exp167) and, hungry, until it knows four plates; once no frontier is left it waits by a dark plate. It dies
+  87 times in 6 flats against exp149's 140, with more energy. Knowing every plate from the start, its forerunner would
+  die 29 times: finding the plates is most of what is left. Running: renewing the frontier while plates are unknown
+  (exp171), a dearer walk from a dark plate to a lit one (exp172), the tags read farther or more slantwise (exp173),
+  and exploring until every plate is known in the flats with more than four (exp174); U4P's cells in the four flats
+  that never chose its flags (exp170's held-out check).
 - Next: the brain's waits as good as the teacher's (exp123, exp126: a pupil copies the waiting only once it senses the
   charge since it lay down).
 
@@ -153,13 +153,13 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
   the way over the map with a price on walls and on the unseen (exp97 to exp104), the frontier along the way (exp125),
   the frontier over the floor seen free and a look that stops at walls (exp137, exp138), a margin on the camera's range
   (exp142).
-- Now: exploring on its own initiative. The teacher explores while hungry until it knows 3 plates (exp117), while fed
-  above half a battery when it knows no lit plate (exp146), and while its battery reaches a frontier with 0.60 to
-  spare (exp167); once nothing is left to find it goes back to a plate (exp149). The newest teacher's pupil copies
-  its teacher within the error on 3 seeds and over the 20 cells (exp160, exp165), now that `--skip-lying-motion` ends
-  its standing past its plate (exp159); leaving the motion untaught while the robot lies too made the pupil lie down
-  short of its plate and die there (exp162, not kept). exp167's teacher's pupil is being distilled (exp169).
-- Next: exp169's pupil and exp170's mends; the frontier cut at doorways
+- Now: exploring on its own initiative. The teacher explores while hungry until it knows 4 plates (exp117, exp170),
+  while fed above half a battery when it knows no lit plate (exp146), and while its battery reaches a frontier with 0.60
+  to spare (exp167); once nothing is left to find it goes back to a plate (exp149, exp170). The newest teacher's pupil
+  copies its teacher within the error on 3 seeds and over the 20 cells (exp160, exp165), now that `--skip-lying-motion`
+  ends its standing past its plate (exp159); leaving the motion untaught while the robot lies too made the pupil lie
+  down short of its plate and die there (exp162, not kept). exp167's teacher's pupil is being distilled (exp169).
+- Next: exp169's pupil, then the newest teacher's; the frontier cut at doorways
   ([#58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58); `--frontier-border` takes a
   closed block's unlooked cells beside an open block for frontier: more deaths in exp168); walls the camera has not
   faced, where plates can be
