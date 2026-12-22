@@ -3226,6 +3226,68 @@ flat 3's arena with 4 plates, not the film's 6 (the `--charger-area` count): it 
 **Decision.** No more rules on when to get up: pricing the walk (exp172) and setting out sooner (exp183) only move these
 deaths.
 
+## 184. A teacher that waits at the plate its battery lasts (2026-12-22, planned)
+
+**Question.** Of U4Pn's 54 deaths asleep in the ten flats (exp181), 22 had a frontier left, and in 21 of those the
+plate held lit as it died was truly lit, 2.3 to 13.7 m off as the crow flies. Films of five of them (`runs/exp181a`,
+4 robust and 1 nominal; `/tmp/x113/film181a.py`, `plates181a.py`, `check184.py`) tell one story. The robot lies down
+on a plate with almost no battery and charges 0.26 to 0.28 of one before the plate runs dry (or it lies down by a
+dark plate with 0.30 or 0.32). It is left with 0.29 to 0.41 of a battery, 580 to 810 s of lying, and every plate it
+knows held dark. The nearest of them is the one it lies on, and the memory's wait there (1200 s; 681 and 981 s at the
+two dark plates) is longer than its battery lasts. The memory holds a plate dark for 1200 s after the robot emptied it
+or found it dark, the world's longest dark time; but a plate relights once half refilled, 600 to 1200 s after it
+emptied, each at its own pace (615 to 1146 s in these films). So the first plate the memory holds lit had relit 151
+to 572 s before, and by then the battery cannot pay the walk with `--lit-afford`'s 0.05 to spare. The robot lies on
+until it dies.
+
+`--dark-relight 50 --dark-afford` (the letters E50A; exp145 and exp146, commit 31ad39f) shows instead, of the plates
+held dark, the nearest whose walk (50 s of lying a metre, as the crow flies) and the wait the memory leaves on arrival
+its battery lasts lying; and, if it lasts none, the cheapest. The memory's wait is the world's longest, so a plate the
+battery lasts will have relit before it runs out, unless the walk costs more than priced; the cheapest is the
+likeliest to relight in time. By hand, as the charge stops or the robot lies down in each film, it shows another
+plate than the one the robot lies on, and that plate had relit or relit in time (figure): in flat 3 plate 0, 2.41 m
+off, at a cost of 767 s of the 810 the battery lasts, relit 234 s later; in flat 4 plate 2, 569 s of 581, lit for
+70 s already; in flat 6 plate 2, 570 s of 632, lit for 102 s; at home plate 1, 505 s of 585, relit 37 s later; in
+flat 5 none lasts, and the cheapest, plate 6 (695 s of 603), had been lit for 98 s. The teacher gets up for it: as
+a charge stops, and at a plate that never charged it, `--teach-wait` keeps it lying for no plate shown elsewhere.
+
+E50 alone, always the cheapest, lost (exp145: it ate more often but stored less, walked more and died more often).
+E50A was dropped at exp146's two-arena pilot, on the teacher before B50, L05, Z60, U4, P and n, and never run at
+scale. J600 (exp164) showed the nearest plate held dark for 600 s or more, which had seldom relit: a gamble that lost.
+E50A walks only to a plate sure to relight before the battery runs out, the walk counted, or failing one to the
+likeliest. It is not a rule on when to get up (exp183's Decision) but on which plate to wait at, the second way
+exp164's Decision left. Does U4Pn with E50A die less often, and score no less?
+
+**Seen before this plan** (12:17 on 22.12): exp181's deaths.tsv of U4Pn in the ten flats, the five films of
+`runs/exp181a` and their traces, exp145's, exp146's and exp164's Actuals; none of this plan's runs.
+
+![U4Pn's five films of deaths asleep with a plate held lit: the battery from before the last lie-down to death, when
+the first plate held lit after it truly relit and when the memory held it lit, what --lit-afford needed for it, and
+E50A's pick by hand](images/exp184-films.png)
+
+**Setup.** MIFOD5KG35B50L05Z60U4PnE50A, `pc/teacher.sh deaths` at k0 over 6 hours, both worlds, to `runs/exp184`,
+each flat on the machine that ran U4Pn's in exp181 (the Mac does not give the PCs' results): home, 1, 2, 3, 4, 6, 8
+and 9 on pc2, 5 and 7 on the Mac. Its films of the five arenas over 3600 s on pc1, where U4Pn's ran
+(`FILM_WORLD=robust` for the four robust ones). Compared by arena with U4Pn's `runs/exp181` by `spider.deaths_compare`
+and `/tmp/x113/asleep181.py`. exp181's runs took 11 to 22 minutes, so these should end by about 13:00.
+
+**Expected** (U4Pn in the ten flats: 108 deaths, 81 robust and 27 nominal; 54 asleep, 52 astray and 2 stuck), written
+at 12:17:
+
+- In at least 3 of the five filmed arena-worlds E50A outlives U4Pn's death (2762, 3216, 1480, 3118 and 1560 s): 70 %.
+- Of the 21 arena-worlds where U4Pn died asleep with a plate held lit and a frontier left, E50A lives in at least 10:
+  55 %.
+- E50A dies less often than U4Pn in the ten flats: 60 %.
+- Its deaths asleep fall by 10 or more (to 44 or fewer): 55 %.
+- Its deaths astray rise by 5 or fewer (to 57 or fewer): 55 %.
+- Its energy, paired by arena with U4Pn's over both worlds in the ten flats, is not below it by more than twice the
+  error: 70 %. Above it: 50 %.
+
+**Decision** (set now). If E50A dies less often than U4Pn in the ten flats and its energy is not below U4Pn's by more
+than twice the error, it joins the teacher: its 20 cells run against U4Pn's (exp182's), and its pupil waits for
+exp182's Actual. Else films of two arenas where it dies and U4Pn lives say why: the plate it chose still dark, the
+walk dearer than priced, or a choice that flips as the battery falls on the way.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
