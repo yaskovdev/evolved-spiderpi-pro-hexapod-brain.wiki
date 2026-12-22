@@ -4438,6 +4438,42 @@ the look follows it (`--look-reach`, letter `l`); bigger tags are not asked for.
 the session measures one, the teacher runs at it before any tags change. Until the session the teacher stays U4Pnc38
 with its look at the reading assumed (2 m), and its pupil (exp195) is distilled as planned.
 
+## 197. How much finding the plates is still worth to the teacher with the pan (2026-12-22, planned)
+
+**Question.** The pan joined the teacher (exp193): U4Pnc38 dies 89 times in the ten flats against U4Pn's 108, and 42
+of its 89 deaths knew every plate as they died, against 26 of U4Pn's. Knowing from the start where every plate is,
+U4Pn died 46 times (exp187), so a better exploring could have saved at most 62 of U4Pn's deaths. How many of c38's
+89 could it still save? And does the pan cost deaths where finding the plates is moot? Looking aside at half its
+decisions, c38 hits walls 1.27 ± 0.14 times more a life than U4Pn where both live (exp193), and its sweep reads the
+tags beside the way, which a robot knowing every plate no longer needs.
+
+**Seen before this plan** (20:05 on 22.12): exp193's and exp196's Actuals, exp187's runs; none of this plan's runs.
+
+**Setup.** U4Pnc38 knowing every plate (`--know-chargers 1`: the place, not whether it is lit), `KNOW=1 OUT=exp197
+P=1 pc/teacher.sh deaths HOST "" MIFOD5KG35B50L05Z60U4Pnc38:F`, flats 1, 2, 3 and 4 on pc1 and home, 5, 6, 7, 8 and
+9 on the Mac, 6 hours, both worlds, to `runs/exp197` (the names end in -k1). Compared by arena by
+`spider.deaths_compare --flats` with U4Pn knowing every plate (exp187's runs, run again after the loss) and with
+c38 (exp193), the not-slow line (robust at gain 0.7 and above, and nominal) and where both live (hits, touching
+awake) as printed.
+
+**Expected** (U4Pn knowing every plate: 46 deaths, 43 robust and 3 nominal, 9 not slow; c38: 89, 65 and 24, 38 not
+slow), written at 20:05:
+
+- c38 knowing every plate dies fewer than 54 times: 75 %. Fewer than U4Pn knowing every plate (46): 35 %.
+- Paired by arena with U4Pn knowing every plate, its deaths are within twice their error: 70 %.
+- Not slow it dies 12 times or fewer: 65 %.
+- Where both live, it hits walls more a life than U4Pn knowing every plate by more than twice the error: 75 %.
+- Its energy, paired by arena with U4Pn knowing every plate over both worlds, is within twice the error: 60 %.
+- Paired by arena with c38, its deaths are below by more than twice their error: 95 %.
+
+**Decision** (set now). 89 less its deaths is the most a better exploring can still save the teacher (Goals and
+plan, the report). If it dies more than U4Pn knowing every plate by more than twice the paired error, the pan costs
+deaths where finding the plates is moot: films of arenas where c38 hits walls most against U4Pn show where, and a pan
+gated on the way ahead (looking aside only while a look ahead would add nothing to the map) is designed from them.
+Else the pan's price is the knocks alone, which the robot will show once its brain turns the camera
+([issue 62](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/62)), and the teacher's next
+step waits on the Tags session.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
