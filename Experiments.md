@@ -5161,6 +5161,12 @@ mend learns each plate's dark time from what the robot sees (from finding it dar
 of arenas where c38e20 dies and o lives show which habit the clock changes. Else the plates' clocks are not the
 problem, and films of ko's deaths show what is.
 
+**Queued** (23:42 on 22.12, commit 6d09928): o as the Mac's tasks 1691 to 1700 (flats 5, 7, 9, 8, 3, 4, 1, 2, 6 and
+home), ko as the Mac's 1701 to 1706 (5, 7, 9, 8, 6 and home) and pc1's 366 to 369 (3, 4, 1 and 2), to `runs/exp206`
+(the names end in -k0 and -k1). That the new code changes nothing without the letter is checked by c38e20 again in
+home and 6 (the Mac's 1689 and 1690, to `runs/check206`), byte for byte against exp201's runs. Analysis:
+`FETCH=1 PNG=1 bash /tmp/x113/an206.sh` (the check first, then the figures exp206-k0.png and exp206-k1.png).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
