@@ -4050,7 +4050,8 @@ loss of 22.12): the Mac's and pc1's done, pc2's half done, none of them looked a
 baselines lost too: U4Pn's ten flats (exp181's) and r3s75's (exp188's) on pc2, s75's flats 1, 2, 3, 4 and 6 on pc1
 and the others on pc2, k1's (exp187's) on the Mac, a teacher's runs being the same bits on each machine. U4Pn's
 must give exp181's 108 deaths again, 77 in the six flats and 31 in the four held out, and r1.5s45's flat 5 the 25
-nominal deaths its log had printed before the loss, line for line: the check of the teacher's brain recovered.
+nominal deaths its log had printed before the loss, line for line: the check of the teacher's brain recovered. It
+held at 17:46: the 25 lines came out the same to the byte.
 
 ## 193. U4Pn turns its camera, not its body, to either side (2026-12-22, planned)
 

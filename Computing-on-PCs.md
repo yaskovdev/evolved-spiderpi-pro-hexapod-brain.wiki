@@ -178,9 +178,11 @@ too old for it.
   directory stood and deleted the directory, every run and venv on the three machines. 1b2da8e untracks the links and
   ignores `.venv` and `runs` without the slash, links too (`tests/test_ignore.py`); add a commit's files by name, not
   by `git add -A`. Recovered: the teacher's brain exactly (`gaits/exp93-memory.npz`: a copy grown with plates-known
-  was in the Mac's /tmp, its all-zero column taken out), the venvs (pinned to the versions in the PCs' uv caches) and
-  the logs of the runs going then. Lost: every other run, among them the baselines (exp181, exp187 and exp188, rerun
-  from 17:30) and the pupils' start brain (`runs/exp93-evolve-from-pupil-s1`).
+  was in the Mac's /tmp, its all-zero column taken out; a run cut by the loss printed its 25 death lines again byte
+  for byte, exp192), the venvs (pinned to the versions in the PCs' uv caches), the logs of the runs going then, and
+  the pupils' start brain to within 0.003 a weight (`gaits/pupil-start.npz`, from a distil smoke's round 0:
+  [Reproducing results](Reproducing-results)). Lost: every other run, among them the baselines (exp181, exp187 and
+  exp188, rerun from 17:30) and the pupils (exp182 to exp191).
 - Start brains and results are not in git: send start brains with `pc/send.sh` (before 20.12: `scp` a tar of
   `runs/<name>` via `C:/Users/<user>/spider/` and unpack it in WSL's clone); results come back with `pc/fetch.sh` (see
   Running).
