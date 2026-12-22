@@ -4634,7 +4634,7 @@ runs out, once the battery only just lasts the walk (as `--lit-afford` prices it
 dark whose relight the memory expects soonest, the senses show that plate and the teacher gets up for it. It is
 judged over the ten flats against U4Pnc38 (exp193) by exp149's rule (exp199).
 
-## 199. The teacher's last walk (2026-12-22, planned)
+## 199. The teacher's last walk (2026-12-22, done: joins, 79 of 89)
 
 **Question.** Lying on a dark plate, most often the one it emptied last, the teacher dies waiting for a relight its
 memory expects after its battery runs out, while a plate it emptied sooner has relit (exp198: the plate a last walk
@@ -4677,6 +4677,67 @@ teacher a pupil learns from next, and c38e05 less c38e05 knowing every plate is 
 if the films show the walks taken but run out on the way, the walk is priced by the path and the robot's learnt
 gain (as `--walk-gain` prices it), or given more to spare, and tried again; if the walks are not taken, the trigger
 is mended first.
+
+**Actual** (k0's last run ended at 21:28 on 22.12, k1's at 21:42; `spider.deaths_compare --flats` over the ten flats, k0
+against c38 (exp193) and k1 against c38k1 (exp197), `/tmp/x113/an199.sh`, the deaths on a dark plate by
+`/tmp/x113/dark199.py`; written at 21:42): 8 of the 11 items as expected. Not knowing the plates the teacher with the
+last walk dies 79 times (robust 64, nominal 15) against c38's 89 (65, 24), −10 ± 3.7 paired by arena (robust −1 ± 2.2,
+nominal −9 ± 3.0): fewer than 89 (item 1 ✓), at most 79 (item 2 ✓). Its deaths asleep on a dark plate with a lit one
+held fall from 22 to none (item 3 ✓). Where c38 lives it dies twice, once astray and once out of reach (item 4 ✗). Its
+energy is 0.032 ± 0.020 above c38's an arena over both worlds (items 5 and 6 ✓; robust −0.000 ± 0.028, nominal +0.064 ±
+0.030). Not slow it dies 28 times against c38's 38, −10 ± 3.5, with 0.041 ± 0.018 more energy. Knowing every plate it
+dies 46 times (robust 40, nominal 6) against c38k1's 53 (46, 7), −7 ± 3.9 paired: fewer than 53 (item 7 ✓), not at most
+45 (item 8 ✗); not slow 9 times against 18, −9 ± 3.6, its energy +0.018 ± 0.019. Of the 15 arenas where c38k1 died on a
+dark plate it lives the whole 6 hours in 10 (item 9 ✓) and dies astray in 5, the films' five, each within a second of
+its film.
+
+The walk does not save robots slower than the parquet: robust below forward gain 0.7 it dies 51 times, as c38 does, but
+47 of them astray against 31 (asleep 2 against 18). In 23 arenas where c38 died asleep it died astray, each time after
+getting up from a dark plate with 0.10 to 0.35 of a battery; in 22 of them it died 168 to 1950 s sooner than c38 (a
+median 284 s), in one 1361 s later. Where it gains, it gains on the plate: it lives in 12 arenas where c38 dies (9
+nominal), all of them asleep in c38.
+
+![The deaths in the ten flats of c38 and the teacher with the last walk (c38e05), robust and nominal by class, and
+c38e05's energy paired by arena with c38's](images/exp199-k0.png)
+
+![The deaths in the ten flats knowing every plate of c38 (c38k1) and the teacher with the last walk (c38e05k1), robust
+and nominal by class, and c38e05k1's energy paired by arena with c38k1's](images/exp199-k1.png)
+
+**The films** (c38k1's 15 deaths on a dark plate, knowing every plate, each 300 s longer than the old life;
+`/tmp/x113/film199.py`, `fig199.py`). In all 15 the robot got up for a last walk (item 10 ✓), at the top of the
+trigger's band (0.073 to 0.220 left, 2.7 to 6.9 m from the plate as the crow flies). In 9 the walk ended with a charge
+at the plate it walked to (item 11 ✗), and in 1 (home, robust, arena 2000128) its own plate relit as it got up and it
+charged where it lay; these 10 were alive at the film's end. In 5 it died on the way, 0.27 to 0.67 m short of the plate
+(flat 6, robust, arena 2000143: 2.72 m): the walk took all its battery, 1.26 to 1.62 times the price as the crow flies,
+where the walks that ended with a charge took 0.80 to 1.37 times it. The robots that died on the way had a lower learnt
+forward gain as they got up (0.58 to 0.78) than those that charged (0.73 to 0.99). Four of the five died 200 to 370 s
+sooner than without the walk, the fifth (flat 6, robust, 2000143) at 1179 s instead of 2659 s.
+
+![exp199's films](images/exp199-films.png)
+
+*Left: the battery as the robot got up for the last walk against the distance to the plate it got up for, with the price
+and the trigger's band. Right: the battery the walk took (to the charge, or all of it where the robot died on the way).
+Green: charged at the plate it walked to; blue: charged where it lay; red: died on the way.*
+
+**Queued twice.** I ran the queue script twice by mistake; the second run's tasks (Mac 1661 to 1677, pc1 350 and 351)
+were removed before they started, so every run here ran once.
+
+**Lessons.** The last walk mends the death it was made for, knowing the plates or not: none dies on a dark plate with a
+lit one held (22 and 15 before), and the robots that are not slow die a quarter less not knowing the plates (38 to 28)
+and half as often knowing them (18 to 9). It does not save the slow ones: their death moves from the plate to the way,
+where the walk costs more than its price as the crow flies (in the films 1.26 to 1.62 times it and more, at a learnt
+forward gain of 0.58 to 0.78). Item 4 (50 %) took the walks run out for new deaths; they ran out in 23 arenas, but
+nearly all where c38 died anyway. Item 11 (60 %) and the films' five deaths say the same: 0.05 to spare is too little
+for a walk at less than the parquet's pace. The films and the deaths runs agree to the second, as the
+same bits should.
+
+**Decision** (by the plan's). c38e05 dies fewer times than c38 and its energy is not below c38's: the last walk joins
+the teacher. Knowing every plate it dies 46 times, so a better exploring can still save at most 79 − 46 = 33 of its
+deaths (36 before, exp197). With what spare it joins is exp200's to decide (planned after the films, before these
+deaths): it tries 0.10. Of the 79 deaths left, 51 are robust below forward gain 0.7, and knowing every plate 37 of those
+still die: the slow robots are now most of what is left, and their last walks run out on the way. So the next try prices
+the last walk by the robot's learnt gain, as `--walk-gain` prices the others (exp186); whether a robot at half the
+parquet's pace is one to plan for is a question for the user.
 
 ## 200. More to spare for the last walk (2026-12-22, planned)
 
