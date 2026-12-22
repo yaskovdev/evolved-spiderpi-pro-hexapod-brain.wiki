@@ -2182,10 +2182,6 @@ and s75 saves more says which change to the flat to propose: bigger tags (r3) or
 73 times or more, the plates go unfound because the frontier does not lead near them rather than because their tags
 are misread: the measuring waits, and the frontier's mends (exp171) go on.
 
-## What the literature says
-
-Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
-
 ## 174. Exploring until every plate is known (2026-12-22, running)
 
 **Question.** Z60U4P (exp170) explores, hungry, until it knows four plates (`--teach-explore-until 4 --dark-fed 0.50
@@ -2234,6 +2230,72 @@ astray rise by at least as many as its deaths asleep fall, the next try explores
 floor (`--teach-explore X`: below X the dark plates are shown whatever it knows). Otherwise four stays, and the count
 is not asked for.
 
+## 175. The renewed frontier only with a plate to go back to (2026-12-22, running)
+
+**Question.** exp171's renewal (`--frontier-renew 1800 0 --frontier-reopen`, C30b0r) shows the frontier again while the
+flat has plates the robot does not know. With it, the deaths asleep with no plate held lit as the robot died fell from
+Z60U4P's 22 to 3, but those astray with none held lit rose from 17 to 46 (the figure): 43 of the 46 woke from a meal on
+the plate just emptied and, knowing fewer than four plates, followed the renewed frontier with nothing lit to go back to
+until the battery ran out. Would the renewal save lives if the renewed frontier were followed only with a plate to go
+back to? `--frontier-renew-way S` (2f13d5e; flags[40], arm letter w): the frontier left since the floor was forgotten
+goes quiet unless the battery spares the walk to it, the walk on from it to the nearest plate held lit (as the crow
+flies, 50 s of lying a metre) and S of a battery; with none held lit it is quiet, and the robot waits by its plate as
+Z60U4P does. Until the floor is first forgotten, the frontier is not gated. Three arms on Z60U4P:
+
+- **C30b0rw05**: C30b0r gated with 0.05 of a battery to spare. With a plate held lit, Z60's `--lit-explore 0.60` already
+  shows the frontier only while the battery spares the walk to it and 0.60, so this gate binds first only when the plate
+  lies more than about 22 m beyond the frontier ((0.60 − 0.05) of a battery at 40 m a battery): it acts mainly with none
+  held lit.
+- **C10b0rw05**: the same, renewed every 10 minutes rather than 30.
+- **C30b0rw50**: 0.50 to spare: it binds before `--lit-explore` once the plate lies more than about 4 m beyond the
+  frontier, so the renewed frontier is followed only near a plate held lit.
+
+![Deaths in flats home, 1, 3, 4, 5 and 8 by kind and by whether the memory held a plate lit as the robot died: Z60U4P
+and exp171's arms](images/exp175-plan.png)
+
+**Seen before this plan** (02:51 on 22.12): exp171's Actual and its deaths.tsv split by whether the memory held a plate
+lit as the robot died (the figure; deaths.tsv's goal); the gate's unit test (tests/test_brains.py: quiet with none held
+lit, shown with one, the battery's threshold to 0.005); a check that the flag reaches the reflex from the command line
+(`planner2d.settings` keeps it, `make_reflex` passes it on); smoke runs in flat 1's arenas 117 and 133, both worlds,
+over 1800 s, 1 thread (pc2 tasks 2975 to 2978): in arena 117 C30b0r and C30b0rw05 both live; in arena 133 C30b0r dies
+astray in both worlds (at 626 s and 646 s), having woken on its plate, dark then, with 0.93 and 0.73 of a battery, and
+walked 36 m and 24 m; C30b0rw05's run there had not ended. None of this plan's runs.
+
+**Setup.** `/tmp/x113/q164.sh deaths` with OUT=exp175 (letters C30b0rw05, C10b0rw05 and C30b0rw50 on
+`MIFOD5KG35B50L05Z60U4P`): `spider.deaths` over 6 hours in flats home, 1, 3, 4, 5 and 8, both worlds, k0, 4 threads a
+run (`runs/exp175/X0U3WF8DKCRMIFOD5KG35B50L05Z60U4P<arm>-<flat>-k0`), pc2 tasks 2979 to 2996 at pueue priority 3 (behind
+exp169's tasks at 4, before exp156's cells at 0). Compared by arena with exp170's Z60U4P and exp171's C30b0r
+(`spider.deaths_compare`, energy paired by arena; `spider.deaths_known`; the deaths split as in the figure:
+`/tmp/x113/an175.sh`). The runs should end by about 09:00.
+
+**Expected** (Z60U4P: 87 deaths, 34 astray and 49 asleep; with no plate held lit as it died, 17 astray and 22 asleep; it
+lives the 6 hours knowing every plate in 591 of the 768 arena-worlds. C30b0r: 94 deaths; with none held lit, 46 astray
+and 3 asleep; 662 arena-worlds knowing every plate; energy 0.407 ± 0.086 above Z60U4P's, paired by arena), written at
+02:51:
+
+- C30b0rw05 dies astray with no plate held lit 22 times or fewer: 70 %.
+- C30b0rw05's deaths asleep with no plate held lit stay below Z60U4P's 22: 55 %.
+- They are 11 or fewer: 20 %.
+- C30b0rw05 dies less often than C30b0r (fewer than 94 deaths): 70 %.
+- C30b0rw05 dies less often than Z60U4P (fewer than 87 deaths): 45 %.
+- C30b0rw05 lives the 6 hours knowing every plate in more arena-worlds than Z60U4P (more than 591): 75 %.
+- C30b0rw05's energy, paired by arena with Z60U4P's, is above it: 70 %.
+- It is above it by more than twice the error: 40 %.
+- C10b0rw05 dies less often than C30b0rw05: 45 %.
+- C30b0rw50 dies within 5 deaths of C30b0rw05: 55 %.
+
+**Decision** (set now). An arm joins if it dies less often than Z60U4P (fewer than 87 deaths) and its energy, paired by
+arena, is not below Z60U4P's by more than twice the error; of those that pass, the one dying least joins, and within 10
+deaths of it the one gathering the most energy. If none joins and C30b0rw05's deaths asleep with no plate held lit are
+18 or more, the gate gives back what the renewal saved: the renewal helps only where a plate is held lit, and the waits
+by a dark plate need the plates found sooner (exp173's tags, exp174's count). Otherwise the films of the arena-worlds
+where C30b0rw05 dies and Z60U4P lives say what is missing. Either way, the report asks whether the robot may be told how
+many plates its flat has: the renewal stops once its memory knows as many (`renew[r, 0]`).
+
+## What the literature says
+
+Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
+
 ## What next
 
 As of 2026-12-22, night. The plan agreed on 2026-12-10 (a changing world, the frontier, forgetting, a way over the
@@ -2245,11 +2307,13 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   battery spares the walk to a frontier: it dies 98 times; its pupil is distilled (exp169). exp170's Z60U4P explores
   until four plates are known, at any battery, and waits by a dark plate once no frontier is left: it dies 87 times,
   gathers more energy and is the teacher now. Knowing every plate from the start, Z60 would die 29 times. Of U4P's
-  deaths, 28 lie by a dark plate with no frontier left, 27 in a flat with plates it does not know: exp171 renews the
-  frontier then (`--frontier-renew`, `--frontier-reopen`). In 13 of its 34 deaths astray it walked straight from a dark
-  plate for a lit one and died short, the walk dearer than `--lit-afford` reckons: exp172 prices it dearer
-  (`--lit-afford-price`) or keeps more to spare. In flats 3, 4 and 5, with 6 to 10 plates, 10 of its deaths lie by a
-  dark plate while lit ones are still to be found: exp174 explores until every plate is known (the count told).
+  deaths, 28 lie by a dark plate with no frontier left, 27 in a flat with plates it does not know: exp171's renewed
+  frontier (`--frontier-renew`, `--frontier-reopen`) saved them but, followed with no plate held lit, left as many
+  astray; exp175 follows it only with a plate to go back to (`--frontier-renew-way`). In 13 of its 34 deaths astray it
+  walked straight from a dark plate for a lit one and died short, the walk dearer than `--lit-afford` reckons: exp172
+  prices it dearer (`--lit-afford-price`) or keeps more to spare. In flats 3, 4 and 5, with 6 to 10 plates, 10 of its
+  deaths lie by a dark plate while lit ones are still to be found: exp174 explores until every plate is known (the count
+  told).
 - **The tags' reading** (exp173): the camera reads a tag within 2 m and 60° off its face by assumption, never
   measured. 71 of Z60U4P's 87 deaths come with plates it did not know; exp173 weighs reading them farther (3 m) or
   more slantwise (75°), to say whether measuring the real camera's reading comes before the teacher's next mends. The
