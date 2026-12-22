@@ -146,7 +146,10 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
   U4Pn's. Of the 53, 35 are slow robots, robust below forward gain 0.7: at the robust world's clip, half the parquet
   speed, U4Pn dies in 23 of 30 arena-worlds even knowing every plate; whether such a robot is one to plan for is a
   question for the user. Most of the others die asleep on a dark plate while the memory holds a lit one 2 to 5 m away,
-  a death of the teacher's own (exp152, exp197) that exp198's films look into.
+  a death of the teacher's own (exp152, exp197): it waits at the nearest plate held dark, which after its fed
+  exploring is most often the one it emptied last, the last to relight (exp198, 19 of 25). A last walk, getting up
+  once the battery only just lasts the walk to the plate expected to relight soonest, would have found that plate
+  lit in 23 of the 25 (exp199 is to judge it over the ten flats).
   The planner's mends since exp171 trade one death for another: what one saves astray dies asleep by a dark plate, or
   the other way round, and none dies less at gain 0.7 or more; turning the body to the walls not yet faced kills more
   (exp190). What the camera reads decides more than any mend: read within 3 m and 75° off their face, the tags save 32

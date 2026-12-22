@@ -4535,7 +4535,7 @@ death on a dark plate is a mend apart, so films of all of them knowing every pla
 and measure what a mend must beat: how long before the memory's flip the plate had truly relit, and whether the
 battery as it lay down lasted the relight its memory expected.
 
-## 198. Why the teacher dies on a dark plate with a lit one held (2026-12-22, planned)
+## 198. Why the teacher dies on a dark plate with a lit one held (2026-12-22, done: it waits at the plate emptied last)
 
 **Question.** Knowing every plate, the teacher with the pan dies asleep 17 times in the ten flats, 15 of them lying on
 a dark plate while its memory holds a plate lit that is lit (exp197); U4Pn knowing every plate dies so 10 times of 16.
@@ -4587,6 +4587,52 @@ every plate). One more item, written now:
 
 The last walk is built only if that holds; else no getting up mends these deaths, and the walks before the lie-down
 say whether lying down sooner would have (the plate count, which the report asks about, would end the exploring).
+
+**Actual** (the films ended at 20:44 on 22.12, Mac tasks 1602 to 1633; `/tmp/x113/film198.py`, `pair198.py`; the
+plates' docks checked against the films: every second charging is within 0.10 m of one): all 5 items as expected,
+and the note's one too. It is exp152's death, but the films show what leads to it: the robot waits at the plate it
+emptied last.
+
+- Item 1 ✓: all 25 films die within a second of their deaths runs.
+- Item 2 ✓: in all 25 the memory flips the plate lit only after the robot lay down (434 to 851 s after, the median
+  723 s), with the battery below `--lit-afford`'s line from then on.
+- Item 3 ✓: the plate had truly relit a median 331 s before the flip (19 to 569 s).
+- Item 4 ✓: in none of the 25 did the battery as it lay down (0.27 to 0.48, 549 to 952 s of lying) last the relight
+  its memory expected at the plate it lay on (685 to 1168 s off).
+- Item 5 ✓: U4Pn lies down after its wake with more battery than c38k1 in 6 of the 7 arenas. But that lie-down is a
+  charge at a lit plate in 4 of them; at its first lie-down on a dark plate it too has more in 6 of 7, by a median
+  of only 0.02 (−0.02 to +0.25).
+- The note's item ✓: the plate a last walk would have walked to was lit when the walk would have ended in 23 of the
+  25 (it would have got up 194 to 443 s before the death, for 1.9 to 6.9 m; in 15 for the plate the memory later
+  flipped).
+
+**The plate it waits at.** In 19 of the 25 deaths the robot lay down on the plate it had emptied last of the four, in
+4 on the third and in 2 on the second. Where U4Pn lives in the seven arenas, it lay down on none it had emptied last
+(on the first in 2, the second in 3, the third in 2). The memory expects a plate to relight 1200 s after the robot
+emptied it, and the plate emptied last is the last to relight. Lying down, the teacher waits at the nearest plate it
+holds dark (`--dark-relight` unset), and in 24 of the 25 every plate was dark when it last woke. It woke with 0.54
+to 0.995 of a battery (in the 15 alike deaths 0.80 to 0.995), then walked 2 to 29 m before it lay down, 77 % of that
+time with the aim frontier: fed, the arm's leading MI explores while a frontier is left, though it knows every plate.
+It lay down near where the walk had left it, most often at the plate it had just emptied. U4Pn explores alike and
+lies down with about as much battery; it lives because its walk left it nearer a plate it had emptied sooner.
+
+![exp198's 25 deaths from the last wake: when the goal plate relit, when the memory held it lit, and when a last walk
+would have gone; and which plate the robot waits at, as it emptied them, against U4Pn where U4Pn
+lives](images/exp198-films.png)
+
+**Lessons.** The memory learns of a relight a median 331 s late, as exp152 found, but the robot would not need it to
+if it waited at the right plate: it waits at the nearest held dark, which after its fed exploring is most often the
+one it emptied last, the last to relight. In these deaths a last walk would have found its plate lit 23 times of 25.
+What it costs is where the robot lives: it may walk away from a plate that would have relit in time, and a slow
+robot pays up to twice the walk's price (exp184), so it may die on the way. Choosing the plate to wait at as the
+robot lies down (exp184's E50A) did not join (112 deaths against 108); the last walk leaves the choice to the last
+moment, when the battery says it must.
+
+**Decision** (by the plan's and the note's). Items 2 and 3 hold and the last walk's plate was lit in 23 of 25, so the
+last walk is built as a teacher flag: lying on a plate held dark whose relight the memory expects after the battery
+runs out, once the battery only just lasts the walk (as `--lit-afford` prices it, with its spare) to the plate held
+dark whose relight the memory expects soonest, the senses show that plate and the teacher gets up for it. It is
+judged over the ten flats against U4Pnc38 (exp193) by exp149's rule (exp199).
 
 ## What the literature says
 
