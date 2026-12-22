@@ -2148,6 +2148,54 @@ are misread: the measuring waits, and the frontier's mends (exp171) go on.
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
 
+## 174. Exploring until every plate is known (2026-12-22, running)
+
+**Question.** Z60U4P (exp170) explores, hungry, until it knows four plates (`--teach-explore-until 4 --dark-fed 0.50
+4`): then, below half a battery with no plate it knows lit, it walks to the nearest plate it holds dark and waits there
+for the relight. Home and flats 1 and 8 have four plates, but flats 3, 4 and 5 have 6, 7 and 10 (one per 12 m² of
+rooms; the figure, left). There U4P dies 45 times of its 87 (33 robust, 12 nominal): 19 astray, 3 stuck, 9 asleep with
+no frontier left and 14 asleep by a plate with a frontier left (the figure, right; `spider.deaths_known`). In 10 of the
+14 every plate lit at its last wake was one it had not found, and it knew 4 plates (9) or 5 (1): it waited by a dark
+plate that did not relight in time while lit ones were still to be found. Would it live if it explored until it knew
+every plate? A diagnostic, as the robot cannot know how many plates a flat has unless its owner tells it:
+
+- **UN**: U4P exploring until it knows the flat's N plates (`--teach-explore-until N --dark-fed 0.50 N`): U6P in
+  flat 3, U7P in flat 4 and U10P in flat 5. In home and flats 1 and 8, N is 4: UN is U4P there, and exp170's runs
+  stand for it. Below half a battery, knowing fewer than N plates and none lit, it explores rather than waits, at any
+  battery: it may die exploring (astray) where U4P died waiting (asleep).
+
+![Plates in each flat against U4P's four, and U4P's 45 deaths in flats 3, 4 and 5 by kind, those asleep by a plate
+with a frontier left split by what was lit at its last wake](images/exp174-plan.png)
+
+**Seen before this plan** (02:13 on 22.12): exp170's Actual; U4P's deaths.tsv and plates.tsv in flats 3, 4 and 5 (the
+figure); the plates in each flat (`flat.chargers`); a smoke run of U4P and U10P in flat 5's first 3 arenas, both
+worlds, over 1800 s, 1 thread: the same death astray in one arena (before it knew four plates), and in another U4P
+dies asleep knowing 5 plates where U10P lives knowing 9. None of this plan's runs.
+
+**Setup.** `/tmp/x113/q164.sh deaths` with OUT=exp174: `spider.deaths` over 6 hours in flats 3, 4 and 5, both worlds,
+k0, 4 threads a run (`runs/exp174/X0U3WF8DKCRMIFOD5KG35B50L05Z60U<N>P-<flat>-k0`), pc2 tasks 2972 to 2974 at pueue
+priority 2 (behind exp169's graft and deaths, after exp173). Compared by arena with U4P's runs in exp170 in the same
+flats (`spider.deaths_compare`, energy paired by arena; `spider.deaths_known`). The runs should end by about 06:00.
+
+**Expected** (U4P in flats 3, 4 and 5: 45 deaths, 33 robust and 12 nominal; 19 astray, 3 stuck, 23 asleep, 9 of them
+with no frontier left and 14 by a plate with one left, 10 of these with every lit plate unknown; it lives the 6 hours
+in 339 of the 384 arena-worlds, knowing every plate in 280), written at 02:14:
+
+- UN's deaths asleep by a plate with a frontier left and every lit plate unknown fall from 10 to 4 or fewer: 60 %.
+- UN dies astray more than 19 times: 55 %.
+- UN dies less often than U4P (fewer than 45 deaths): 50 %.
+- UN dies 40 times or fewer: 35 %.
+- UN's energy, paired by arena with U4P's, is above it: 55 %; by more than twice the error: 25 %.
+- UN lives the 6 hours knowing every plate in more arena-worlds than U4P (more than 280): 70 %.
+
+**Decision** (set now). The diagnostic joins nothing by itself: how many plates a flat has is the owner's to tell. If
+UN dies 40 times or fewer and its energy, paired by arena, is not below U4P's by more than twice the error, the report
+asks whether the robot may be told its flat's plate count; if it may, the teacher explores until it knows them all,
+and its pupil senses the plates known over the count (`KNOWN_SCALE`, now four) before the next distil. If UN's deaths
+astray rise by at least as many as its deaths asleep fall, the next try explores until the count only above a battery
+floor (`--teach-explore X`: below X the dark plates are shown whatever it knows). Otherwise four stays, and the count
+is not asked for.
+
 ## What next
 
 As of 2026-12-22, night. The plan agreed on 2026-12-10 (a changing world, the frontier, forgetting, a way over the
@@ -2162,7 +2210,8 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   deaths, 28 lie by a dark plate with no frontier left, 27 in a flat with plates it does not know: exp171 renews the
   frontier then (`--frontier-renew`, `--frontier-reopen`). In 13 of its 34 deaths astray it walked straight from a dark
   plate for a lit one and died short, the walk dearer than `--lit-afford` reckons: exp172 prices it dearer
-  (`--lit-afford-price`) or keeps more to spare.
+  (`--lit-afford-price`) or keeps more to spare. In flats 3, 4 and 5, with 6 to 10 plates, 10 of its deaths lie by a
+  dark plate while lit ones are still to be found: exp174 explores until every plate is known (the count told).
 - **The tags' reading** (exp173): the camera reads a tag within 2 m and 60° off its face by assumption, never
   measured. 71 of Z60U4P's 87 deaths come with plates it did not know; exp173 weighs reading them farther (3 m) or
   more slantwise (75°), to say whether measuring the real camera's reading comes before the teacher's next mends. The
