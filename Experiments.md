@@ -3095,6 +3095,59 @@ fifth more often than U4Pn in a world, its deaths where U4Pn lives (`spider.deat
 two) say what it did not learn, before more seeds. If its cells trail by more than 0.3 in a world, the flats past the
 eight say where.
 
+## 183. The teacher sets out sooner for a lit plate far along its way (2026-12-22, planned)
+
+**Question.** Of U4Pn's 108 deaths in the ten flats (exp181), 52 are astray, 30 of them walking for a plate held lit.
+9 of those 30 woke on a dark plate at the battery `--teach-wait 0.3` waits down to (0.296: lying on a plate that has
+charged it, the teacher waits there for it to relight while its battery is above 0.3, then gets up for a plate held
+lit), walked 6.8 to 10.3 m for the lit plate and died 0.12 to 2.69 m short. The teacher waits down to the same battery
+however far the plate it would get up for lies. Priced dearer, the walk was given up and more died lying on (exp172);
+setting out sooner was never tried. With `--teach-wait-far B` (63b26ef, letter `f`) it waits only above B when that
+plate lies 4 m or farther along its way: the way's length as the pupil senses it, capped at 4 m, so that a pupil can
+copy the rule. Below B it sets out. Does the teacher die less often with B 0.4 or 0.5, and what do the relights it no
+longer waits for cost it?
+
+**Seen before this plan** (11:14 on 22.12): exp181's runs (U4Pn's deaths.tsv in the ten flats, listed by
+`/tmp/x113/wake183c.py`); none of this plan's runs. The 9 (flat, world, arena): 9 robust 2000161, home robust
+2000161, 9 robust 2000163, 4 nominal 2000140, 5 robust 2000163, 6 robust 2000158, 5 robust 2000121, 3 robust 2000158
+and 7 robust 2000158. Each lived 92 to 95 s after it woke, at 0.072 to 0.110 m/s, its battery falling 0.0031 to
+0.0032 a second. At that pace and drain, setting out at 0.4 instead would have carried each 2.4 to 3.6 m farther,
+past its shortfall, and at 0.5 4.7 to 7.1 m, if its way was 4 m or longer as it woke: all 9 walked 6.8 m or more,
+but two woke 3.6 and 3.9 m from their goal as the crow flies. Of the other 21, 14 woke lower (0.14 to 0.28), 2 at 0.34
+and 0.36, and 5 in their first 500 s at 0.42 to 0.85; the rule is not aimed at them. The price: lying, the robot
+spends about 0.0005 of its battery a second, so the rule gives up about 200 s of waiting for the plate to relight at
+0.4 and 400 s at 0.5, and a robot whose plate would have relit then walks 4 m or more instead.
+
+![U4Pn's 30 deaths astray making for a lit plate, the battery as each last woke against how far short it died; for
+the 9 woken at the wait's 0.3, how far setting out at 0.4 or 0.5 would have carried each](images/exp183-wakes.png)
+
+**Setup.** U4Pn with `--teach-wait-far 0.4` and `0.5` (MIFOD5KG35B50L05Z60U4Pnf40 and …f50): `OUT=exp183 P=2
+pc/teacher.sh deaths pc2 "" MIFOD5KG35B50L05Z60U4Pnf40:all MIFOD5KG35B50L05Z60U4Pnf50:all MIFOD5KG35B50L05Z60U4Pn:5
+MIFOD5KG35B50L05Z60U4Pn:7`, all ten flats, k0, 6 hours, to `runs/exp183`, on pc2 (tasks 3185 to 3206). U4Pn's flats
+5 and 7 are rerun there because exp181's ran on the Mac, which does not give the PCs' results. Compared by arena with
+U4Pn's (`runs/exp181`, flats 5 and 7 from `runs/exp183`) by `spider.deaths_compare` and `spider.deaths_known`. The runs
+should end by about 12:30.
+
+**Expected** (U4Pn in the ten flats as exp181 ran them: 108 deaths, 81 robust and 27 nominal; 54 asleep, 52 astray
+and 2 stuck; 30 astray making for a lit plate, 9 of them woken at the wait's 0.3; the rerun of flats 5 and 7 may move
+these a little), written at 11:14:
+
+- Each arm lives in at least half of the arenas (by world) where U4Pn died astray woken at the wait's 0.3: f40 60 %,
+  f50 65 %.
+- Each dies astray making for a lit plate less often than U4Pn: f40 70 %, f50 65 %.
+- Each dies less often than U4Pn in the ten flats: f40 55 %, f50 45 %.
+- Each one's energy, paired by arena with U4Pn's over both worlds in the ten flats, is not below it by more than twice
+  the error: f40 85 %, f50 75 %. Above it: f40 50 %, f50 40 %.
+- Each dies asleep no more than 5 times more often than U4Pn: f40 75 %, f50 60 %.
+- f40 dies less often than f50: 55 %.
+
+**Decision** (set now). Of the two arms, the one that dies less often joins the teacher, if it dies less often than
+U4Pn in the ten flats and its energy is not below U4Pn's by more than twice the error; ties within 5 deaths go to the
+higher energy. Its pupil then waits for exp182's Actual (whether U4Pn's pupil copies U4Pn). If neither joins, but the
+arms live where U4Pn died woken at 0.3, films of two arenas where an arm dies and U4Pn lives say what setting out
+sooner costs. If they do not live there either, films of two of the 9 say why. The tags' reading (exp181's Decision)
+stays first for the robot session either way.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
@@ -3119,10 +3172,12 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   plates must be found before the robot needs them (exp173). In 13 of U4P's 34 deaths astray it walked straight
   from a dark plate for a lit one and died short; priced dearer (exp172), the walk was given up, but
   the robot died lying on, its plate relighting too late, and more died where the walk would have saved them: not
-  joined. In flats 3, 4 and 5, with 6 to 10 plates, 10 of its deaths lie by a dark plate while lit ones are still to
-  be found; exploring until every plate is known (exp174, the count told) saves them, but more die exploring (19 to 33
-  astray): not joined. A battery floor under the hungry exploring (exp176, 0.35) trades 19 deaths astray for 52
-  asleep, knowing fewer plates: no floor. The plates must be found sooner.
+  joined. U4Pn died so 9 times setting out at the wait's 0.3; setting out sooner when the plate lies 4 m or farther
+  along the way (exp183, `--teach-wait-far`) runs. In flats 3, 4 and 5, with 6 to 10 plates, 10 of U4P's deaths lie
+  by a dark plate while lit ones are still to be found; exploring until every plate is known (exp174, the count told)
+  saves them, but more die exploring (19 to 33 astray): not joined. A battery floor under the hungry exploring
+  (exp176, 0.35) trades 19 deaths astray for 52 asleep, knowing fewer plates: no floor. The plates must be found
+  sooner.
 - **The tags' reading** (exp173): the camera reads a tag within 2 m and 60° off its face by assumption, never
   measured. 71 of Z60U4P's 87 deaths come with plates it did not know; reading them within 3 m and 75° off, it dies
   47 times (exp173), more slantwise alone 64, farther alone 73: more than any mend of the teacher. So the next robot
