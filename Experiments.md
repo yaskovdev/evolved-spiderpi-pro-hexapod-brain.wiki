@@ -2211,7 +2211,7 @@ and s75 saves more says which change to the flat to propose: bigger tags (r3) or
 73 times or more, the plates go unfound because the frontier does not lead near them rather than because their tags
 are misread: the measuring waits, and the frontier's mends (exp171) go on.
 
-## 174. Exploring until every plate is known (2026-12-22, running)
+## 174. Exploring until every plate is known (2026-12-22, done: the waits' deaths go, more die exploring)
 
 **Question.** Z60U4P (exp170) explores, hungry, until it knows four plates (`--teach-explore-until 4 --dark-fed 0.50
 4`): then, below half a battery with no plate it knows lit, it walks to the nearest plate it holds dark and waits there
@@ -2258,6 +2258,35 @@ and its pupil senses the plates known over the count (`KNOWN_SCALE`, now four) b
 astray rise by at least as many as its deaths asleep fall, the next try explores until the count only above a battery
 floor (`--teach-explore X`: below X the dark plates are shown whatever it knows). Otherwise four stays, and the count
 is not asked for.
+
+**Actual** (the last run ended at 03:33 on 22.12 on pc2; `/tmp/x113/an174.sh`: `spider.deaths_compare` and
+`spider.deaths_known`; written at 03:45): 3 of the 7 items as expected. UN's deaths asleep by a plate with a frontier
+left and every lit plate unknown fall from 10 to 0 (item 1 ✓), and so do all 14 of its deaths asleep with a frontier
+left; but it dies astray 33 times against U4P's 19 (item 2 ✓), and 50 times in all against 45 (35 robust and 15
+nominal; items 3 and 4 ✗): 14 against 12 in flat 3, 18 against 14 in flat 4 and 18 against 19 in flat 5. Its energy,
+paired by arena, is 0.126 ± 0.201 below U4P's (items 5 and 6 ✗). It lives the 6 hours knowing every plate in 281
+arena-worlds against 280 (item 7 ✓, by one).
+
+![exp174's deaths in flats 3, 4 and 5 by kind, U4P's and UN's, and UN's energy paired by arena with
+U4P's](images/exp174-deaths.png)
+
+What the count trades. Where U4P dies and UN lives (8 arena-worlds), U4P died asleep by a plate with a frontier left,
+knowing 4.1 plates on average, and UN knew 7.6 by then: exploring on below half a battery, it found the lit plates U4P
+waited without. Where UN dies and U4P lives (13: 8 astray, 4 asleep, 1 stuck), UN knew 5.2 plates and U4P 4.8. The 8
+astray woke on a dark plate, 7 of them with 0.70 to 1.00 of a battery and one with 0.35, knew 4 to 6 of the flat's 7
+or 10 plates, and walked 14 to 45 m (median 30) for the frontier until the battery ran out, 111 to 319 s after waking;
+3 were by then making for a lit plate found too late. U4P, knowing four, stops exploring below half a battery to wait
+by a dark plate; there it lived. UN's 14 deaths asleep all came with no frontier left and fewer than every plate
+known. (`/tmp/x113/astray174.py` lists the deaths astray.)
+
+**Lessons.** Exploring on below half a battery finds the lit plates a wait by a dark plate misses, but spends the
+battery the wait needs: in flats of 6 to 10 plates the walks that find nothing kill more than the waits did, and the
+energy does not rise. Knowing how many plates are missing tells the robot neither where they are nor whether its
+battery lasts to find them; U4P's four is as good a stop as the flat's own count.
+
+**Decision** (by the plan's): UN dies 50 times, more than 40, so the count is not asked for on this ground. Its deaths
+astray rise by 14 (19 to 33) and its deaths asleep fall by 9 (23 to 14), so the next try explores until the count only
+above a battery floor (`--teach-explore X`): exp176.
 
 ## 175. The renewed frontier only with a plate to go back to (2026-12-22, running)
 
@@ -2341,9 +2370,9 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   astray; exp175 follows it only with a plate to go back to (`--frontier-renew-way`). In 13 of its 34 deaths astray it
   walked straight from a dark plate for a lit one and died short; priced dearer (exp172), the walk was given up, but
   the robot died lying on, its plate relighting too late, and more died where the walk would have saved them: not
-  joined. In flats 3, 4 and 5, with 6 to 10 plates, 10 of its
-  deaths lie by a dark plate while lit ones are still to be found: exp174 explores until every plate is known (the count
-  told).
+  joined. In flats 3, 4 and 5, with 6 to 10 plates, 10 of its deaths lie by a dark plate while lit ones are still to
+  be found; exploring until every plate is known (exp174, the count told) saves them, but more die exploring (19 to 33
+  astray): not joined. exp176 explores until the count only above a battery floor.
 - **The tags' reading** (exp173): the camera reads a tag within 2 m and 60° off its face by assumption, never
   measured. 71 of Z60U4P's 87 deaths come with plates it did not know; exp173 weighs reading them farther (3 m) or
   more slantwise (75°), to say whether measuring the real camera's reading comes before the teacher's next mends. The
