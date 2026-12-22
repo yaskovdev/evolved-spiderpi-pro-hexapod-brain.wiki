@@ -1970,7 +1970,7 @@ these cells are the teacher's for its pupil. If it is below, or in flat 2 alone,
 the count to explore until becomes the flat's own (its plates, one per 12 m² of rooms) before the next teacher is
 distilled.
 
-## 171. A frontier renewed while the flat has plates the robot does not know (2026-12-22, running)
+## 171. A frontier renewed while the flat has plates the robot does not know (2026-12-22, done: it trades; not joined)
 
 **Question.** Z60U4P, the teacher since exp170, dies 87 times in the 6 flats; 28 of these deaths lie asleep by a plate
 with no frontier left, and in 27 of them the flat had plates it did not know (1 to 9). A block of 16 cells closes once
@@ -2028,6 +2028,44 @@ energy. If none does and the renewal trades deaths asleep for deaths astray (its
 deaths astray rise about as much), the next try gates it by the way rather than by a fixed battery: renew only while
 the battery spares the walk to the frontier and on to a plate. If its deaths with no frontier left do not fall, the
 frontier is not what is missing, and the films of those deaths say what is.
+
+**Actual** (the last runs ended at 02:18 on 22.12 on pc2; `/tmp/x113/an171.sh`: `spider.deaths_compare` and
+`spider.deaths_known`; written at 02:26): 4 of the 8 items as expected. C30b0r's deaths asleep by a plate with no
+frontier left fall from 28 to 1 (item 1 ✓), but it dies 94 times (66 robust, 28 nominal; item 2 ✗), 18 of them in
+arena-worlds where Z60U4P lives (item 3 ✗). C30b0 dies 94 times too (64 and 30; item 4 ✗), 67 of them astray (item 5
+✓). C30b30r dies astray 36 times against C30b0r's 64 (item 6 ✓), but 104 times in all (72 and 32; item 7 ✗). C30b0 and
+C30b0r, dying least, gather 0.316 ± 0.089 and 0.407 ± 0.086 more energy than Z60U4P, paired by arena (item 8 ✓);
+C30b30r 0.263 ± 0.077 more.
+
+![exp171's deaths in flats home, 1, 3, 4, 5 and 8 split by what the renewal trades, the arena-worlds lived knowing every
+plate, and the energy paired by arena with Z60U4P's](images/exp171-actual.png)
+
+What the renewal trades. Renewed at any battery, the frontier saves nearly all the deaths it was aimed at (28 to 1),
+and the robot lives knowing every plate in 671 (C30b0) and 662 (C30b0r) of the 768 arena-worlds, against Z60U4P's 591.
+But its deaths astray while exploring rise from 17 to 47 and 46: making for no plate (its memory held none lit),
+knowing fewer than four plates. 43 of C30b0r's 46 woke from a meal on the plate just emptied, with a median 0.84 of a
+battery (Z60U4P's 17: 0.74), and walked a median 30 m for the frontier until the battery ran out, the nearest lit plate
+(which it did not hold lit) a median 5.4 m away by the way from where it woke. Knowing fewer than four plates, the
+teacher explores at any battery (U4): Z60U4P stopped once no frontier was left and lay down by its dark plate to wait,
+but a renewed frontier does not run out. C30b0r lives in 11 arena-worlds where Z60U4P dies and dies in 18 where it
+lives. Gated at 0.30 (C30b30r), the renewed frontier goes quiet before the battery runs out, so its deaths astray stay
+at 36, but its deaths asleep rise from 49 to 64. Of the 22 where it dies asleep and Z60U4P lives, it woke with a median
+0.63, was up a median 120 s, and lay down with about 0.26 (0 to 0.52; its time lying, at 2000 s a battery), by a dark
+plate in 19. Both arms lose where the renewed frontier is followed with no plate held lit: if it finds nothing, the
+battery spent on it is the one the walk back or the wait needed.
+
+**Lessons.** A frontier renewed while plates are unknown finds them: the deaths it was aimed at go, 71 to 80 more
+arena-worlds end knowing every plate, and the energy rises by 3.6 to 4.7 errors. But it kills about as many as it saves,
+because the teacher's rules assumed a frontier that runs out: knowing fewer than four plates, it explores at any
+battery, and a renewed frontier keeps it walking until it dies. A fixed battery gate stops those walks but spends the
+battery a wait by a dark plate needs. The errand of a renewed frontier is a fed robot's, with a plate it holds lit to go
+back to.
+
+**Decision** (by the plan's): none dies less often than Z60U4P (94, 94 and 104 against 87), so none joins and Z60U4P
+stays the teacher. C30b0r trades deaths asleep for deaths astray (28 to 1 with no frontier left; 34 to 64 astray), so
+the next try gates the renewal by the way: the renewed frontier is followed only while the battery spares the walk to it
+and on to the nearest plate held lit; with none held lit it goes quiet, and the robot waits by its plate as Z60U4P does
+(exp175).
 
 ## 172. A dearer walk from a dark plate to a lit one (2026-12-22, running)
 
