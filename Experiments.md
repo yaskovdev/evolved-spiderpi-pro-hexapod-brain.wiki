@@ -4934,7 +4934,7 @@ plate lain on would have relit in time in 12 of 17. So the last walk wants a tru
 **Decision** (by the plan's). c38e20 passes exp149's rule against c38e10, the only arm to: the last walk gets up with
 0.20 to spare, and U4Pnc38e20 is the teacher. exp203 tries its mends on c38e20.
 
-## 202. What could have saved the robots that die asleep (2026-12-22, planned)
+## 202. What could have saved the robots that die asleep (2026-12-22, done: a known plate, in 16 of 17)
 
 **Question.** exp201's note: before exploring rather than lying on, count what could have saved the robots that die
 asleep. c38e10 (exp200, ten flats, k0) dies asleep 17 times, 13 of them with no frontier left over the floor its map
