@@ -3617,7 +3617,7 @@ speed is one to plan for (at the clip 0.5 it dies in 23 of 30 arena-worlds knowi
 exploring are compared at gain 0.7 and above as well as over all; exp188 does so for the tags' reading. 62 deaths,
 49 of them at gain 0.7 or more and nominal, are the most a better exploring can save (Goals and plan, the report).
 
-## 188. How much of the plates' finding the tags' reading gives U4Pn (2026-12-22, planned)
+## 188. How much of the plates' finding the tags' reading gives U4Pn (2026-12-22, done: 28 of 49)
 
 **Question.** Knowing every plate from the start, U4Pn dies 9 times in the robust arena-worlds at forward gain 0.7
 or more and the nominal ones, against 58 (exp187): there a better finding of the plates could save up to 49 deaths.
@@ -3654,6 +3654,50 @@ exploring, and the report asks for it. Else the arena-worlds there where k1 live
 own: their deaths are profiled (plates known, floor seen, cut off, tags passed by) to pick the next mend. s75's
 number goes to the report as what tags on wedges would give, should the session find the reading no wider than
 assumed.
+
+**Actual** (the last run ended at 14:33 on 22.12; `spider.deaths_compare --flats` over the ten flats against U4Pn's
+exp181 runs and k1's exp187 runs, `/tmp/x113/an188.py` by the arena's forward gain and by why each robot died where k1
+lives; written at 14:37): 4 of the 8 items as expected. Reading the tags within 3 m and 75° off their face, U4Pn dies 76
+times in the ten flats against 108 (item 1 ✓, item 2 ✗): robust 62 (23 asleep, 37 astray, 2 stuck) against 81, nominal
+14 (11 asleep, 3 astray) against 27. At gain 0.7 or more and nominal it dies 30 times against U4Pn's 58 and k1's 9
+(items 3 and 4 ✗), below 0.7 46 times against 50 and 37 (item 6 ✓), at the clip 0.5 28 times against 27. Reading them
+75° off alone, it dies 90 times (robust 72, nominal 18), 41 of them at gain 0.7 or more and nominal (item 5 ✗) and 49
+below. Paired by arena with U4Pn's over both worlds, r3s75's energy is +0.718 ± 0.097 an arena (item 7 ✓; robust +0.658
+± 0.132, nominal +0.779 ± 0.141; +0.416 of it from the 1151 arena-worlds where both live, where it eats a meal more),
+s75's +0.439 ± 0.086 (item 8 ✓), k1's +1.062 ± 0.111. At gain 0.7 or more and nominal r3s75 lives in 41 arena-worlds
+where U4Pn dies and dies in 13 where U4Pn lives (11 of them asleep), s75 in 24 and 7. Cut off (issue 58), r3s75 dies 20
+times and s75 25, against U4Pn's 42.
+
+![U4Pn's deaths in the ten flats reading the tags within 3 m and 75° off their face (r3s75), 75° off alone (s75) and
+knowing every plate from the start (k1), robust and nominal by class, and their energy paired by arena with
+U4Pn's](images/exp188-deaths.png)
+
+![The same deaths by the robust arena's forward gain (the slow robots at the clip 0.5 and from 0.65 to 0.7) and nominal,
+by class](images/exp188-bands.png)
+
+By the rule, the 26 arena-worlds at gain 0.7 or more and nominal where k1 lives and r3s75 dies were profiled (figure):
+in 9 it knew every plate (U4Pn lives in 7 of them: the relights' lottery, as in k1's own 9 deaths there); in 7 a plate's
+floor was held and its tag never read (the tag passed by, issue 53); 6 were cut off, 4 of them sealed with under 95 % of
+the floor seen; 4 still had a frontier, exploring. 19 died asleep, 6 astray, 1 stuck. U4Pn's own such deaths are 55: 36
+tags passed by, 7 knew all, 6 cut off, 6 exploring; s75's 37: 15, 11, 6 and 5. The wider reading closes 29 of the 36
+tags passed by and leaves the other kinds as they were.
+
+![Deaths at gain 0.7 or more and nominal where knowing every plate lives, by kind: U4Pn, s75 and
+r3s75](images/exp188-kinds.png)
+
+**Lessons.** The wider reading wins 28 of the 49 deaths a better finding of the plates could save at gain 0.7 or more
+and nominal, nearly all of them tags passed by. What it leaves is spread over kinds of 4 to 9 deaths, each about as many
+as it moves by chance (13 the other way), and each kind's mend has been tried and lost: W for the tags passed by
+(exp151, exp157, exp178, exp180), the border for the cut off (exp168), the renewed frontier for the exploring (exp171,
+exp175). Reading 75° off alone, as tags on wedges would with the reach as assumed, closes 21 of the 36 and gives 60 % of
+r3s75's energy. Below gain 0.7 the reading saves 4 of 50 deaths and none at the clip: the slow robots die of their pace.
+
+**Decision** (by the plan's). r3s75 dies 30 times at gain 0.7 or more and nominal, more than 19, and the profile of the
+rest finds no kind worth a mend of its own: the report asks for the Tags session, with s75's numbers (90 deaths against
+108, 41 at gain 0.7 or more and nominal, energy +0.439 ± 0.086) as what tags on wedges would give should the reading be
+no wider than assumed. The tags passed by are the kind the reading closes, so exp189 asks where U4Pn stood when it
+passed them by: if it stood within the reach and the slant of a tag and only looked away, a turn where it stands could
+read it with the camera as assumed.
 
 ## What the literature says
 
@@ -3697,13 +3741,14 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   nominal, so the mends of the exploring are judged there too. Whether a robot at half the parquet speed is one to
   plan for is a question for the user.
 - **The tags' reading** (exp173, exp188): the camera reads a tag within 2 m and 60° off its face by assumption, never
-  measured. 71 of Z60U4P's 87 deaths come with plates it did not know; reading them within 3 m and 75° off, it dies
-  47 times (exp173), more slantwise alone 64, farther alone 73: more than any mend of the teacher, and the only lever
-  found at gain 0.7 or more and nominal. exp188 measures how much of what finding the plates could win there it
-  gives U4Pn. So the next robot session measures the reading: `session.py --tags` (12 min on the robot) and
-  `robot/tag_reach.py` ([Tags session](Robot-sessions)); the same detector on drawn frames reads a 16 cm tag to about
-  4 m head-on and 3-3.5 m at 60° if the image is sharp, half as far with 1.5 px of blur. If the real reading is no
-  wider than the assumption, tags on wedges are the change to the flat to propose.
+  measured. 71 of Z60U4P's 87 deaths come with plates it did not know; reading them within 3 m and 75° off, it dies 47
+  times (exp173), more slantwise alone 64, farther alone 73: more than any mend of the teacher, and the only lever found
+  at gain 0.7 or more and nominal. For U4Pn it wins 28 of the 49 deaths finding the plates could win there (exp188: 76
+  deaths against 108, energy +0.718 ± 0.097 an arena), 75° off alone 17 (90). So the next robot session measures the
+  reading: `session.py --tags` (12 min on the robot) and `robot/tag_reach.py` ([Tags session](Robot-sessions)); the same
+  detector on drawn frames reads a 16 cm tag to about 4 m head-on and 3-3.5 m at 60° if the image is sharp, half as far
+  with 1.5 px of blur. If the real reading is no wider than the assumption, tags on wedges are the change to the flat to
+  propose.
 - **The frontier cut at doorways**
   ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
   not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor
