@@ -3270,7 +3270,7 @@ flat 3's arena with 4 plates, not the film's 6 (the `--charger-area` count): it 
 **Decision.** No more rules on when to get up: pricing the walk (exp172) and setting out sooner (exp183) only move these
 deaths.
 
-## 184. A teacher that waits at the plate its battery lasts (2026-12-22, planned)
+## 184. A teacher that waits at the plate its battery lasts (2026-12-22, done: does not join, slow walks cost more)
 
 **Question.** Of U4Pn's 54 deaths asleep in the ten flats (exp181), 22 had a frontier left, and in 21 of those the
 plate held lit as it died was truly lit, 2.3 to 13.7 m off as the crow flies. Films of five of them (`runs/exp181a`,
@@ -3332,6 +3332,45 @@ than twice the error, it joins the teacher: its 20 cells run against U4Pn's (exp
 exp182's Actual. Else films of two arenas where it dies and U4Pn lives say why: the plate it chose still dark, the
 walk dearer than priced, or a choice that flips as the battery falls on the way.
 
+**Actual** (the last run ended at 12:34 on 22.12; `spider.deaths_compare` over the ten flats against U4Pn's exp181
+runs, `/tmp/x113/an184.py` for the 21 and the five filmed arena-worlds; written at 13:19): 3 of the 7 items as
+expected. E50A outlives U4Pn's death in 3 of the five filmed arena-worlds (item 1 ✓), but lives in only 9 of the 21
+where U4Pn died asleep with a plate held lit and a frontier left (item 2 ✗). It dies 112 times (81 robust and 31
+nominal) against U4Pn's 108 (81 and 27) (item 3 ✗): asleep 59 times against 54 (item 4 ✗), astray 48 against 52
+(item 5 ✓), stuck twice as U4Pn, and 3 times out of reach (no plate lit as it last woke was within its reach by the
+true way), which U4Pn never is. Its energy, paired by arena with U4Pn's over both worlds, is −0.053 ± 0.051 an arena:
+not below U4Pn's by more than twice the error (item 6 ✓), nor above it (✗). Where both live (1151 of the 1280
+arena-worlds), E50A eats 0.15 more meals an arena and walks 1.5 m more.
+
+![E50A's and U4Pn's deaths in the ten flats by kind, robust and nominal, and E50A's energy paired by arena with
+U4Pn's](images/exp184-ten.png)
+
+Films of two robust arenas where E50A dies and U4Pn lives (pc1, tasks 175 to 178, `runs/exp184/*-robust.csv`;
+`/tmp/x113/film184b.py`, `walks184.py` and `fig184films.py`) say the walk cost more than it was priced. In flat 8,
+arena 2000106, E50A went at 1126 s to the farther dark plate 2. At 1341 s plate 0, 7.38 m off as the crow flies, was
+held lit, its walk priced 0.185 with `--lit-afford`'s 0.05 to spare against the battery's 0.255; the walk, 7.5 m in
+80 s, cost 0.248. It arrived with 0.007, never got above 0.33 again and died at 2355 s; U4Pn lives through the film
+(2700 s). In flat 6, arena 2000121, its last walk, to plate 0 1.43 m off as the crow flies, was priced 0.036 but took
+5.8 m of way in 63 s and cost 0.201. It lay down with 0.292, 584 s of lying, where the memory's wait was 721 s; the
+plate relit about 45 s after it died at 2576 s. Each time E50A chose the right plate. Both robots walk slowly (forward
+gain 0.65; 1 is the real robot on the parquet), and so do all the robust films: over every teacher's film so far with
+walks to a plate in it (`/tmp/x113/pace_gain.py`), the median of the 226 nominal ones (forward gain 1.02 on average)
+walks 7.2 s a metre and spends 51.3 s of lying a metre as the crow flies, about WALK's 50, while the median of the 16
+robust ones (gain 0.63) walks 11.0 s a metre and spends 88.8 s of lying. In the robust films the pace follows the
+forward gain (correlation −0.99).
+
+![exp184's films: U4Pn's and E50A's batteries in flat 8's arena 2000106 and flat 6's arena 2000121, E50A's walks to a
+plate drawn thick, with what the fatal ones cost](images/exp184-e50a-films.png)
+
+**Lessons.** E50A picks the right plate to wait at, but every price the teacher sets is a nominal robot's: a slow
+robot's walk costs up to about twice its price, and a detour costs the way walked, not the crow line. Waiting at the
+plate the battery lasts traded deaths astray for deaths asleep (59 asleep against 54, 48 astray against 52).
+
+**Decision** (by the plan's). E50A does not join: it dies more often than U4Pn (112 against 108), though its energy is
+not below U4Pn's by more than twice the error. The films say the walk is dearer than priced for a slow robot, so
+exp186 prices each robot's walks at its own pace, from the forward gain it learns, rather than dearer for every robot
+(exp172's L15 and L25 lost).
+
 ## 185. Seeds 2 and 3 of U4Pn's pupil (2026-12-22, planned)
 
 **Question.** exp182's pupil of U4Pn, seed 1, dies 95 times in the eight flats against its teacher's 82, most of the
@@ -3365,6 +3404,59 @@ pc2 (exp181's, and exp183's reruns for flats 5 and 7) and with seed 1's (`runs/e
 twice the error, the recipe copies U4Pn: the seed with the fewest deaths in flats 1, 3, 4 and 5 (those U4 was tuned
 in) becomes the newest teacher's pupil, flats 2, 6, 7 and 9 its check, and it is the brain for the robot until the
 tags' reading changes the teacher. Else the seeds' fits and `spider.deaths_known` say what the distil misses.
+
+## 186. A teacher that prices its walks at its own pace (2026-12-22, planned)
+
+**Question.** U4Pn's robust deaths gather in the slow robots. The robust world gives each arena its own gains,
+1 + 0.3 of a normal clipped to 0.5 to 1.5 (`world2d.robust_sensor`; forward 1 is the real robot on the parquet, 0.150
+m/s), the nominal world 1 ± 0.1. In the ten flats (exp181) U4Pn dies in 50 of the 100 robust arena-worlds whose
+forward gain is below 0.7, against 31 of the other 540 robust ones and 27 of the 640 nominal (figure, a). The three
+seeds at the clip's 0.5 die in 27 of their 30: 4 asleep and 23 astray, 15 of those making for a lit plate (7 woke at
+the wait's 0.296, walked 6.8 to 7.3 m and died 0.03 to 2.0 m short) and 8 with none held lit, exploring from 0.45 to
+1.0. Yet the teacher prices every walk as a nominal robot's: WALK, 50 s of lying a metre as the crow flies, and PACE,
+8 s a metre, are the medians of the walks in exp142's films, all nominal, and exp184's films found a slow robot's walk
+costing up to twice its price.
+
+`--walk-gain G` (commit 27a7784, letter `g`) prices each robot's walks at its own pace: WALK and PACE times (G / ĝ)²,
+where ĝ is the forward gain the robot has learnt of its body so far. The gains learn about the square root of the
+body's (issue 59), so the square follows the body: with G 0.83, the forward gain learnt on average in both worlds, the
+price of a metre 900 s in lies on how much slower than gain 1 the robot walks (figure, b; correlation 0.98 nominal,
+0.99 robust). Of U4Pn's rules two read the price: `--lit-afford` (L05) shows a plate held lit only if the battery pays
+the walk to it with 0.05 to spare, and `--lit-explore` (Z60) explores fed only while a frontier is left that the
+battery reaches with 0.60 to spare. A slow robot lying on a dark plate is then no longer shown a far lit plate it
+cannot pay for: with `--teach-wait 0.3` it waits on for the relight, which may turn deaths astray into deaths asleep.
+Fed, it explores less far. A fast robot is shown farther plates and explores more readily. Without the flag the runs
+are byte for byte U4Pn's (checked on flat 7). Does U4Pn with `--walk-gain 0.83` die less often, the slow robots most?
+
+**Seen before this plan** (13:19 on 22.12): exp181's deaths.tsv of U4Pn in the ten flats (`/tmp/x113/gain_deaths.py`,
+`gain_kinds.py`), exp184's films, the gains learnt in a 900 s score of flat 1 (`/tmp/x113/fig186plan.py`); none of
+this plan's runs.
+
+![(a) U4Pn's deaths in the ten flats by the arena's forward gain, each world; (b) the price of a metre with
+--walk-gain 0.83 900 s in, against how much slower than gain 1 the robot walks](images/exp186-plan.png)
+
+**Setup.** MIFOD5KG35B50L05Z60U4Png83, `OUT=exp186 P=3 pc/teacher.sh deaths pc2 "" MIFOD5KG35B50L05Z60U4Png83:F` for
+F in home, 1, 2, 3, 4, 6, 8 and 9 (pc2 tasks 3293 to 3300) and the same on the Mac for 5 and 7 (1414 and 1415), k0,
+6 hours, both worlds, to `runs/exp186`, queued at 13:13. The Mac gives the PCs' bytes (exp183's reruns), so U4Pn's
+exp181 runs are the baseline: compared by arena by `spider.deaths_compare --flats` and by gain by
+`/tmp/x113/gain_deaths.py`. exp181's runs took 11 to 22 minutes, so these should end by about 14:00.
+
+**Expected** (U4Pn in the ten flats: 108 deaths, 81 robust and 27 nominal; in the robust arena-worlds below gain 0.7
+50 deaths, 33 astray, 17 asleep; at gain 1 or more 7), written at 13:19:
+
+- In the robust arena-worlds below gain 0.7 it dies less often than U4Pn's 50: 65 %. Fewer than 40: 35 %.
+- Its deaths astray there fall below 33: 60 %.
+- In the robust arena-worlds at gain 1 or more it dies 12 times or fewer: 75 %.
+- It dies less often than U4Pn in the ten flats: 55 %.
+- It dies 32 times or fewer nominal: 70 %.
+- Its energy, paired by arena with U4Pn's over both worlds in the ten flats, is not below it by more than twice the
+  error: 75 %. Above it: 45 %.
+
+**Decision** (set now). If it dies less often than U4Pn in the ten flats and its energy is not below U4Pn's by more
+than twice the error, g83 joins the teacher: its 20 cells run against U4Pn's (exp182's), and its pupil follows. Else,
+if its deaths fall below gain 0.7 but rise at gain 1 or more, a one-sided price (never below WALK and PACE) is next.
+Else pricing is not what kills the slow robots: films of two slow arenas say what does, and the report asks the user
+whether a robot at half the parquet speed is one to plan for (a narrower robust spread of the gains).
 
 ## What the literature says
 
