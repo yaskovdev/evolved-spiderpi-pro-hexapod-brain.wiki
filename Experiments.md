@@ -2067,7 +2067,7 @@ the next try gates the renewal by the way: the renewed frontier is followed only
 and on to the nearest plate held lit; with none held lit it goes quiet, and the robot waits by its plate as Z60U4P does
 (exp175).
 
-## 172. A dearer walk from a dark plate to a lit one (2026-12-22, running)
+## 172. A dearer walk from a dark plate to a lit one (2026-12-22, done: they die lying instead; not joined)
 
 **Question.** Of Z60U4P's 87 deaths in the 6 flats (exp170), 34 are astray, and in 13 of these it woke lying on a dark
 plate and walked straight for a plate it held lit: 11 after their first 1000 s, with 0.18 to 0.37 of a battery, and 2
@@ -2122,6 +2122,35 @@ more energy. If an arm of exp171 joins too, the two are run together next, as th
 no frontier left, astray). If the arms' deaths astray fall but their deaths asleep rise about as much, its plate did
 not relight in time, and the next try weighs the walk against the wait: stay while the battery lasts the relight the
 memory expects, else walk. If their deaths astray do not fall, films of those deaths say why.
+
+**Actual** (the control's run had ended by 02:12 on pc2, the arms' last at 03:28 on pc1; `/tmp/x113/an172.sh` at
+03:30: `spider.deaths_compare` and `spider.deaths_known` against exp170's Z60U4P, and `/tmp/x113/walks172.py` for the
+13 walks): 4 of 8 items as expected. The control repeats exp170's Z60U4P in flat 8 to the byte, deaths.tsv and
+plates.tsv (item 1 ✓). Each arm dies astray less often, L15 24 times, L25 23 and L05p75 26 against 34 (items 2 and 3
+✓), and on a direct walk from a dark plate to one held lit 3, 2 and 5 times against 13. But each dies asleep more
+often, 80, 163 and 68 times against 49 (item 4 ✓), so each dies more often in all: L15 108 times, L25 188 and L05p75
+97 against 87 (items 6 and 7 ✗). L05p75, dying least, gathers 0.131 ± 0.056 less energy paired by arena, below by more
+than twice the error (item 8 ✗); L15 0.334 ± 0.085 less and L25 1.323 ± 0.150. Of the 12 arena-worlds where L25's
+margin keeps the robot lying, it lives the 6 hours in 1 (home, robust, 2000161): 10 die asleep by their plate with a
+frontier left, one later on another walk (item 5 ✗). Where Z60U4P lives, the arms die asleep in 23 arena-worlds (L15),
+102 (L25) and 10 (L05p75); where it dies, they live in 2, 1 and 0. The memory holds a plate that runs out under the
+robot dark for 1200 s (exp93-memory's forgetting: 889 s, times e^0.3 for the miss), the world's longest dark time;
+the 13 had 350 to 844 s of lying left.
+
+![exp172: the deaths by kind in the 6 flats over 6 hours, robust and nominal, of Z60U4P (exp170) and the three arms,
+and each arm's energy paired by arena with Z60U4P's (bars: twice the error)](images/exp172-deaths.png)
+
+**Lessons.** Priced dearer, the walk from a dark plate to one held lit is given up far more often where it would have
+saved the robot than where it kills it: Z60U4P's walk is mostly right. Where it died walking, lying on is no better:
+its plate relights too late, and the memory, holding a plate dark for the world's longest dark time, cannot tell the
+few that relight in time. No price on the walk mends these 13 deaths; knowing a plate held lit nearer might (exp173's
+tags).
+
+**Decision** (by the plan's). The control repeats exp170, so the arms stand against exp170's Z60U4P. None dies less
+often, so none joins and `--lit-afford-price` stays off; no arm of exp171 joined either, so nothing is combined. The
+deaths astray fell but those asleep rose more: the plate did not relight in time. The try the plan names next, lying
+on while the battery lasts the relight the memory expects, is not run: the memory expects 1200 s, which none of the
+13 robots' battery lasted, so each would walk as Z60U4P does, and lying on saved 1 of L25's 12.
 
 ## 173. Reading the tags farther or more slantwise (2026-12-22, running)
 
@@ -2310,8 +2339,9 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   deaths, 28 lie by a dark plate with no frontier left, 27 in a flat with plates it does not know: exp171's renewed
   frontier (`--frontier-renew`, `--frontier-reopen`) saved them but, followed with no plate held lit, left as many
   astray; exp175 follows it only with a plate to go back to (`--frontier-renew-way`). In 13 of its 34 deaths astray it
-  walked straight from a dark plate for a lit one and died short, the walk dearer than `--lit-afford` reckons: exp172
-  prices it dearer (`--lit-afford-price`) or keeps more to spare. In flats 3, 4 and 5, with 6 to 10 plates, 10 of its
+  walked straight from a dark plate for a lit one and died short; priced dearer (exp172), the walk was given up, but
+  the robot died lying on, its plate relighting too late, and more died where the walk would have saved them: not
+  joined. In flats 3, 4 and 5, with 6 to 10 plates, 10 of its
   deaths lie by a dark plate while lit ones are still to be found: exp174 explores until every plate is known (the count
   told).
 - **The tags' reading** (exp173): the camera reads a tag within 2 m and 60° off its face by assumption, never
