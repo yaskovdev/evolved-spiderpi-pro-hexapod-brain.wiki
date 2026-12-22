@@ -4847,6 +4847,11 @@ more energy, then the smaller spare. If none passes, the overrun is not what kil
 last walk. Either way, the hopeless case next (exp202): where no known plate relights before the battery runs out, it
 explores for a plate not yet known instead of lying on.
 
+Added at 22:24, before any of the runs ended: exp152's V0 explored rather than wait when no wait looked lasting, and
+traded deaths asleep for deaths on a walk; the memory holds a plate dark for the world's longest dark time, so lying
+on often pays. So exp202 first counts, in c38e10's deaths lying where no known plate was to relight in time, how often
+one truly relit in time, and only then chooses between exploring and a less pessimistic relight for the last walk.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
