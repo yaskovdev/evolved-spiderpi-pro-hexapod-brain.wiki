@@ -165,6 +165,12 @@ too old for it.
   gaps (the gaps 6 times faster on one thread of pc2, 21 on all the Mac's; the same bits on both). After the first two
   the same run took 460 s on the Mac (`runs/prof/deaths-f8-kept.txt`): the reflex 146 s, its walls (`wall_ranges`)
   100 s, the moves 79 s.
+- **The same bits on each machine**: a teacher's runs give the same bytes on the Mac and on the PCs (exp183 reran
+  pc2's flats 5 and 7 on the Mac), so an experiment's runs may be split among the machines. A pupil's differ a little
+  on the Mac: on 22.12 exp182's pupil (seed 1, flat 1, the deaths run of pc2's task 3137) rerun gave pc2's bytes on
+  pc1 (`runs/bits182`), but on the Mac 1 of the 128 arena-worlds differed (robust 2000145: both live, energy 8.038
+  against 8.026), presumably the network's arithmetic on the Mac's ARM. Compare a pupil's runs by arena on the PCs,
+  or count the Mac's differences as noise.
 - Start brains and results are not in git: send start brains with `pc/send.sh` (before 20.12: `scp` a tar of
   `runs/<name>` via `C:/Users/<user>/spider/` and unpack it in WSL's clone); results come back with `pc/fetch.sh` (see
   Running).
