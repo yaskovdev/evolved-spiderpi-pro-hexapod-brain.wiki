@@ -3400,7 +3400,7 @@ not below U4Pn's by more than twice the error. The films say the walk is dearer 
 exp186 prices each robot's walks at its own pace, from the forward gain it learns, rather than dearer for every robot
 (exp172's L15 and L25 lost).
 
-## 185. Seeds 2 and 3 of U4Pn's pupil (2026-12-22, planned)
+## 185. Seeds 2 and 3 of U4Pn's pupil (2026-12-22, done: seeds die 95–118 vs 82; the pupil misses getting up)
 
 **Question.** exp182's pupil of U4Pn, seed 1, dies 95 times in the eight flats against its teacher's 82, most of the
 extra nominal (26 against 19), yet ties it on energy and over the 20 cells. Its films (exp182's Addition) show no map
@@ -3433,6 +3433,69 @@ pc2 (exp181's, and exp183's reruns for flats 5 and 7) and with seed 1's (`runs/e
 twice the error, the recipe copies U4Pn: the seed with the fewest deaths in flats 1, 3, 4 and 5 (those U4 was tuned
 in) becomes the newest teacher's pupil, flats 2, 6, 7 and 9 its check, and it is the brain for the robot until the
 tags' reading changes the teacher. Else the seeds' fits and `spider.deaths_known` say what the distil misses.
+
+**Actual** (written at 15:29 on 22.12). 3 of 6 held. The three seeds die 95, 98 and 118 times in the eight flats
+against U4Pn's 82, 103.7 on average: seed 1's excess is the recipe's, not the seed's. Seed 3 also loses on energy and
+in the robust cells. What the distil misses is mostly getting up: 0.5 to 1 times an episode the pupil lies on for about
+1000 s where its teacher gets up as a charge stops.
+
+| | U4Pn | s1 (exp182) | s2 | s3 |
+|---|---|---|---|---|
+| deaths | 82 | 95 | 98 | 118 |
+| robust: asleep, astray | 63: 28, 35 | 69: 33, 30 | 72: 24, 42 | 87: 48, 33 |
+| nominal: asleep | 19: 12 | 26: 18 | 26: 19 | 31: 22 |
+| energy against U4Pn, both worlds | | −0.125 ± 0.157 | −0.176 ± 0.154 | −0.508 ± 0.166 |
+| 20 cells against U4Pn, nominal | | +0.143 ± 0.105 | +0.048 ± 0.109 | −0.151 ± 0.122 |
+| 20 cells against U4Pn, robust | | −0.068 ± 0.125 | −0.246 ± 0.119 | −0.860 ± 0.144 |
+
+- The mean of seeds 2 and 3 is over 82 deaths ✓ (60 %): 108.
+- The mean of the three seeds is 87 or fewer ✗ (40 %): 103.7.
+- Each of seeds 2 and 3 dies more often nominal than U4Pn's 19 ✓ (55 %): 26 and 31.
+- The energy of each is not below U4Pn's by more than twice the error ✗ (70 %): seed 2's is not; seed 3's is, by 3.1
+  errors.
+- Each trails U4Pn's cells by less than 0.3 in each world ✗ (70 %): seed 2 does (robust −0.246); seed 3 trails the
+  robust cells by 0.860 and loses 5 of them.
+- The three seeds span 15 deaths or more ✓ (50 %): 23.
+
+![exp185: deaths of the three seeds of U4Pn's pupil and of U4Pn in the eight flats, and their
+energy](images/exp185-deaths.png)
+
+*Left and middle: the deaths in the eight flats by kind, robust and nominal. Right: each seed's energy, paired by arena
+with U4Pn's over both worlds; the bars are twice the error.*
+
+What the distil misses, from `spider.distil_fit --events` (32 episodes of 6 hours in each world, the pupil driving;
+`runs/fit182-*-s1-r[01].txt` and `runs/fit185-*-s[23]-r[01].txt`):
+
+| an episode, the pupil driving | s1 nominal | s1 robust | s2 nominal | s2 robust | s3 nominal | s3 robust |
+|---|---|---|---|---|---|---|
+| the teacher gets up as a charge stops | 65.78 | 52.97 | 61.94 | 58.09 | 61.03 | 53.00 |
+| of them, the pupil gets up late | 0.94 | 0.53 | 1.00 | 1.00 | 0.94 | 0.84 |
+| it lies on after each late one (s) | 1017 | 1056 | 1103 | 1018 | 913 | 1098 |
+| it lies down where the teacher stays up | 5.47 | 6.41 | 3.41 | 6.94 | 5.22 | 10.19 |
+| it sleeps where the teacher does not, before any charge | 17.8 % | 0.0 % | 0.0 % | 0.2 % | 5.2 % | 12.0 % |
+
+The pupil gets up at once at 98 to 99 % of the teacher's calls as a charge stops; the late ones cost it 560 to 1100 s
+of lying on an episode. Nearly all its lie-downs where the teacher stays up are within 0.4 m of its plate. Where the
+teacher gets up after a charge with the battery at its wait (0.3) or below, 0.2 to 0.7 times an episode, the pupil is
+nearly always late, but only by 19 to 119 s. `spider.deaths_known`, robust: U4Pn dies asleep knowing every plate 5
+times, the seeds 9, 6 and 27; asleep by a plate with a frontier left, U4Pn 15 times and seed 3 29 times. Where one of
+U4Pn and a seed dies and the other lives, the one that dies knew fewer plates.
+
+Lessons:
+
+- One seed says little: the three span 23 deaths. A change to the distil must be judged over three seeds.
+- The late get-ups are back. exp131 found them rare (0.08 an episode of 2 hours); with U4Pn's teacher they are 0.5 to
+  1.0 an episode of 6 hours. As exp131 found, the teacher calls to get up only at the decision the charge stops and to
+  lie on at the two decisions of getting up after it, which the world ignores and whose inputs are nearly the stop's;
+  a pupil that lay on past the stop is told to lie on.
+- The excess deaths are asleep in seeds 1 and 3 (11 of 13, 30 of 36) and nominal asleep in all three (18, 19 and 22
+  against 12), as lying on would make them; seed 2's robust excess is not (asleep 24 against 28).
+
+**Decision** (by the rule). The seeds' mean, 103.7, is not within 5 of 82, so the fits and `spider.deaths_known` say
+what the distil misses: getting up as a charge stops. exp191 tries to mend it without changing the teacher: the sleep
+output is not taught at the decisions of getting up, where the world ignores it, so the stop's call to get up no
+longer meets two calls to lie on with nearly its inputs (exp131's hold made them calls to get up, and the pupil lay on
+more).
 
 ## 186. A teacher that prices its walks at its own pace (2026-12-22, done: does not join, slow robots die asleep)
 
