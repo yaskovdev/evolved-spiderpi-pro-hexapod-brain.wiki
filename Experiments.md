@@ -4571,6 +4571,23 @@ to the plate held dark whose relight it expects soonest, a gamble taken only by 
 waiting; it is built as a teacher flag and judged over the ten flats by exp149's rule. Else the films show another
 death, and its mend is designed from them.
 
+**Note** (added at 20:44, when 26 of the 32 films had ended and none had been read). The last walk is near two mends
+that lost. exp164's J600 got up for a plate held dark for 600 s: a gamble that lost 34 arenas and won 18. exp184's
+E50A got up, as a charge stopped, for the plate held dark whose walk and wait the battery lasted, or else the
+cheapest: 112 deaths against U4Pn's 108, as a slow robot's walk costs up to twice its price. The last walk differs
+from both only in when it gets up: last, so that the plate it lies on has the most time to relight, and so has the
+one it walks to. So `film198.py` also finds, in each death that is exp152's (items 2 and 3), the last decision at
+which the battery lasts the walk to the plate held dark whose relight the memory expects soonest (as `--lit-afford`
+prices it: 0.05 and 0.025 a metre as the crow flies), and whether that plate was lit when the walk would have ended
+(PACE, 8 s a metre as the crow flies). And it tells where the battery went between the last wake and the lie-down,
+by the aims in the trace (the arm's leading MI: fed above 0.5, it explores while a frontier is left, though it knows
+every plate). One more item, written now:
+
+- The last walk's plate was lit when the walk would have ended in at least half of exp152's deaths: 40 %.
+
+The last walk is built only if that holds; else no getting up mends these deaths, and the walks before the lie-down
+say whether lying down sooner would have (the plate count, which the report asks about, would end the exploring).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
