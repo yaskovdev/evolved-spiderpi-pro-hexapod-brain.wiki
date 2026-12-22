@@ -3535,7 +3535,7 @@ known being too few for a slow robot that lives by waiting, so the report asks t
 parquet speed is one to plan for (a narrower robust spread of the gains), and exp187 measures how many deaths, the
 slow robots' among them, are left when every plate is known from the start.
 
-## 187. How much finding the plates is worth to U4Pn (2026-12-22, planned)
+## 187. How much finding the plates is worth to U4Pn (2026-12-22, done: 62 of 108 deaths, slow robots die anyway)
 
 **Question.** The goal is a robot that explores of itself, and the teacher's mends since exp171 trade deaths asleep
 for deaths astray. How many of U4Pn's deaths come of plates not found, so how many could a better exploring save at
@@ -3582,6 +3582,41 @@ user whether a robot at half the parquet speed is one to plan for (exp186's ques
 the mends of exploring are compared at gain 0.7 and above as well as over all. Else the slow robots die of plates
 found too late, as the rest do, and the tags' reading stays the lever for them too.
 
+**Actual** (the last run ended at 13:57 on 22.12; `spider.deaths_compare --flats` over the ten flats against U4Pn's
+exp181 runs, `/tmp/x113/an187.py` by the arena's forward gain and `slow187.py` for the slow robots; written at
+14:03): 5 of the 7 items as expected. Knowing every plate, U4Pn dies 46 times in the ten flats against 108 (item 1
+✓, item 2 ✗): robust 43 (14 asleep, 27 astray, 2 stuck) against 81 (36, 44, 1), nominal 3 (2, 0, 1) against 27 (18,
+8, 1) (item 5 ✓). Below gain 0.7 it dies 37 times against 50 (item 3 ✗), at gain 1 or more never against 7 (item 4
+✓), from 0.7 to 1 6 times against 24. In the 26 arena-worlds where U4Pn died knowing every plate it still dies in
+15 (9 astray, 5 asleep, 1 stuck; item 6 ✓). Its energy, paired by arena with U4Pn's over both worlds, is +1.062 ±
+0.111 an arena (item 7 ✓; robust +1.100 ± 0.176, nominal +1.024 ± 0.135); half of it (+0.508) comes from the 1155
+arena-worlds where both live, where it eats 1.6 meals more and walks 5.6 m more. It lives in 79 arena-worlds where
+U4Pn dies and dies in 17 where U4Pn lives, 11 of those slow.
+
+The slow robots are two groups (figure): the three seeds at the clip 0.5, half the parquet speed, and seven from
+0.65 to 0.7. At the clip k1 dies in 23 of the 30 arena-worlds, against 27: 17 astray, each making for a plate held
+lit and dying 0.1 to 3.5 m short of it, 16 of them having woken by a dark plate with 0.12 to 0.43 of the battery and
+walked 2 to 10 m since. Awake, the battery lasts some 100 s from 0.3, and at half speed that is 7 m. From
+0.65 to 0.7 k1 dies 14 times against 23: it lives in 19 arena-worlds where U4Pn dies but dies in 10 where U4Pn
+lives, 6 of them astray. Z60 knowing every plate (exp170) dies 29 times in the six flats it ran, 20 of them slow;
+U4Pn knowing every plate dies 25 and 19 there, its energy 0.205 ± 0.095 below Z60's: once every plate is known, the
+teacher's later rules change little, and the slow robots die alike.
+
+![U4Pn's deaths, and U4Pn's knowing every plate from the start, in the ten flats by the robust arena's forward gain
+(the slow robots split at the clip 0.5 and from 0.65 to 0.7) and nominal, by kind](images/exp187-bands.png)
+
+**Lessons.** Finding the plates is worth at most 62 of U4Pn's 108 deaths: 49 at gain 0.7 or more and nominal, where
+knowing every plate leaves 9, and only 13 of the slow robots' 50. A robot at half the parquet speed dies knowing
+every plate: the wait at a dark plate ends at 0.3, which carries it 7 m, and the plate held lit lies farther. From
+0.65 to 0.7, knowing every plate saves some and kills others: in 6 of the 10 arena-worlds where it dies and U4Pn
+lives, it died astray, short of a plate held lit.
+
+**Decision** (by the plan's). It still dies in 37 of the 100 slow robust arena-worlds, so the slow robots die of the
+plates' supply against their pace, not of exploring: the report asks the user whether a robot at half the parquet
+speed is one to plan for (at the clip 0.5 it dies in 23 of 30 arena-worlds knowing every plate), and the mends of
+exploring are compared at gain 0.7 and above as well as over all; exp188 does so for the tags' reading. 62 deaths,
+49 of them at gain 0.7 or more and nominal, are the most a better exploring can save (Goals and plan, the report).
+
 ## 188. How much of the plates' finding the tags' reading gives U4Pn (2026-12-22, planned)
 
 **Question.** Knowing every plate from the start, U4Pn dies 9 times in the robust arena-worlds at forward gain 0.7
@@ -3626,7 +3661,7 @@ Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surv
 
 ## What next
 
-As of 2026-12-22, night. The plan agreed on 2026-12-10 (a changing world, the frontier, forgetting, a way over the
+As of 2026-12-22, afternoon. The plan agreed on 2026-12-10 (a changing world, the frontier, forgetting, a way over the
 map, a hand-written baseline, a held-out test) ran as experiments 5–9. The way now is a hand-made teacher, its flags
 tested one by one, distilled into the brain; the wider picture is on [Goals and plan](Goals-and-plan), "Where we are".
 
@@ -3655,16 +3690,20 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   the real robot on the parquet), and U4Pn dies in 50 of the 100 robust arena-worlds below 0.7. Their walks cost up to
   twice the teacher's price (exp184's films); priced at their own pace (exp186, `--walk-gain`), they die as often,
   asleep instead of astray: below 0.5 with four plates known and all held dark, the robot lies down by one with a
-  battery that cannot last the memory's wait, and a plate lived by alone gives back less than the wait costs. exp187
-  counts how many die knowing every plate from the start; whether a robot at half the parquet speed is one to plan for
-  is a question for the user.
-- **The tags' reading** (exp173): the camera reads a tag within 2 m and 60° off its face by assumption, never
+  battery that cannot last the memory's wait, and a plate lived by alone gives back less than the wait costs. Knowing
+  every plate from the start (exp187), they still die in 37 of the 100, and in 23 of the 30 at the clip 0.5, half the
+  parquet speed: setting out from a dark plate at the wait's 0.3, which carries such a robot 7 m, for a lit plate
+  farther off. Finding the plates is worth at most 62 of U4Pn's 108 deaths, 49 of them at gain 0.7 or more and
+  nominal, so the mends of the exploring are judged there too. Whether a robot at half the parquet speed is one to
+  plan for is a question for the user.
+- **The tags' reading** (exp173, exp188): the camera reads a tag within 2 m and 60° off its face by assumption, never
   measured. 71 of Z60U4P's 87 deaths come with plates it did not know; reading them within 3 m and 75° off, it dies
-  47 times (exp173), more slantwise alone 64, farther alone 73: more than any mend of the teacher. So the next robot
-  session measures the reading: `session.py --tags` (12 min on the robot) and `robot/tag_reach.py`
-  ([Tags session](Robot-sessions)); the same detector on drawn frames reads a 16 cm tag to about 4 m head-on and
-  3-3.5 m at 60° if the image is sharp, half as far with 1.5 px of blur. If the real reading is no wider than the
-  assumption, tags on wedges are the change to the flat to propose.
+  47 times (exp173), more slantwise alone 64, farther alone 73: more than any mend of the teacher, and the only lever
+  found at gain 0.7 or more and nominal. exp188 measures how much of what finding the plates could win there it
+  gives U4Pn. So the next robot session measures the reading: `session.py --tags` (12 min on the robot) and
+  `robot/tag_reach.py` ([Tags session](Robot-sessions)); the same detector on drawn frames reads a 16 cm tag to about
+  4 m head-on and 3-3.5 m at 60° if the image is sharp, half as far with 1.5 px of blur. If the real reading is no
+  wider than the assumption, tags on wedges are the change to the flat to propose.
 - **The frontier cut at doorways**
   ([issue 58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58)): a closed block's cells
   not looked at are no frontier, so a room past a doorway can go unexplored. Walking to the frontier over any floor
