@@ -3434,7 +3434,7 @@ twice the error, the recipe copies U4Pn: the seed with the fewest deaths in flat
 in) becomes the newest teacher's pupil, flats 2, 6, 7 and 9 its check, and it is the brain for the robot until the
 tags' reading changes the teacher. Else the seeds' fits and `spider.deaths_known` say what the distil misses.
 
-## 186. A teacher that prices its walks at its own pace (2026-12-22, planned)
+## 186. A teacher that prices its walks at its own pace (2026-12-22, done: does not join, slow robots die asleep)
 
 **Question.** U4Pn's robust deaths gather in the slow robots. The robust world gives each arena its own gains,
 1 + 0.3 of a normal clipped to 0.5 to 1.5 (`world2d.robust_sensor`; forward 1 is the real robot on the parquet, 0.150
@@ -3486,6 +3486,54 @@ than twice the error, g83 joins the teacher: its 20 cells run against U4Pn's (ex
 if its deaths fall below gain 0.7 but rise at gain 1 or more, a one-sided price (never below WALK and PACE) is next.
 Else pricing is not what kills the slow robots: films of two slow arenas say what does, and the report asks the user
 whether a robot at half the parquet speed is one to plan for (a narrower robust spread of the gains).
+
+**Actual** (the last run ended at 13:26 on 22.12; `spider.deaths_compare --flats` over the ten flats against U4Pn's
+exp181 runs, `/tmp/x113/an186.sh` and `gain_deaths.py` by the arena's forward gain; written at 13:44): 3 of the 8
+items as expected. In the robust arena-worlds below gain 0.7 g83 dies 54 times against U4Pn's 50 (items 1 and 2 ✗),
+astray only 24 times against 33 (item 3 ✓) but asleep 30 times against 17. At gain 1 or more it dies 8 times against
+7 (item 4 ✓). Over the ten flats it dies 124 times against 108 (item 5 ✗): robust 86 (52 asleep, 33 astray, 1 stuck)
+against 81 (36, 44, 1), nominal 38 (28, 8, 2) against 27 (18, 8, 1) (item 6 ✗). Its energy, paired by arena with
+U4Pn's over both worlds, is −0.147 ± 0.092 an arena: not below U4Pn's by more than twice the error (item 7 ✓), nor
+above it (item 8 ✗); robust alone −0.015 ± 0.145, nominal alone −0.280 ± 0.114, 2.5 errors below. The deaths mostly
+move: where U4Pn lives g83 dies in 26 robust arena-worlds (20 of them asleep) and 16 nominal, where U4Pn dies it
+lives in 21 and 5. Where both live (1130 of the 1280 arena-worlds), g83 walks 1.7 m less and lies 13.7 s more.
+
+![g83's and U4Pn's deaths in the ten flats by kind, robust and nominal, and g83's energy paired by arena with
+U4Pn's](images/exp186-ten.png)
+
+Films of two slow arenas where g83 dies and U4Pn lives, their traces now with the gains learnt (commit 5eba3ad; Mac
+tasks 1421 to 1424, `runs/film186`, `/tmp/x113/fig186films.py`), part the two where the robot's plate empties near
+0.5. In flat 5, arena 2000101 (forward gain 0.66, learnt 0.67, so g83's walks are priced 1.55 times), the two had
+come to different plates. g83's plate 3 emptied at 862 s with 0.525, its frontier 4.2 m off; below 0.5 at 873 s,
+knowing four plates, all held dark, it no longer explored and lay down by plate 3 at 881 s with 0.475, about 950 s
+of lying, where the memory's wait was 1182 s. It died asleep at 1830 s. U4Pn's plate 9 emptied at 875 s with 0.551,
+a frontier 0.9 m off: it saw plate 6 lit 1.6 m off at 881 s and lived through the film's 2000 s with 10 meals. In flat
+3, arena 2000161 (gain 0.50, learnt 0.60, priced 1.91 times), the two went the same way for 700 s. At 708 s U4Pn
+walked for a frontier 5 m off, saw plate 5 lit at 732 s, came to know all six plates and went round them. g83 turned
+among frontier bits within 2.3 m for 30 s, and at 762 s, 0.7 m from where U4Pn had seen plate 5, it was below 0.5
+knowing four plates: it went back to lie by a dark one. From then on it lived by that plate alone, and each wait cost
+more than the meal after it (−0.29 then +0.24, −0.34 then +0.24): an emptied plate relights once it has refilled half
+its store, 600 to 1200 s later, and lying that long costs 0.3 to 0.6. It died at 2668 s. The gains learnt agree with
+issue 59: 0.67 and 0.60 against bodies of 0.43 and 0.33 (0.65 of the arena's gain under `--real`), whose square roots
+are 0.65 and 0.57.
+
+![exp186's films: U4Pn's and g83's batteries in flat 5's arena 2000101 and flat 3's arena 2000161, g83's lying by a
+plate held dark drawn thick](images/exp186-films.png)
+
+**Lessons.** Priced at its own pace, a slow robot no longer sets out for lit plates it cannot reach (astray 33 to 24
+below gain 0.7) but lies by a dark plate instead (asleep 17 to 30), as the plan feared, and the price moves which
+arena-worlds die more than how many. The films show exp184's trap: below 0.5, four plates known and all held dark, the
+robot lies down by one with a battery that cannot last the memory's own wait, and a plate lived by alone gives back
+less than the wait costs. U4Pn lived where it found one more plate while above 0.5, in a place g83, its walks dearer,
+had not gone to: a slow robot lives by knowing more plates, and a dearer walk makes it explore less. Nominal, where the
+gains differ by a tenth, g83 died more often too (38 against 27; 16 arena-worlds against 5).
+
+**Decision** (by the plan's). g83 does not join: it dies more often than U4Pn (124 against 108), though its energy
+over both worlds is not below U4Pn's by more than twice the error. Its deaths below gain 0.7 did not fall (54 against
+50), so no one-sided price either: pricing is not what kills the slow robots. The films say what does, four plates
+known being too few for a slow robot that lives by waiting, so the report asks the user whether a robot at half the
+parquet speed is one to plan for (a narrower robust spread of the gains), and exp187 measures how many deaths, the
+slow robots' among them, are left when every plate is known from the start.
 
 ## 187. How much finding the plates is worth to U4Pn (2026-12-22, planned)
 
@@ -3565,6 +3613,13 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   plate while lit ones are still to be found; exploring until every plate is known (exp174, the count told) saves them,
   but more die exploring (19 to 33 astray): not joined. A battery floor under the hungry exploring (exp176, 0.35) trades
   19 deaths astray for 52 asleep, knowing fewer plates: no floor. The plates must be found sooner.
+- **The slow robots** (exp184, exp186, exp187): the robust world draws each arena's forward gain from 0.5 to 1.5 (1 is
+  the real robot on the parquet), and U4Pn dies in 50 of the 100 robust arena-worlds below 0.7. Their walks cost up to
+  twice the teacher's price (exp184's films); priced at their own pace (exp186, `--walk-gain`), they die as often,
+  asleep instead of astray: below 0.5 with four plates known and all held dark, the robot lies down by one with a
+  battery that cannot last the memory's wait, and a plate lived by alone gives back less than the wait costs. exp187
+  counts how many die knowing every plate from the start; whether a robot at half the parquet speed is one to plan for
+  is a question for the user.
 - **The tags' reading** (exp173): the camera reads a tag within 2 m and 60° off its face by assumption, never
   measured. 71 of Z60U4P's 87 deaths come with plates it did not know; reading them within 3 m and 75° off, it dies
   47 times (exp173), more slantwise alone 64, farther alone 73: more than any mend of the teacher. So the next robot
