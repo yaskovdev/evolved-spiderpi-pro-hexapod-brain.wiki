@@ -144,16 +144,19 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
   its battery ends, it gets up for a last walk to the plate expected to relight soonest once the battery only just lasts
   the walk and 0.20 more (exp199 to exp201). It dies 66 times in the ten flats, against 73 with 0.10 to spare (exp200),
   89 without the last walk (exp193), U4Pn's 108 and U4P's 129, with more energy, and never asleep on a dark plate while
-  it holds a lit one. Knowing every plate from the start the last walk with 0.05 to spare dies 46 times (exp199), as
-  U4Pn does (exp187): finding the plates is now worth about 20 of the teacher's deaths, against 62 of U4Pn's. Of the
+  it holds a lit one. Knowing every plate from the start it dies 40 times (exp205): finding the plates is worth 26 of
+  the teacher's deaths, against 62 of U4Pn's (exp187), and 21 of the 26 at gain 0.7 or more and nominal. In 25 of the
+  41 arena-worlds it would save, a plate's tag was passed by unread, and in 15 of those the whole floor had been seen
+  with two or three of the four plates known: the walls, not the floor, were left to read (exp205's films). Of the
   66, 40 are slow robots, robust below forward gain 0.7: at the robust world's clip, half the parquet speed, U4Pn dies
   in 23 of 30 arena-worlds even knowing every plate; whether such a robot is one to plan for is a question for the
   user. Getting up with more to spare kills more (exp201: with 0.40 and 0.99, 94 and 89 deaths; where c38e10 lives,
   they die asleep on the dark plate walked to). Of the deaths asleep, a known plate could have saved 16 of 17, the
-  plate lain on 12, and a plate not known only 1 (exp202): the memory holds a plate dark for the world's longest dark
-  time, and the robot gets up from a plate about to relight, to explore or for a last walk. exp203 tries a last walk
-  that expects the world's shortest dark time, and exploring only while the battery lasts the wait at the nearest
-  plate held dark.
+  plate lain on 12, and a plate not known only 1 (exp202). But a truer relight for the last walk, or exploring only
+  while the wait lasts, kills more (exp203: none of five arms joins), and knowing each plate's true relight, an oracle,
+  kills 9 more (75 deaths, exp206), slow robots mostly, for energy taken from the plates' store: the plates' clocks are
+  not what kills the teacher. Knowing every plate and every clock it dies 41 times, 34 of them slow robots and 25 of
+  those at the clip: what neither finding the plates nor their clocks can save.
   The planner's mends since exp171 trade one death for another: what one saves astray dies asleep by a dark plate, or
   the other way round, and none dies less at gain 0.7 or more; turning the body to the walls not yet faced kills more
   (exp190). What the camera reads decides more than any mend: read within 3 m and 75° off their face, the tags save 32
