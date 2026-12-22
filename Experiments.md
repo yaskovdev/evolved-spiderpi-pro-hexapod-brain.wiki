@@ -584,7 +584,7 @@ the arm and Q30 lived; Q30 knew 0.896, 0.894 and 0.948, at home 0.963 and 0.962 
 **Decision (13:11).** W with patience stays off: neither arm passes, and Q30 did not join. Whether W pays over 6
 hours, without patience, is exp157's question.
 
-## 156. A pupil distilled in the robust world alone (2026-12-21, cells running)
+## 156. A pupil distilled in the robust world alone (2026-12-21, done: wins robust, ties nominal; --robust 1 next)
 
 **Question.** exp144's pupil of the explorer, PWF8DKCRSMIFOD5KG35T, trails its teacher X0U3WF8DKCRMIFOD5KG35 over 6
 hours by 0.353 in the nominal world but by 1.261 in the robust one, where at k0 it dies in 150 of the 640 arenas (the
@@ -691,6 +691,42 @@ otherwise. exp159's s1 (both worlds, the lying motion untaught) stands 8 s an ep
 first six items wait for the 6-hour cells (pc2).
 
 ![exp156's 3 seeds' stands near the plate and deaths in their fits by the plate, against exp144's and exp159's s1](images/exp156-stands.png)
+
+**Actual** (the cells ended at 05:04 on 22.12, pc2; `spider.paired --cells`, the mean of the 3 seeds; figure). 8 of the
+10 items as expected: 6 of the first 8 and both added at 13:48. Over 6 hours in the robust world it beats exp144's
+pupil by +0.576 ± 0.084 an arena (5 cells won, none lost) ✓, and over 2 hours by +0.170 ± 0.025 (5 won, none lost) ✓.
+It still trails its teacher there by 0.685 ± 0.097 (exp144's pupil by 1.261): the gap nearly halves but is not under
+0.63 ✗. In the nominal world, never met while distilled, it does not lose to exp144's pupil: +0.143 ± 0.074 over 6
+hours (one cell lost, flat 1 at k0.5) and +0.051 ± 0.023 over 2 ✗ (the item said it would lose); it trails its
+teacher there by 0.210 ± 0.103 (exp144's pupil by 0.353). At k0 over 6 hours it dies in 106 of the 640 robust arenas
+(its seeds 123, 100 and 96) against exp144's pupils' 150, its teacher's 84 and PWF8DKCRSMT's 81 ✓, and in 59 of the
+nominal (66, 48 and 62) against 65, 57 and 36. Against PWF8DKCRSMT over 6 hours it wins in both worlds, +0.816 ±
+0.090 nominal and +0.350 ± 0.096 robust (it eats 6.2 meals an episode more nominal, though it lives 430 s less), so
+it is the candidate by exp144's rule ✓; over 2 hours it loses to PWF8DKCRSMT by 0.340 ± 0.030 nominal and 0.346 ±
+0.030 robust. Seed by seed (R1's sN against exp144's sN over 6 hours) it gains +0.224 ± 0.141, +0.251 ± 0.134 and
++1.253 ± 0.158 robust, and −0.277 ± 0.132, +0.385 ± 0.130 and +0.321 ± 0.136 nominal. The cells ran in the same world
+as exp142's and exp144's (`--charger-area 12 --touch-awake --camera-measured`; the still robot's score, −0.796 ±
+0.015, is the same in all three logs). (`/tmp/x113/an156.sh`, `fig156.py`.)
+
+![exp156: R1 against exp144's pupil and their teacher per cell, over 6 and 2 hours in both worlds, and the deaths at k0](images/exp156-cells.png)
+
+**Lessons.**
+
+- Distilled in the robust world alone, the pupil closes nearly half its robust gap to the teacher (1.261 to 0.685)
+  and dies there 106 times instead of 150, at no cost in the nominal world on the mean of the seeds.
+- The seeds differ more than the two shares do: s1 loses nominal by 0.28 while s3 wins robust by 1.25. One seed of a
+  pupil says little about a change this size; exp177's single seed must be read so.
+- What is left of the robust gap is not the share of episodes: the stands by the plate fell to a quarter (the fits),
+  but the deaths saved there die otherwise (s1's deaths: astray).
+- As in exp144, the explorer's pupils pay over 6 hours, not over 2: over 2 hours PWF8DKCRSMT still wins.
+
+**Decision** (by the plan's). R1 beats exp144's pupil over 6 hours in the robust world and loses to it in neither
+world, so `--robust 1` becomes distil's for the next pupils: `pc/pupil.sh` distils with it by default (`ROBUST`,
+36c4e1c; the pupil's name then ends in R1), while distil's own default stays 0.5 so that the old commands repeat. It
+also passes exp144's rule against PWF8DKCRSMT, so PWF8DKCRSMIFOD5KG35R1T is the candidate for a life of 6 hours;
+PWF8DKCRSMT stays the candidate for 2 hours, where R1 loses; which life is the standard is the user's (exp142's
+question, in the report). exp177's pupil of U4P (distilling since 04:15 at 0.5) keeps 0.5, and so do the seeds its rule
+may add, so that they compare; the share with exp159's lying motion untaught (U) is exp179's question.
 
 ## 157. The walls the camera has not faced, over 6 hours (2026-12-21, done: neither passes; W stays off)
 
@@ -1999,6 +2035,10 @@ these cells are the teacher's for its pupil. If it is below, or in flat 2 alone,
 the count to explore until becomes the flat's own (its plates, one per 12 m² of rooms) before the next teacher is
 distilled.
 
+Added at 05:26 on 22.12, before any of its results: U4P's and Z60's deaths in flat 2 at k0 over 6 hours
+(`OUT=exp170h pc/teacher.sh deaths pc1`, tasks 122 and 123, to `runs/exp170h`), to say how U4P dies where four plates
+are never known. Expected: U4P dies more often than Z60 there: 50 %; its extra deaths are astray: 60 %.
+
 ## 171. A frontier renewed while the flat has plates the robot does not know (2026-12-22, done: it trades; not joined)
 
 **Question.** Z60U4P, the teacher since exp170, dies 87 times in the 6 flats; 28 of these deaths lie asleep by a plate
@@ -2451,7 +2491,7 @@ plates found sooner: exp173's reading (the Tags session) and the count (the repo
 how many plates its flat has). C30b0rw05's energy at equal deaths is to be weighed again when the teacher's baselines
 are run in the measured world (exp173's decision).
 
-## 176. A battery floor under the hungry exploring (2026-12-22, planned)
+## 176. A battery floor under the hungry exploring (2026-12-22, done: no floor; 52 more deaths asleep, 19 fewer astray)
 
 **Question.** Hungry, below half a battery, U4P explores while it knows fewer than four plates, at any battery
 (`--teach-explore 0 --teach-explore-until 4`). Exploring on until the flat's own count (exp174's UN) saved its deaths
@@ -2505,6 +2545,35 @@ flat's plate count. If U4PX35's deaths asleep rise by at least as many as its de
 battery the wait needs: no floor, and the next mends of U4P's walks astray are the tags' reading (exp173) and the
 renewed frontier (exp175). Otherwise the films of U4PX35's new deaths come first.
 
+**Actual** (the runs ended at 05:14 on 22.12 on pc2, two hours early; `/tmp/x113/an176.sh`, figures). 4 of the 8 items
+as expected. The floor does what it was for: U4PX35 dies astray 15 times against U4P's 34 ✓, making for no plate 5
+times against 17 ✓. But it dies asleep 101 times against 49 ✓, so 118 times in all against 87 ✗ (robust 76 against
+62, nominal 42 against 25), and its energy, paired by arena, is below U4P's by 0.598 ± 0.118 ✗. Where it dies and U4P
+lives (15 robust arena-worlds and 17 nominal), it knew 1.9 and 2.1 plates when it died against U4P's 5.1 and 5.2: the
+floor stopped the hungry walk before it found a second or a third plate. It dies asleep by a plate with a frontier
+left 86 times (53 robust, 33 nominal; U4P 20), with every lit plate unknown in 77 of them. In flats 3, 4 and 5, UNX35
+dies astray 7 times against UN's 33 ✓, but 72 times in all, against U4P's 45 ✗ and U4PX35's 66 ✗; its energy is below
+U4P's by 1.173 ± 0.289 (UN's by 0.126 ± 0.201; against U4PX35 −0.145 ± 0.180).
+
+![exp176: deaths by kind of U4P and U4PX35 in the six flats, and energy paired by arena](images/exp176-six.png)
+
+![exp176: U4P, U4PX35, UN and UNX35 in flats 3, 4 and 5](images/exp176-345.png)
+
+**Lessons.**
+
+- The hungry walk at any battery pays: it dies astray now and then, but far more often it finds the plate that spares
+  the wait. A floor at 0.35 trades 19 deaths astray for 52 asleep.
+- A floor brings the robot to the wait by a dark plate sooner, but knowing fewer plates, so it waits more often and
+  dies waiting. The plates must be found sooner (exp175's lesson), not the battery kept for the wait.
+- With the floor, the flat's count does not help: UNX35 dies more often than U4PX35 in flats 3, 4 and 5 (72 against
+  66).
+
+**Decision** (by the plan's). U4PX35 dies more often than U4P (118 against 87), so it does not join. UNX35 does not
+beat U4P and U4PX35 in flats 3, 4 and 5, so the count's question stays exp174's. Its deaths asleep rise by 52 while
+those astray fall by 19: no floor. The next mends of U4P's walks astray are the tags' reading (exp173: the Tags session,
+the user's) and the renewed frontier (exp175, which did not join either). Meanwhile exp178 tries, in the simulation,
+to find the plates sooner by facing the walls the camera has not faced while the memory knows fewer than four.
+
 ## 177. The pupil of the teacher that explores until it knows four plates (2026-12-22, planned)
 
 **Question.** exp170's Z60U4P, the teacher now, explores until it knows four plates, at any battery, before it waits by
@@ -2545,6 +2614,86 @@ follow (exp165's order), and a teacher that joins meanwhile (exp176) is distille
 dies a fifth more often than U4P, its deaths asleep knowing fewer than four plates and its fit say whether it learnt
 U4's exploring, before more seeds. If its cells trail by more than 0.3 in a world, the flats past the four say where.
 
+Changed at 05:26 on 22.12, before any results: by exp156's decision this pupil and the seeds its rule adds keep
+distil's 0.5 (`ROBUST=0.5 pc/pupil.sh`), so that they compare; exp179 distils its twin with `--robust 1`.
+
+## 178. Walls the camera has not faced, only until four plates are known (2026-12-22, planned)
+
+**Question.** exp151 to exp157's teacher walked to viewpoints of the walls its camera had not faced
+(`--frontier-face`) and found the plates sooner, but walked on to them for hours once it knew every plate and lost:
+over 6 hours WI died 37 times against B50L05's 21 (exp157). Of the teacher's (U4P's) 87 deaths in the six flats, 71
+come with plates it did not know: at the deaths, 47 unknown plates had their floor held looked at, their tags unread,
+and 221 their floor never held. With `--face-until 4` (dd90b8a, letter `u`) the viewpoints are frontier only while
+the memory knows fewer than four plates, as long as U4P explores hungry. Does facing the walls then find the plates
+the deaths lack, without exp157's cost?
+
+**Seen before this plan** (05:26 on 22.12): exp157's Actual; U4P's deaths in the six flats (exp170, exp176's
+analysis); the smoke runs `runs/smoke178` (pc1, one arena each, both worlds, 3600 s) and two films of arena 133 of
+flat 1 (`/tmp/x113/smoke178.py`), chosen where U4P dies:
+
+- In arena 133 of flat 1 every arm (WIu4, W10u4, W3u4) dies astray at about 625 s nominal and 650 s robust, where
+  U4P dies asleep (1019 and 745 s). The films are the same until 347 s; then WIu4 walks to viewpoints, at any battery,
+  into the far room, while U4P walks the floor frontier until 549 s and waits by a dark plate. The plate it needs
+  lies in a bay 1 m off the corridor both walked: its floor held from 107 s, its tag never read by either.
+- WIu4 lives in both worlds of arena 117 of flat 1, where W3u4 dies astray twice and U4P asleep robust; W3u4 lives in
+  both worlds of arena 157 of flat 8, where WIu4 dies astray robust and U4P asleep robust, and in both of arena 162
+  of flat 1, where U4P dies asleep nominal.
+
+**Setup.** `OUT=exp178 P=2 pc/teacher.sh deaths pc2 "" <arm>:<flat>` for the arms MIFOD5KG35B50L05Z60U4P with WIu4
+(`--frontier-face --face-price inf --face-until 4`: viewpoints only once no floor frontier is left), W3u4 (3 m
+dearer than their way) and Wu4 (at par), in flats home, 1, 3, 4, 5 and 8 (pc2, tasks 3070 to 3087), k0, 6 hours, to
+`runs/exp178`. Compared by arena with U4P's (`runs/exp170`) by `spider.deaths_compare` (with the energy, paired) and
+`spider.deaths_known`: `FETCH=1 PNG=1 bash /tmp/x113/an178.sh`. The runs should end by about 08:30 (Wu4's last five
+wait for room).
+
+**Expected** (U4P in the six flats: 87 deaths, 62 robust and 25 nominal, 49 asleep and 34 astray; energy 10.972;
+47 unknown plates with their floor held at the deaths, 0.54 a death), written at 05:26:
+
+- WIu4 dies fewer than 87 times: 35 %. W3u4: 30 %. Wu4: 25 %.
+- Some arm's energy, paired by arena over both worlds, above U4P's: 40 %; by more than twice the error: 20 %.
+- Each arm dies astray more often than U4P (more than 34): 65 %.
+- Each arm dies asleep less often than U4P (fewer than 49): 55 %.
+- At WIu4's deaths, fewer unknown plates with their floor held a death than at U4P's (0.54): 60 %.
+- The dearer the viewpoints, the fewer the deaths (WIu4 fewer than W3u4, W3u4 fewer than Wu4): 40 %.
+
+**Decision** (set now). An arm that dies fewer than 87 times, its energy not below U4P's by more than twice the
+error, joins: the teacher is U4P with it (of several, the fewest deaths; within 10 of each other, the most energy).
+If none joins and the arm with the fewest deaths trades deaths asleep for more deaths astray, the viewpoints are
+walked with too little battery: exp180 gates them as exp175 gated the renewed frontier (only while the battery spares
+the walk to the viewpoint and on to a plate held lit). Otherwise W stays off with `--face-until` too, and finding the
+plates sooner is left to the tags' reading (exp173, the Tags session).
+
+## 179. U4P's pupil distilled in the robust world alone (2026-12-22, planned)
+
+**Question.** exp156's pupil, distilled in the robust world alone (`--robust 1`, R1), beat exp144's (0.5) over 6
+hours robust by 0.576 ± 0.084 an arena and did not lose nominal, so `pc/pupil.sh` distils with it now; but it was
+distilled without exp159's untaught lying motion (U), which exp177's pupil of U4P has. Do the two add up: does U4P's
+pupil distilled with both (UR1) beat exp177's (U, 0.5)?
+
+**Seen before this plan** (05:26 on 22.12): exp156's Actual; exp177's plan; none of exp177's results (its distil runs)
+nor of this plan's.
+
+**Setup.** `EXP=exp179 CELLS=1 P=3 pc/pupil.sh pc2 "" MIFOD5KG35B50L05Z60U4P` on pc2 (tasks 3042 to 3069): the pupil
+PWF8DKCRSMIFOD5KG35B50L05Z60U4PUR1-s1, distilled as exp177's but with `--robust 1` (seed 1 too), grafted (…UR1T-s1),
+its fits in each world (`runs/fit179-…`), its deaths at k0 over 6 hours in flats 1, 3, 4 and 5 (`runs/exp179d`) and
+its 20 cells (`runs/exp179`). Compared by arena with exp177's pupil (deaths by `spider.deaths_compare`, cells by
+`spider.paired --cells`) and with U4P (exp170). The distil should end by about 11:00, the deaths by about 12:30 and
+the cells by about 15:00.
+
+**Expected** (written at 05:26; exp156's R1 against exp144's, mean of 3 seeds: +0.576 ± 0.084 robust, +0.143 ±
+0.074 nominal over 6 hours; seed 1 alone +0.224 and −0.277):
+
+- Over the 20 cells, paired with exp177's pupil, it wins robust: 65 %; by more than twice the error: 40 %.
+- It does not lose nominal by more than twice the error: 70 %.
+- It dies less often than exp177's pupil in flats 1, 3, 4 and 5, both worlds together: 55 %.
+- Its fit robust: where the teacher gets up as a charge stops, it gets up at once in 0.95 or more: 80 %.
+
+**Decision** (set now). If it wins robust over the 20 cells and loses nominal by no more than twice the error, UR1 is
+the recipe for the next pupils (exp177's seeds stay 0.5 to compare with its s1; UR1's seeds 2 and 3 follow if exp177's
+rule holds). If it loses robust, R1 and U do not add up: the next pupils keep U at 0.5 (exp177's) and R1 waits for a
+pupil without U. One seed says little (exp156's lesson): a result within twice the error is no result, and seeds 2
+and 3 decide.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
@@ -2569,7 +2718,8 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   the robot died lying on, its plate relighting too late, and more died where the walk would have saved them: not
   joined. In flats 3, 4 and 5, with 6 to 10 plates, 10 of its deaths lie by a dark plate while lit ones are still to
   be found; exploring until every plate is known (exp174, the count told) saves them, but more die exploring (19 to 33
-  astray): not joined. exp176 explores until the count only above a battery floor.
+  astray): not joined. A battery floor under the hungry exploring (exp176, 0.35) trades 19 deaths astray for 52
+  asleep, knowing fewer plates: no floor. The plates must be found sooner.
 - **The tags' reading** (exp173): the camera reads a tag within 2 m and 60° off its face by assumption, never
   measured. 71 of Z60U4P's 87 deaths come with plates it did not know; reading them within 3 m and 75° off, it dies
   47 times (exp173), more slantwise alone 64, farther alone 73: more than any mend of the teacher. So the next robot
@@ -2585,16 +2735,18 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   but die more often (169 against 140; with Z60, 111 against 98): taken for frontier all along, the border's cells
   along walls change the whole run's exploring, and a robot walking along a wall sees its tags too slantwise. Not
   joined; as a fallback once no other frontier is left it could save at most 8 of Z60's 98 deaths, so it waits.
-- **The newest teacher's pupil** (exp165, exp169, exp177): UT (`--skip-lying-motion`, exp159) copies B50L05 on 3 seeds
-  and over s1's 20 cells, within the error, dying asleep where its teacher dies astray: the teacher is what to mend.
-  Z60's pupil copies Z60 too (64 deaths against 68 in flats 1, 3, 4 and 5), dying short of a lit plate more often;
-  U4P's pupil is distilled (exp177). Weighing the docking (exp161) docks better but dies astray more; leaving the
-  motion untaught while the robot lies too (exp162) docks better but lies down short of the plate.
+- **The newest teacher's pupil** (exp165, exp169, exp177, exp179): UT (`--skip-lying-motion`, exp159) copies B50L05 on
+  3 seeds and over s1's 20 cells, within the error, dying asleep where its teacher dies astray: the teacher is what to
+  mend. Z60's pupil copies Z60 too (64 deaths against 68 in flats 1, 3, 4 and 5), dying short of a lit plate more
+  often; U4P's pupil is distilled (exp177), and its twin in the robust world alone (exp179). Weighing the docking
+  (exp161) docks better but dies astray more; leaving the motion untaught while the robot lies too (exp162) docks
+  better but lies down short of the plate.
 - **exp159's pupil over 6 hours** (exp163): s1 nears its teacher; the cells of s2 and s3 run.
 - **Walls the camera has not faced**
   ([issue 53](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/53)):
   exp151's teacher lost by them over 2 hours because nothing said when to stop; patience did not save it (exp155),
-  and over 6 hours it lost more (exp157): W stays off.
+  and over 6 hours it lost more (exp157): W stays off. exp178 faces them only until four plates are known
+  (`--face-until 4`), at three prices.
 - **The map:** walls put in the floor close doorways
   ([issue 48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48));
   readings too far map floor past walls

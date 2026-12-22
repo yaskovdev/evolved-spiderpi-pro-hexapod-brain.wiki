@@ -78,11 +78,13 @@ too old for it.
 - **The teacher and its pupil** (since 22.12): `pc/teacher.sh` queues the hand-made teacher's runs, its arm named by
   letters that `pc/teacher_flags.sh` turns into flags (a table at its head), e.g. `MIFOD5KG35B50L05Z60U4P`, the teacher
   since exp170: `OUT=exp175 P=3 pc/teacher.sh deaths pc2 "" ARM:FLAT...` its deaths over six hours in the flats (`all`
-  for home and 1 to 9), `films` the film of an arena and `cells` its score at k0 and k0.5 with `--each` tables (exp149's
-  cells). `EXP=exp176 pc/pupil.sh pc2 "" ARM` queues the arm's pupil as exp169's: the distil, the graft of
-  exp93-memory's forgetting, two `distil_fit`s and its deaths in flats 1, 3, 4 and 5 (`FLATS`), each after the one it
-  needs (`-a`); `TEACHER_HOST` adds the teacher's deaths there, `CELLS=1` its 20 cells after the graft. `DRY=1` prints
-  the commands. `EXP=exp165 BRAIN=runs/exp160-PWF8…-s1 pc/cells.sh pc2` queues a brain's 20 cells (to
+  for home and 1 to 9; `ARM:FLAT:ARENA`, as `U4PWIu4:1:133`, runs that one arena in both worlds at 1 thread, a smoke
+  run), `films` the film of an arena and `cells` its score at k0 and k0.5 with `--each` tables (exp149's cells).
+  `EXP=exp176 pc/pupil.sh pc2 "" ARM` queues the arm's pupil as exp169's: the distil, the graft of exp93-memory's
+  forgetting, two `distil_fit`s and its deaths in flats 1, 3, 4 and 5 (`FLATS`), each after the one it needs (`-a`);
+  `TEACHER_HOST` adds the teacher's deaths there, `CELLS=1` its 20 cells after the graft. It distils with `--robust 1`
+  since exp156's decision (`ROBUST`; unless 0.5, distil's own, the pupil's name ends in `R1`). `DRY=1` prints the
+  commands. `EXP=exp165 BRAIN=runs/exp160-PWF8…-s1 pc/cells.sh pc2` queues a brain's 20 cells (to
   `runs/EXP/EXP-<name>-<flat>-k<k>-s21600`). Until 22.12 they were `q164.sh`, `q165.sh` and `qcells.sh` in
   `/tmp/x113`, which the plans of exp163 to exp176 cite: the same commands (their dry runs compared).
 - **Status**: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` (on the Mac `bash pc/status.sh`): the threads
