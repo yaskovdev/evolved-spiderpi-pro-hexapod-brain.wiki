@@ -2037,7 +2037,35 @@ distilled.
 
 Added at 05:26 on 22.12, before any of its results: U4P's and Z60's deaths in flat 2 at k0 over 6 hours
 (`OUT=exp170h pc/teacher.sh deaths pc1`, tasks 122 and 123, to `runs/exp170h`), to say how U4P dies where four plates
-are never known. Expected: U4P dies more often than Z60 there: 50 %; its extra deaths are astray: 60 %.
+are never known. Expected: U4P dies more often than Z60 there: 50 %; its extra deaths are astray: 60 %. Added at 05:40,
+before any of their results: the same in flats 6, 7 and 9 (pc1, tasks 124 to 129; flat 7 moved at 05:58 to the idle
+Mac, tasks 1341 and 1342), to say by what kind of death U4P gains or loses in the held-out flats.
+
+**Held-out Actual** (the last cell ended at 05:55 on 22.12 on the Mac; `/tmp/x113/an170c.py` and `an170h.sh`): 5 of
+the 7 items as expected. Over the 20 cells U4P gathers more than Z60, by more than twice the error: +0.151 ± 0.037 an
+arena (items 1 and 2 ✓); beyond twice the error it wins 3 cells (flats 4 and 5 at k0, flat 6 at k0.5) and loses 2
+(flat 7 at both k). Over the 8 held-out cells it gathers more, within the error: +0.029 ± 0.022 (item 3 ✓). In flat 2
+at k0 it gathers less, within the error: −0.020 ± 0.026 (item 4 ✓ by the mean). Its gain at k0 is above its gain at
+k0.5: +0.268 ± 0.071 against +0.034 ± 0.017 (item 5 ✓). In flat 2 the two die 6 times each (4 robust, 2 nominal), in
+the same arena-worlds (items 6 and 7 ✗); robust, one of Z60's deaths asleep is U4P's astray.
+
+![exp170's held-out check: U4P's energy paired by arena with Z60's in every flat at k0 and k0.5, robust and nominal,
+the flats held out grey](images/exp170-heldout.png)
+
+The plan's premise was wrong: every flat has at least `--foods` plates (4; `flat.chargers`), so flat 2 has 4, not the
+3 its 33.5 m² of rooms give, and U4 is met in every flat. In six of the ten flats (home, 1, 2, 6, 8 and 9) four plates
+are all the plates; flats 3 and 7 have 6, flat 4 has 7 and flat 5 has 10.
+
+![exp170's deaths in flat 2 at k0 by kind, and U4P's energy paired by arena with Z60's](images/exp170h-2.png)
+
+**Lessons.** U4P's gain comes from the flats that chose it, and most from flats 4 and 5 at k0 (+0.732 and +1.694), the
+largest flats (7 and 10 plates), where the robot knows no plate at the start. In the held-out flats it is a tie but
+for flat 7 (6 plates), which it loses at both k. A plan that rests on a flat's plates should count them in the world,
+not from its rooms alone.
+
+**Decision** (by the plan's): U4P is not below Z60 by more than twice the error over the held-out cells, nor in flat 2
+alone, so U4 stands, the count stays four, and these cells are the teacher's for its pupil (exp177's and exp179's are
+paired with them). Flat 7's loss goes to the deaths in flats 6, 7 and 9, added here when they end.
 
 ## 171. A frontier renewed while the flat has plates the robot does not know (2026-12-22, done: it trades; not joined)
 
@@ -2708,7 +2736,8 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   deaths in 6 flats, 107 knew fewer than every plate). exp167's Z60 (`--lit-explore 0.60`) explores fed while its
   battery spares the walk to a frontier: it dies 98 times; its pupil copies it (exp169). exp170's Z60U4P explores
   until four plates are known, at any battery, and waits by a dark plate once no frontier is left: it dies 87 times,
-  gathers more energy and is the teacher now. Knowing every plate from the start, Z60 would die 29 times. Of U4P's
+  gathers more energy and is the teacher now; in the four flats that chose nothing it ties Z60 but for flat 7, which
+  it loses (exp170's held-out check). Knowing every plate from the start, Z60 would die 29 times. Of U4P's
   deaths, 28 lie by a dark plate with no frontier left, 27 in a flat with plates it does not know: exp171's renewed
   frontier (`--frontier-renew`, `--frontier-reopen`) saved them but, followed with no plate held lit, left as many
   astray; followed only with a plate to go back to (exp175, `--frontier-renew-way`), it saves one death and costs
