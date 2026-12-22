@@ -3180,6 +3180,30 @@ energy below U4Pn's by more than twice the error. They do not live in the 9 eith
 2000158 and 9 robust 2000161, U4Pn's and f40's in the robust world (pc2 3207 to 3210, `runs/exp183/*-robust.csv`),
 say why. U4Pn stays the teacher (exp182 distils its pupil), and the tags' reading stays first for the robot session.
 
+**Addition: the films** (written at 11:55 on 22.12; `/tmp/x113/fig183films.py`). In both arenas f40 lives as U4Pn does
+until it gets up from a dark plate at 0.40, where U4Pn lies on to 0.29, 200 s more. Setting out sooner, f40 reaches the
+plate it sets out for, the only one held lit then (7.1 and 7.5 m off as the crow flies), with 0.08 and 0.03 left; but
+the plate holds 0.35 and 0.31, about what the walk to it cost (0.32 and 0.37), and goes dark under it. In flat 3 the
+charge stops at 0.42, above the far wait, and the teacher gets up as a charge stops: it sets out at once for a plate 9.6
+m along the way and dies 0.55 m short. In flat 9 the charge stops at 0.34 with no plate held lit: it lies on and dies
+asleep at 2755 s. Two plates relit at 2441 and 2461 s, 6.3 and 6.8 m off, when it had 0.15 left, too little for the
+walk, and its memory held one lit only at 2697 s, with 0.03. (The Actual took the plate held lit as it died, 3.0 m from
+where it set out, for the one it set out for.) U4Pn, setting out at 0.29, dies 0.70 m short of another plate, 3.6 m off
+through a doorway, in flat 3, and 2.1 m short of f40's in flat 9.
+
+![exp183's films: U4Pn's and f40's tracks after they part, on flat 3 and flat 9, and their batteries from 1400 s
+on](images/exp183-films.png)
+
+**Lessons.** In both arenas the plate f40 reaches lies 4.6 m or more from every other, and holds about what the walk to
+it costs (7 to 10 m of way, 0.3 to 0.4 of a battery); and the robot had spent the flat's store by then (flat 9's four
+plates held 1.43 at the start and 0.52 as the arms part, flat 3's six 1.82 and 1.30). When it sets out decides only
+where it dies. One plate refills 1.04 batteries an hour and a robot lying uses 1.80 (the world audit, exp129), so it
+must go round three or more, and a round with a far plate in it costs about what it brings. The `trace_plot` map drew
+flat 3's arena with 4 plates, not the film's 6 (the `--charger-area` count): it now takes the count from the trace.
+
+**Decision.** No more rules on when to get up: pricing the walk (exp172) and setting out sooner (exp183) only move these
+deaths.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
@@ -3206,11 +3230,11 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   the robot died lying on, its plate relighting too late, and more died where the walk would have saved them: not
   joined. U4Pn died so 9 times setting out at the wait's 0.3; setting out sooner when the plate lies 4 m or farther
   along the way (exp183, `--teach-wait-far`) saves none of them, their deaths only move, and firing at most waits it
-  costs deaths (114 and 116 against 108) and energy: not joined. In flats 3, 4 and 5, with 6 to 10 plates, 10 of U4P's
-  deaths lie by a dark plate while lit ones are still to be found; exploring until every plate is known (exp174, the
-  count told) saves them, but more die exploring (19 to 33 astray): not joined. A battery floor under the hungry
-  exploring (exp176, 0.35) trades 19 deaths astray for 52 asleep, knowing fewer plates: no floor. The plates must be
-  found sooner.
+  costs deaths (114 and 116 against 108) and energy: not joined. In its films the plates walked for hold about what the
+  walk to them costs, the flat's store spent. In flats 3, 4 and 5, with 6 to 10 plates, 10 of U4P's deaths lie by a dark
+  plate while lit ones are still to be found; exploring until every plate is known (exp174, the count told) saves them,
+  but more die exploring (19 to 33 astray): not joined. A battery floor under the hungry exploring (exp176, 0.35) trades
+  19 deaths astray for 52 asleep, knowing fewer plates: no floor. The plates must be found sooner.
 - **The tags' reading** (exp173): the camera reads a tag within 2 m and 60° off its face by assumption, never
   measured. 71 of Z60U4P's 87 deaths come with plates it did not know; reading them within 3 m and 75° off, it dies
   47 times (exp173), more slantwise alone 64, farther alone 73: more than any mend of the teacher. So the next robot
