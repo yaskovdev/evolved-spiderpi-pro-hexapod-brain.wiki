@@ -3077,7 +3077,7 @@ read: reading them within 3 m and 75° off, U4P died 47 times in its six flats a
 measures it (`session.py --tags`, [Tags session](Robot-sessions)), then the teacher with the reading measured, or
 tags on wedges if it is no wider than the assumption.
 
-## 182. The pupil of the teacher whose look stops at the camera's near limit (2026-12-22, planned)
+## 182. The pupil of the teacher whose look stops at the camera's near limit (2026-12-22, done: it dies more, cut off)
 
 **Question.** With `--look-near` the teacher dies 108 times in the ten flats against U4P's 129, and 77 times against
 87 in the six flats U4 was tuned in, its energy above U4P's (exp181), so by exp181's Decision `n` joins the teacher:
@@ -3116,6 +3116,50 @@ about 13:00, the deaths by about 14:30 and the cells by about 16:00.
 fifth more often than U4Pn in a world, its deaths where U4Pn lives (`spider.deaths_known`, cut off or not, films of
 two) say what it did not learn, before more seeds. If its cells trail by more than 0.3 in a world, the flats past the
 eight say where.
+
+**Actual** (the last run ended at 12:21 on 22.12 on pc2; `spider.deaths_compare` and `spider.deaths_known` over the
+eight flats against U4Pn's runs on pc2, exp181's and, for flats 5 and 7, exp183's reruns; `spider.paired --cells` over
+the 20 cells; written at 12:45): 4 of the 7 items as expected. The pupil dies 95 times in the eight flats, 69 robust
+and 26 nominal, against U4Pn's 82 (63 and 19) and exp177's pupil's 88 (60 and 28) (item 1 ✗). Nominal it dies more
+than a fifth more often than U4Pn, 26 times against 22 at most (item 2 ✗). Its energy, paired by arena with U4Pn's
+over both worlds, is −0.125 ± 0.157 an arena (item 3 ✓; robust −0.257 ± 0.233, nominal +0.007 ± 0.210), and paired
+with exp177's pupil's +0.023 ± 0.153 (item 4 ✓, a tie). It dies cut off 41 times, 23 robust and 18 nominal, against
+U4Pn's 28 and exp177's pupil's 36 (item 5 ✗). Where the teacher gets up as a charge stops, it does too at once in
+0.990 robust (item 6 ✓) and 0.986 nominal. Over the 20 cells, paired with U4Pn's, it trails by 0.068 ± 0.125 robust
+and leads by 0.143 ± 0.105 nominal, winning one cell (flat 3 at k0.5) and losing none (item 7 ✓).
+
+![exp182: U4Pn's, its pupil's and exp177's pupil's deaths in the eight flats by kind, robust and nominal, and the
+pupils' energy paired by arena with U4Pn's](images/exp182-deaths.png)
+
+Where U4Pn lives, the pupil dies 36 times robust and 21 nominal (14 of them asleep). By those deaths it knew 3.69
+plates robust and 3.52 nominal, where U4Pn knew 5.25 and 5.14 by the same time, and its map held no frontier over the
+floor held free in 17 and 14 of them. In each of the 14 nominal ones a frontier was left over floor not held free, the
+map cut off, and in 13 of them it had seen 95 % of the floor or more. Knowing fewer plates is how either of them dies:
+where U4Pn dies and the pupil lives (30 robust, 14 nominal), U4Pn knew 3.00 and 2.86 plates, the pupil 4.17 and
+4.36. Of the pupil's 18 nominal deaths asleep, 14 were by a plate with no frontier left (U4Pn's: 8 of 12). Where both
+live (885 of the 1024 arena-worlds) the pupil walks 6.3 m less over a life and spends 15 s more touching awake, and
+these arenas hold only 0.064 of its energy difference: what it lacks, it loses where one of them dies. In the fit,
+where the teacher gets up as a charge stops the pupil lies on 0.53 times an episode robust and 0.94 nominal (32
+episodes of 6 hours each), 1056 and 1017 s each time, against exp177's pupil's 0.28 and 0.16; it lies down where the
+teacher stays up 6.4 and 5.5 times an episode (exp177's pupil 3.1 and 1.6), nearly all within 0.4 m of its plate.
+Of exp177's pupil's runs, flats 2 and 6 ran on pc1 and flats 7 and 9 on the Mac: the teacher's runs give the same
+bytes on the Mac and on pc2 (exp183), a pupil's were not checked.
+
+**Lessons.** Distilled by exp177's recipe from U4Pn, the pupil copies its teacher's energy and its cells (it leads
+them nominal), not its deaths: it dies 13 times more often, most of the extra nominal, asleep by a dark plate,
+knowing fewer plates than its teacher by then, its map's frontier cut off. The teacher's `--look-near`, which took
+the cut-off deaths from 55 to 42 in the ten flats (exp181), does not do so for its pupil: 41 in the eight flats
+against exp177's pupil's 36. Both pupils are cut off more often than their teachers with the same map: what they do
+while mapping, not the map's rules alone, leaves floor unheld across a way. The fit adds that this pupil lies on
+after a charge twice to six times as often as exp177's, a smaller loss than the cut-off deaths.
+
+**Decision** (by the plan's). Nominal it dies more than a fifth more often than U4Pn, so before more seeds its deaths
+where U4Pn lives say what it did not learn: by `spider.deaths_known` it knew fewer plates, its map cut off. Films of
+two of those 14 nominal arenas, flat 1's 2000134 (a flat U4 was tuned in) and flat 9's 2000115 (held out), where it
+dies asleep knowing 3 of 4 plates and U4Pn knew all 4 (pc2 3219 to 3222 by the new `pc/pupil_films.sh`, 8cf32f7;
+`runs/exp182f`), with its map drawn by `spider.map_diag` as its frontier ran out and as it died, say how the map got
+cut off. Its cells trail by less than 0.3 in each world, so the flats past the eight are not needed. U4Pn's pupil is
+not yet the newest teacher's pupil.
 
 ## 183. The teacher sets out sooner for a lit plate far along its way (2026-12-22, done: neither joins, more die)
 
