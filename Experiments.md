@@ -2667,6 +2667,18 @@ U4's exploring, before more seeds. If its cells trail by more than 0.3 in a worl
 Changed at 05:26 on 22.12, before any results: by exp156's decision this pupil and the seeds its rule adds keep
 distil's 0.5 (`ROBUST=0.5 pc/pupil.sh`), so that they compare; exp179 distils its twin with `--robust 1`.
 
+**Held-out deaths** (planned at 08:02 on 22.12, none of this experiment's results seen; the distil ended at 07:45).
+U4 was tuned in flats home, 1, 3, 4, 5 and 8; in flats 2, 6, 7 and 9 U4P dies 42 times (35 robust, 7 nominal;
+exp170's held-out check, rerun with the store columns as `runs/exp170e`). The pupil learnt in flats 1 to 9 (home
+held out), so the four test the teacher's rule, not the pupil's training. Its `spider.deaths` at k0 over 6 hours in
+flats 2, 6, 7 and 9 (pupil.sh's command, to `runs/exp177d`; pc1 and the Mac, the grafted brain sent from pc2),
+compared by arena with U4P's (`runs/exp170e`) by `spider.deaths_compare`. Expected:
+
+- It dies at most 50 times there (U4P's 42 and a fifth): 50 %.
+- Its energy, paired by arena with U4P's over both worlds, is not below it by more than twice the error: 45 %.
+
+No decision of its own: it adds the four flats to the Actual's deaths, so that the pupil is judged in eight flats.
+
 ## 178. Walls the camera has not faced, only until four plates are known (2026-12-22, done: none joins; WIu4 trades)
 
 **Question.** exp151 to exp157's teacher walked to viewpoints of the walls its camera had not faced
