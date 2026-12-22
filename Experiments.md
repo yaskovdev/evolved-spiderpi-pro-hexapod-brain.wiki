@@ -5076,6 +5076,40 @@ loop's): pc2 tasks 3686 to 3721, twelve a seed (distil, graft, the two fits and 
 `runs/exp204-*`, `runs/fit204-*` and `runs/exp204d`. Analysis: `FETCH=1 PNG=1 bash /tmp/x113/an204.sh` (each seed
 against c38e20 and exp195's c38 pupil of its number, then the seeds as one).
 
+## 205. How much finding the plates is still worth to the teacher with 0.20 to spare (2026-12-22, planned)
+
+**Question.** Knowing from the start where every plate is, c38e05 died 46 times (exp199), so a better exploring could
+save at most about 20 of c38e20's 66 deaths. But more to spare for the last walk (exp200, exp201) mends deaths that
+finding the plates does not touch: knowing every plate, the slow robots' last walks ran out on the way (exp199's
+films), and getting up with more to spare may save some of them too. How many of c38e20's 66 deaths could a better
+exploring still save?
+
+**Seen before this plan** (23:19 on 22.12): exp201's Actual and runs, exp199's runs knowing every plate; of exp203,
+h20's runs in home, 5, 7, 8 and 9 (not knowing the plates).
+
+**Setup.** c38e20 knowing every plate (`--know-chargers 1`), `KNOW=1 OUT=exp205 P=1 pc/teacher.sh deaths HOST ""
+MIFOD5KG35B50L05Z60U4Pnc38e20:F`, home, 5, 6, 7, 8 and 9 on the Mac and 1 to 4 on pc1, 6 hours, both worlds, to
+`runs/exp205` (the names end in -k1). Compared by arena by `spider.deaths_compare --flats` with c38e05 knowing every
+plate (exp199) and with c38e20 not knowing them (exp201), the not-slow line as printed.
+
+**Expected** (c38e05 knowing every plate: 46 deaths, robust 40 and nominal 6, 9 not slow; c38e20: 66, 51 and 15, 26 not
+slow), written at 23:19:
+
+- c38e20 knowing every plate dies fewer than 46 times: 70 %. At most 40 times: 45 %.
+- Paired by arena with c38e05 knowing every plate, its deaths are below by more than twice their error: 35 %.
+- Not slow it dies 9 times or fewer: 60 %.
+- Its energy, paired by arena with c38e05 knowing every plate over both worlds, is not below by more than twice the
+  error: 85 %.
+- Paired by arena with c38e20, its deaths are below by more than twice their error: 95 %.
+
+**Decision** (set now). 66 less its deaths is the most a better exploring can still save the teacher (Goals and plan,
+the report). If that is 25 or more, the next teacher mend after exp203 is an exploring one, and films of arenas where
+c38e20 dies and knowing every plate it lives show what its exploring misses; else the next mend goes to the deaths
+knowing every plate (the slow robots' walks, the waits at dark plates), with films of those first.
+
+**Queued** (23:20 on 22.12, commit 66f6405): the Mac's tasks 1683 to 1688 (home, 5, 6, 7, 8 and 9) and pc1's 362 to
+365 (1 to 4). Analysis: `FETCH=1 PNG=1 bash /tmp/x113/an205.sh` (the figure exp205-k1.png).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
