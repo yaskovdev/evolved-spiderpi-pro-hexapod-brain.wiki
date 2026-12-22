@@ -2996,6 +2996,46 @@ less than a third (U4Pn more than 36), the band's other source comes next: the m
 cell taken for frontier once no other is left. If they fall and the deaths do not, films of arenas where U4Pn dies
 and U4P lives say what the new frontier costs.
 
+## 182. The pupil of the teacher whose look stops at the camera's near limit (2026-12-22, planned)
+
+**Question.** With `--look-near` the teacher dies 108 times in the ten flats against U4P's 129, and 77 times against
+87 in the six flats U4 was tuned in, its energy above U4P's (exp181), so by exp181's Decision `n` joins the teacher:
+U4Pn (MIFOD5KG35B50L05Z60U4Pn). exp177's pupil, its map made with `--look-near` but distilled without it, gains
+nothing from it: in flats 1 to 6 it dies 67 times against its own 58, and 18 times cut off against 16. Distilled by
+exp177's recipe from U4Pn, does the pupil copy its teacher, in its deaths in the eight flats and over the 20 cells?
+
+**Seen before this plan** (10:02 on 22.12): exp181's runs, but for the pupil's in flats 7 and 9 (the Mac, ending
+about 10:45); none of this plan's runs.
+
+**Setup.** `EXP=exp182 CELLS=1 P=2 FLATS="1 3 4 5 2 6 7 9" pc/pupil.sh pc2 "" MIFOD5KG35B50L05Z60U4Pn` on pc2 at
+pueue priority 2 (tasks 3133 to 3160 and 3181 to 3184): the pupil PWF8DKCRSMIFOD5KG35B50L05Z60U4PnU-s1 distilled as
+exp177's (`--look-near` comes with the teacher's letters, and the pupil's scores read it from its args.json), grafted
+(…U4PnUT-s1), its distil_fit in each world (`runs/fit182-…`), `spider.deaths` at k0 over 6 hours in the eight flats
+exp177's pupil was judged in (`runs/exp182d`) and its 20 cells (`runs/exp182`). FLATS narrowed pupil.sh's cells to
+the eight, so home's and flat 8's were queued apart; pupil.sh no longer passes FLATS on to them. U4Pn's own 20 cells
+(`OUT=exp182 P=1 pc/teacher.sh cells pc2 "" MIFOD5KG35B50L05Z60U4Pn:all`, tasks 3161 to 3180) to pair them with.
+Compared by arena with U4Pn's deaths (`runs/exp181`) and exp177's pupil's (`runs/exp177d`) by
+`spider.deaths_compare` and `spider.deaths_known`, the cells by `spider.paired --cells`. The distil should end by
+about 13:00, the deaths by about 14:30 and the cells by about 16:00.
+
+**Expected** (in the eight flats U4Pn dies 82 times, 63 robust and 19 nominal, 28 of them cut off; exp177's pupil 88,
+60 and 28, 36 cut off), written at 10:02:
+
+- The pupil dies fewer than 88 times in the eight flats: 50 %.
+- It dies no more than a fifth more often than U4Pn in each world (75 robust and 22 nominal or fewer): 35 %.
+- Its energy, paired by arena with U4Pn's over both worlds in the eight flats, is not below it by more than twice the
+  error: 50 %.
+- Paired by arena with exp177's pupil's over both worlds there, its energy is above it: 50 %.
+- It dies cut off fewer than 36 times: 55 %.
+- Its fit robust: where the teacher gets up as a charge stops, the pupil does too at once in 0.95 or more: 80 %.
+- Over the 20 cells, paired with U4Pn's, it trails by under 0.3 in each world: 50 %.
+
+**Decision** (set now). If the second and third hold, U4Pn's pupil is the newest teacher's pupil, and its seeds 2 and
+3 follow; exp177's seeds 2 and 3 (running since 08:34) then say only how far the seeds spread. If it dies more than a
+fifth more often than U4Pn in a world, its deaths where U4Pn lives (`spider.deaths_known`, cut off or not, films of
+two) say what it did not learn, before more seeds. If its cells trail by more than 0.3 in a world, the flats past the
+eight say where.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
