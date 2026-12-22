@@ -3699,7 +3699,7 @@ no wider than assumed. The tags passed by are the kind the reading closes, so ex
 passed them by: if it stood within the reach and the slant of a tag and only looked away, a turn where it stands could
 read it with the camera as assumed.
 
-## 189. Where U4Pn stood when it passed tags by (2026-12-22, planned)
+## 189. Where U4Pn stood when it passed tags by (2026-12-22, done: 30 of 36 a turn away; glance next)
 
 **Question.** Of U4Pn's 55 deaths at gain 0.7 or more and nominal where knowing every plate lives, 36 had a plate whose
 floor its map held and whose tag it never read (exp188's tags passed by, issue 53); reading the tags within 3 m and 75°
@@ -3762,6 +3762,52 @@ Lessons:
 
 **Decision** (by the rule): 30 of the 36 had a plate passed by placed, 18 or more, so exp190 tries a glance on U4Pn: a
 turn on the spot to a wall the camera has not faced, without the walk W makes.
+
+## 190. A glance: U4Pn turns to the walls it has not faced (2026-12-22, planned)
+
+**Question.** In 30 of U4Pn's 36 deaths with a tag passed by (at gain 0.7 or more and nominal, where knowing every
+plate lives), the robot had stood a turn away from the tag for a median 27 s, looking the other way (exp189). Does a
+turn on the spot to the walls its camera has not faced, while it knows fewer than four plates, read those tags and save
+those robots, and does that pay for the turning? Is it better to glance wherever a wall is not yet faced, or in sweeps,
+one a metre or two walked?
+
+**Seen before this plan** (15:23 on 22.12): exp189's Actual and the smokes in `runs/smoke190`, none of this plan's
+runs. In the film of arena 2000133 in flat 1, nominal, U4Pn finds a lit plate at 171 s and dies at 731 s; a4 glances
+at 40 % of its decisions awake, in 49 bouts of 1 to 14 s, finds a lit plate only at 322 s and dies at 330 s. Run alone
+the arena draws other noise than in score's batch (one stream for the batch, `forage2d.py`; the film draws the batch's),
+and there a4 dies at 730 s nominal and 738 s robust, a4s10 at 660 s and 723 s, U4Pn at 730 s and 672 s. In flat 7,
+`pc/same_bits.sh` gives U4Pn's runs bit for bit without the flag.
+
+**Setup.** `--glance N` (letter `aN`, flags[45]; commit cb0c832): exploring (up, with no plate to make for) and
+knowing fewer than N plates, the robot turns on the spot to the side of a wall its camera has not faced that the least
+turn faces, before it goes on. `glance` casts 72 rays round the eye turned with the robot, at 0°, ±5° and on, to the
+first obstacle; a side counts within 60° of its face (the slant), with a free cell before it and an obstacle beside it
+along the wall, unless it was faced before. Sides within half the field are marked faced, as are those passed in view
+(`face_walls`). With no side left the sweep ends; `--glance-every M` (letter `sK`, K = 10 M, flags[46]) then waits until
+the robot has walked M metres before the next. While it glances, the way's target is 0.3 m along the turn and the
+digest teacher only turns. Three arms on U4Pn (exp181's, k0, both worlds, 6 hours, ten flats): `a4`, glancing
+wherever a wall is not yet faced; `a4s10`, a sweep every metre walked; `a4s20`, every two metres. `OUT=exp190 P=1
+pc/teacher.sh deaths HOST "" MIFOD5KG35B50L05Z60U4Pna4:F` and the like (aa54528), a4 and a4s10 in all ten flats on
+pc2, a4s20 in flats 1, 2, 3, 4 and 6 on pc1 and in home, 5, 7, 8 and 9 on the Mac, to `runs/exp190`. Compared with
+U4Pn (exp181) by `spider.deaths_compare`, and by kinds of death where k1 (exp187) lives, as in exp188
+(`/tmp/x113/an190.py`).
+
+**Expected** (U4Pn in the ten flats: 108 deaths, 81 robust and 27 nominal; 58 not slow, at gain 0.7 or more and
+nominal, of which 55 where k1 lives: 36 with a tag passed by, 7 knowing every plate, 6 cut off, 6 exploring), written at
+15:23:
+
+- a4 dies fewer than 108 times: 45 %. a4s10: 55 %. a4s20: 55 %.
+- The arm with the fewest deaths has 18 or fewer deaths with a tag passed by, not slow, where k1 lives: 45 %.
+- Its energy, paired by arena with U4Pn's over both worlds, is above U4Pn's: 55 %; not below it by more than twice
+  the error: 75 %.
+- a4s10 dies fewer times than a4: 60 %.
+- Each arm dies, not slow, in 10 or more arena-worlds where U4Pn lives (what the turns cost): 50 %.
+
+**Decision** (set now). If an arm dies fewer than 108 times and its energy is not below U4Pn's by more than twice the
+error, the arm with the fewest deaths (ties within 10 go to the energy) joins the teacher, and its 20 cells are run
+against U4Pn's (exp182). Else, if an arm's deaths with a tag passed by fall to 24 or fewer but its other deaths rise,
+films of its new deaths show what the turns cost, and a cheaper glance follows. Else films show why the tags a turn
+away were still not read.
 
 ## What the literature says
 
