@@ -3826,7 +3826,7 @@ Lessons:
 **Decision** (by the rule): 30 of the 36 had a plate passed by placed, 18 or more, so exp190 tries a glance on U4Pn: a
 turn on the spot to a wall the camera has not faced, without the walk W makes.
 
-## 190. A glance: U4Pn turns to the walls it has not faced (2026-12-22, planned)
+## 190. A glance: U4Pn turns to the walls it has not faced (2026-12-22, done: none joins, the turns cost more)
 
 **Question.** In 30 of U4Pn's 36 deaths with a tag passed by (at gain 0.7 or more and nominal, where knowing every
 plate lives), the robot had stood a turn away from the tag for a median 27 s, looking the other way (exp189). Does a
@@ -3872,6 +3872,81 @@ against U4Pn's (exp182). Else, if an arm's deaths with a tag passed by fall to 2
 films of its new deaths show what the turns cost, and a cheaper glance follows. Else films show why the tags a turn
 away were still not read.
 
+**Actual** (the last run ended at 15:50 on 22.12; `spider.deaths_compare --flats` over the ten flats against U4Pn's
+exp181 runs, `/tmp/x113/an190.py` by the arena's forward gain and by kind where k1 lives, then 62 films; written at
+16:23): 2 of the 8 items as expected. Every glance kills more: a4 dies 320 times in the ten flats (robust 198, nominal
+122), a4s10 196 (120, 76) and a4s20 140 (95, 45), against U4Pn's 108 (81, 27) (items 1 to 3 ✗). Not slow, they die
+257, 140 and 88 times, against U4Pn's 58 and k1's 9. Paired by arena with U4Pn's over both worlds, the energy is
+−2.373 ± 0.192 an arena for a4, −0.975 ± 0.160 for a4s10 and −0.389 ± 0.142 for a4s20, 2.7 errors below (items 5 and
+6 ✗). a4s10 dies fewer times than a4 (item 7 ✓), and each arm dies, not slow, in 10 or more arena-worlds where U4Pn
+lives (item 8 ✓): a4 in 229, a4s10 in 116, a4s20 in 73 (39 asleep, 30 astray, 4 stuck), and lives in 30, 34 and 43
+where U4Pn dies (a4s20's net 30 ± 11 deaths more). a4s20 dies about as often as U4Pn below the robust gain 1 (28
+against 27 at the clip 0.5, 24 against 23 from 0.65 to 0.7, 22 against 24 from 0.7 to 1), and more where U4Pn was
+safest: 21 against 7 at gain 1 and above, 45 against 27 nominal. Where both live (1083 of 1280 arena-worlds) a4s20
+eats 0.43 ± 0.18 meals more, spends 0.092 ± 0.031 of a battery more, lies asleep 63 ± 12 s less and touches walls
+awake 10 ± 3 s longer; these arenas add +0.104 to its energy difference, so its loss is all in its deaths.
+
+Where k1 lives and the robot is not slow, U4Pn dies 55 times (36 with a tag passed by, 6 exploring, 7 knowing every
+plate, 6 cut off), a4 252 times (69, 143, 27, 13), a4s10 137 (42, 55, 27, 13) and a4s20 86 (36, 31, 17, 2). a4s20,
+the arm with the fewest deaths, keeps 36 tags passed by, not 18 or fewer (item 4 ✗). They are as many as U4Pn's but
+lie in other arena-worlds: a4s20 lives in 27 of U4Pn's 36 (a4 and a4s10 in 22 each).
+
+![U4Pn's deaths in the ten flats glancing at every wall not yet faced (a4), in sweeps a metre (a4s10) or two metres
+(a4s20) walked apart, robust and nominal by class, and their energy paired by arena with U4Pn's](images/exp190-ten.png)
+
+![The same deaths and k1's by the robust arena's forward gain (clip 0.5, 0.65 to 0.7, mid 0.7 to 1, fast 1 and
+above) and nominal, by class](images/exp190-kinds.png)
+
+By the rule (no arm joins, and no arm's tags passed by fall to 24 or fewer), films show why the tags a turn away were
+still not read: every death of a4 and a4s20, not slow, where k1 lives and a plate's tag was a turn away at some decision
+(`spider.deaths`' placed), 38 of a4's (38 plates) and 24 of a4s20's (26 plates), filmed with the robot's map at each of
+those decisions (`film --maps`, commit 96d157b). Before a tag was first a turn away, the camera had never had it in its
+field (a4 38 of 38, a4s20 24 of 26; the other 2 had been in view once, lit, and were missed, as the camera misses one
+look in ten). At the 694 decisions a4 spent a turn away from such a tag, it explored with no wall left to glance at
+(357, 51 %), glanced at another wall (239, 34 %), made for a plate (62) or knew four plates (36). At its 440, a4s20
+waited for its next sweep (195, 44 %), knew four plates (78), explored with no wall left (70), glanced at another wall
+(49) or made for a plate (48).
+
+![What a4 and a4s20 did at the decisions a turn away from an unread tag, and each death by what it did most
+there](images/exp190-films.png)
+
+![Before each unread tag was first a turn away: had it been in the camera's field?](images/exp190-faced.png)
+
+Toward the tag, the map at those decisions (a4; a4s20) held no wall yet (190, 27 %; 202, 46 %); another obstacle on
+the line to the tag, 0.28 to 0.66 m short of it (from the tenth to the ninetieth percentile; median 0.36 m), where the
+flat's own line of sight was clear (189, 27 %; 61, 14 %); the tag's face already marked faced (241, 35 %; 111, 25 %);
+the wall there too thick for a free cell before it (26; none); a lone obstacle cell, no wall to the glance (48; 37);
+or a side the glance would take (none; 29, 18 of them while a4s20 waited for its sweep). The glance turns only to
+walls its map holds, unblocked and not yet marked faced: the tag's wall was one at none of a4's 694 decisions and at
+29 of a4s20's 440. By each death's most common class, a4's 38 had the face marked faced 13 times, no wall 10, an
+obstacle first 8, a lone cell 4 and a thick wall 3; a4s20's 24 no wall 11, faced 5, an obstacle 4, a lone cell 3 and
+a side it would take 1.
+
+![The map toward the unread tag at each decision a turn away from it, by what the robot did](images/exp190-maps.png)
+
+The faced marks are looser than the camera's reading. `face_walls` marks a side faced when a ray meets its cell within
+2 m and 60° off the side's face, but the camera reads a tag by the tag's own point, which can lie farther or more
+slantwise. Two films with a map every second show it. In flat 7's robust arena 2000145, at 60 s, a4 had the tag 0.82 m
+away, 31° off its heading and just over 60° off its face, unread, while three rays met the tag's cell 54° to 58° off
+and marked it faced. In flat 6's nominal arena 2000153, at 83 s, a4s20 had the tag 2.02 m from its eye, beyond the
+reach, and the cell's near edge 1.95 m away. Of the 16 plates whose face was marked faced by their first decision a
+turn away, 14 had stood just outside the reading before, mostly 60° to 66° off their face within 2 m; the other 2 had
+been in view once. A mark is never cleared, so the glance never turned back to them
+([issue 60](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/60)).
+
+**Lessons.** The glance aims by the map, and at the 1134 decisions a turn away from an unread tag the map held the
+tag's wall as one to turn to only 29 times: the wall was not mapped yet, blocked by an obstacle the flat's line of
+sight passes, or marked faced from just outside the reading. Its turns cost battery everywhere else: the arm that turns
+least loses 0.39 of a battery an arena and dies more where U4Pn was safest, the fast robots and the nominal. It moves
+the tags passed by rather than lessening them: a4s20 reads 27 of U4Pn's 36 and passes 36 others by. Each mend the
+films point to (walls the glance may turn to before they are mapped, the map's obstacles, a sure envelope for the
+faced marks) means more turns, the very thing that kills; a wider reading would make each turn read more.
+
+**Decision** (by the plan's). No arm joins, and no arm's tags passed by fell to 24 or fewer: the films above show why
+the tags a turn away went unread. The glance closes until the Tags session measures the reading, whose envelope the
+faced marks should keep within too (issue 60). Next, exp192 maps U4Pn's deaths over the reading's reach and slant, so
+that the session's measure turns into the teacher's deaths at once, including if the reading is narrower than assumed.
+
 ## 191. The pupil not taught the sleep while it gets up (2026-12-22, planned)
 
 **Question.** exp185's three seeds of U4Pn's pupil die 95, 98 and 118 times in eight flats against U4Pn's 82; 0.5 to
@@ -3909,6 +3984,45 @@ than twice the error, `--skip-rising-sleep` joins the pupil's recipe (`pc/pupil.
 if its late get-ups fell below half of U's, the next pupil mend is the next miss in the fits (its lie-downs where the
 teacher stays up by its plate); else the pupil needs an input to tell the stop by (whether it was charging at the last
 decision, as the teacher's own state holds). Else films of a Ut death where U lives show what the untaught sleep does.
+
+## 192. U4Pn's deaths over the tags' reading, narrower and wider (2026-12-22, planned)
+
+**Question.** The tags' reading is the one lever found for the deaths with plates unknown (exp173, exp188), but its
+envelope, 2 m and 60° off the tag's face, is assumed, never measured. On drawn frames the detector reads a 16 cm tag
+to about 4 m head-on and 3 to 3.5 m at 60° when the image is sharp, and half as far with 1.5 px of blur: the walking
+robot may read narrower than assumed, or wider. How do U4Pn's deaths go over the reach and the slant, so that the Tags
+session's measure turns into the teacher's deaths at once? Which matters more, the reach (bigger tags, a sharper
+image) or the slant (tags on wedges)? And how many more die if the reading is narrower than assumed?
+
+**Seen before this plan** (16:24 on 22.12): exp181's, exp187's and exp188's runs; none of this plan's.
+
+**Setup.** U4Pn with the camera reading the tags within 3 m and 60° (`TAGS=r3`), 1.5 m and 60° (`r1.5`), 2 m and 45°
+(`s45`), and 1.5 m and 45° (`r1.5s45`). The robot's look and its map stay as they are (out to 2 m), as in exp173 and
+exp188, so each arm is the teacher as it is with another camera. The plates are placed by the assumed reading, so the
+arenas are the same and pair with U4Pn's (2 m, 60°; exp181), s75's (2 m, 75°) and r3s75's (3 m, 75°; exp188). `TAGS=..
+OUT=exp192 P=1 pc/teacher.sh deaths HOST "" MIFOD5KG35B50L05Z60U4Pn:F`, ten flats, 6 hours, both worlds, k0, to
+`runs/exp192` (the names end in -r3, -r1.5, -s45 and -r1.5s45): flats 1, 2, 3, 4 and 6 on pc1 (tasks 215 to 234, five a
+tag reading in that order) and 5, 7, home, 8 and 9 on the Mac (1535 to 1554), queued at 16:26. Compared by arena with
+U4Pn's, s75's, r3s75's and k1's (exp187) by `spider.deaths_compare --flats`, and by kind where k1 lives as in exp188.
+
+**Expected** (U4Pn in the ten flats: 108 deaths, 58 not slow, at gain 0.7 or more and nominal, and 50 below 0.7; s75
+90 and 41 not slow; r3s75 76 and 30; in exp173's six flats U4P died 87 times, r3 73, s75 64, r3s75 47), written at
+16:24:
+
+- r3 dies fewer than 108 times: 85 %. Fewer than s75's 90: 35 %.
+- r3's energy, paired by arena with U4Pn's over both worlds, is above it by more than twice the error: 75 %.
+- r1.5 dies more than 108 times: 85 %. 130 times or more: 50 %.
+- s45 dies more than 108 times: 85 %. 130 times or more: 50 %.
+- s45 dies more times than r1.5: 50 %.
+- r1.5s45 dies 160 times or more: 50 %. Its energy is below U4Pn's by more than twice the error: 85 %.
+- Not slow, r1.5s45 dies more than 87 times, half as many again as U4Pn: 50 %.
+- Below gain 0.7, every arm dies within 8 of U4Pn's 50: 45 %.
+
+**Decision** (set now). The deaths over the reach and the slant, with s75's and r3s75's, go into the report with the
+ask for the Tags session. If r3 dies fewer times than s75 by more than twice the error of the deaths paired by arena,
+the report proposes bigger tags before wedges; if more, wedges first; else either. If r1.5 dies at least 30 times more
+than r3, the reach matters: the session measures the reading walking as well as standing (blur halves the reach on
+drawn frames), the camera's model takes both, and a teacher that stands still to read is the next mend to try.
 
 ## What the literature says
 
