@@ -3699,6 +3699,41 @@ no wider than assumed. The tags passed by are the kind the reading closes, so ex
 passed them by: if it stood within the reach and the slant of a tag and only looked away, a turn where it stands could
 read it with the camera as assumed.
 
+## 189. Where U4Pn stood when it passed tags by (2026-12-22, planned)
+
+**Question.** Of U4Pn's 55 deaths at gain 0.7 or more and nominal where knowing every plate lives, 36 had a plate whose
+floor its map held and whose tag it never read (exp188's tags passed by, issue 53); reading the tags within 3 m and 75°
+off their face closes 29 of them. By assumption the camera reads a tag within 2 m, at most 60° off its face and within
+its field, 73° wide. Did the robot stand within the reach and the slant of those tags and only look the other way, so
+that a turn where it stood would have read them with the camera as assumed? Or did it never stand so, and only a walk
+(W, lost four times) or a wider reading reads them?
+
+**Seen before this plan** (14:39 on 22.12): exp188's runs and its profile; none of this plan's.
+
+**Setup.** `spider.deaths` writes three more columns in plates.tsv, counted at the robot's decisions awake with the
+plate lit, from the start to when its memory first knew the plate, its death or the end: `placed` (s), where its camera,
+turned to the tag where the robot stood, would have had it within the reach and the slant and not behind a post
+(`sight`'s test without the field); `placed_at`, the first such decision (s; inf: never); and `faced` (s), those with
+the tag within the field as the robot was heading (`sight`'s test as it is). U4Pn's ten flats (exp181's arm, k0, both
+worlds, 6 hours) are run again with them, `OUT=exp189 P=1 pc/teacher.sh deaths HOST "" MIFOD5KG35B50L05Z60U4Pn:F`, flats
+1, 2, 3, 4 and 6 on pc1 and home, 5, 7, 8 and 9 on the Mac, to `runs/exp189`; their deaths.tsv and plates.tsv's old
+columns must be exp181's, byte for byte. A plate passed by is one its robot did not know as it died and whose floor its
+map held before (an188.py's kind).
+
+**Expected** (written at 14:39):
+
+- deaths.tsv and plates.tsv's old columns are exp181's in all ten flats: 90 %.
+- `faced` is 0 for at least 95 % of the plates their robot did not know by its death or the end (the check of the
+  mirror: a tag in the field is read at 90 % of the decisions): 80 %.
+- Of the 36 deaths with a tag passed by, 18 or more had a plate passed by placed before the death: 55 %. 27 or more:
+  25 %.
+- The plates passed by and placed were placed 5 s or more (the median): 60 %.
+
+**Decision** (set now). If 18 or more of the 36 had a plate passed by placed, a turn where the robot stands could read
+those tags with the camera as assumed: exp190 tries a glance, a turn to a wall the camera has not faced from where the
+robot stands, without the walk W makes, on U4Pn. Else the tags passed by need a walk or a wider reading: no further mend
+of the exploring before the Tags session, and the work turns to the pupil (exp185) and the speed.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
