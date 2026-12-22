@@ -2772,7 +2772,7 @@ rule holds). If it loses robust, R1 and U do not add up: the next pupils keep U 
 pupil without U. One seed says little (exp156's lesson): a result within twice the error is no result, and seeds 2
 and 3 decide.
 
-## 180. Viewpoints only while the battery spares the walk back to a known plate (2026-12-22, planned)
+## 180. Viewpoints only while the battery spares the walk back to a known plate (2026-12-22, done: deaths asleep again)
 
 **Question.** exp178's WIu4 walked to the viewpoints of the walls its camera had not faced once no floor frontier was
 left, and died astray where U4P died asleep: woken on a dark plate with 0.6 to 1.0 of its battery, making for no
@@ -2814,6 +2814,43 @@ at 06:14:
 error, joins: the teacher is U4PWIu4 with it (of the two, the fewer deaths; within 10 of each other, the more energy).
 Otherwise W stays off, and finding the plates sooner is left to the tags' reading (exp173, the Tags session); if an
 arm dies no less often than WIu4, a film of arena 133 of flat 1 shows first whether the gate works as meant.
+
+**Actual** (the last run ended at 07:14 on 22.12 on pc2; `FETCH=1 PNG=1 bash /tmp/x113/an180.sh`; the films ended at
+07:19; written at 07:20): 5 of the 8 items as expected. Neither arm dies fewer than 87 times: v40 dies 95 times and
+v10 103 (items 1 and 2 ✗), v40 less often than WIu4's 100 but v10 more (item 3 ✗). Both die astray less often than
+WIu4 (38 and 39 against 74) and asleep more often (53 and 60 against 21; item 4 ✓), and of their deaths astray fewer
+than half of WIu4's 56 make for no plate (17 and 22; item 5 ✓). v40's energy, paired by arena over both worlds, is
+above U4P's, +0.149 ± 0.051 an arena, by more than twice the error (items 6 and 7 ✓); v10's is +0.075 ± 0.059. v40
+dies less often than v10 (item 8 ✓).
+
+![exp180's deaths in the six flats by kind, robust and nominal, and each arm's energy paired by arena with
+U4P's](images/exp180-six.png)
+
+Both arms die asleep more often than U4P itself (49). v40 dies where U4P lives in 11 arena-worlds (7 asleep, 4
+astray) and lives where U4P dies in 3 (all asleep); v10 in 22 (19 asleep, 3 astray) and 6. The extra deaths come in
+the flats with four plates: v40 dies 19 times in flat 8 (U4P 14), 17 in flat 1 (14) and 15 in home (14), and 11 in
+flat 3 (12), with six. In flats 4 and 5, with seven and ten plates, both arms die as often as U4P, by kind too (14
+and 19). Where both live (670 of the 768 arena-worlds) v40 gathers more: those arenas hold +0.139 of its +0.149.
+
+v10 dies no less often than WIu4, so the nominal films of arena 133 of flat 1 (`pc/teacher.sh films`, `runs/exp180`)
+show whether the gate works as meant. They repeat the deaths' rows: U4P dies asleep at 1018 s, WIu4 astray at 629 s
+and v10 asleep at 753 s, and the three are the same until 347 s. U4P walks the floor frontier until 549 s, makes for
+a dark plate with 0.25 of its battery and lies there 460 s, dying before it refills. v10 walks on to viewpoints until
+591 s, when its battery, 0.12, no longer spares 0.10 beyond the walk back; it makes for the same plate, reaches it
+with 0.07 and dies there 265 s sooner than U4P. WIu4 walks to viewpoints until its battery is spent. v40's rows in
+this arena are U4P's (asleep at 1018.6 and 744.7 s): with 0.25 at 549 s it could spare 0.40 beyond no viewpoint.
+
+**Lessons.** The gate works as meant: the robot keeps the battery to walk back to a known plate, and the deaths
+astray making for no plate fall from 56 to 17. The viewpoints still find plates: where both live v40 gathers more
+than U4P, and its energy is above U4P's by nearly three errors. But the battery they spend is what a wait at a dark
+plate needs, so the deaths go back to asleep. A battery is 2000 s of lying and a plate refills from empty in 1200 to
+2400 s (`--refill`): a margin that kept the wait would leave nothing for viewpoints while the known plate is dark. In
+the flats with four plates the viewpoints and the wait compete for one battery; tags read from farther find the
+plates without the walk (exp173).
+
+**Decision** (by the plan's): neither arm joins (95 and 103 deaths). W stays off, and finding the plates sooner is
+left to the tags' reading (exp173, the Tags session). The film was due (v10's 103 against WIu4's 100): the gate works
+as meant.
 
 ## What the literature says
 
@@ -2870,8 +2907,10 @@ tested one by one, distilled into the brain; the wider picture is on [Goals and 
   exp151's teacher lost by them over 2 hours because nothing said when to stop; patience did not save it (exp155),
   and over 6 hours it lost more (exp157): W stays off. exp178 faced them only until four plates are known
   (`--face-until 4`), at three prices: none joined; WIu4 (viewpoints only once no floor frontier is left) found more
-  plates and gathered more energy, but died astray walking to viewpoints (100 deaths against 87). exp180 walks them
-  only while the battery spares the way on to a known plate (`--face-way`).
+  plates and gathered more energy, but died astray walking to viewpoints (100 deaths against 87). exp180 walked them
+  only while the battery spared the way on to a known plate (`--face-way`): the deaths astray fell back to U4P's (38
+  against 34), but the battery a wait at a dark plate needs went with them (v40: 95 deaths, its energy above U4P's
+  by nearly three errors). W stays off; the tags' reading comes first.
 - **The map:** walls put in the floor close doorways
   ([issue 48](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/48));
   readings too far map floor past walls
