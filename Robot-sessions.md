@@ -551,9 +551,18 @@ by the tag's size in the image, about 3.7 m head-on for a 16 cm tag, and nothing
 
 What it needs: a 16 cm tag printed on A4 (`python robot/print_tag.py tag.pdf`, printed at 100 %: the page's 100 mm
 line checks the scale; matte paper, kept flat), stood on its bottom edge against a plain wall, which holds the tag's
-centre 11 cm above the floor; a tape measure; free floor 5 m out from the wall (4 m will do: the 5 m film is skipped)
-and 2.9 m along it; a light one can dim. The kit's 3.5 cm tags will not do: the drift session read one to about
-0.8 m, and the world assumes 2 m.
+centre 11 cm above the floor; a tape measure; a light one can dim; and free floor in a fan on one side of the tag, not
+a whole box (the figure). The spots are measured to the sonar's front, and the body takes about 0.4 m more behind it
+(`world2d.SONAR_X` 0.115 m plus `RADIUS` 0.28 m): head-on the robot reaches 4.4 m out (5.4 m with the 5 m film, which
+is skipped if the room is too small), at 45° 4.4 m from the tag (3.2 m out and 3.2 m along the wall), at 60° 3.4 m and
+at 75° 2.4 m; on the tag's other side it needs 0.3 m. Nothing may stand between a spot and the tag; the floor between
+the rays may hold things. The kit's 3.5 cm tags will not do: the drift session read one to about 0.8 m, and the world
+assumes 2 m.
+
+![The Tags session from above, the tag at (0, 0) on the wall: the robot's spots (dots: the sonar's front, by tape;
+circles: its body, 0.28 m round its centre 0.115 m behind the sonar) at 1-5 m head-on, 2-4 m at 45°, 1-3 m at 60° and
+1-2 m at 75° off the tag's face, and the floor to keep clear: each body and the floor between it and the tag (blue;
+grey: only for the 5 m film)](images/tags-session-floor.png)
 
 How: `python3 session.py --tags` (19 steps, about 12 min): films of 4 s with the arm at 550:91:450, treading in place,
 the camera's exposure fixed at 10 ms as `body_server.py` reads it, the robot facing a 16 cm tag on a plain wall (its
