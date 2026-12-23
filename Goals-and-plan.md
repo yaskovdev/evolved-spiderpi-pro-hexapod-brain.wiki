@@ -185,8 +185,11 @@ distilling lifts the pupil a little, then stalls (exp93, exp114).
   (exp182, exp185): 0.5 to 1 times an episode it lies on for about 1000 s where its teacher gets up as a charge stops.
   Not teaching the sleep at the decisions while it gets up ties and joins the recipe (Ut), but the late get-ups stay
   (exp191); the pupil of the teacher with the sweep copies it (exp195: 59 deaths a seed against 63 in eight flats), and
-  exp204 distils c38e20, the teacher with the last walk.
-- Next: the pupil getting up where a plate runs dry under it (exp177's held-out flats); the frontier cut at doorways
+  so does that of c38e20, the teacher with the last walk, trained by the loop (exp207: 54 against 51, energy within the
+  error); trained fused, it died stuck three times as often (exp204;
+  [#61](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/61)).
+- Next: the pupil getting up where a plate runs dry under it (exp177's held-out flats; exp191's input, whether it was
+  charging at the last decision, after exp207); the frontier cut at doorways
   ([#58](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/58); `--frontier-border` takes a
   closed block's unlooked cells beside an open block for frontier: more deaths in exp168); walls the camera has not
   faced, where plates can be
