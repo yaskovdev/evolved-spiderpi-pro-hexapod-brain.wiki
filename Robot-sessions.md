@@ -634,7 +634,38 @@ Expected (22:25 on 2026-12-24), judged by eye on the films' frames:
 Decision: the farthest distance at which the mat is told in the lit films becomes the mat's sight reach in the
 tagless world (in place of the tags' `TAG_REACH`); under 1 m, first a mat that stands out more (a bigger or
 contrasting ring), a knob on the charger's side. In the dark, if nothing is seen: the robot's own light (IR LEDs, if
-the camera has no IR-cut filter) or a beacon, a knob back towards "convenient" chargers. Not yet run.
+the camera has no IR-cut filter) or a beacon, a knob back towards "convenient" chargers.
+
+Actual (22:35-22:55 on 2026-12-24, `robot/captures/mat-20261224`, its notes.txt): I ran the films one by one by
+`camera_probe.py film` over ssh, not by `session.py --mat`, and moved the mat, not the robot (its sonar's front stayed
+on the tape's 0; treading moves it about 5 cm back, so it was put back before each film). Each spot was filmed at 10 ms
+and with the camera's own exposure. Filmed: the mat's centre at 0.5, 1, 2, 2.5 and 3 m straight ahead (and its near
+edge at 1.5 m, the centre at about 1.64 m), at 1.49 m and 29° to the left, and at 1.5 m dim (the floor lamp only) and
+dark. Skipped: 4 m (3 m already barely showed it), 20°, the walk and the turn. Added: in the dark, an iPhone's Face ID
+(940 nm infrared) pointed at the camera.
+
+![The median frames of each film (the last two thirds), 10 ms brightened three times (left) and the camera's own
+exposure (right): the mat at 0.5, 1, 2, 2.5 and 3 m straight ahead, 1.5 m at 30° left and 1.5 m dim; last row, the dark
+room and an iPhone's Face ID seen in the dark](images/mat-session-frames.jpg)
+
+- The mat told from the floor at 2 m: yes, in both exposures (a dark strip at 10 ms, a grey-blue one with the own
+  exposure). At 3 m: no at 10 ms; a faint bluish smudge with the own exposure, which I would not call told. At 2.5 m:
+  a faint strip at 10 ms, clear with the own exposure. 4 m: not filmed. So about 2-2.5 m.
+- The ring's hole seen at 1.5 m: no (a darker blob with the own exposure at 1.64 m); at 1 m: yes in both; at 2 m and
+  3 m: no.
+- At 0.5 m the mat's near part cut off: yes, and the claws hide the ring itself: the last half metre is walked blind.
+- At 30° the whole mat within the frame: no, half of it is cut off by the frame's left edge (the field is 73° wide).
+- In the dark at 10 ms nothing seen: yes (every pixel 0); with the own exposure the mat seen: no (every pixel 0 too).
+- The foil's glare: yes. In the room's usual light the foil mirrors the dark far wall and ceiling and looks much darker
+  than the floor; in dim light it mirrors the floor lamp and looks much brighter. The mat stands out either way, but
+  not by one sign.
+- The camera sees near infrared: Face ID's 940 nm flood lit a bright spot at the phone's sensors. So the camera has no
+  IR-cut filter, or a weak one, and the robot's own IR LEDs could light the mat in the dark.
+
+Decision: the tagless world can take a mat's sight reach of 2 m (told) and 1 m (its ring seen), within the camera's
+field, and nothing in the dark. Before the world copies it: whether 940 nm LEDs on the robot light the floor and the
+foil well enough at 1-2 m (a robot session with the LEDs; the user's call on buying them), and a detector for the
+mat on these films (the foil is darker or brighter than the floor, never the same; the ring helps only within 1 m).
 
 ## Servo temperatures (both sessions)
 
