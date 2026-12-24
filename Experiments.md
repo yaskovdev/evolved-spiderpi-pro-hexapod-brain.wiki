@@ -1140,6 +1140,39 @@ remembers, and beacons only as knobs to ease the way if that fails. So the mat's
 tells it on the floor: a robot session with the mat printed (no electronics yet). This model stays as the docking's
 precision bound.
 
+## Experiment 215: the teacher with mats on the floor instead of tags on the walls (2026-12-24)
+
+**Why.** The owner's goal: a smart brain and dumb chargers, a passive mat (foil and any power supply) put anywhere on
+the floor, no tag. The Mat session (Robot-sessions, 2026-12-24) measured what the camera sees of one: the mat in normal
+light to 2-2.5 m from any side, nothing nearer than about 0.5 m (under the claws). Before the brain is taught anything
+new, the world must say what mats instead of tags cost or win the teacher as it is: they are seen from any side (a tag
+at most 60° off its face) but stand anywhere on the floor (a tag only on a wall), and the robot need not dock square.
+
+**How.** Repo 818f1c0: `SPIDER_MATS=1` (pc/teacher.sh `TAGS=m`, the run's name ends in `-m`). The flats' chargers become
+mats on free floor: any cell a start may be in (reachable from the living room, 0.53 m clear of every post, so
+`--plate-clear` takes no post away), drawn as the tags were (at least 1.5 m apart, out of each other's 2 m where a draw
+allows). The camera sees a mat within REACH (2 m) from any side, not when its centre is nearer than MAT_NEAR 0.5 m to
+the camera, hidden by walls and posts as tags were; the plate is the mat itself (DOCK 0), and the brain is told as the
+tag's normal the line of sight (mat to camera), so the teacher walks straight on instead of squaring up. Kept as in the
+tags' world, on purpose (each a later knob): an emptied mat is not seen (a real mat looks the same full or empty), the
+light is always on, the odometry exact. Same starts and posts as the tags' arenas; only the chargers' places differ.
+Teacher c38e20 (`MIFOD5KG35B50L05Z60U4Pnc38e20`), ten flats, three new arms: mats k0, mats k1 (knows every mat from
+the start), tags k1; tags k0 is exp201's (66 deaths). `OUT=exp215 pc/teacher.sh deaths`, runs/exp215. Analysis:
+`spider.deaths_compare` paired by arena with tags k0 first.
+
+**Expected.**
+
+1. Mats k0 die less than tags k0 (66): 65 %.
+2. Mats k0 at most 50 deaths: 40 %.
+3. Mats k1 within 10 deaths of tags k1 (placing and docking cost nothing): 55 %.
+4. Finding costs less with mats: (k0 - k1) smaller with mats than with tags: 60 %.
+5. Mats k0's energy not below tags k0's by 2 err: 70 %.
+
+**Decision.** Mats k0 not worse than tags k0 by 2 err: the mats' world becomes the base, and the next knobs go in
+one by one on it (an emptied mat seen; the light only some hours; the odometry's errors with a fix from the robot's own
+wall map), the pupil after. Worse by 2 err: the k1 arms tell finding from placing; films of the mats' deaths where tags
+live, and a mend of the teacher's exploring for floor chargers.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
