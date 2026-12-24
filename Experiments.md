@@ -679,6 +679,36 @@ the last walk, and the next pupil mend is exp191's input, whether the robot was 
 c38e20. It is not queued now: the block stops here to think (the user at 22:13 on 22.12), and the teacher's own 51
 deaths in these flats weigh more than the 3 its pupil adds.
 
+## 208. Is the fused training to blame, or the seeds? (2026-12-24, queued)
+
+**Question.** exp207 blamed the fused training (issue 61) for exp204's stuck deaths: with the same teacher and seeds,
+its three pupils died stuck 9, 20 and 9 times against the loop's 4, 2 and 6. But a test on the Mac (issue 61's comment
+of 24.12) found the fused kernel trains like the loop. From the same start and on the same data (exp207 s1's rounds 0
+and 1), its weights land within 0.006 of the loop's on average, against 0.18 for the loop with another shuffle of the
+batches, and the fit is the same. One torch thread or six gives the same bits. The real distils part only because
+the episodes, driven by nets a rounding apart, part ways from round 1 on, as another seed's would. Taken alone, three
+seeds against three is 1 chance in 20. Do three more seeds of each tell whether the fused training makes pupils die
+stuck, or whether exp204 drew bad seeds?
+
+**Expected** (written at 02:30 on 24.12, before any run):
+
+- The loop's seeds 4 to 6 each die stuck at most 6 times: 65 %.
+- The fused seeds 4 to 6 die stuck more often on average than the loop's: 50 %.
+- Over seeds 1 to 6 the fused pupils die stuck more than the loop's, one-sided Mann-Whitney p below 0.05: 25 %.
+- Averaged over seeds 4 to 6, the fused pupils die at least 5 times more than the loop's: 35 %.
+
+**Decision** (set now). If over seeds 1 to 6 the fused pupils die stuck more, one-sided Mann-Whitney p below 0.05, the
+fused training is to blame after all and it stays off. The next step then compares the two trainings' commands at
+the decisions by a plate over several rounds on the same data. Otherwise exp204 drew bad seeds: `FUSED=1` comes back
+(about an hour off a distil), issue 61 is closed, and exp207's Lessons are amended. Either way, a pupil is judged by
+three seeds or more.
+
+**Queued** (02:30 on 24.12, commit 7751973): `EXP=exp208 S=SEED P=4 FLATS="1 3 4 5 2 6 7 9" pc/pupil.sh pc2 ""
+MIFOD5KG35B50L05Z60U4Pnc38e20` (the loop) and the same with `EXP=exp208f FUSED=1`, for seeds 4 to 6, exp207's
+commands but for the seed. The runs go to pc2 (both arms there at once), to `runs/exp208-*`, `runs/exp208f-*`,
+`runs/fit208*` and `runs/exp208d`, `runs/exp208fd`. Analysis: the stuck deaths a seed, as `/tmp/x113/an207.sh`, with
+exp204 and exp207 for seeds 1 to 3.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
