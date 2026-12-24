@@ -1173,6 +1173,39 @@ one by one on it (an emptied mat seen; the light only some hours; the odometry's
 wall map), the pupil after. Worse by 2 err: the k1 arms tell finding from placing; films of the mats' deaths where tags
 live, and a mend of the teacher's exploring for floor chargers.
 
+## Experiment 216: what dead reckoning's errors cost the teacher (2026-12-24)
+
+**Why.** Every world so far tells the brain its true pose; the real robot has only its steps and its gyro. Before a
+fix from the robot's own wall map is built (exp217), this measures what each error costs with none: the damage the fix
+must undo, and which error it must undo first. The Camera session measured the gyro's drift after its bias is taken
+standing still: 1.3-1.9° in 20 s, about 0.08°/s. A heading off by that much a second is off by 288° in an hour, and the
+map the brain builds is then the flat smeared round, so a heading error should cost most; a scale error alone only
+stretches the map from the start (bounded), and a creep (a step drifting aside) shifts it slowly.
+
+**How.** Repo 864079c: `SPIDER_ODOMETRY="SCALE,GYRO,CREEP"` (pc/teacher.sh `TAGS` letters `o`, `g`, `c`). Each arena
+draws its own errors once (`rng [seed, 79]`, normal): steps measured `1 + SCALE z` times their length, a gyro bias of
+`GYRO z` °/s, a creep of `CREEP z` m/s along and across; the brain is told the pose they add up to from the true start
+(the map's frame is the start's). Lying, asleep or getting up, the robot stands and its pose is held (no bias, no
+creep: the brain can stop reading the gyro). Smoke films (Mac, runs/smoke216, 3600 s): flat 5 arena 2000117 lives with
+g0.01 (18 dockings) and o0.05c0.002 (22), dies at 2164 s with g0.08 (5); home arena 2000100 lives in all three
+(10-12). The tags' world (mats' exp215 runs at the same time), teacher c38e20, k0, ten flats, five arms: `o0.05`
+(scale 5 %), `g0.01` (a gyro whose bias is well taken), `g0.08` (as measured), `c0.002` (2 mm/s, the flat world's
+drift), and `o0.05g0.08c0.002` (all, as measured). Against exp201's c38e20 k0 (66 deaths). `OUT=exp216`, runs/exp216,
+Mac and pc1. Analysis: `spider.deaths_compare` paired with exp201 first.
+
+**Expected.**
+
+1. g0.08 dies more than 66 + 30: 80 %.
+2. g0.01 within 10 deaths of 66: 40 %.
+3. o0.05 within 10 deaths of 66: 55 %.
+4. c0.002 more than 66 + 10: 50 %.
+5. The three together die at least as much as g0.08: 75 %.
+
+**Decision.** g0.08 worse than 66 by 2 err: exp217 builds the heading fix first (all ten flats are rectilinear: the
+walls the camera's rays meet give the heading to a quarter turn, so a fix that snaps it to the walls' axes), then a
+position fix by matching the rays to the brain's own grid, judged on the combined arm. If g0.08 costs little: the fix
+waits, and the knob joins the base world as measured.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
