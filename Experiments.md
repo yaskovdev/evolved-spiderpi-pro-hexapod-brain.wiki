@@ -1220,7 +1220,7 @@ walls the camera's rays meet give the heading to a quarter turn, so a fix that s
 position fix by matching the rays to the brain's own grid, judged on the combined arm. If g0.08 costs little: the fix
 waits, and the knob joins the base world as measured.
 
-**Run again** (00:30 on 2026-12-25). A modelling slip in 864079c: the tag's normal (a mat's line of sight) was told
+**Run again** (00:12 on 2026-12-25). A modelling slip in 864079c: the tag's normal (a mat's line of sight) was told
 in the world's frame while the pose was the dead-reckoned one; a real camera gives it in the robot's, so the brain
 should have it turned by its own heading's error. With the gyro's error the docking point was off by the dock's
 distance out times that error, and g0.08 died in 1236 of 1280 arenas, nearly all lying down 0.16 m (median) off the
