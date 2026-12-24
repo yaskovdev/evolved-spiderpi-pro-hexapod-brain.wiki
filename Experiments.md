@@ -997,7 +997,7 @@ lives, not at the mean.
 **Decision.** By the plan: pair the known plates with the teacher's in the deaths' runs of the same arenas from the
 start (plates.tsv's known_at, every arena, not only the deaths), to see when and in which flats the pupil falls behind.
 
-## Experiment 213: when does the pupil fall behind in plates known? (2026-12-24, plan)
+## Experiment 213: when does the pupil fall behind in plates known? (2026-12-24, done: early, and behind kills both)
 
 **Why.** exp211 found the pupil knew fewer plates than c38e20 in 94 of the 139 lives where it dies asleep and the
 teacher lives; exp212 found no gap in the mean of the training world. Those 139 were chosen by the death itself, so
@@ -1020,6 +1020,37 @@ Script `/tmp/x117/an213.py` (a copy in the session files).
 **Decision.** If items 1 and 2 hold: the gap is a skill; take the flat and time where it opens (item 4) and film the
 first spell where the pupil falls behind, to see the decision that differs. If not: exp211's gap is chosen by the
 deaths (chaos); the deaths asleep need another mend than exploring.
+
+**Actual** (16:30; `an213.py` and its output in the session files): 3 of 5. 12 288 pairs (12 seeds, 8 flats, 128
+arenas). A robot dead before a time knows less by then, so the figure and the items 3 and 5 count only the pairs where
+both robots are still alive then.
+
+![Behind in plates known](images/exp213-behind.png)
+
+| Seconds | Pupil knows fewer | More | Pupil dies, c38e20 lives: behind / even | c38e20 dies, pupil lives: behind / even |
+|---|---|---|---|---|
+| 300 | 0.276 | 0.243 | 0.040 / 0.025 | 0.028 / 0.018 |
+| 900 | 0.141 | 0.117 | 0.065 / 0.014 | 0.048 / 0.007 |
+| 1800 | 0.076 | 0.084 | 0.072 / 0.008 | 0.050 / 0.003 |
+| 3600 | 0.053 | 0.055 | 0.057 / 0.004 | 0.041 / 0.002 |
+
+1. ✗ At 1800 s the pupil knows fewer in fewer pairs than it knows more (0.076 against 0.084).
+2. ✓ The excess is +0.034 +- 0.007 at 300 s and +0.024 +- 0.005 at 900 s, then gone.
+3. ✓ Of the 62 deaths asleep where c38e20 lives and both were alive at 1800 s, 41 were behind then (66 %).
+4. ✗ At 1800 s the excess is the other way (-0.007): flat 7 has the pupil ahead in 154 pairs, behind in 86.
+5. ✓ Behind at 1800 s, the pupil dies where the teacher lives in 7.2 % of the pairs, against 0.8 % when they know as
+   many (nine times).
+
+**Lessons.** Plates known decide lives, for both robots: when c38e20 is the one behind, it dies where the pupil lives
+in 5.0 % of the pairs against 0.3 %. Being behind is mostly chance (as often one way as the other from 1800 s on);
+the pupil's own part is small: it finds plates a little slower in the first 15 minutes (behind in 1683 pairs at 900 s,
+the teacher in 1395) and dies a little more often when behind (6.5 % against 4.8 %). Of its 340 deaths where c38e20
+lives (c38e20 has 253 the other way), those two explain some tens. exp211's 94 of 139 were mostly picked by the
+deaths themselves.
+
+**Decision.** By the plan: not a skill gap worth a mend of the pupil. The lever is the plates known early, for both:
+the teacher should find plates sooner (in every flat, the user's worry of 21.12 about worlds where exploring does not
+pay), and the pupil copies it. Next is a teacher's exploring mend, the user's call.
 
 ## What the literature says
 
