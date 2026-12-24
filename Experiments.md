@@ -808,6 +808,39 @@ pupil learns from: what is it at those stops that the pupil reads otherwise?
 next pupil step is to compare the fits' decisions at a stop with the teacher's: the stops the pupil sleeps through
 against those it gets up at, what it senses at each.
 
+## 210. What the pupil reads at the stops it sleeps through (2026-12-24, planned)
+
+**Why.** exp209's input did not lower the late get-ups as a charge stops (0.554 an episode against 0.486): the pupil
+gets up at once at 99 % of the teacher's calls there, and the 1 % it lies on through cost 800 to 1200 s each. The
+teacher calls to get up only at the stop's own decision: at the next it is waiting (`fast_reflex.teach`: `stopped`
+holds one decision, and with the battery above `--teach-wait` 0.3 and a charge since lying down it says lie on). So
+one missed decision costs a whole wait. What sets those calls apart?
+
+**How.** `spider.distil_fit --stops FILE` (repo 9c54290) saves each of the teacher's calls to get up as a charge
+stops while the pupil drives: the inputs and both commands at the call and the decision before, how many decisions
+the pupil lay on after it, and the inputs where it got up at last. On pc2, for exp209's six Utc pupils and the six
+fused Ut pupils (exp204 s1 to s3, exp208f s4 to s6), each in both worlds, 128 episodes of 6 h (four times the fits'):
+`runs/stops210/{Utc,Ut}-s<seed>-r<0|1>.npz`, logs `runs/stops210/*.txt`. Analysis: `/tmp/x115/an210.py` (a copy in
+the session files): late against at-once calls, each input's AUC, the pupil's sleep output at the late calls, what
+changed when it got up. A smoke run on the Mac (Utc s2, 8 robust episodes of 4000 s) gave 5 late calls of 110; in all
+5 the memory held lit a plate within 1 m (the way 0.1 m: the plate it lay on, just off its centre, which the memory
+had not yet marked dark), and it got up as the battery fell to about 0.28. The Expected below is written knowing that.
+
+**Expected.**
+
+- In both pupils, an input alone sets the late calls apart with AUC at least 0.8 or at most 0.2: 70 %.
+- That input is the plate held lit within 1 m (near 1 m) or its distance: 60 %.
+- Of the late calls, at least half have the plate held lit within 0.4 m (`NEAR_DOCK`): 60 %.
+- Of the late calls, at least half end with the battery within 0.05 of 0.3 (the teacher's wait ends): 45 %.
+- The pupil's sleep output at the late calls is near the boundary (within 0.5 of 0) in at least half: 25 %.
+- Utc and Ut late a call within twice the error of each other: 80 %.
+
+**Decision.** If the late calls are the plate held lit within reach (the robot lies just off it as it stops), the
+teacher's own call is the oddity: it gets up to walk 0.1 m to a plate that has just stopped charging it. Then mend the
+teacher (at a stop, a plate held lit within `NEAR_DOCK` is the one it lay on: treat it as dark) and check its deaths
+first (exp149's rule against c38e20). If no input sets them apart and the output is near the boundary, weigh the stop
+decisions more in distil's loss (like `--plate-weight`). Else films of three late calls.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
