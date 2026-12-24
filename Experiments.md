@@ -881,6 +881,27 @@ stops with the plate shown within the pad split from the rest (line "as a charge
 pupil step: where the pupil dies asleep and c38e20 lives (the same arenas), what it does otherwise before it lies
 down (where, with what battery and which plates known).
 
+## Experiment 211: where the pupil dies asleep and c38e20 lives (plan)
+
+*Planned at 15:47 on 24.12, before looking at the rows.* No new runs: the deaths already written. Twelve seeds of
+c38e20's Ut pupil (runs/exp204d and exp207d seeds 1-3, exp208fd and exp208d seeds 4-6; eight flats 1 3 4 5 2 6 7 9,
+k0) against c38e20 (runs/exp201, the same flats and arenas). The pupil dies asleep 22 times a seed, the teacher 10
+(exp207, exp208). Take each of the pupil's asleep deaths in an arena and world where c38e20 lives and read from its
+deaths.tsv and plates.tsv row: where it lay down for the last time (`slept_plate`, `slept_lit`), its battery at the
+last wake, how many plates it knew as it died (`known_at` at most `lived`), whether its map still held a frontier
+(`frontier` finite), and whether a plate lit at its last wake was within its reach by the true way.
+
+**Expected.**
+
+1. Of those deaths, at least 60 % lay down on a dark plate (within 0.15 m): 65 %.
+2. At least half still had a frontier: 45 %.
+3. At least half knew fewer than four plates: 50 %.
+4. At least 30 % had a lit plate within reach at the last wake: 40 %.
+
+**Decision.** If items 2 and 3 hold (it lies down hungry where the teacher would explore, its U4 rule), weight those
+decisions in the distil loss, as `--plate-weight` and `--dock-weight` do for others. If item 4 holds, the same for
+the calls to get up for a lit plate. Else films of four such arenas, both drivers (pc/pupil_films.sh).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
