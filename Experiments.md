@@ -773,10 +773,10 @@ input after the charge since lying down, grown in with zero weights) get up at o
 get-ups were not what kills: films of its asleep deaths where c38e20 lives come next. If they did not fall, the pupil
 does not learn the input: the fits' decisions at a stop are compared with the teacher's before any other pupil mend.
 
-**Queued** (11:00 on 24.12, commit 616f54c): `EXP=exp209 S=SEED P=4 TAGS=Utc FUSED=1 FLATS="1 3 4 5 2 6 7 9" pc/pupil.sh pc2 ""
-MIFOD5KG35B50L05Z60U4Pnc38e20` for seeds 1 to 6, exp204's and exp208f's commands but for the tag: pc2 tasks 3868 to
-3939 (pc1 is asleep), to `runs/exp209-*`, `runs/fit209-*` and `runs/exp209d`. Analysis: as exp208's (`/tmp/x114/an208.sh`), each
-seed against the fused Ut seed of its number and c38e20, and the fits' late get-ups.
+**Queued** (10:54 on 24.12, commit 616f54c): `EXP=exp209 S=SEED P=4 TAGS=Utc FUSED=1 FLATS="1 3 4 5 2 6 7 9" pc/pupil.sh
+pc2 "" MIFOD5KG35B50L05Z60U4Pnc38e20` for seeds 1 to 6, exp204's and exp208f's commands but for the tag: pc2 tasks 3868
+to 3939 (pc1 is asleep), to `runs/exp209-*`, `runs/fit209-*` and `runs/exp209d`. Analysis: as exp208's
+(`/tmp/x114/an208.sh`), each seed against the fused Ut seed of its number and c38e20, and the fits' late get-ups.
 
 ## What the literature says
 
