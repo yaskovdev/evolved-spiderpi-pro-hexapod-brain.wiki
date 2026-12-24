@@ -902,6 +902,12 @@ last wake, how many plates it knew as it died (`known_at` at most `lived`), whet
 decisions in the distil loss, as `--plate-weight` and `--dock-weight` do for others. If item 4 holds, the same for
 the calls to get up for a lit plate. Else films of four such arenas, both drivers (pc/pupil_films.sh).
 
+**Films (planned at 16:12, after the rows; queued before any film was seen).** The rows (below, in the Actual) left
+the decision to the films. The four arenas where the most seeds die so: flat 5 robust 2000147 (7 of 12 seeds) and
+flat 6 robust 2000122 (6) by seed 1 (exp204), flat 6 nominal 2000127 (6) and flat 9 nominal 2000127 (5) by seed 2,
+3200 s each, and c38e20 in the same four, pc2 to runs/film211 (`pc/pupil_films.sh`, `pc/teacher.sh films`). Expected:
+in at least 3 of 4 the two lives part first where the pupil lies down and c38e20 stays up or walks on: 55 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
