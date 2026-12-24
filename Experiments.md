@@ -1052,7 +1052,7 @@ deaths themselves.
 the teacher should find plates sooner (in every flat, the user's worry of 21.12 about worlds where exploring does not
 pay), and the pupil copies it. Next is a teacher's exploring mend, the user's call.
 
-## Experiment 214: can the robot lie on a charging mat by UWB ranges alone? (2026-12-24, planned)
+## Experiment 214: can the robot lie on a charging mat by UWB ranges alone? (2026-12-24, done: yes, even the prototype)
 
 **Why.** The owner wants chargers without tags: a mat on the floor anywhere (not only by a wall), that the robot finds
 in the dark too, with a Qorvo DWM3000 under it as its smell (UWB two-way ranging: the range through walls, no direction;
@@ -1092,6 +1092,53 @@ are guesses (sigma, bias, dh, the lying noise) stay flags, to be replaced by the
 as the mat to print, and its walker's seconds and lies become the flats' docking (a macro: the dock's place known only
 by ranges, the cost drawn from this model) in place of the tag. If no mat reaches it, the next senses to weigh are a
 second antenna (phase difference, a bearing; the DWM3000 has one antenna) or the camera on the mat.
+
+**Actual** (Mac 1706-1709, all a success, 18:57-19:01; `runs/exp214`; repo f8e4469): 6 of 7. One change after the plan,
+before any of these runs: the smoke run's walker missed by 4 cm with no noise at all, because it trusted its counted
+path while the gait creeps (2 mm/s) and the step and the gyro are off. The walker now fits those errors too (the step's
+scale, the gyro's offset, the creep forward and sideways, each held by a prior of its drawn size) along with the dock:
+with no noise it lies within 1.5 cm (the 2 cm it calls arrived). `tests/test_uwb_dock.py` holds it to 3 cm with the
+steps 10 % off.
+
+| mat e | sigma | first lie | within 3 | s to charge, median / 90th | first miss, median / 90th |
+|---|---|---|---|---|---|
+| 0.04 | 0.02 | 0.678 | 0.991 | 35 / 58 | 0.029 / 0.056 |
+| 0.04 | 0.05 | 0.461 | 0.969 | 45 / 66 | 0.042 / 0.083 |
+| 0.04 | 0.10 | 0.319 | 0.889 | 52 / 87 | 0.055 / 0.127 |
+| 0.09 | 0.02 | 0.991 | 1.000 | 31 / 39 | 0.029 / 0.056 |
+| 0.09 | 0.05 | 0.922 | 1.000 | 32 / 44 | 0.042 / 0.083 |
+| 0.09 | 0.10 | 0.773 | 1.000 | 34 / 56 | 0.055 / 0.127 |
+| 0.20 | 0.02 | 1.000 | 1.000 | 31 / 39 | 0.029 / 0.056 |
+| 0.20 | 0.05 | 0.998 | 1.000 | 31 / 40 | 0.042 / 0.083 |
+| 0.20 | 0.10 | 0.973 | 1.000 | 32 / 43 | 0.055 / 0.127 |
+
+On e 0.09, sigma 0.05: dh 0.05 first lie 0.941 (median 32 s, miss 0.039); the scale error 0.10 0.913 (32 s, 0.043); the
+bias 5 cm 0.821 (33 s, 0.053), within three 0.999. The misses are the same for every mat (the same seeds; the mat only
+decides which charge).
+
+![Charged within k lies and the first lie's miss](images/exp214-mat.png)
+
+1. The prototype's mat at sigma 0.05 charged on the first lie in under half: 0.461. Yes.
+2. e 0.09 at sigma 0.05 on the first lie in at least 70 %: 0.922. Yes.
+3. e 0.20 at sigma 0.10 on the first lie in at least 95 %: 0.973. Yes.
+4. e 0.09 at sigma 0.05 within three lies in at least 90 %: 1.000. Yes.
+5. Its median seconds under 60: 32. Yes.
+6. dh 0.05 against 0.15 moves the first-lie share by under 10 points: +1.9. Yes.
+7. The scale error 0.10 lowers it by at least 10 points: -0.9. No: the walker learns the scale from the ranges.
+
+**Lessons.** Ranges alone put the belly within about 4 cm (median) at 5 cm noise, if the walker counts its own path's
+errors in the fit; the height between the antennas hardly matters, since the centring comes from the ranges taken
+farther out. A bias the fit cannot tell from the distance (5 cm) costs the most of the knobs tried. The model is kind
+where the world is not: open floor (no walls bending the ranges), no outliers, the belly landing within 1 cm of where it
+stood; all guesses to replace by the modules' readings.
+
+**Decision.** By the rule the prototype's mat (e 0.04, Ø280) already charges within three lies in 0.969 at sigma 0.05:
+no bigger mat is needed for UWB; R = 200 (e about 0.09, Ø590) would charge on the first lie in 0.92 instead of 0.46. But
+the owner has since set the aim (18:41-18:56): the complexity in the brain, the chargers as simple as can be, so first a
+passive mat (foil and any supply, no beacon) the robot finds by its camera (in the dark by its own infrared light) and
+remembers, and beacons only as knobs to ease the way if that fails. So the mat's size will be set by how far the camera
+tells it on the floor: a robot session with the mat printed (no electronics yet). This model stays as the docking's
+precision bound.
 
 ## What the literature says
 
