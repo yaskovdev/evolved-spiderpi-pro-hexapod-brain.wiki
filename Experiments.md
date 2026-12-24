@@ -944,7 +944,7 @@ memory knew no lit plate). The films' finding leads: mend the pupil's exploring.
 `distil_fit` counts each driver's spells exploring (got up aiming at the frontier), the plates found in them and the
 touching, so a mend can be judged on the training world before the deaths.
 
-## Experiment 212: does the pupil explore worse on the training world? (2026-12-24, queued)
+## Experiment 212: does the pupil explore worse on the training world? (2026-12-24, done: no, it explores as well)
 
 **Why.** exp211 found the pupil dies asleep because it knows fewer plates than c38e20 in the same arena: its spells
 exploring come back empty where the teacher's find a plate. A mend (a loss weight on exploring decisions, say) needs a
@@ -970,6 +970,32 @@ at the end; the pupil 10.6, 66 s, 0.235, 6.25. The Expected below is written kno
 **Decision.** If items 1 and 2 hold, the gap shows on the training world: mend it (exploring decisions weighted in
 distil's loss, judged by this measure and then by deaths). If not, the fits' world hides it: pair the known plates
 with the teacher's in the deaths' rows of the same arenas from the start (exp211's lesson) and look for the mend there.
+
+**Actual** (pc2 3972-3983, all a success, 16:20; `runs/explore212`; `an212.py` in the session files): 1 of 4.
+
+![Spells exploring by driver](images/exp212-spells.png)
+
+| Mean of the 12 fits | Teacher drives | Pupil drives | Pupil less teacher |
+|---|---|---|---|
+| Spells an episode | 10.16 | 9.90 | -0.26 +- 0.12 |
+| Seconds a spell | 56.0 | 57.8 | +1.75 +- 0.43 |
+| Share that found a plate | 0.253 | 0.256 | +0.004 +- 0.003 |
+| Plates found an episode | 5.29 | 5.29 | +0.003 +- 0.015 |
+| Plates known at the end | 5.54 | 5.56 | +0.018 +- 0.007 |
+
+1. ✗ The share found is not lower: 0.256 against 0.253, lower in 3 of 12.
+2. ✗ The pupil knows fewer plates at the end in 2 of 12, not 8.
+3. ✓ Its spells are longer, by 1.75 s (0 of 12 shorter).
+4. ✗ Not lower by 0.03.
+
+**Lessons.** On the training world (the same nine flats, 6 h episodes) the pupil explores as its teacher does: as
+many plates found, in as many spells, each a little longer. Its deaths there are no worse either (86 against the
+teacher's 90 over the 12 fits' 1536 lives each). exp211's gap is rare: 139 lives of about 12 000 (12 seeds of about
+1000 arenas), about 1 %, and a mean over every spell cannot see it. A measure for an exploring mend must look at those
+lives, not at the mean.
+
+**Decision.** By the plan: pair the known plates with the teacher's in the deaths' runs of the same arenas from the
+start (plates.tsv's known_at, every arena, not only the deaths), to see when and in which flats the pupil falls behind.
 
 ## What the literature says
 
