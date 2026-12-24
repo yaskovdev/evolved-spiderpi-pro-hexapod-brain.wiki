@@ -1229,6 +1229,36 @@ odometry test checks its turn off the told heading is the true one). The arms wi
 together, all ten flats, and g0.01 home) run again on pc2 with the same commands; g0.01's other flats had not started
 (pc1, they run with the fix); o0.05 and c0.002 do not turn the heading and stand.
 
+**Actual** (01:18 on 2026-12-25). 3 of 5. Deaths in both worlds against the tags' 66 (robust 51, nominal 15):
+
+| arm | deaths | paired with tags | stuck | energy paired |
+|---|---|---|---|---|
+| o0.05 | 77 | +11 ± 7.4 | 5 | -0.109 ± 0.087 |
+| c0.002 | 77 | +11 ± 8.3 | 4 | -0.153 ± 0.095 |
+| g0.01 | 263 | +197 ± 15.3 | 109 | -3.192 ± 0.209 |
+| g0.08 | 989 | +923 ± 30.5 | 495 | -10.109 ± 0.230 |
+| all three | 992 | +926 ± 30.6 | 427 | -10.188 ± 0.231 |
+
+1. g0.08 dies more than 96: holds (989 of 1280 arenas).
+2. g0.01 within 10 of 66: fails (263).
+3. o0.05 within 10 of 66: fails, just (77; paired +11 ± 7.4, within 2 err).
+4. c0.002 more than 76: holds, just (77; paired +11 ± 8.3, within 2 err).
+5. The three together at least as many as g0.08: holds (992 vs 989).
+
+![exp216 deaths](images/exp216-deaths.png)
+
+**Lessons.** A step's scale off by 5 % and a creep of 2 mm/s cost nothing beyond the error. Any gyro bias kills: even
+0.01°/s (an hour's 36°) triples the deaths, and the measured 0.08°/s kills three arenas in four, half of them stuck
+(the smeared map walls the robot in, or out of the free floor). The heading's error is the one to undo, and to near
+zero: a few degrees off already move a plate's mark by a tenth of the way walked.
+
+**Decision.** As planned: exp217, a heading fix from the walls. The replay of raw rays (7200 s, the mats' world, the
+walls' axes read from a 20 s cloud of ray ends) says how well it can do: with the measured camera errors the heading
+is off by 8.5° median, 30° at p90 (flat 5); with the error field off, 1.5-2° median, 4.5-7.5° at p90 (home, flat 5).
+So the fix depends on the error field's cell (`MEASURED_CELL`, 0.5 m, a guess: the films do not say how far a look's
+error reaches), which bends the walls the camera sees. A robot session that films straight walls from several places
+would tell how straight the camera keeps them.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
