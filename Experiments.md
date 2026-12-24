@@ -1027,7 +1027,7 @@ both robots are still alive then.
 
 ![Behind in plates known](images/exp213-behind.png)
 
-| Seconds | Pupil knows fewer | More | Pupil dies, c38e20 lives: behind / even | c38e20 dies, pupil lives: behind / even |
+| Seconds | Pupil fewer | More | Pupil dies, c38e20 lives: behind / even | c38e20 dies, pupil lives: behind / even |
 |---|---|---|---|---|
 | 300 | 0.276 | 0.243 | 0.040 / 0.025 | 0.028 / 0.018 |
 | 900 | 0.141 | 0.117 | 0.065 / 0.014 | 0.048 / 0.007 |
