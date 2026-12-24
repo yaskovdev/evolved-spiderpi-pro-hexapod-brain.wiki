@@ -808,7 +808,7 @@ pupil learns from: what is it at those stops that the pupil reads otherwise?
 next pupil step is to compare the fits' decisions at a stop with the teacher's: the stops the pupil sleeps through
 against those it gets up at, what it senses at each.
 
-## 210. What the pupil reads at the stops it sleeps through (2026-12-24, planned)
+## 210. What the pupil reads at the stops it sleeps through (2026-12-24, done: the teacher's call is the odd one)
 
 **Why.** exp209's input did not lower the late get-ups as a charge stops (0.554 an episode against 0.486): the pupil
 gets up at once at 99 % of the teacher's calls there, and the 1 % it lies on through cost 800 to 1200 s each. The
@@ -840,6 +840,46 @@ teacher's own call is the oddity: it gets up to walk 0.1 m to a plate that has j
 teacher (at a stop, a plate held lit within `NEAR_DOCK` is the one it lay on: treat it as dark) and check its deaths
 first (exp149's rule against c38e20). If no input sets them apart and the output is near the boundary, weigh the stop
 decisions more in distil's loss (like `--plate-weight`). Else films of three late calls.
+
+**Actual** (pc2 3940-3963, all a success, 14:49; `runs/stops210`; `an210.py` and `probe210.py` in the session
+files): 4 of 6. Of about 91,000 calls in each pupil, Utc lay on late through 795 (0.0087), Ut through 752 (0.0083),
+a median 515 s each; none died lying. One input sets them apart: the plate shown within 1 m (AUC 0.999 Utc, 0.975 Ut).
+At every late call of Utc (95 % of Ut's) the plate shown is 0.10 to 0.12 m away: the very plate it lies on, just past
+`ON_PLATE` (0.1 m) but within the charging pad (0.15 m), where it has just charged. Of the 938 (Utc) and 848 (Ut)
+calls with a plate that near, the pupil lies on through 85 %; of the others, through 1 (Utc) and 36 (Ut). It gets up
+at last as the senses show another plate (3 m away a median), with the battery at 0.73, not at the wait's 0.3.
+
+A probe of 16 robust episodes (`probe210.py`, Utc s2: 10 late of 260) shows the memory at the stop: it holds the plate
+dark at once (`until` 1200 s on), as `--dark-when-emptied` should. But the plate is still shown: with no frontier left
+(frontier sensed at 4 % of the late calls, 12 % of the others), `--dark-idle` shows the plates held dark at any
+battery, the nearest first (experiment 149: fed with nothing left to find, go back to a plate and wait there). The
+teacher reads a plate 0.1 to 0.12 m off as not under it, so it calls to get up and step those centimetres onto the dark
+plate it lies on, there to lie down and wait for the relight by the same rule. The pupil just lies on and waits. So
+these late get-ups are not the pupil's misses: the teacher's call is the odd one, and it costs nothing either way (a
+step of a few seconds). The "late get-ups" line of the fits has counted them since exp131.
+
+![exp210: the teacher's calls to get up as a charge stops while the pupil drives, the late ones against those it got
+up at at once: the battery and the plate's distance shown at the call, and the pupil's sleep output at the late
+ones](images/exp210-stops.png)
+
+- An input alone sets the late calls apart with AUC at least 0.8 or at most 0.2, in both pupils: ✓ (the plate within
+  1 m, 0.999 and 0.975).
+- That input is the plate within 1 m or its distance: ✓.
+- Of the late calls, at least half have the plate shown within 0.4 m: ✓ (100 % and 95 %).
+- Of the late calls, at least half end with the battery within 0.05 of 0.3: ✗ (4.5 % and 6.4 %).
+- The pupil's sleep output at the late calls is within 0.5 of 0 in at least half: ✗ (29 %).
+- Utc and Ut late a call within twice the error of each other: ✓ (0.0087 and 0.0083, error about 0.0003 each).
+
+**Lessons.** The plan took the plate for one held lit; it is held dark and shown by `--dark-idle`. A rare
+disagreement with the teacher is worth reading at the memory before mending the pupil: exp209's input aimed at a
+miss that was not one. The pupil copies the teacher's stops well; its extra deaths (58 against 51, asleep 22 against
+10) come from elsewhere.
+
+**Decision.** No teacher mend for this (it costs nothing). `distil_fit --events` gets the calls to get up as a charge
+stops with the plate shown within the pad split from the rest (line "as a charge stops, its plate shown", commit
+0c0df10; on 8 episodes of Utc s2 the plain line keeps no late call), so the fits' line counts the real misses. The next
+pupil step: where the pupil dies asleep and c38e20 lives (the same arenas), what it does otherwise before it lies
+down (where, with what battery and which plates known).
 
 ## What the literature says
 
