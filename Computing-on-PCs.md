@@ -112,6 +112,12 @@ too old for it.
 - **Pause a machine** (to free its CPUs for a while): `pueue pause` stops the runs where they are (SIGSTOP: their memory
   stays taken) and starts no new ones; `pueue start` lets them go on. On the PCs:
   `ssh pc1 'wsl -d Ubuntu-22.04 --cd ~ -- .local/bin/pueue pause'`.
+- **Lights** (for the night): `bash pc/lights.sh off|on [HOST...]` on the Mac (default pc1 pc2) switches the PCs' RGB
+  lighting off and back on with OpenRGB in their Windows (a portable copy in `%USERPROFILE%\OpenRGB`, downloaded on
+  first use); runs going on are not touched. `off` saves the lighting into OpenRGB's profile `before-off` first, which
+  `on` loads. The RGB RAM needs the PawnIO driver (`winget install -e --id namazso.PawnIO`). On 24.12 it darkened pc1
+  (MSI board and its fans, Gigabyte RTX 3080 Ti, HyperX RAM) and pc2 (ASRock board, its fans and the CPU cooler, MSI
+  RTX 3090).
 - **Watch**: `pc/watch.sh [-b prefix]... [hosts]` on the Mac (hosts `mac pc1 pc2` by default) exits as soon as a queued
   run ends on any machine, done or failed, a machine has nothing running or queued (idle, from the start too), or a PC
   does not answer three polls; left running in the background, it tells at once that a run is to be fetched and scored
