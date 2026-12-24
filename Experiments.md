@@ -743,6 +743,41 @@ test of the mechanism comes before a costly experiment.
 gets an Addition, and pupils are judged by three seeds or more. Next pupils are trained fused, which saves about 45
 minutes of a distil on pc2.
 
+## 209. The pupil that senses whether it was charging at the last decision (2026-12-24, queued)
+
+**Question.** exp191 left the pupil's late get-ups: as a charge stops, the teacher gets up at once, but its pupil
+lies on for about 1000 s 0.3 to 1.5 times an episode (c38e20's fused pupils, exp204 and exp208: 0.486 an episode
+over their twelve fits). The teacher tells the stop by its own state, whether it was charging at the last decision
+(`fast_reflex.teach`'s state[10]); the pupil senses only whether it charges now, and its memory does not learn the
+step. c38e20's fused pupils die 60.7 times a seed in the eight flats, 22.2 of them asleep, against the teacher's 51
+and 10. Does a pupil that also senses whether it was charging at the last decision (`--sense-charged 2`, a last
+input after the charge since lying down, grown in with zero weights) get up at once, and die less?
+
+**Seen before this plan** (10:50 on 24.12): exp204's and exp208's Actuals and fits (late get-ups a seed: fused 0.12 to
+0.97 a fit, loop 0.09 to 1.53), and a smoke of the new tag (two rounds, a graft, four arenas): no run of this plan.
+
+**Expected** (written at 10:50 on 24.12, before any run):
+
+- Over its twelve fits, the new pupil's late get-ups as a charge stops fall below half of the fused Ut pupils'
+  (0.243 an episode or fewer): 45 %.
+- Averaged over its six seeds, it dies asleep fewer times than the fused Ut pupils (22.2): 65 %; 17 or fewer: 30 %.
+- Averaged over its six seeds, it dies fewer times than the fused Ut pupils (60.7): 65 %.
+- Its six seeds die fewer times than Ut's twelve (exp204, exp207, exp208, both trainers; 58.25 on average),
+  one-sided Mann-Whitney p below 0.1: 30 %.
+- Paired by arena with c38e20 over both worlds, its six seeds as one gather no less energy than c38e20 by more than
+  twice the error: 80 %.
+
+**Decision** (set now). If the new pupil's seeds die fewer times than Ut's twelve (one-sided Mann-Whitney p below
+0.1) and its energy is not below c38e20's by more than twice the error, the input joins the pupil's recipe
+(`pc/pupil.sh`'s default tag becomes Utc). If its late get-ups fell below half but its deaths did not, the late
+get-ups were not what kills: films of its asleep deaths where c38e20 lives come next. If they did not fall, the pupil
+does not learn the input: the fits' decisions at a stop are compared with the teacher's before any other pupil mend.
+
+**Queued** (11:00 on 24.12, commit 616f54c): `EXP=exp209 S=SEED P=4 TAGS=Utc FUSED=1 FLATS="1 3 4 5 2 6 7 9" pc/pupil.sh pc2 ""
+MIFOD5KG35B50L05Z60U4Pnc38e20` for seeds 1 to 6, exp204's and exp208f's commands but for the tag: pc2 tasks 3868 to
+3939 (pc1 is asleep), to `runs/exp209-*`, `runs/fit209-*` and `runs/exp209d`. Analysis: as exp208's (`/tmp/x114/an208.sh`), each
+seed against the fused Ut seed of its number and c38e20, and the fits' late get-ups.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
