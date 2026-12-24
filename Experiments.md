@@ -1173,6 +1173,20 @@ one by one on it (an emptied mat seen; the light only some hours; the odometry's
 wall map), the pupil after. Worse by 2 err: the k1 arms tell finding from placing; films of the mats' deaths where tags
 live, and a mend of the teacher's exploring for floor chargers.
 
+**Actual** (00:10 on 2026-12-25; 5 of 5). Mats win by far: mats k0 31 deaths against the tags' 66 (paired by arena
+-35 ± 7.4; robust 31 vs 51, nominal 0 vs 15), energy +1.345 ± 0.089. Mats k1 30 (tags k1 40), so finding costs mats
+1 death and tags 26. On the not-slow line (robust at gain 0.7 and above, and nominal; 1180 arenas) mats die 3 times
+against the tags' 26; of the mats' 31 deaths 28 are robust arenas below gain 0.7. Where both live (1204 of 1280),
+mats walk 32 m a life less, touch 64 s less and lie asleep 243 s more: a mat is seen from any side and stands on the
+open floor, so the walks to it are short and straight and need no squaring up to a wall. The world still spares the
+mats what the real ones will cost (an emptied mat unseen, the light always on, the odometry exact), each a knob to
+come.
+
+![exp215](images/exp215-deaths.png)
+
+**Decision** (the plan's rule). Mats k0 are not worse: the mats' world is the base. The next knobs go in on it one by
+one; exp216 (odometry) ran in the tags' world, and its fix (exp217) is judged in the mats' world.
+
 ## Experiment 216: what dead reckoning's errors cost the teacher (2026-12-24)
 
 **Why.** Every world so far tells the brain its true pose; the real robot has only its steps and its gyro. Before a
