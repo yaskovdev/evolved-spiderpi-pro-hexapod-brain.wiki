@@ -743,7 +743,7 @@ test of the mechanism comes before a costly experiment.
 gets an Addition, and pupils are judged by three seeds or more. Next pupils are trained fused, which saves about 45
 minutes of a distil on pc2.
 
-## 209. The pupil that senses whether it was charging at the last decision (2026-12-24, queued)
+## 209. The pupil that senses whether it was charging at the last decision (2026-12-24, done: no change; not joined)
 
 **Question.** exp191 left the pupil's late get-ups: as a charge stops, the teacher gets up at once, but its pupil
 lies on for about 1000 s 0.3 to 1.5 times an episode (c38e20's fused pupils, exp204 and exp208: 0.486 an episode
@@ -777,6 +777,36 @@ does not learn the input: the fits' decisions at a stop are compared with the te
 pc2 "" MIFOD5KG35B50L05Z60U4Pnc38e20` for seeds 1 to 6, exp204's and exp208f's commands but for the tag: pc2 tasks 3868
 to 3939 (pc1 is asleep), to `runs/exp209-*`, `runs/fit209-*` and `runs/exp209d`. Analysis: as exp208's
 (`/tmp/x114/an208.sh`), each seed against the fused Ut seed of its number and c38e20, and the fits' late get-ups.
+
+**Actual** (pc2 idle at 13:00 on 24.12, all 72 tasks a success; `FETCH=1 PNG=1 bash /tmp/x115/an209.sh`): 3 of 5
+items (one of them a tie), and by the rule the input does not join. The pupil does not use it: its late get-ups as a
+charge stops are 0.554 an episode over its twelve fits (0.16 to 1.12), against the fused Ut pupils' 0.486 and the
+loop's 0.528 (one-sided Mann-Whitney against the fused, p 0.78). Its six seeds die 50, 58, 59, 50, 57 and 75 times
+(58.2), Ut's twelve 58.25 on average (p 0.43), the fused six 60.7 (p 0.17). Asleep it dies 22.0 times a seed against
+22.2. Paired by arena with c38e20 over both worlds, the six seeds as one gather −0.034 ± 0.084 of energy (the fused
+Ut six −0.090 ± 0.084); not slow, they die 166 times against Ut's 178, more asleep (86 against 78) and fewer stuck (30
+against 41) and astray (47 against 56).
+
+![exp209: deaths and asleep deaths a seed in the eight flats, c38e20's pupil Ut by the loop and fused and Utc (fused,
+sensing whether it was charging at the last decision); right: the late get-ups as a charge stops in each
+fit](images/exp209-seeds.png)
+
+- Over its twelve fits, the new pupil's late get-ups fall below half of the fused Ut pupils': ✗ (0.554 against 0.486).
+- Averaged over its six seeds, it dies asleep fewer times than the fused Ut pupils: ✓ (22.0 against 22.2, a tie); 17
+  or fewer: ✗.
+- Averaged over its six seeds, it dies fewer times than the fused Ut pupils: ✓ (58.2 against 60.7, p 0.17).
+- Its six seeds die fewer times than Ut's twelve, one-sided Mann-Whitney p below 0.1: ✗ (p 0.43).
+- Paired by arena with c38e20, its six seeds as one gather no less energy than c38e20 by more than twice the error: ✓
+  (−0.034 ± 0.084).
+
+**Lessons.** Sensing the step did not teach the pupil to get up at once. Its late get-ups are rare: in the fits it
+gets up at once at 99 % of the stops (about 57 an episode), and the 0.5 an episode left lie on for 800 to 1200 s each.
+An input that tells every stop cannot mend what goes wrong at 1 % of them unless those stops differ in something the
+pupil learns from: what is it at those stops that the pupil reads otherwise?
+
+**Decision.** By the plan: the input does not join (`pc/pupil.sh` keeps Ut, the Utc tag stays for the record). The
+next pupil step is to compare the fits' decisions at a stop with the teacher's: the stops the pupil sleeps through
+against those it gets up at, what it senses at each.
 
 ## What the literature says
 
