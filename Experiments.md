@@ -1057,8 +1057,8 @@ pay), and the pupil copies it. Next is a teacher's exploring mend, the user's ca
 **Why.** The owner wants chargers without tags: a mat on the floor anywhere (not only by a wall), that the robot finds
 in the dark too, with a Qorvo DWM3000 under it as its smell (UWB two-way ranging: the range through walls, no
 direction; Qorvo gives 10 cm accuracy). The mat of the prototype
-(`spiderpi-pro-belly-charging-dock-proof-of-concept`, commit f84b218) is concentric: the heading does not matter, the belly's centre may miss the mat's by e =
-`pad_tolerance` = 40 mm; the disc's radius is e and the mat is 2(R + e) across, R the contacts' spacing (100 mm:
+(`spiderpi-pro-belly-charging-dock-proof-of-concept`, commit f84b218) is concentric: the heading does not matter,
+the belly's centre may miss the mat's by e = `pad_tolerance` = 40 mm; the disc's radius is e and the mat is 2(R + e) across, R the contacts' spacing (100 mm:
 Ø280). A larger R allows a larger e (R = 200 mm: e about 96 mm, Ø590); a striped mat of three or more contacts with
 diodes (as the Droplets robots) takes any miss within the mat. Before the flats lose their tags, a small model must
 say whether ranges alone put the belly within e, and which mat it takes. One trap: the robot's UWB antenna rides
