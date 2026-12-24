@@ -117,7 +117,9 @@ too old for it.
   first use); runs going on are not touched. `off` saves the lighting into OpenRGB's profile `before-off` first, which
   `on` loads, then sets the Razer mice to their rainbow (the profile holds them black). The RGB RAM needs the PawnIO
   driver (`winget install -e --id namazso.PawnIO`). On 24.12 it darkened pc1 (MSI board and its fans, Gigabyte RTX 3080
-  Ti, HyperX RAM) and pc2 (ASRock board, its fans and the CPU cooler, MSI RTX 3090).
+  Ti, HyperX RAM) and pc2 (ASRock board, its fans and the CPU cooler, MSI RTX 3090). A device whose only mode is Direct
+  (pc2's Corsair K55 RGB PRO keyboard) lights up again as soon as OpenRGB exits, so `off` leaves an OpenRGB in the
+  background holding it black (till `on`, the next `off` or a reboot).
 - **Watch**: `pc/watch.sh [-b prefix]... [hosts]` on the Mac (hosts `mac pc1 pc2` by default) exits as soon as a queued
   run ends on any machine, done or failed, a machine has nothing running or queued (idle, from the start too), or a PC
   does not answer three polls; left running in the background, it tells at once that a run is to be fetched and scored
