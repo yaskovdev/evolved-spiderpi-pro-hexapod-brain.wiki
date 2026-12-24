@@ -1052,6 +1052,48 @@ deaths themselves.
 the teacher should find plates sooner (in every flat, the user's worry of 21.12 about worlds where exploring does not
 pay), and the pupil copies it. Next is a teacher's exploring mend, the user's call.
 
+## Experiment 214: can the robot lie on a charging mat by UWB ranges alone? (2026-12-24, planned)
+
+**Why.** The owner wants chargers without tags: a mat on the floor anywhere (not only by a wall), that the robot finds
+in the dark too, with a Qorvo DWM3000 under it as its smell (UWB two-way ranging: the range through walls, no
+direction; Qorvo gives 10 cm accuracy). The mat of the prototype
+(`spiderpi-pro-belly-charging-dock-proof-of-concept`, commit f84b218) is concentric: the heading does not matter, the belly's centre may miss the mat's by e =
+`pad_tolerance` = 40 mm; the disc's radius is e and the mat is 2(R + e) across, R the contacts' spacing (100 mm:
+Ø280). A larger R allows a larger e (R = 200 mm: e about 96 mm, Ø590); a striped mat of three or more contacts with
+diodes (as the Droplets robots) takes any miss within the mat. Before the flats lose their tags, a small model must
+say whether ranges alone put the belly within e, and which mat it takes. One trap: the robot's UWB antenna rides
+some 15 cm above the dock's, so right above the dock the range hardly changes with the miss (a 4 cm miss lengthens
+0.15 m by 5 mm); the centring must come from the ranges taken farther out and the steps counted since.
+
+**How.** A new tool `spider.uwb_dock`, apart from the flats: open floor, the robot starts 1 to 3 m from the dock in a
+random direction and heading. It knows its heading (the gyro; an offset error drawn per trial, 2° by default) and
+counts its steps (forward 0.15 m/s, turning 30°/s; a scale error per trial, 5 % by default, and the gait's drift as
+`world2d`). It ranges at 10 Hz: the true distance from its antenna to the dock's with the height between them (dh),
+plus a bias per trial (2 cm by default) and noise (sigma). A hand-made walker, not evolved: it walks a short L to
+start, fits the dock's place to all ranges and its counted path (least squares), walks to the fit, refitting each
+second, and lies down (2 s) when the fit is under it. The belly lands where it stood plus 1 cm of noise; within e it
+charges. If not, it gets up (2 s), walks 0.4 m off sideways and back (other directions for the fit) and tries again;
+at most 600 s. Each arm 1000 trials: e 0.04 / 0.09 / 0.20 m (the prototype, R = 200, a striped Ø50 cm mat) by sigma
+0.02 / 0.05 / 0.10 m at dh 0.15; then dh 0.05, the scale error 0.10, the bias 5 cm, each on the e 0.09, sigma 0.05
+arm. Printed per arm: charged on the first lie, within three, seconds to charge (median, 90th percentile), the
+belly's miss (median, 90th). The numbers that are guesses (sigma, bias, dh, the lying noise) stay flags, to be
+replaced by the robot's when the modules come.
+
+**Expected.**
+
+1. The prototype's mat (e 0.04) at sigma 0.05: charged on the first lie in under half the trials: 70 %.
+2. e 0.09 at sigma 0.05: on the first lie in at least 70 %: 55 %.
+3. e 0.20 at sigma 0.10: on the first lie in at least 95 %: 70 %.
+4. e 0.09 at sigma 0.05: charged within three lies in at least 90 %: 65 %.
+5. e 0.09 at sigma 0.05: median seconds to charge under 60 from 1 to 3 m away: 55 %.
+6. dh 0.05 against 0.15 moves the first-lie share by under 10 points: 50 %.
+7. The scale error 0.10 against 0.05 lowers the first-lie share by at least 10 points: 45 %.
+
+**Decision.** The smallest mat charging within three lies in at least 90 % of the trials at sigma 0.05 goes to the
+owner as the mat to print, and its walker's seconds and lies become the flats' docking (a macro: the dock's place
+known only by ranges, the cost drawn from this model) in place of the tag. If no mat reaches it, the next senses to
+weigh are a second antenna (phase difference, a bearing; the DWM3000 has one antenna) or the camera on the mat.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
