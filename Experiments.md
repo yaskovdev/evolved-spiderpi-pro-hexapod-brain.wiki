@@ -881,7 +881,7 @@ stops with the plate shown within the pad split from the rest (line "as a charge
 pupil step: where the pupil dies asleep and c38e20 lives (the same arenas), what it does otherwise before it lies
 down (where, with what battery and which plates known).
 
-## Experiment 211: where the pupil dies asleep and c38e20 lives (plan)
+## Experiment 211: where the pupil dies asleep and c38e20 lives (done: it knows fewer plates)
 
 *Planned at 15:47 on 24.12, before looking at the rows.* No new runs: the deaths already written. Twelve seeds of
 c38e20's Ut pupil (runs/exp204d and exp207d seeds 1-3, exp208fd and exp208d seeds 4-6; eight flats 1 3 4 5 2 6 7 9,
@@ -907,6 +907,42 @@ the decision to the films. The four arenas where the most seeds die so: flat 5 r
 flat 6 robust 2000122 (6) by seed 1 (exp204), flat 6 nominal 2000127 (6) and flat 9 nominal 2000127 (5) by seed 2,
 3200 s each, and c38e20 in the same four, pc2 to runs/film211 (`pc/pupil_films.sh`, `pc/teacher.sh films`). Expected:
 in at least 3 of 4 the two lives part first where the pupil lies down and c38e20 stays up or walks on: 55 %.
+
+**Actual** (15:54 on 24.12). The pupil dies asleep 251 times in the twelve seeds (20.9 a seed), 139 of them where
+c38e20 lives (11.6 a seed; 86 arenas, 60 % robust). The films (pc2 3964-3971) die as the rows do (2908, 2069, 1154 and
+692 s); c38e20 lives all 3200 s in the four.
+
+![exp211](images/exp211-explore.png)
+
+1. Lay down on a dark plate: 135 of 139 (97 %; 3 lit, 1 off any plate). ✓
+2. A frontier left: 63 (45 %). ✗
+3. Fewer than four plates known: 70 (50 %). ✓
+4. A plate lit at the last wake within reach by the true way: 111 (80 %; the way 5.4 m median, reach 22.5 m). ✓ But
+   its memory held no plate lit as it died in 134 of 139: the pupil did not know of one, so the teacher would not get
+   up for it either.
+5. Films: the lives part first where the pupil lies down: ✗. They part within 4-17 s, both awake exploring (small
+   differences grow), long before any death.
+
+The deaths are one story: woken on its dark plate at 0.30 (quartiles 0.26-0.33) by the wait, it walks about 6.5 m in
+a minute to the plate its memory expects to relight soonest (the last walk) and lies down there; that one has not
+relit in time, it dies lying 230 s later. Early in life: 1362 s median, 4 meals.
+
+The figure's left shows why it runs out of plates to walk to: as it died the pupil knew fewer plates than c38e20 had
+found in the same arena by then in 94 of the 139, as many in 45, more in none (median 3 vs 4). The films show where:
+in three of the four the pupil's exploring spell that would find the next plate comes back empty (16.9 m walked,
+touching in 56 of 170 decisions; 17.7 m, 18 of 115; 28.7 m, 47 of 226) where c38e20's finds it. In flat 5's arena
+c38e20 goes on to know 10 plates, the pupil 4. In the fourth (flat 6, nominal 2000127) both know the four plates; the
+pupil got up for the last walk 12 s sooner (0.299, c38e20 0.31), its memory then picked another plate, which relit
+too late. That is chance, not a skill.
+
+**Lessons.** The pupil's deaths asleep are deaths exploring: it lies down to die on a dark plate because it found too
+few plates, not because it lies down where the teacher would not. The rows' items were the wrong cut: the known plates
+should be paired with the teacher's in the same arena from the start.
+
+**Decision.** By the plan, item 4 would weight the calls to get up for a lit plate, but those calls are not there (the
+memory knew no lit plate). The films' finding leads: mend the pupil's exploring. First measure it where the fits can:
+`distil_fit` counts each driver's spells exploring (got up aiming at the frontier), the plates found in them and the
+touching, so a mend can be judged on the training world before the deaths.
 
 ## What the literature says
 
