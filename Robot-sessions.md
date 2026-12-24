@@ -598,6 +598,44 @@ Decision: the world takes the measured reading (`TAG_REACH` and `TAG_SLANT`, or 
 films show one, as forage2d's in-sight rule), and the teacher's deaths are scored again with it before anything new
 is learnt from them. Not yet run.
 
+## Mat session: how far the camera sees a charging mat on the floor (prepared 2026-12-24)
+
+Why: chargers are to lose their tags (a mat anywhere on the floor, found by the brain), so the world must know how far
+and how wide of the heading the claw camera tells a mat on the floor. The mat is the prototype of
+[the belly charging dock](https://github.com/yaskovdev/spiderpi-pro-belly-charging-dock-proof-of-concept) without its
+electronics: kitchen foil on a 28 cm square of cardboard and the printed ring (Ø80-120 mm, brown) on top, which
+looks from above as the real mat would.
+
+![The mat: foil on a 28 cm square of cardboard and the printed ring on top, on the wooden table](images/mat-session-mat.jpg)
+
+What it needs: the mat flat on the usual floor, a tape measure, a light one can dim and switch off, and free floor in a
+line of 4.5 m (the farthest spot 4 m from the mat's centre and the body about 0.4 m behind the sonar's front).
+
+How: `python3 session.py --mat` (17 steps, about 11 min): films of 4 s with the arm at 550:91:450, treading in place,
+the exposure fixed at 10 ms as `body_server.py` reads it, the sonar's front 0.5, 1, 1.5, 2, 2.5, 3 and 4 m from the
+mat's centre facing it; at 1.5 m turned 20° and 30° away (the field is 73° wide, so 36.5° each side); at 1.5 m with
+the camera's own exposure and in dim light; at 1 m in the dark (10 ms and the camera's own exposure); a walk to it from
+3 m (15 s) and one turn in place 1.5 m from it (12 s). No detector yet: the films are looked at first.
+
+What the geometry gives (the camera 0.39 m high, pitched 16.9° down, 432 px focal length, the floor seen from about
+0.38 m ahead): the ring is 0.12 m/d x 432 px wide and 0.39/d times that tall, so 26 x 5 px at 2 m and 17 x 2 px at
+3 m; the foil square 60 x 12 px at 2 m and 40 x 5 px at 3 m. At 0.5 m the mat's near edge (0.36 m) is just below the
+frame.
+
+Expected (22:25 on 2026-12-24), judged by eye on the films' frames:
+
+- The mat (the foil square) told from the floor in most frames at 2 m: 85 %; at 3 m: 60 %; at 4 m: 35 %.
+- The ring's hole seen (foil inside it) at 1.5 m: 70 %; at 2 m: 40 %; at 3 m: 10 %.
+- At 0.5 m the mat's near part cut off by the frame's bottom: 70 %.
+- At 30° away the whole mat within the frame: 55 %.
+- In the dark at 10 ms nothing of the mat seen: 90 %; with the camera's own exposure the mat seen: 25 %.
+- The foil much brighter or darker than the floor (glare) in some films: 70 %.
+
+Decision: the farthest distance at which the mat is told in the lit films becomes the mat's sight reach in the
+tagless world (in place of the tags' `TAG_REACH`); under 1 m, first a mat that stands out more (a bigger or
+contrasting ring), a knob on the charger's side. In the dark, if nothing is seen: the robot's own light (IR LEDs, if
+the camera has no IR-cut filter) or a beacon, a knob back towards "convenient" chargers. Not yet run.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
