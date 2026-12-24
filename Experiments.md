@@ -595,7 +595,7 @@ fuller plates is a harvesting mend, not the exploring one this work is after.
 **Decision.** No run now. Fuller meals goes to the report as an idea, with the question whether to spend runs on
 harvesting while the exploring mend waits on the Tags session.
 
-## 207. c38e20's pupil trained by the loop (2026-12-23, done: the fused training made the stuck deaths; 54 deaths to 59)
+## 207. c38e20's pupil trained by the loop (2026-12-23, done: 54 deaths to 59; the stuck deaths were seeds', exp208)
 
 **Question.** exp204's pupils of c38e20, the first trained fused (issue 61), die stuck 9, 20 and 9 times in the eight
 flats, while each of the nine pupils trained by the loop before died stuck 1 to 6 times. Is the fused training to
@@ -679,7 +679,12 @@ the last walk, and the next pupil mend is exp191's input, whether the robot was 
 c38e20. It is not queued now: the block stops here to think (the user at 22:13 on 22.12), and the teacher's own 51
 deaths in these flats weigh more than the 3 its pupil adds.
 
-## 208. Is the fused training to blame, or the seeds? (2026-12-24, queued)
+**Addition** (24.12, exp208): the fused training was not to blame after all. Three more seeds each (4 to 6) die stuck
+5, 6 and 7 times fused and 7, 13 and 4 by the loop, and over six seeds the gap is p 0.085. On the same data the fused
+kernel trains like the loop (issue 61). exp204's three were bad seeds, so its lesson that the last walk does not pass
+to the pupil does not hold either, and this experiment's Decision about `FUSED=1` is withdrawn.
+
+## 208. Is the fused training to blame, or the seeds? (2026-12-24, done: the seeds; FUSED comes back)
 
 **Question.** exp207 blamed the fused training (issue 61) for exp204's stuck deaths: with the same teacher and seeds,
 its three pupils died stuck 9, 20 and 9 times against the loop's 4, 2 and 6. But a test on the Mac (issue 61's comment
@@ -708,6 +713,35 @@ MIFOD5KG35B50L05Z60U4Pnc38e20` (the loop) and the same with `EXP=exp208f FUSED=1
 commands but for the seed. The runs go to pc2 (both arms there at once), to `runs/exp208-*`, `runs/exp208f-*`,
 `runs/fit208*` and `runs/exp208d`, `runs/exp208fd`. Analysis: the stuck deaths a seed, as `/tmp/x113/an207.sh`, with
 exp204 and exp207 for seeds 1 to 3.
+
+**Actual** (the last run, pc2's 3851, ended at 10:35 on 24.12, all 72 tasks a success; pc2 slept from about 05:00 to
+10:30 with it running and went on; `FETCH=1 PNG=1 bash /tmp/x114/an208.sh`): 0 of 4. exp204 drew bad seeds. On seeds 4
+to 6 the fused pupils die stuck 5, 6 and 7 times and the loop's 7, 13 and 4. The fused pupils die 57, 61 and 52 times
+(56.7) and the loop's 49, 67 and 57 (57.7). Over seeds 1 to 6 the fused pupils die stuck 9.3 times a seed (9, 20, 9, 5,
+6 and 7) and the loop's 6.0 (4, 2, 6, 7, 13 and 4), one-sided Mann-Whitney p 0.085. All their deaths come to 60.7
+against 55.8, p 0.098. Paired by arena with c38e20 over both worlds, the six fused seeds as one gather −0.090 ± 0.084
+of energy and the six loop seeds −0.053 ± 0.084; on seeds 4 to 6 alone, fused +0.039 ± 0.091 and loop −0.066 ± 0.088.
+The distils' best tests are alike (fused 9.93, 9.78 and 10.08; loop 10.15, 9.93 and 10.09). The fused distils took 62
+to 64 minutes, 22 to 24 of them training, against the loop's 108 to 110 and 68 to 69, six at once on pc2.
+
+![exp208: stuck deaths and all deaths a seed in the pupils' eight flats, c38e20's pupil trained by the loop and fused;
+seeds 1 to 3 from exp207 (loop) and exp204 (fused), seeds 4 to 6 from exp208](images/exp208-stuck.png)
+
+- The loop's seeds 4 to 6 each die stuck at most 6 times: ✗ (7, 13 and 4).
+- The fused seeds 4 to 6 die stuck more often on average than the loop's: ✗ (6.0 against 8.0).
+- Over seeds 1 to 6 the fused pupils die stuck more than the loop's, one-sided Mann-Whitney p below 0.05: ✗ (0.085).
+- Averaged over seeds 4 to 6, the fused pupils die at least 5 times more than the loop's: ✗ (1.0 fewer).
+
+**Lessons.** Three seeds against three blamed the fused training wrongly. Two things led there. First, a pupil's seed
+counts for much: one recipe, teacher and trainer gives 2 to 13 stuck deaths and 49 to 67 deaths in all. Second, the
+"1 in 455" count pooled pupils of other teachers as if they were alike. The test on the same data (issue 61) asked
+the right question, whether the kernel trains differently, and it does not: the fused path is another seed, and much
+closer to the loop than another seed is. So a pupil is judged by its seeds' spread, not by three of them, and a cheap
+test of the mechanism comes before a costly experiment.
+
+**Decision.** By the plan: `FUSED=1` comes back (`pc/pupil.sh` and distil's help say so), issue 61 is closed, exp207
+gets an Addition, and pupils are judged by three seeds or more. Next pupils are trained fused, which saves about 45
+minutes of a distil on pc2.
 
 ## What the literature says
 

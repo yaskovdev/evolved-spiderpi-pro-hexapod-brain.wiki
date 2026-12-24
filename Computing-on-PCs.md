@@ -93,11 +93,10 @@ too old for it.
   (since 22.12, [issue 61](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/issues/61)) distils with
   `--fused-rnn --torch-threads 1`: one fused torch call a window instead of a Python loop over its steps, within
   1.5e-7 of the loop's loss after 12 Adam steps, its training about three times faster (a smoke on pc2: round 0
-  41.5 s against 14.1 s, round 1 76.8 s against 24.1 s, round 0's fits the same). But its pupils die stuck three
-  times as often as the loop's, touching beside a lit plate without lying down (exp204 and exp207: 12.7 a seed against
-  4.0, 64.7 deaths against 54.0), which neither the loss nor the fits nor the tests showed: do not use it until issue
-  61 is mended; pupils are trained by the loop. The log and `rounds.csv` split each round's seconds into episodes,
-  training and test.
+  41.5 s against 14.1 s, round 1 76.8 s against 24.1 s, round 0's fits the same). exp204 and exp207 seemed to show
+  its pupils dying stuck three times as often, but over six seeds (exp208) they die as the loop's do, and on the same
+  data it lands 30 times closer to the loop than another shuffle of the batches: use it (a distil on pc2 63 min
+  against 109). The log and `rounds.csv` split each round's seconds into episodes, training and test.
 - **Status**: `ssh pc2 'wsl -d Ubuntu-22.04 -- bash ~/spider-status'` (on the Mac `bash pc/status.sh`): the threads
   busy, the slots, each queued run's id, state (`Waiting`: started by the queue, waiting for threads) and last
   generation. A run's log: `pueue log <id>` (in WSL: `.local/bin/pueue`, with `--cd ~`).
