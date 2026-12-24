@@ -1259,6 +1259,54 @@ So the fix depends on the error field's cell (`MEASURED_CELL`, 0.5 m, a guess: t
 error reaches), which bends the walls the camera sees. A robot session that films straight walls from several places
 would tell how straight the camera keeps them.
 
+## Experiment 217: the brain mends its heading and position by the walls it sees (2026-12-25)
+
+**Why.** exp216: any gyro bias kills (0.08°/s: 989 deaths of 1280 arenas against 66). The brain must undo the
+heading's error from what it sees. All ten flats are rectilinear, so the walls' axes give the heading to a quarter
+turn; and the walls it has seen give its position back, if it matches what it sees now to what it saw before.
+
+**How.** Repo 1e008a1, `spider/pose_fix.py`, `SPIDER_POSE_FIX` (pc/teacher.sh `TAGS` letter `f`, `f2`). The brain
+keeps the ends of the camera's wall rays of the last 20 decisions, in its own frame, as a cloud. Every 5 decisions it
+turns the cloud by -45° to 45° (0.5° steps) and takes the turn whose ends crowd into the fewest 5 cm rows and columns
+(the sharpest), when at least 15 ends and the turn within 20°; it moves its heading by a tenth of that turn and learns
+the gyro's bias from it (0.0005 of the turn a decision), taking the bias off each decision it moved. With `f2` it also
+counts the ends that leave the cloud on a map of its own (5 cm cells, with short segments between neighbouring ends
+along an axis, so walls are lines, not dots), and every 5 decisions shifts the cloud within 0.3 m to where it best
+lies on that map (the shift costs 2 a metre; taken when it wins by more than 5), moving its position by half the shift.
+Written after the smoke films and the replay of the real camera's walls (both below). Smoke films (Mac,
+runs/pose217, 3600 s, the mats' world, g0.08; heading error median/p90 in degrees, position error in metres, over the
+arenas' robots):
+
+| film | at 300 s heading / position | at 1800 s heading / position |
+|---|---|---|
+| home, no fix | 13.6/29.6°, 0.48/1.21 m | 43.5/91.6°, 1.49/2.97 m |
+| home, f | 6.7/15.7°, 0.54/0.97 m | 9.2/49.1°, 0.95/2.20 m |
+| home, f2 | 4.8/19.1°, 0.50/1.28 m | 8.1/50.4°, 1.02/2.51 m |
+| flat 5, no fix | 14.3/30.4°, 0.77/2.36 m | 63.3/132.4°, 3.28/10.15 m |
+| flat 5, f | 5.0/18.1°, 0.71/1.56 m | 7.4/79.2°, 1.66/4.91 m |
+| flat 5, f2 | 5.6/15.1°, 0.79/1.70 m | 4.6/33.2°, 1.59/3.64 m |
+
+So the heading is held to about 5-9° (median), the position not: the map the fix matches against was built off by
+then, and the fix keeps to it. The real camera's walls (the Ranges session's films, a line fit to 41 floor-edge
+columns a frame): 0-6° off on clean walls at 0.5-1 m, 15-16° at 1.5 m or lit; the simulated error is not kinder.
+The mats' world (exp215's base, 31 deaths), teacher c38e20, k0, ten flats, four arms: `mg0.08` (no fix), `mg0.08f`,
+`mg0.08f2`, `mo0.05g0.08c0.002f2` (all errors, as measured). `OUT=exp217`, runs/exp217, pc2, pc1 and the Mac.
+Analysis: `spider.deaths_compare` paired with exp215's mats first.
+
+**Expected.**
+
+1. mg0.08 dies more than 500: 80 %.
+2. mg0.08f dies fewer than mg0.08 by 2 err: 85 %.
+3. mg0.08f dies fewer than 200: 40 %.
+4. mg0.08f2 dies fewer than mg0.08f by 2 err: 30 %.
+5. The best fix within 2 err of the mats' 31: 10 %.
+6. All errors with f2 within 2 err of mg0.08f2: 70 %.
+
+**Decision.** If the best fix dies within 2 err of 31, odometry as measured plus that fix join the base world. If it
+saves deaths but not all: films of its deaths where the mats live, to tell whether the heading or the position kills,
+then mend that (a heading from long walls only, the bias taken while lying on a plate, or a position fix that matches
+the plates' marks as well). If no fix saves deaths: the replay's numbers lie, and the fix is debugged by films first.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
