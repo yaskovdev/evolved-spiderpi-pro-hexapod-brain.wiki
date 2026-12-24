@@ -944,6 +944,33 @@ memory knew no lit plate). The films' finding leads: mend the pupil's exploring.
 `distil_fit` counts each driver's spells exploring (got up aiming at the frontier), the plates found in them and the
 touching, so a mend can be judged on the training world before the deaths.
 
+## Experiment 212: does the pupil explore worse on the training world? (2026-12-24, queued)
+
+**Why.** exp211 found the pupil dies asleep because it knows fewer plates than c38e20 in the same arena: its spells
+exploring come back empty where the teacher's find a plate. A mend (a loss weight on exploring decisions, say) needs a
+measure on the training world that the fits can give before any deaths run.
+
+**How.** `spider.distil_fit --events` (repo 475a5cd) now counts each driver's spells exploring (awake, no plate
+shown, a frontier left): how many an episode, how long, the share that found a plate (the memory's true count grew by
+the decision after it, not the input capped at 4) and the plates known as the episode ends. Touching is left out: the
+films showed it, but a count over the spell can come later if the share found differs. On pc2, the six fused Ut
+pupils (exp204 s1 to s3, exp208f s4 to s6), each in both worlds, 128 episodes of 6 h, as exp210:
+`runs/explore212/Ut-s<seed>-r<0|1>.txt`. The teacher's rows are the same in all six (it drives; seed 7). A smoke run
+on the Mac (exp204 s1, 8 robust episodes of 4000 s) gave the teacher 10.4 spells, 60 s, a plate in 0.265, 6.25 known
+at the end; the pupil 10.6, 66 s, 0.235, 6.25. The Expected below is written knowing that.
+
+**Expected.**
+
+1. The share of spells that find a plate is lower with the pupil driving than with the teacher, in the mean of the 12
+   fits: 60 %.
+2. The pupil knows fewer plates at the end than the teacher in at least 8 of the 12: 50 %.
+3. The pupil's spells are longer than the teacher's in the mean: 55 %.
+4. The share found is lower by at least 0.03 in the mean: 35 %.
+
+**Decision.** If items 1 and 2 hold, the gap shows on the training world: mend it (exploring decisions weighted in
+distil's loss, judged by this measure and then by deaths). If not, the fits' world hides it: pair the known plates
+with the teacher's in the deaths' rows of the same arenas from the start (exp211's lesson) and look for the mend there.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
