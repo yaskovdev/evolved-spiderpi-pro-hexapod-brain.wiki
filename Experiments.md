@@ -997,6 +997,30 @@ lives, not at the mean.
 **Decision.** By the plan: pair the known plates with the teacher's in the deaths' runs of the same arenas from the
 start (plates.tsv's known_at, every arena, not only the deaths), to see when and in which flats the pupil falls behind.
 
+## Experiment 213: when does the pupil fall behind in plates known? (2026-12-24, plan)
+
+**Why.** exp211 found the pupil knew fewer plates than c38e20 in 94 of the 139 lives where it dies asleep and the
+teacher lives; exp212 found no gap in the mean of the training world. Those 139 were chosen by the death itself, so
+the gap may be a skill the pupil lacks in a few places or just chance in a chaotic world, seen only where it kills.
+
+**How.** No new runs: the deaths' runs already hold each plate's `known_at` (plates.tsv). Pair the 12 Ut seeds
+(exp204d s1-3, exp207d s1-3, exp208d s4-6, exp208fd s4-6; flats 1 3 4 5 2 6 7 9, k0) with c38e20 (exp201) arena by
+arena: the plates known by 300, 900, 1800 and 3600 s (a dead robot keeps what it knew), the share of pairs where the
+pupil knows fewer and more, by flat; and whether being behind at 1800 s goes with dying where the teacher lives.
+Script `/tmp/x117/an213.py` (a copy in the session files).
+
+**Expected.**
+
+1. At 1800 s, the pupil knows fewer in more pairs than it knows more: 55 %.
+2. The excess (fewer less more) is at least 2 % of the pairs at some time up to 3600 s: 40 %.
+3. Of the pupil's deaths asleep where c38e20 lives, at least half were behind already at 1800 s: 45 %.
+4. One flat holds at least 40 % of the excess at 1800 s: 35 %.
+5. Behind at 1800 s, the pupil dies where the teacher lives at least twice as often as when not behind: 55 %.
+
+**Decision.** If items 1 and 2 hold: the gap is a skill; take the flat and time where it opens (item 4) and film the
+first spell where the pupil falls behind, to see the decision that differs. If not: exp211's gap is chosen by the
+deaths (chaos); the deaths asleep need another mend than exploring.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
