@@ -2101,6 +2101,21 @@ smaller than that cannot be judged on ten flats alone.
 where it is large. The Scale session measured the robot's scale to ±0.09 % (−0.91 %, `walk_brain.GYRO_SCALE`, commit
 f127e47), well inside that: the scale is taken off on the robot, and f4 stays the fix with no scale in the world.
 
+**Addition** (22:40, asked by the user: why did the 0.1 % arm cost more than the 0.2 % one?). Each arena draws its own
+scale (sd × z, z the same in every arm), so the five arms together give each arena's true scale error. Pooled, the
+share that dies where exp221 lives, by that error:
+
+![exp229 dose](images/exp229-dose.png)
+
+Up to 0.4 % the shares (1.2-2.6 %) scatter round the controls' 1.5 % by a little over their errors and do not grow with
+the error; above 0.4 % it is 4.4 % ± 1.0, half of it stuck. The 0.1 % arm's extra deaths lie mostly in arenas whose own
+error is under 0.05 % (a fifth of a degree for a full turn), as many as in its largest: they are chance, the arm one
+draw of the same reshuffling a control gets (about 2 err). The code is not to blame: the arms ran at 319851a/b91eb19,
+the controls at 242041c, and what changed between leaves f4's numbers as they were (the scale term is 0 without f9).
+Every arm, the controls too, ends six hours away from exp221's (5 of 1280 equal), so a control is a full reshuffle.
+What costs is a scale over 0.4 %, and mostly by getting stuck; why stuck is a guess not checked on films: a robot
+turning to get free turns a lot, and its heading slips by the scale times each turn.
+
 ## Experiment 230: a mat moved by its owner (2026-12-25)
 
 **Plan** (20:37 on 2026-12-25). Chargers should be placed anywhere and movable; owners move a mat weekly to monthly
