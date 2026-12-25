@@ -1960,6 +1960,17 @@ within 2 err there, it joins the fix. If neither holds, the position is not the 
 the measured gait biases (walking about 0, turns about 0.2 °/s, Overhead session) to learn how many deaths the real
 robot's bias costs before any more mends.
 
+**Actual** (1 of 4, 19:10). Neither anchor holds: the full one dies 433 (−3 ± 16.7 paired with 436), the 0.3 one 406
+(−30 ± 16.8, 1.8 err; −27 ± 16.5 against the full one, so item 3 holds only by count). The asleep deaths lie a median
+0.82 m from their plate (full), 0.86 (0.3), 0.80 (f4): the anchor acts only as charging starts, when the robot is on a
+plate already, and cannot help one that lies down off it. Both do a little better where the bias is small (the right
+panel).
+
+![exp226: deaths by arm and kind; share dead by the arena's largest gait bias](images/exp226-deaths.png)
+
+**Decision.** The anchor stays off. The v0.2 world is set aside: the Overhead session measured no such bias, but a turn
+scale, which exp227 found costs f4 123 deaths where the walls are its only help; that is mended first (exp228).
+
 ## Experiment 227: the gyro's measured turn scale (2026-12-25)
 
 **Plan** (18:11 on 2026-12-25). The Overhead session read the gait biases with a camera: walking adds about 0, while
