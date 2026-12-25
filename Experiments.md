@@ -1259,7 +1259,7 @@ So the fix depends on the error field's cell (`MEASURED_CELL`, 0.5 m, a guess: t
 error reaches), which bends the walls the camera sees. A robot session that films straight walls from several places
 would tell how straight the camera keeps them.
 
-## Experiment 217: the brain mends its heading and position by the walls it sees (2026-12-25)
+## Experiment 217: the brain mends its heading and position by the walls it sees (2026-12-25, first run: the fix killed)
 
 **Why.** exp216: any gyro bias kills (0.08°/s: 989 deaths of 1280 arenas against 66). The brain must undo the
 heading's error from what it sees. All ten flats are rectilinear, so the walls' axes give the heading to a quarter
@@ -1306,6 +1306,59 @@ Analysis: `spider.deaths_compare` paired with exp215's mats first.
 saves deaths but not all: films of its deaths where the mats live, to tell whether the heading or the position kills,
 then mend that (a heading from long walls only, the bias taken while lying on a plate, or a position fix that matches
 the plates' marks as well). If no fix saves deaths: the replay's numbers lie, and the fix is debugged by films first.
+
+**Actual** (03:15 on 2026-12-25). 1 of 6. The fix kills more than no fix. Deaths of 1280 arenas (both worlds), paired
+with the mats' 31:
+
+| arm | deaths | paired with mats | stuck | energy paired |
+|---|---|---|---|---|
+| mg0.08 | 852 | +821 ± 28.7 | 411 | -10.314 ± 0.254 |
+| mg0.08f | 1168 | +1137 ± 33.7 | 582 | -13.062 ± 0.223 |
+| mg0.08f2 | 1277 | +1246 ± 35.3 | 525 | -13.814 ± 0.203 |
+| all errors, f2 | 1238 | +1207 ± 34.7 | 436 | -13.535 ± 0.207 |
+
+1. mg0.08 dies more than 500: holds (852).
+2. mg0.08f fewer than mg0.08 by 2 err: fails (1168, more).
+3. mg0.08f fewer than 200: fails.
+4. mg0.08f2 fewer than mg0.08f by 2 err: fails (1277, more).
+5. The best fix within 2 err of 31: fails.
+6. All errors with f2 within 2 err of mg0.08f2: fails (-39 ± 6.7, fewer).
+
+![exp217 deaths](images/exp217-deaths.png)
+
+Each arena draws its gyro's bias once (z in sd of 0.08°/s). With no fix, the arenas with a small bias live: of those
+with |z| below 0.25, 18 % die. With the fix 95 % of them die (f2: all): the fix's own error kills, not the gyro's.
+The films say why: the told heading of a robot standing still (lying on a plate, asleep) turned by about 100° in total
+an hour (home, flat 5; it moves as much again walking), where the odometry holds it. Standing, it sees one view with
+one error (the camera's error is by place) over and over: the fix turns the heading round that error by a tenth every
+5 decisions, and learns a bias from it, which it then takes off as it walks. Mended in a631a46: only the ends of rays
+seen on a decision it moved count (standing, the cloud empties and the fix rests). Films again (7200 s, g0.08): the
+heading within 3-5° (median) at 1800-7200 s, 11-21° at p90 (was 41-92° at 3600 s); the position still 1-1.7 m off.
+A third fix (f3) put the position on the plate's mark as it starts to charge; it changed nothing, as the films show
+why: as charging starts the told position is within 5 cm (median) of the plate's mark, and both are 0.5 m off the
+truth. The brain's frame has moved, but its map and marks moved with it: the position off the truth is not what kills.
+
+**Lessons.** A fix that reads the same view again and again turns the brain round that view's error. A fix must count
+only new evidence. The position off the truth says little: what matters is whether the map the brain made agrees with
+where it thinks it is now.
+
+**Run again** (03:16 on 2026-12-25). With a631a46 (only rays seen moving count), the mats' world, c38e20, k0, ten
+flats; the first run's fix arms are kept in runs/exp217-standing. Arms: `mf` (the fix with no odometry error: what
+the fix itself costs), `mg0.08f`, `mg0.08f2`, `mo0.05g0.08c0.002f`. Against the mats (31) and mg0.08 (852, which
+stands: no fix, no change). `OUT=exp217`, pc2 and pc1.
+
+**Expected.**
+
+1. mf within 2 err of 31: 45 %.
+2. mg0.08f fewer than 852 by 2 err: 80 %.
+3. mg0.08f fewer than 300: 40 %.
+4. mg0.08f2 fewer than mg0.08f by 2 err: 20 %.
+5. All errors with f within 2 err of mg0.08f: 65 %.
+
+**Decision.** If mf costs more than 2 err, the fix's noise is what is left to cut (a longer window, a smaller gain,
+long walls only), judged on mf first. If mf is free but mg0.08f is not near it, the bias is what is left (learn it
+while lying, where the real gyro can take it, or a faster bias estimate). If mg0.08f is within 2 err of mf, the fix
+joins the base world with odometry as measured.
 
 ## What the literature says
 
