@@ -1885,6 +1885,32 @@ position.
 of walls), whose smoke with q3 keeps every heading and the position 1.1 m off at 1800 s against 1.4; its reach and
 shares are tried in pose smokes first (exp225).
 
+## Experiment 225: the position matched to the fix's own map of walls (2026-12-25)
+
+**Plan** (16:27 on 2026-12-25). Films of exp223 (Addition there) show the stuck robots die with the heading kept and
+the position 1 to 3 m off. f7 is f4 (the Kalman heading) with f2's shift: every 5 decisions the cloud of wall ends is
+matched to the fix's own map of walls within 0.3 m (SHIFT), and the position moves half way (SHIFT_GAIN) when the best
+shift beats none by 5 ends (SHIFT_LEAST), each metre costing 2 (SHIFT_COST). In the exp217 era f7 jumped up to 3.8 m;
+since then the heading holds. Pose smoke (as exp224's, mdg0.02v0.2 h0.01w0.0005b0.2 with q3): position 1.09 m off
+at 1800 s and 1.50 at 3600 s, against f4's 1.37 and 1.81, no heading lost. Commit 4732f77 adds
+`SPIDER_POSE_SHIFT=REACH,GAIN[,LEAST[,COST]]` (letter `xR_G[_L[_C]]`); smokes of other shifts run on the Mac.
+
+Arms, the mats' world (with dark mats), c38e20, k0, ten flats, `OUT=exp225`, the default shift:
+`mdg0.02v0.2f7h0.01w0.0005b0.2` (pc2), against exp223's mdg0.02v0.2f4h0.01w0.0005b0.2 (436), and
+`mdg0.02f7h0.01w0.00001b0.02` (pc1), against exp221's mdg0.02f4h0.01w0.00001b0.02 (37): what the shift costs where the
+bias is one.
+
+**Expected.**
+
+1. mdg0.02v0.2f7h0.01w0.0005b0.2 dies fewer than 436 by 2 err, paired: 55 %.
+2. It dies 250 or fewer: 15 %.
+3. mdg0.02f7h0.01w0.00001b0.02 dies no more than 37 plus 2 err, paired: 45 %.
+
+**Decision.** If item 1 holds, f7 joins the fix and the smokes' best shift gets arms of its own; if item 3 fails, the
+shift cannot be kept only where the gait bias is large (the brain does not know it), so its reach or least gain is
+tightened first. If item 1 fails, the position is mended at the plates instead (the plate's mark taken
+in small steps, not f6's snap).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
