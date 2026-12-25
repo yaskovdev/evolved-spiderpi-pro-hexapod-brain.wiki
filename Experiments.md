@@ -1767,6 +1767,41 @@ filter learns a bias for each kind of walking (the brain knows its own commands)
 robot session measures walking's bias (forward, sideways, treading) and whether each gait's repeats, so v draws what
 is there.
 
+**Actual** (16:00 on 2026-12-25; pc2 and pc1, commit c523eb1, the pc1 arm partly 4a740f8: f4 without q is the same
+code). Deaths of 1280 arenas (both worlds), paired by arena:
+
+| arm | deaths | asleep / out of reach / stuck / astray | energy (both) |
+|---|---|---|---|
+| mdg0.02f4h0.01w0.00001b0.02 (exp221) | 37 | 11 / 1 / 4 / 21 | 11.262 |
+| mdg0.02v0.2f4h0.01w0.00001b0.02 | 621 | 89 / 27 / 305 / 200 | 4.589 |
+| mdg0.02v0.2f4h0.01w0.0005b0.2 | 436 | 49 / 18 / 233 / 136 | 5.668 |
+| mdg0.02v0.1f4h0.01w0.0005b0.2 | 372 | 47 / 9 / 192 / 124 | 6.355 |
+
+![exp223 deaths](images/exp223-deaths.png)
+
+Left: deaths by kind. Right: the share of arenas dead by the arena's largest gait bias (|z| of its three draws).
+
+1. Holds: +584 ± 24.3.
+2. Holds: −185 ± 22.6.
+3. Does not hold: 436.
+4. Holds: −64 ± 19.1 (energy +0.687 ± 0.198).
+5. Does not hold: −5.593 ± 0.224.
+
+A bias for each kind of walking kills, and most deaths are stuck (305 of 621); likely (not yet seen in films) the
+heading off for long smears the map, walls drawn where there is floor. The looser filter dies in 28 % of
+arenas even where every gait's bias is small (|z| below 0.75), 25 % at half the bias: not the bias's size but the
+filter that follows it so fast, or the position that drifts as the heading wanders, costs. Halving the bias takes
+off only 64 deaths.
+
+**Lessons.**
+
+- A gyro whose bias changes with what the legs do is far worse for a heading fix than one steady bias, even ten times
+  the size: the fix must know the kinds, or read the walls more often.
+- The arm costs in the arenas with small biases too: the next mends must be judged there as well.
+
+**Decision.** v0.2 stays in the world until the next robot session measures walking's bias. The mends were queued
+before this Actual (exp224: the widened gate q3, the bias for each kind f8).
+
 ## Experiment 224: a filter that knows it may be lost (2026-12-25)
 
 **Plan** (15:25 on 2026-12-25). exp223's first arms (pc2, eight flats of ten in) show the bias by kind of walking
