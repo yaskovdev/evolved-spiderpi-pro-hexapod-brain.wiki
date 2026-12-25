@@ -1603,7 +1603,7 @@ where it eats, and d keeps the mark where the plate is seen.
 position the fix does not mend: films of the deaths left where the mats live, then a position fix. If it does not
 hold, films of its asleep deaths where the mats live.
 
-**Actual** (07:45 on 2026-12-25; pc2, commit f12758c; the f6 arm on pc1 still running). Deaths of 1280 arenas, paired
+**Actual** (07:45 on 2026-12-25; pc2, commit f12758c; the f6 arm, pc1, at 08:04). Deaths of 1280 arenas, paired
 by arena:
 
 | arm | deaths (asleep) | paired | not slow | energy vs m |
@@ -1622,7 +1622,9 @@ by arena:
 3. Holds: 37.
 4. Holds: 48 vs 104 (−56 ± 8.9).
 5. Holds: 32 vs 31 (+1 ± 2.6), energy the same.
-6. Waits for pc1.
+6. Does not hold: mdg0.02f6h0.01w0.00001b0.02 (pc1) dies 53, +16 ± 5.7 against the same without the anchor,
+   energy −0.575 ± 0.095. Snapping the told position to the plate's mark as a charge starts costs, now that the mark
+   is where the plate is seen.
 
 Seeing the dark mats takes away nearly all the asleep deaths the dead-reckoned pose added: the robot walking to a
 dark plate sees it from 0.5 to 2 m and lies down where it is. With a gyro off by 0.02°/s and the brain mending its
@@ -1641,8 +1643,8 @@ touches 45 ± 5.5 s more and takes 2.0 ± 0.27 blows more: it bumps and wanders 
   little in deaths: 6 ± 4.5 of 1280 arenas.
 
 **Decision.** d stays in the mats' world (letter d with m from now on). The realistic arm is
-mdg0.02f4h0.01w0.00001b0.02: gyro calibrated while lying, the walls mending the heading, dark mats seen. Next: why it
-walks and bumps more (films of arenas where both live, m against mdg0.02f4hb), and f6 from pc1.
+mdg0.02f4h0.01w0.00001b0.02: gyro calibrated while lying, the walls mending the heading, dark mats seen. f6 stays off.
+Next: why it walks and bumps more (films of arenas where both live, m against mdg0.02f4hb).
 
 ## What the literature says
 
