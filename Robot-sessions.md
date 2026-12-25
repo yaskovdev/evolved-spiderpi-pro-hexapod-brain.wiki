@@ -836,6 +836,12 @@ Decision: the robot's gyro calibration is a scale of -0.91 %: its yaw rate is di
 residual of about 0.1 %, exp229's 0.1 % arm judges it). Next: put it into the robot's yaw sum, and check whether the
 bias drift is a warm-up that settles or a wander for f4's bias state (hH) to follow (the gyro session's part A).
 
+Added at 21:09: commit f127e47 takes the scale off the robot's yaw (`walk_brain.GYRO_SCALE`, used by `body_server`'s
+heading and the brain's turn rates; `gyro_session` keeps the raw gyro to measure it again). The drift fits a warm-up:
+the robot was switched on at 20:44, cold, and in the gyro session the bias went from -0.28 to -0.37 °/s as the CPU
+warmed from 25 to 38 °C, levelling off after about 15 minutes; on a robot that lives switched on, it is the bias
+following the CPU's temperature (whether f4's bias state keeps up is untested: the worlds' bias is constant).
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
