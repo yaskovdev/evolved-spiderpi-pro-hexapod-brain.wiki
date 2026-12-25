@@ -2257,6 +2257,14 @@ untaught with Ut (`--skip-rising-sleep`, `--skip-lying-motion`), so they come ba
 shared with the teacher, is not the pupil's fault, and the teacher's stuck rows are read the same way. Else films of
 four such arenas, pupil and teacher (`pc/pupil_films.sh`, `pc/teacher.sh films`), as exp211's.
 
+**Films (planned at 01:17, after the rows, before any film).** All three items fail (in the Actual), so the films:
+four nominal arenas where round 7 dies stuck and the teacher lives, the two touching most: flat 5 2000134 (seed 1),
+flat 2 2000125 (seed 3), flat 2 2000158 and flat 5 2000116 (seed 2), 7500 s each, and the teacher in the same four,
+pc2 to runs/film233 (`pc/pupil_films.sh` with WORLD_TAGS, new, and `pc/teacher.sh films`). Expected:
+
+1. The films die as the rows (within 5 s): 85 %.
+2. In at least 3 of 4, the pupil's last 300 s stay within 1 m of one spot (it pushes on where it is): 55 %.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
