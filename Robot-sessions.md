@@ -746,7 +746,7 @@ stands 60 s (the bias), then each part (90 s forward and back, aside and back, t
 two right), summing the yaw with the bias standing; after each part it stands until `go`, which I touch once the
 camera's frame is in. A gait's added bias is (summed - true turn) / the part's seconds. Battery 11.05 V at the start.
 
-Expected (16:51 on 2026-12-25):
+Expected (16:43 on 2026-12-25):
 
 - The tag is read in 90 % or more of the frames while walking: 60 %.
 - Forward and back adds a bias of 0.05 °/s or more (either sign) to the standing one: 60 %; aside: 60 %; treading:
