@@ -1527,6 +1527,33 @@ Against exp219's arms without b, and the mats (31).
 calibration leaves it; what is then left is the position the fix does not mend (about half a metre in half an hour):
 a position fix on the now steady heading next. If it does not win, films of the deaths where the mats live.
 
+## Experiment 221: the camera sees dark mats too (2026-12-25)
+
+**Plan** (07:06 on 2026-12-25). With the heading steady (exp220), most deaths left are asleep: a robot walks to a dark
+plate to wait for it and lies down 0.2 to 0.3 m off it, so the plate relights under no one (films in exp220's
+Actual). Its mark is where the plate was last seen lit, in the told frame of that time. The world showed the camera
+only lit mats, but a mat is foil on the floor, seen powered or not; only whether it is lit is unknown to a camera.
+With `SPIDER_MATS_DARK` (letter d, commit f12758c) the brain is told the nearest dark mat in sight apart from the lit
+ones, and marks a plate it knows again where it sees it (its state kept; a dark mat it does not know is not marked).
+Smoke films (runs/film221d, Mac, the two arenas of exp220's films, 1500 s): both live to the end with 6 dockings,
+where without d they died asleep at 1459 and 1293 s with 4.
+
+Arms, the mats' world, c38e20, k0, ten flats, `OUT=exp221`, pc2: `mdg0.02f4h0.01w0.00001b0.02`,
+`mdf4h0.01w0.00001b0.02`, `md` (control: with the true pose the marks are right already). Against exp220's arms
+without d (107 with 63 asleep, 104) and the mats (31).
+
+**Expected.**
+
+1. mdg0.02f4h0.01w0.00001b0.02 fewer than mg0.02f4h0.01w0.00001b0.02 (107) by 2 err: 70 %.
+2. Its asleep deaths half of 63 or fewer: 45 %.
+3. It dies fewer than 60: 35 %.
+4. mdf4h0.01w0.00001b0.02 fewer than mf4h0.01w0.00001b0.02 (104) by 2 err: 70 %.
+5. md within 2 err of m (31), paired: 80 %.
+
+**Decision.** If item 1 holds, d stays in the mats' world (it is how a camera sees foil), and what is left is the
+position the fix does not mend: films of the deaths left where the mats live, then a position fix. If it does not
+hold, films of its asleep deaths where the mats live.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
