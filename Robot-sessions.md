@@ -754,6 +754,13 @@ Expected (16:43 on 2026-12-25):
 - Each of the five parts' added bias repeats within 0.05 °/s in the second round: 50 %.
 - The turns' added biases have the gyro session's signs (left negative, right positive): 60 %.
 
+Second run (17:24, planned before it): the first run (16:44-17:00, plan F90,S90,Z90,L1,R1 twice) walked off: 90 s
+forward and back turned the body 80° and took it a metre aside, into the table and the sofa, and the tilted tag,
+read in 99 % of the frames in the middle, was lost once it was at the frame's edge facing away. Rerun with parts of
+30 s, three rounds (`plan=F30,S30,Z30,L1,R1` three times), the camera filming each part apart and a still frame
+between parts (`robot/overhead_parts.sh`): when the tag is not seen inside the floor's box, the robot is put back by
+hand before the next part. Battery 10.8 V. The expectations above stand, "the second round" read as the other rounds.
+
 Decision: if the biases repeat, v draws each arena's biases around the measured ones (their spread from the
 repeats), and a brain could learn its gait's table standing on a mat; if they do not repeat, v stays a draw, its sd
 set to the measured spread, and the walls stay the only mend.
