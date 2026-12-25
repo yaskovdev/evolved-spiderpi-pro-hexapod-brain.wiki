@@ -2144,6 +2144,29 @@ episodes) would cost a far move's 8 deaths × 0.04, under one. The teacher not g
 goes on the list for the teacher's plate memory (charging where no plate is held should add one there, and a lying
 down that does not charge should be tried again); not mended now.
 
+## Experiment 231: the pupil in the mats' world (2026-12-25)
+
+**Plan** (22:30 on 2026-12-25). The README's film shows exp207's pupil, but in the old world: tags on the walls, the
+pose known. The robot is to live with mats and its own gyro, the world exp221's teacher lives in
+(`mdg0.02f4h0.01w0.00001b0.02`: dark mats seen, a gyro bias of sd 0.02 °/s, the walls' Kalman fix). This distils
+c38e20 in that world, as exp207 did in the old one: `pc/pupil.sh` (cc5d7be) takes `WORLD_TAGS`, which sets the
+world for the distil, the fits and the deaths alike (the pose fix runs inside the brain, so the pupil gets the same
+mended pose the teacher does). A smoke (one round of 8 episodes of 900 s) distils in it.
+Arms: `EXP=exp231 FUSED=1 WORLD_TAGS=mdg0.02f4h0.01w0.00001b0.02 FLATS="1 3 4 5 2 6 7 9"`, c38e20
+(`MIFOD5KG35B50L05Z60U4Pnc38e20`), tag Ut, seeds 1 and 2 on pc2, 3 on pc1. On these eight flats the teacher in this
+world dies 30 (exp221; in the old world 51), exp207's pupil s1 in the old world 52 (seeds 52, 53, 57).
+
+**Expected.**
+
+1. The three seeds' mean dies within 2 err (paired) of the teacher's 30, under 43: 50 %.
+2. Each seed dies fewer than its old world's mean 54: 70 %.
+3. The pupils die asleep more than the teacher (7 of 30), as exp207's did: 75 %.
+4. The seed with the fewest deaths lives the six hours in the home flat's arena 2000143 on six legs in MuJoCo: 70 %.
+
+**Decision.** The seed with the fewest deaths is filmed on six legs (`spider.body3d teacher`) in the home flat and
+replaces the README's film, its numbers beside it. If item 1 fails, films of the pupils' deaths where the teacher
+lives (as exp211's) tell what it has not learnt.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
