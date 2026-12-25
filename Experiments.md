@@ -1387,7 +1387,7 @@ kills. f2's shift makes it worse. Decision: the fix's noise is what is left: exp
 **Lessons.** A few degrees of heading error, never put right, kill as surely as a drifting gyro: the brain's map is
 only as good as the heading it is drawn with.
 
-## Experiment 218: a quieter heading fix, and a control (2026-12-25)
+## Experiment 218: a quieter heading fix, and a control (2026-12-25, done: the Kalman fix halves the deaths)
 
 **Plan** (04:10 on 2026-12-25). exp217's rerun (pc2 in, pc1 two runs left) has the fix with no odometry error (`mf`)
 dying 684 times of 1280 against the mats' 31 (+653 ± 25.6 paired), most stuck. Replayed on flat 5's recorded walls
@@ -1411,6 +1411,59 @@ fix (median 19.6° vs 11.1°): its shares shrink. Is 2-3° what kills, or is it 
 brain cannot bear 2-3° of heading noise and a camera fix of this kind will not do: next is the gyro's bias taken
 while lying still (as a real IMU is calibrated), the fix left out. If mf4 is clearly better than mf, the Kalman fix
 stays and the bias while lying is next, with it.
+
+**Actual** (05:10 on 2026-12-25). 3 of 4. The wrapper is clean and the Kalman fix halves the fix's deaths, but
+still costs about ten times the mats'. Deaths of 1280 (pc2, all ten flats):
+
+| arm | deaths | paired with the mats (31) | paired with the plain fix |
+|---|---|---|---|
+| mf5 (control: walls read, nothing mended) | 31 | +0 ± 0 | |
+| mf4 (Kalman, no odometry error) | 329 | +298 ± 17.3 | -355 ± 23.3 vs mf |
+| mg0.08f4 (Kalman, gyro bias 0.08°/s) | 334 | +303 ± 17.6 | -377 ± 23.9 vs mg0.08f |
+
+1. mf5 within 2 err of the mats: yes (the same arenas die).
+2. mf4 fewer than mf by 2 err: yes (-355 ± 23.3).
+3. mf4 within 2 err of the mats: no (+298 ± 17.3).
+4. mg0.08f4 fewer than mg0.08f by 2 err: yes (-377 ± 23.9).
+
+![exp218: deaths by arm and by the arena's gyro bias](images/exp218-deaths.png)
+
+The Kalman fix carries a gyro bias of 0.08°/s as well as none (right: flat across the bias), though the open-loop
+replay had it worse: walking, the brain turns and sees more walls than the recording did. On the not-slow line mf4
+264, mg0.08f4 273. Replayed, what tells the fixes apart is not how far the heading is off but how fast its error
+changes: over 300 s it moves 1.8° (median; 8.4° in one of ten) with the plain fix, 0.7° (3.5°) with the Kalman fix,
+0.3° (1.7°) with no fix and a gyro bias of 0.01°/s. A constant error turns the whole told world, the map with it,
+and harms little; an error that wanders smears the map. A tighter filter (the error wandering 0.01° a moved decision,
+the bias 0.00001°) moves 0.2° (1.4°). Decision: the Kalman fix stays; next, a steadier filter, and a smaller bias
+(as a gyro calibrated while lying would leave): exp219.
+
+**Lessons.** Judge a heading fix by how steady it leaves the error, not by how small: the brain lives with a turned
+world, not with a shaking one.
+
+## Experiment 219: a steadier Kalman fix (2026-12-25)
+
+**Plan** (05:10 on 2026-12-25). exp218's Kalman fix (`f4`) left 329 deaths with no odometry error, 334 with a gyro
+bias of 0.08°/s, against the mats' 31. Replayed on flat 5's walls, a tighter filter (SPIDER_POSE_Q=0.01,0.00001: the
+heading's error wandering 0.01° a moved decision, the bias 0.00001°, instead of 0.05° and 0.0005°) changes the error
+over 300 s by 0.2° (median; 1.4° in one of ten) instead of 0.7° (3.5°), as small in size (1.9° vs 1.9°); with a
+gyro bias of 0.08°/s it is steady over 300 s but loses the axes in one of ten over 1200 s (24°), with 0.02°/s it
+holds (0.3°, 2.2° over 300 s). A real gyro calibrated while lying leaves about 0.01-0.02°/s. Arms (letters h and w
+give SPIDER_POSE_Q), the mats' world, c38e20, k0, ten flats, `OUT=exp219`, commit 0e34d42: pc2 `mf4h0.01w0.00001`,
+`mg0.08f4h0.01w0.00001`, `mg0.02f4h0.01w0.00001`; pc1 `mg0.02f4` (the default filter at that bias). Against exp218's
+`mf4` (329) and `mg0.08f4` (334), and the mats (31).
+
+**Expected.**
+
+1. mf4h0.01w0.00001 fewer than mf4 by 2 err: 50 %.
+2. mf4h0.01w0.00001 fewer than 100: 15 %.
+3. mg0.08f4h0.01w0.00001 fewer than mg0.08f4 by 2 err: 25 %.
+4. mg0.02f4h0.01w0.00001 within 2 err of mf4h0.01w0.00001: 60 %.
+5. mg0.02f4 within 2 err of mf4: 70 %.
+
+**Decision.** If the tight filter wins without a gyro error, steadiness is the lever: tighter still, or longer
+windows, judged by the replay's change over 300 s first. If it wins only with a small bias, the world gets the bias
+taken while lying (a knob), and the tight filter with it. If it does not win, the heading error that is left is not
+what kills: films of mf4's stuck deaths.
 
 ## What the literature says
 
