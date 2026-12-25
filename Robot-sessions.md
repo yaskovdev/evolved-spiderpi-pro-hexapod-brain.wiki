@@ -667,6 +667,35 @@ field, and nothing in the dark. Before the world copies it: whether 940 nm LEDs 
 foil well enough at 1-2 m (a robot session with the LEDs; the user's call on buying them), and a detector for the
 mat on these films (the foil is darker or brighter than the floor, never the same; the ring helps only within 1 m).
 
+## Gyro session: how long the gyro's heading holds (2026-12-25)
+
+Why: the dead-reckoned worlds (exp216-222) draw each arena's gyro bias from a normal of 0.02 °/s (letter g, the
+realistic arm and the Kalman's prior b), a guess from the Camera session's 20 s (1.3-1.9° with a bias averaged over 1 s
+standing). Whether the real bias holds over minutes, and how long it must be averaged, decides how fast the brain's
+heading drifts and so how much it must mend it from the walls.
+
+How: `python3 gyro_session.py gaits/omni5.npz` (`robot/gyro_session.py`, about 33 min, all on its own). Part A: lying
+with the servos released 20 min, the raw IMU about 50 times a second, the CPU's temperature and the battery every 10 s.
+Part B: stands, takes the bias over 60 s standing, walks 10 min of a script that stays in place (turns both ways, steps
+forward, back and aside), summing the yaw with that bias, turns back until the sum reads 0, stands 60 s more (the bias
+again, warm) and lies down. A tape line laid along the body before part B gives the true angle at the end. Turning back
+to the sum's 0 cancels a scale error (the sum is the true turn times 1 + s, so it reads 0 where the true turn is 0):
+the angle measures the bias' error and the noise only.
+
+Expected (13:16 on 2026-12-25):
+
+- Lying, the Allan deviation of the yaw rate is lowest at an averaging time of 30 s or more: 60 %.
+- That lowest value is 0.01 °/s or less: 60 %.
+- Lying, the 1-min means of the yaw rate stay within 0.02 °/s of each other over the 20 min: 55 %.
+- The bias standing (servos holding) is within 0.02 °/s of the last minute lying: 50 %.
+- The bias after the walk is within 0.03 °/s of the bias before it: 55 %.
+- The body's angle to the tape at the end is 5° or less: 50 %; 12° (0.02 °/s for 10 min) or less: 80 %.
+
+Decision: the angle and the bias' drift give the bias the worlds should draw (letter g and the Kalman's prior b):
+within 2 err of 0.02 °/s, it stays; else the knob and the prior follow the measured value, and the next pose
+experiment is judged in that world. If 1 s of averaging (what `walk_brain.stand_up` does now) is far worse than 60 s,
+the robot's stand-up averages longer.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
