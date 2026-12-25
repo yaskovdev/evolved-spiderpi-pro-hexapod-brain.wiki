@@ -1490,8 +1490,8 @@ What is left, filmed (spider.pose_error, flat 5, 64 robots, 7200 s, no odometry 
 starts true, yet 3 of 64 (mf4) and 6 of 64 (mf4h0.01w0.00001) lose the axes in their first 2.5-9 minutes and never
 come back (one at 99.6° held for an hour: the walls give the heading only to a quarter turn, so a robot a quarter
 turn off reads itself true; one past the gate, 20°, never reads again). The rest are 2-4° off, their position 0.7-0.8
-m off (median) after half an hour. Early, the bias's prior (0.1°/s) probably lets a few noisy clouds make a bias the gyro
-does not have. Decision: the bias's prior is next (a gyro calibrated while lying leaves about 0.02°/s): exp220.
+m off (median) after half an hour. Early, the bias's prior (0.1°/s) probably lets a few noisy clouds make a bias
+the gyro does not have. Decision: the bias's prior is next (a gyro calibrated while lying leaves about 0.02°/s): exp220.
 
 **Lessons.** Most of the fix's cost is a few robots losing the axes early, not the many a few degrees off: a filter
 that starts too willing to learn a bias learns one from noise.
