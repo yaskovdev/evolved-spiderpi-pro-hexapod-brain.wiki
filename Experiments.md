@@ -2026,6 +2026,31 @@ Added at 19:10, pc1 (idle): `mdg0.02e-0.008_0.004f9q3h0.01w0.00001b0.02`, f9 wit
 spread (exp224's q3), so a heading lost far is still read: 5. it dies fewer than f9 alone where the scale is
 measured: 40 %.
 
+## Experiment 229: how well the gyro's turn scale must be calibrated (2026-12-25)
+
+**Plan** (19:52 on 2026-12-25). exp228 (pc2's arms; Actual to come with pc1's) shows f9 learns the scale only in
+part, and its estimate is itself noisy: a smoke (flat 5, arena 2000133, 64 robots, 1800 s) has the learned scale
+spread 0.6 % (sd) across robots from 300 s on, with no scale in the world or with the measured one, its median
+reaching −0.6 % of −0.8 % at 1500 s. The walls read the heading to 12° (R_OFF), and a scale shows only over a large
+net turn one way. The real robot's scale is its gyro's and was measured (−0.8 %, the Overhead session; the Gyro session's
+−0.148 and +0.3 °/s turning left and right point the same way): it can be calibrated once and taken off in the robot's
+code, leaving f4 a residual. exp227's right panel has arenas whose scale is within about 0.4 % die no more than with none. How small
+must the residual be?
+
+Arms, the mats' world (dark mats), c38e20, k0, ten flats, `OUT=exp229`, pc2, f4 as in exp221:
+`mdg0.02e0_0.002f4h0.01w0.00001b0.02` (a residual of sd 0.2 %) and `mdg0.02e0_0.004f4h0.01w0.00001b0.02` (0.4 %), each
+against exp221's f4 with no scale (37).
+
+**Expected.**
+
+1. sd 0.2 % dies within 2 err of 37: 75 %.
+2. sd 0.4 % dies within 2 err of 37: 40 %.
+
+**Decision.** The largest residual within 2 err of 37 is what a calibration on the real robot must reach (the Overhead
+rig measures it, or the robot spins in place and reads the walls); f4 stays the fix, with the gyro's scale taken off
+before it. If even 0.2 % costs more, the scale must be learned better than f9 does (its readings are correlated and
+it trusts them too much).
+
 **Decision.** If items 1 and 4 hold, f9 replaces f4 as the fix. If item 2 fails, what is left is looked for in the
 dead arenas' heading error (spider.pose_error) before the moved mats.
 
