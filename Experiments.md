@@ -1440,7 +1440,7 @@ the bias 0.00001°) moves 0.2° (1.4°). Decision: the Kalman fix stays; next, a
 **Lessons.** Judge a heading fix by how steady it leaves the error, not by how small: the brain lives with a turned
 world, not with a shaking one.
 
-## Experiment 219: a steadier Kalman fix (2026-12-25)
+## Experiment 219: a steadier Kalman fix (2026-12-25, done: saves a hundred, the axes still lost early)
 
 **Plan** (05:10 on 2026-12-25). exp218's Kalman fix (`f4`) left 329 deaths with no odometry error, 334 with a gyro
 bias of 0.08°/s, against the mats' 31. Replayed on flat 5's walls, a tighter filter (SPIDER_POSE_Q=0.01,0.00001: the
@@ -1464,6 +1464,68 @@ give SPIDER_POSE_Q), the mats' world, c38e20, k0, ten flats, `OUT=exp219`, commi
 windows, judged by the replay's change over 300 s first. If it wins only with a small bias, the world gets the bias
 taken while lying (a knob), and the tight filter with it. If it does not win, the heading error that is left is not
 what kills: films of mf4's stuck deaths.
+
+**Actual** (06:11 on 2026-12-25). 4 of 5. The steadier filter saves about a hundred in every arm, the gyro's bias
+or none; most of the rest is left. Deaths of 1280 (pc2; mg0.02f4 pc1):
+
+| arm | deaths | paired with the mats (31) | paired with the default filter |
+|---|---|---|---|
+| mf4h0.01w0.00001 | 232 | +201 ± 14.5 | -97 ± 17.7 vs mf4 (329) |
+| mg0.02f4 | 313 | +282 ± 16.9 | -16 ± 18.4 vs mf4 |
+| mg0.02f4h0.01w0.00001 | 226 | +195 ± 14.2 | -6 ± 16.1 vs mf4h |
+| mg0.08f4h0.01w0.00001 | 237 | +206 ± 14.5 | -97 ± 18.2 vs mg0.08f4 (334) |
+
+1. mf4h0.01w0.00001 fewer than mf4 by 2 err: yes (-97 ± 17.7).
+2. Fewer than 100: no (232).
+3. mg0.08f4h0.01w0.00001 fewer than mg0.08f4 by 2 err: yes (-97 ± 18.2).
+4. mg0.02f4h0.01w0.00001 within 2 err of mf4h0.01w0.00001: yes (-6 ± 16.1).
+5. mg0.02f4 within 2 err of mf4: yes (-16 ± 18.4).
+
+![exp219: deaths by arm and by the arena's gyro bias](images/exp219-deaths.png)
+
+The deaths saved are mostly stuck (nominal stuck 57 -> 16). The gyro's bias barely matters now; the fix's own error
+does. Replaying flat 5 further: tighter still (0.003° or 0.001°, a bias wander 0.000001°) or trusting a reading less
+(R 24° or 48°) leaves the error's change over 300 s at 0.2° (1.3-1.5° in one of ten): the filter is at its floor.
+What is left, filmed (spider.pose_error, flat 5, 64 robots, 7200 s, no odometry error, runs/pose219): the heading
+starts true, yet 3 of 64 (mf4) and 6 of 64 (mf4h0.01w0.00001) lose the axes in their first 2.5-9 minutes and never
+come back (one at 99.6° held for an hour: the walls give the heading only to a quarter turn, so a robot a quarter
+turn off reads itself true; one past the gate, 20°, never reads again). The rest are 2-4° off, their position 0.7-0.8
+m off (median) after half an hour. Early, the bias's prior (0.1°/s) probably lets a few noisy clouds make a bias the gyro
+does not have. Decision: the bias's prior is next (a gyro calibrated while lying leaves about 0.02°/s): exp220.
+
+**Lessons.** Most of the fix's cost is a few robots losing the axes early, not the many a few degrees off: a filter
+that starts too willing to learn a bias learns one from noise.
+
+## Experiment 220: the bias's prior of a gyro calibrated while lying (2026-12-25)
+
+**Plan** (06:14 on 2026-12-25). In exp219 most of the fix's cost looked like a few robots losing the axes early. The
+Kalman filter starts sure of the heading but unsure of the bias (BIAS_PRIOR 0.1°/s), so its first noisy clouds make
+a bias. A gyro calibrated while lying (as the real robot can, on a charger) leaves about 0.02°/s, and the filter can
+start knowing that. Replayed on flat 5 (no gyro error), a prior of 0.02°/s loses the axes 0 % of the time against
+1.6 %. Smoke check closed loop (spider.pose_error, flat 5, 64 robots, 7200 s, runs/pose219, commit 1d17a81), letter b
+(SPIDER_POSE_Q's third value):
+
+| arm | lost at 300 / 1800 / 3600 s | position off at 300 s / 1800 s (median/p90, m) |
+|---|---|---|
+| mf4 | 3 / 4 / 3 | 0.51/1.39, 0.77/2.11 |
+| mf4h0.01w0.00001 | 5 / 6 / 6 | 0.43/1.27, 0.71/1.81 |
+| mf4h0.01w0.00001b0.02 | 0 / 1 / 0 | 0.15/0.31, 0.40/0.99 |
+| mg0.02f4h0.01w0.00001b0.02 | 0 / 0 / 0 | 0.20/0.56, 0.52/0.95 |
+
+Arms, the mats' world, c38e20, k0, ten flats, `OUT=exp220`: pc2 `mf4h0.01w0.00001b0.02`,
+`mg0.02f4h0.01w0.00001b0.02`; pc1 `mg0.08f4h0.01w0.00001b0.02` (the prior too sure: a calibration gone wrong).
+Against exp219's arms without b, and the mats (31).
+
+**Expected.**
+
+1. mf4h0.01w0.00001b0.02 fewer than mf4h0.01w0.00001 (232) by 2 err: 70 %.
+2. mg0.02f4h0.01w0.00001b0.02 fewer than mg0.02f4h0.01w0.00001 (226) by 2 err: 70 %.
+3. mg0.02f4h0.01w0.00001b0.02 fewer than 100: 25 %.
+4. mg0.08f4h0.01w0.00001b0.02 more than mg0.08f4h0.01w0.00001 (237) by 2 err: 50 %.
+
+**Decision.** If the prior wins, the robot calibrates its gyro while lying, and the world draws the gyro's bias as a
+calibration leaves it; what is then left is the position the fix does not mend (about half a metre in half an hour):
+a position fix on the now steady heading next. If it does not win, films of the deaths where the mats live.
 
 ## What the literature says
 
