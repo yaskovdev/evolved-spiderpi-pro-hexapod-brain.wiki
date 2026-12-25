@@ -2239,6 +2239,24 @@ arenas (25). Seed 2's asleep deaths fall from 166 to 16 (the teacher 7).
 16-episode test is a lottery in this world. No film yet (item 3 missed by two); films of round 7's stuck deaths
 where the teacher lives come next, to tell what it has not learnt.
 
+## Experiment 233: where round 7 dies stuck and the teacher lives (2026-12-26)
+
+**Plan** (01:16 on 2026-12-26, before looking at the rows). No new runs at first: exp232's round 7 of seeds 1-3 die
+stuck 20, 13 and 17 times, the teacher (f4, exp221) 4. Take each of their stuck deaths in an arena and world where f4
+lives and read its deaths.tsv row (from its last wake: `walked`, `touching`, `blows`, `crossed`: its own way to the
+goal crossing cells its map holds as obstacles) and the death's picture the run saved.
+
+**Expected.**
+
+1. At least half got stuck within 1 m of where they last woke (`walked` under 1 m): 35 %.
+2. At least half had their way to the goal cut off in their map (`crossed` above 0): 30 %.
+3. At least a third of these deaths lie in arenas where two or more seeds die stuck: 40 %.
+
+**Decision.** If item 1 holds, the pupil gets stuck getting up and off its plate, the decisions distil leaves
+untaught with Ut (`--skip-rising-sleep`, `--skip-lying-motion`), so they come back taught. If item 2, the map,
+shared with the teacher, is not the pupil's fault, and the teacher's stuck rows are read the same way. Else films of
+four such arenas, pupil and teacher (`pc/pupil_films.sh`, `pc/teacher.sh films`), as exp211's.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
