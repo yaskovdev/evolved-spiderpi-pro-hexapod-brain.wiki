@@ -765,6 +765,32 @@ Decision: if the biases repeat, v draws each arena's biases around the measured 
 repeats), and a brain could learn its gait's table standing on a mat; if they do not repeat, v stays a draw, its sd
 set to the measured spread, and the walls stay the only mend.
 
+Actual (17:31; 2 of 6): the first run gave no truth (the tag read in 18.7 % of its frames, nearly all with the robot
+standing in the middle). The second run, 17:11-17:29: the tag tilted away from the camera, unread after parts 1 and 2,
+so the robot was turned by hand 180° and the tag was read in every pause but one (after part 14 it had walked to the
+frame's edge and was put back). The camera's turn of a part is the tag's heading in its film's last second less its
+first (the robot stands then); the turns add their whole laps. Data in the session's files (overhead2: films, tracks,
+npz); bias = (summed - camera) / the part's seconds, standing bias (-0.345 °/s) already taken off by the robot.
+
+![Each gait's added bias, and the true turn of the walking gaits](images/overhead-bias.png)
+
+- Tag read in 90 % or more of the walking frames: no (56-100 % a part, parts 3-14; 0 % in parts 1-2).
+- Forward and back adds 0.05 °/s or more: no (-0.028, +0.010, +0.007); aside: yes (-0.064, -0.066; part 1 unread);
+  treading: no (+0.027, +0.089, -0.028).
+- Each part's bias repeats within 0.05 °/s: no; forward and aside do, treading (0.12 apart), left (-0.16, -0.32,
+  -0.15) and right (+0.33, +0.10, +0.17) do not.
+- The turns' signs as in the gyro session: yes (left -0.21 °/s on average, right +0.20).
+
+The finding the plan did not ask about: walking forward and back really turns the body, 0.57-0.83 °/s to the left
+(17-25° in 30 s), and aside 0.2 °/s; the gyro sees it right. The first run's 80-97° in 90 s were such turns, not
+bias. The turns' biases may be partly a scale error (two laps in 27 s: 0.2 °/s is 0.8 % of the turn); with one turn
+rate the two cannot be told apart.
+
+Decision (the plan's rule, the turns do not repeat): v stays a draw. Measured: walking adds about 0 (forward -0.004,
+aside -0.065, treading +0.03), turning about 0.2 °/s of the turn's sign, repeats spread about 0.1 °/s. exp225's v0.2
+(sd 0.2 °/s for every kind) is about right for the turns and too large for walking. Next: check that the worlds' walking
+turns the body like this (0.6-0.8 °/s forward); the gyro follows it, so it costs the dead reckoning nothing.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
