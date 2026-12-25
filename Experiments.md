@@ -1802,6 +1802,17 @@ off only 64 deaths.
 **Decision.** v0.2 stays in the world until the next robot session measures walking's bias. The mends were queued
 before this Actual (exp224: the widened gate q3, the bias for each kind f8).
 
+**Addition** (16:10 on 2026-12-25): films of three stuck deaths of mdg0.02v0.2f4h0.01w0.0005b0.2 where every gait's
+bias is small (|z| below 0.75; runs/film223, pc1, nominal; flat 3 arena 2000102, flat 5 arena 2000120, flat 7 arena
+2000120; each dies when it did in the run). The map (in the frame the robot is told) at three times, and the true
+path over the 300 s before each:
+
+![exp223 films](images/exp223-films.png)
+
+The map keeps its right angles (the heading holds), but the true path runs over the map's walls and over cells it
+never saw: the position it is told is 1 to 3 m off within 300 to 600 s, and it bumps into walls it thinks are
+elsewhere. The heading mend is not enough; the position must be mended too.
+
 ## Experiment 224: a filter that knows it may be lost (2026-12-25)
 
 **Plan** (15:25 on 2026-12-25). exp223's first arms (pc2, eight flats of ten in) show the bias by kind of walking
