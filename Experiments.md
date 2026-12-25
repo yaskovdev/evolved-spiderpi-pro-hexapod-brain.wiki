@@ -1360,6 +1360,33 @@ long walls only), judged on mf first. If mf is free but mg0.08f is not near it, 
 while lying, where the real gyro can take it, or a faster bias estimate). If mg0.08f is within 2 err of mf, the fix
 joins the base world with odometry as measured.
 
+**Actual of the run again** (04:18 on 2026-12-25). 2 of 5. The fix now holds the gyro's bias, but costs as much on
+its own. Deaths of 1280, paired with the mats (31):
+
+| arm | deaths | paired with the mats |
+|---|---|---|
+| mf (the fix, no odometry error) | 684 | +653 ± 25.6 |
+| mg0.08 (no fix) | 852 | +821 ± 28.7 |
+| mg0.08f | 711 | +680 ± 26.2 |
+| mg0.08f2 | 1045 | +1014 ± 31.8 |
+| all errors, f | 721 | +690 ± 26.3 |
+
+1. mf within 2 err of 31: no (+653 ± 25.6).
+2. mg0.08f fewer than 852 by 2 err: yes (-141 ± 21.7 paired).
+3. mg0.08f fewer than 300: no (711).
+4. mg0.08f2 fewer than mg0.08f by 2 err: no (1045).
+5. All errors with f within 2 err of mg0.08f: yes (+10 ± 18.9).
+
+![exp217 run again: deaths by arm and by the arena's gyro bias](images/exp217-rerun.png)
+
+With the fix about half the arenas die whatever their gyro bias (right); mf and mg0.08f are within 2 err (-27 ±
+19.7). Most die stuck (mf 341 of 684). The bias is no longer the problem; the fix's own noise is: replayed on flat
+5's recorded walls with the true heading told, it leaves the heading 3.1° off (median, 8.3° in one of ten), and that
+kills. f2's shift makes it worse. Decision: the fix's noise is what is left: exp218.
+
+**Lessons.** A few degrees of heading error, never put right, kill as surely as a drifting gyro: the brain's map is
+only as good as the heading it is drawn with.
+
 ## Experiment 218: a quieter heading fix, and a control (2026-12-25)
 
 **Plan** (04:10 on 2026-12-25). exp217's rerun (pc2 in, pc1 two runs left) has the fix with no odometry error (`mf`)
