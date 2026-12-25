@@ -1692,7 +1692,7 @@ mdf4hb 48).
 and the gap left to m is next. If item 2 fails, films of the deaths y adds (walls doubled, a doorway sealed?). If
 item 1 fails with item 4 holding, films of where the energy goes still.
 
-**Actual** (09:11 on 2026-12-25; pc2, commit 09e5749; pc1's arm added at 14:45). A pose smoke that ended after the
+**Actual** (09:11 on 2026-12-25; pc2, commit 09e5749; pc1's arm added at 14:41). A pose smoke that ended after the
 plan was written already warned: with y, flat 5 arena 2000117 scored −1.77 vs 4.50 without it (25 dockings vs 37),
 though its position was nearer (median 0.46 m vs 0.63 at 3600 s). Deaths of 1280 arenas, paired by arena:
 
@@ -1725,6 +1725,47 @@ showed what y mends, not what it costs elsewhere.
 drifts; the position must be mended (a fix that does not jump as f2 and f7 do, e.g. small steps toward the match,
 or the plates seen as landmarks), or old evidence must fade with time. No films of y's deaths: the kind (stuck,
 cut off) says what kills.
+
+## Experiment 223: the gyro's bias by kind of walking (2026-12-25)
+
+**Plan** (14:52 on 2026-12-25). The Gyro session (wiki Robot-sessions) found the robot's heading drifts mostly by
+what the legs do: five laps turning left in place read 7° short at full turn and 16° at half (the same angle in twice
+the time), right 19° over: the bias turning is off the bias standing by −0.15 °/s left and +0.3 right. The worlds drew
+one bias for the whole life (g0.02, a gyro calibrated lying). Commit c523eb1 adds a fourth `SPIDER_ODOMETRY` field
+(letter v): each arena draws a further bias (normal, sd V °/s) for each kind of walking (turning left, turning right,
+walking forward, back or sideways, by the command's largest part), its own generator. Walking's own bias was not
+measured: the session's mixed 10-min walk ended 6.5° off the bias standing after it, so v draws for walking may be
+too large (a harder world). Pose smoke on the Mac (spider.pose_error, flat 5 arena 2000117, 64 robots, 7200 s,
+runs/pose219), heading off (median / 90th percentile, degrees) at 1800 s and score:
+
+| arm | 300 s | 1800 s | 7100 s | position at 7100 s (m) | score |
+|---|---|---|---|---|---|
+| mdg0.02f4hb (exp221's) | 3 / 7 | 3 / 6 | 2 / 5 | 0.62 / 1.0 | 4.50 |
+| mdg0.02v0.2, no fix | 25 / 62 | 86 / 162 | 90 / 162 | 4.36 / 10.1 | −1.42 |
+| mdg0.02v0.2f4hb | 19 / 55 | 12 / 156 | 26 / 158 | 2.37 / 9.7 | −1.80 |
+| mdg0.02v0.2f4h0.01w0.0005b0.2 | 8 / 39 | 4 / 95 | 5 / 107 | 1.58 / 6.9 | −1.49 |
+
+With v the f4 filter's bias (wandering 0.00001° a decision) cannot follow the bias switching as the robot turns; let
+to wander 50 times faster (w0.0005, the filter's default) with a prior of 0.2 it holds most robots but loses about
+one in seven.
+
+Arms, the mats' world (with dark mats), c38e20, k0, ten flats, `OUT=exp223`: pc2 `mdg0.02v0.2f4h0.01w0.00001b0.02`
+(exp221's fix in the new world) and `mdg0.02v0.2f4h0.01w0.0005b0.2` (the looser filter); pc1
+`mdg0.02v0.1f4h0.01w0.0005b0.2` (half the measured bias). Against exp221's mdg0.02f4h0.01w0.00001b0.02 (37 deaths)
+and md (32, the true pose). No arm without a fix: the smoke shows it lost.
+
+**Expected.**
+
+1. mdg0.02v0.2f4h0.01w0.00001b0.02 dies more than mdg0.02f4h0.01w0.00001b0.02 (37) by 2 err, paired: 90 %.
+2. mdg0.02v0.2f4h0.01w0.0005b0.2 dies fewer than mdg0.02v0.2f4h0.01w0.00001b0.02 by 2 err: 70 %.
+3. mdg0.02v0.2f4h0.01w0.0005b0.2 dies 100 or fewer: 35 %.
+4. mdg0.02v0.1f4h0.01w0.0005b0.2 dies fewer than mdg0.02v0.2f4h0.01w0.0005b0.2 by 2 err: 80 %.
+5. mdg0.02v0.2f4h0.01w0.0005b0.2's energy within 2 err of mdg0.02f4h0.01w0.00001b0.02's: 10 %.
+
+**Decision.** If item 3 holds, the looser filter becomes the realistic arm's (v0.2 stays in the world). Else the
+filter learns a bias for each kind of walking (the brain knows its own commands), the next experiment; and the next
+robot session measures walking's bias (forward, sideways, treading) and whether each gait's repeats, so v draws what
+is there.
 
 ## What the literature says
 
