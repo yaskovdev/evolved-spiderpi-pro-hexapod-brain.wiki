@@ -2026,6 +2026,18 @@ Added at 19:10, pc1 (idle): `mdg0.02e-0.008_0.004f9q3h0.01w0.00001b0.02`, f9 wit
 spread (exp224's q3), so a heading lost far is still read: 5. it dies fewer than f9 alone where the scale is
 measured: 40 %.
 
+**Actual** (2 of 5, 20:06). f9 halves what the scale costs but keeps a cost of its own. Where the scale is measured it
+dies 104 (−56 ± 12.5 paired with f4's 160; item 1), still +67 ± 9.2 over 37 (item 2 fails). In the 2 % stress 165
+(−260 ± 19.4 with 425; item 3). With no scale 86, +49 ± 8.2 over f4's 37 (item 4 fails): its own estimate of the
+scale wanders (spread 0.6 % across robots in the smoke) and costs about what a scale of that size does. q3 does worse,
+168 (+64 ± 13.4 with f9; item 5 fails). By the arena's draw (right) f9 is flat at 5–10 %: it no longer cares what the
+scale is, but never reaches f4's floor.
+
+![exp228: deaths by arm and kind; share dead by the arena's turn scale draw](images/exp228-deaths.png)
+
+**Decision.** f9 is not the fix: the walls tell the heading too roughly (12°) to learn a scale under 1 %. The scale is
+the gyro's, so it is calibrated once on the robot instead (exp229 asks how well).
+
 ## Experiment 229: how well the gyro's turn scale must be calibrated (2026-12-25)
 
 **Plan** (19:52 on 2026-12-25). exp228 (pc2's arms; Actual to come with pc1's) shows f9 learns the scale only in
