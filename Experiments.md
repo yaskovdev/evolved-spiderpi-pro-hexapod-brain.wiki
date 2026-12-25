@@ -2022,6 +2022,9 @@ scale, 37), `mdg0.02e0_0.02f9h0.01w0.00001b0.02` (the 2 % stress; against exp227
 3. f9 dies fewer than 425 by 2 err in the stress: 85 %.
 4. With no scale, f9 dies within 2 err of 37: 80 %.
 
+**Decision.** If items 1 and 4 hold, f9 replaces f4 as the fix. If item 2 fails, what is left is looked for in the
+dead arenas' heading error (spider.pose_error) before the moved mats.
+
 Added at 19:10, pc1 (idle): `mdg0.02e-0.008_0.004f9q3h0.01w0.00001b0.02`, f9 with the gate widened to 3 times its
 spread (exp224's q3), so a heading lost far is still read: 5. it dies fewer than f9 alone where the scale is
 measured: 40 %.
@@ -2058,6 +2061,11 @@ against exp221's f4 with no scale (37).
 1. sd 0.2 % dies within 2 err of 37: 75 %.
 2. sd 0.4 % dies within 2 err of 37: 40 %.
 
+**Decision.** The largest residual within 2 err of 37 is what a calibration on the real robot must reach (the Overhead
+rig measures it, or the robot spins in place and reads the walls); f4 stays the fix, with the gyro's scale taken off
+before it. If even 0.2 % costs more, the scale must be learned better than f9 does (its readings are correlated and
+it trusts them too much).
+
 Added at 20:06, pc1 (idle): `mdg0.02e0_0.001f4h0.01w0.00001b0.02` (sd 0.1 %): 3. it dies within 2 err of 37: 85 %.
 
 Added at 21:05, pc1: all three arms cost the nominal worlds about the same (9-11 deaths against exp221's 1), whatever
@@ -2065,6 +2073,14 @@ the residual's size, and 0.1 % costs more than 0.2 %: the cost may come from the
 to 242041c), not the scale. A control, `mdg0.02f4h0.01w0.00001b0.02` (exp221's f4) again at 242041c. 4. It dies within
 2 err of exp221's 37 (the code changed nothing for it): 70 %. If it does, the arms are judged against exp221 as planned;
 if not, against it.
+
+Changed at 21:21: the control is not one. Its first three flats came out death for death as exp221's (and exp230's
+arms pair with exp221 to ±1-2 until their mats move): the sim is deterministic, so a rerun only repeats exp221. Any
+change to the turns, however small, sends the robots down other paths over 6 hours, and f4's 37 is one draw that its
+settings (hH wW bB) were picked on, so it may be lucky. The control is now a scale with no physical meaning, sd 0.001 %
+(`mdg0.02e0_0.00001f4h0.01w0.00001b0.02`, pc1) and again with sd 0.002 % (`...e0_0.00002...`, pc2): how much any
+reshuffling alone costs. 4. Both die within 2 err of each other: 75 %. 5. They die more than 37 by 2 err or more (the
+three arms' cost is the reshuffling's): 55 %. The arms are judged against the two controls' mean.
 
 ## Experiment 230: a mat moved by its owner (2026-12-25)
 
@@ -2090,13 +2106,24 @@ bias, a near move; against exp221's 37).
 robot's (the gyro's scale calibrated, exp229). A cost goes to where it comes from, the deaths' classes and where the
 dead lay (the old mark or the new mat), before any mend.
 
-**Decision.** The largest residual within 2 err of 37 is what a calibration on the real robot must reach (the Overhead
-rig measures it, or the robot spins in place and reads the walls); f4 stays the fix, with the gyro's scale taken off
-before it. If even 0.2 % costs more, the scale must be learned better than f9 does (its readings are correlated and
-it trusts them too much).
+**Actual** (2 of 3, 21:23). A near move costs nothing; a far one a little, once in six hours.
 
-**Decision.** If items 1 and 4 hold, f9 replaces f4 as the fix. If item 2 fails, what is left is looked for in the
-dead arenas' heading error (spider.pose_error) before the moved mats.
+![exp230's deaths by arm and kind](images/exp230-deaths.png)
+
+1. A near move, the true pose: 33, +1 ± 1.0 paired with exp221's md: yes.
+2. A far move: 40 (38 robust, 2 nominal), +8 ± 2.8: no. Of the 8 new deaths 7 are asleep,
+   3 of them within 0.1 m of a lit mat (none in md): a robust world's charge works only by chance at each lying down,
+   and a robot that lies down on a mat its memory does not hold seems not to get up and try again (a guess from the
+   death lines, not yet checked step by step). One is stuck, the rest asleep away from any lit mat.
+3. A near move with f4: 39, +2 ± 2.0 paired with exp221's 37: yes.
+
+The runs pair with exp221 arena by arena (±1-2) until the mat moves: the sim is deterministic, and the moves come late
+(1-5 hours in), which is why the paired errors are this small.
+
+**Decision.** Moved mats are not what the pose work must solve first: an owner's weekly move (about 4 % of six-hour
+episodes) would cost a far move's 8 deaths × 0.04, under one. The teacher not getting up from a mat it does not know
+goes on the list for the teacher's plate memory (charging where no plate is held should add one there, and a lying
+down that does not charge should be tried again); not mended now.
 
 ## What the literature says
 
