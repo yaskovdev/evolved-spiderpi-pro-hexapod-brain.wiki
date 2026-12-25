@@ -696,6 +696,41 @@ within 2 err of 0.02 °/s, it stays; else the knob and the prior follow the meas
 experiment is judged in that world. If 1 s of averaging (what `walk_brain.stand_up` does now) is far worse than 60 s,
 the robot's stand-up averages longer.
 
+Actual (14:38 on 2026-12-25; run 13:16-14:27, `gyro_session.npz`, `gyro_turns.npz`, `gyro_speeds.npz` in the
+session's files): 1 of 7 items hold. The bias is quiet within a state and jumps between states; walking adds a bias of
+its own, a gait's, ten times the worlds' 0.02 °/s.
+
+![The gyro session: the noise lying, the bias by state, the walk, the laps in place](images/gyro-session.png)
+
+- **Lying (A, B):** the Allan deviation is lowest at 9 s (0.0033 °/s; 0.0083 at 1 s, 0.0047 at 60 s), not 30 s or
+  more. The robot was switched on cold: the bias went from -0.28 to -0.37 °/s as the CPU warmed from 25 to 38 °C, a
+  spread of 0.097 °/s in 1-min means (not 0.02), levelling off in the last 5 min. The gyro reads in steps of 0.061 °/s;
+  the y axis stands at -0.061 lying (the docstring's 15.6 °/s steps show turning).
+- **Standing:** -0.323 °/s right after lying at -0.370 (servos holding shift it by +0.047), -0.355 after the walk,
+  -0.451 standing in part C (an hour on, CPU 45 °C). Within 5 min of standing, 1-min means stay within 0.011.
+- **Walking (C):** 10.5 min of the script (11 100° turned in all, both ways), then back to the sum's 0. The tape:
+  the body 27.2° left of where it began (legs 38 and 19.5 cm, photos IMG_1713/1715). Error -27° = -0.043 °/s over the
+  walk; with the bias standing after the walk it would be -6.5°, with 1 s of averaging (as `stand_up` does) -28.9°.
+  The robot walked blind (no sonar) and bumped into a table's legs and a PC 3-4 times; the gyro counts those turns.
+- **Laps in place (D, part C):** five laps at full turn read 7.0° and 7.2° short of the tape (two runs an hour apart,
+  photos IMG_1716/1718), right 18.7° over (IMG_1717); five laps left at half the turn command (126 s instead of 64 s)
+  read 16.4° short (IMG_1719). The same angle in twice the time doubles the error: the scale is right (+0.12 %), the
+  bias turning is off the bias standing by -0.148 °/s left and about +0.31 right (if the scale is right both ways). The
+  board is 1.6-2.3° off level, too little for a scale error (cos 2° = 0.9994).
+
+Items: lowest at 30 s or more no (9 s); 0.01 or less yes; 1-min means within 0.02 no (0.097, warming); standing within
+0.02 of lying no (0.047); after within 0.03 of before no (0.032); angle 5° or less no, 12° or less no (27°).
+
+Lessons: the yaw drifts by what the legs do, not by the gyro's own noise. Each gait (and direction) adds a bias of
+0.15-0.3 °/s, of either sign; mixed walking averaged -0.043. One bias for the whole life, as the worlds draw it now, is
+not the robot. Two more questions for the next session (script ready: `plan=F90,S90,Z90,R1`): does a gait's bias
+repeat, and what do forward, sideways and treading add.
+
+Decision: the worlds' gyro gets a bias per kind of walking (turning left, right, walking, standing), drawn per arena
+at about 0.2 °/s, on top of the one bias; the pose fixes (exp217-222) are judged there next. A table of biases per
+gait would have to be made again for each new gait (and maybe each temperature); the brain mending the heading from the
+walls does not need one.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
