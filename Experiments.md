@@ -1603,6 +1603,47 @@ where it eats, and d keeps the mark where the plate is seen.
 position the fix does not mend: films of the deaths left where the mats live, then a position fix. If it does not
 hold, films of its asleep deaths where the mats live.
 
+**Actual** (07:45 on 2026-12-25; pc2, commit f12758c; the f6 arm on pc1 still running). Deaths of 1280 arenas, paired
+by arena:
+
+| arm | deaths (asleep) | paired | not slow | energy vs m |
+|---|---|---|---|---|
+| m (exp215) | 31 (10) | | 3 | |
+| md | 32 (10) | +1 ± 2.6 vs m | 3 | −0.005 ± 0.035 |
+| mf4h0.01w0.00001b0.02 (exp220) | 104 (52) | | 55 | −1.06 |
+| mdf4h0.01w0.00001b0.02 | 48 (9) | −56 ± 8.9 vs mf4hb; +17 ± 5.0 vs m | 11 | −0.676 ± 0.084 |
+| mg0.02f4h0.01w0.00001b0.02 (exp220) | 107 (63) | | 66 | −1.12 |
+| mdg0.02f4h0.01w0.00001b0.02 | 37 (11) | −70 ± 9.1 vs mg0.02f4hb; +6 ± 4.5 vs m | 6 | −0.696 ± 0.086 |
+
+![Deaths by arm and kind](images/exp221-deaths.png)
+
+1. Holds: 37 vs 107 (−70 ± 9.1).
+2. Holds: 11 asleep vs 63.
+3. Holds: 37.
+4. Holds: 48 vs 104 (−56 ± 8.9).
+5. Holds: 32 vs 31 (+1 ± 2.6), energy the same.
+6. Waits for pc1.
+
+Seeing the dark mats takes away nearly all the asleep deaths the dead-reckoned pose added: the robot walking to a
+dark plate sees it from 0.5 to 2 m and lies down where it is. With a gyro off by 0.02°/s and the brain mending its
+heading by the walls, the robot now dies within 2 err of one told its true pose (37 vs 31). Why the arm with the gyro
+error dies less than the one without (37 vs 48, stuck 4 vs 10) is not known; the difference is about 2 err.
+
+What is left is the energy: −0.70 in both arms. For mdg0.02f4hb −0.60 of it is in the 1236 arenas where both live,
+and there it eats as often as m (meals −0.12 ± 0.14) but walks 12.8 ± 1.8 m more a life, spends 0.30 ± 0.04 more,
+touches 45 ± 5.5 s more and takes 2.0 ± 0.27 blows more: it bumps and wanders where m walks straight.
+
+**Lessons.**
+
+- What the camera would really see is worth giving the brain: the world hid dark mats, and that one hidden thing cost
+  70 of 107 deaths.
+- With the heading steady and the plates marked where they are seen, the dead-reckoned pose costs the mats' world
+  little in deaths: 6 ± 4.5 of 1280 arenas.
+
+**Decision.** d stays in the mats' world (letter d with m from now on). The realistic arm is
+mdg0.02f4h0.01w0.00001b0.02: gyro calibrated while lying, the walls mending the heading, dark mats seen. Next: why it
+walks and bumps more (films of arenas where both live, m against mdg0.02f4hb), and f6 from pc1.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
