@@ -1527,6 +1527,49 @@ Against exp219's arms without b, and the mats (31).
 calibration leaves it; what is then left is the position the fix does not mend (about half a metre in half an hour):
 a position fix on the now steady heading next. If it does not win, films of the deaths where the mats live.
 
+**Actual** (07:10 on 2026-12-25; pc2 and pc1, commit 1d17a81). Deaths of 1280 arenas (both worlds), paired by arena:
+
+| arm | deaths | paired |
+|---|---|---|
+| mf4h0.01w0.00001 (exp219) | 232 | |
+| mf4h0.01w0.00001b0.02 | 104 | −128 ± 14.6 vs mf4h0.01w0.00001; +73 ± 9.1 vs m |
+| mg0.02f4h0.01w0.00001 (exp219) | 226 | |
+| mg0.02f4h0.01w0.00001b0.02 | 107 | −119 ± 14.5 vs mg0.02f4h0.01w0.00001; +76 ± 9.3 vs m |
+| mg0.08f4h0.01w0.00001 (exp219) | 237 | |
+| mg0.08f4h0.01w0.00001b0.02 | 283 | +46 ± 17.6 vs mg0.08f4h0.01w0.00001 |
+| m (exp215) | 31 | |
+
+![Deaths by arm and by the arena's gyro bias](images/exp220-deaths.png)
+
+1. Holds: 104 vs 232 (−128 ± 14.6).
+2. Holds: 107 vs 226 (−119 ± 14.5).
+3. Does not hold: 107, just above 100.
+4. Holds: 283 vs 237 (+46 ± 17.6). A prior surer than the gyro is good kills: the filter cannot learn the bias.
+   The right panel shows where (the bias in sd of each arm's own gyro): below 1 sd the sure prior dies less than
+   without it, above 1.5 sd 70 % of the arenas die, mostly stuck (86 against 41): the walls are drawn askew.
+
+On the not-slow line mf4h0.01w0.00001b0.02 dies in 55 arenas and mg0.02f4h0.01w0.00001b0.02 in 66, against the mats'
+3; energy −1.06 and −1.12 against m. Most deaths left are asleep. Of the 55 asleep deaths where the mats live, nearly
+all lay down 0.15 to 0.5 m from a plate that was lit as it died.
+
+Films of two such deaths (runs/film221, Mac, nominal, arm mg0.02f4h0.01w0.00001b0.02; flat 9 arena 2000127, home
+arena 2000122) show how. The robot eats at its plates and marks each dark as it empties it. Later it walks to a dark
+plate to wait for it, and lies down 0.2 to 0.3 m off it: flat 9 lay at (2.21, −1.41), the plate's charge was at
+(2.04, −1.46); home lay at (1.02, −0.66) against (1.24, −0.40). The plate relights, but the robot is not on it, and
+dies asleep. The mark is where the plate was seen last, in the told frame of that time; the told position has drifted
+since. And a dark mat is not seen at all (the world shows the camera only lit ones), so nothing mends the mark.
+
+**Lessons.**
+
+- The bias's prior must be the bias the robot really has after calibrating: 0.02°/s where it is, the deaths halve;
+  where the gyro is off by 0.08°/s, the same prior kills more.
+- With the heading steady, what kills is the position: a robot waiting for a plate lies a quarter of a metre off it.
+- A dark mat is foil on the floor, and a camera sees it lit or not; the world hiding it was too hard.
+
+**Decision.** The robot calibrates its gyro while lying, and the world draws the bias as a calibration leaves it
+(b0.02 with g0.02). Next (exp221): the camera sees dark mats too, so a robot walking to a dark plate marks it again
+where it sees it.
+
 ## Experiment 221: the camera sees dark mats too (2026-12-25)
 
 **Plan** (07:06 on 2026-12-25). With the heading steady (exp220), most deaths left are asleep: a robot walks to a dark
