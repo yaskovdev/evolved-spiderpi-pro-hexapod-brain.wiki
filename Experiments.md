@@ -2058,6 +2058,8 @@ against exp221's f4 with no scale (37).
 1. sd 0.2 % dies within 2 err of 37: 75 %.
 2. sd 0.4 % dies within 2 err of 37: 40 %.
 
+Added at 20:08, pc1 (idle): `mdg0.02e0_0.001f4h0.01w0.00001b0.02` (sd 0.1 %): 3. it dies within 2 err of 37: 85 %.
+
 **Decision.** The largest residual within 2 err of 37 is what a calibration on the real robot must reach (the Overhead
 rig measures it, or the robot spins in place and reads the walls); f4 stays the fix, with the gyro's scale taken off
 before it. If even 0.2 % costs more, the scale must be learned better than f9 does (its readings are correlated and
