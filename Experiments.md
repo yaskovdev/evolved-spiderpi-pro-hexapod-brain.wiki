@@ -1982,6 +1982,38 @@ each against exp221's mdg0.02f4h0.01w0.00001b0.02 (37) and md (31, the true pose
 (owners move them weekly or monthly): a knob that moves a mat now and then, with the anchor checked by the walls. If
 it fails, the scale is mended first (f4 learns it from the walls, as it does the bias).
 
+**Actual** (0 of 3, 19:02). The measured scale costs f4 dearly: 160 deaths against exp221's 37 (+123 ± 11.8 paired,
+robust 101, nominal 59 against 1), 4.5 times the true pose's 32; the 2 % stress dies 425 (+388 ± 19.8). Mostly stuck
+(96 of 160): the walls drawn in a turned frame close the ways. By the arena's draw the deaths follow the scale's size:
+with the measured mean, the arenas whose gyro reads 1.2 % short or more die 26 % of the time, those near 0.4 % short 3
+%; with the stress both signs kill alike, 64 % beyond 2 %. f4's bias cannot follow it: a scale's drift turns back as
+the robot turns back.
+
+![exp227: deaths by arm and kind; share dead by the arena's turn scale draw](images/exp227-deaths.png)
+
+**Decision.** The real robot's gyro is not f4's to carry: the scale is mended first. Commit b91eb19 adds f9: f4's
+Kalman filter with a third state, the turn scale (prior sd 1 %), each decision's told turn adding that share of itself
+to the heading's error (tested: turning 300° each way in turn with a 2 % scale, it learns −0.018 of −0.020 and holds
+the heading within 0.23° against f4's 1.6°). The moved mats wait for it.
+
+## Experiment 228: the gyro's turn scale mended (2026-12-25)
+
+**Plan** (19:02 on 2026-12-25). exp227 found the measured turn scale costs f4 123 deaths. f9 (commit b91eb19) keeps
+the scale in the Kalman filter. Arms, the mats' world (dark mats), c38e20, k0, ten flats, `OUT=exp228`, pc2:
+`mdg0.02e-0.008_0.004f9h0.01w0.00001b0.02` (the measured scale; against exp227's f4, 160, and exp221's f4 without a
+scale, 37), `mdg0.02e0_0.02f9h0.01w0.00001b0.02` (the 2 % stress; against exp227's 425) and
+`mdg0.02f9h0.01w0.00001b0.02` (no scale; against exp221's 37: what the third state costs where there is none).
+
+**Expected.**
+
+1. f9 dies fewer than f4's 160 by 2 err where the scale is measured: 85 %.
+2. There it dies within 2 err of 37: 45 %.
+3. f9 dies fewer than 425 by 2 err in the stress: 85 %.
+4. With no scale, f9 dies within 2 err of 37: 80 %.
+
+**Decision.** If items 1 and 4 hold, f9 replaces f4 as the fix. If item 2 fails, what is left is looked for in the
+dead arenas' heading error (spider.pose_error) before the moved mats.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
