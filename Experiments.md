@@ -1960,6 +1960,28 @@ within 2 err there, it joins the fix. If neither holds, the position is not the 
 the measured gait biases (walking about 0, turns about 0.2 °/s, Overhead session) to learn how many deaths the real
 robot's bias costs before any more mends.
 
+## Experiment 227: the gyro's measured turn scale (2026-12-25)
+
+**Plan** (18:11 on 2026-12-25). The Overhead session read the gait biases with a camera: walking adds about 0, while
+turning left adds −0.21 °/s and right +0.20 at about 27 °/s, as the Gyro session saw. Opposite signs of one size are a
+scale: the gyro reads turns about 0.8 % short. exp223's v0.2 (an independent bias for each kind of walking, sd 0.2
+°/s, walking too) overstates it. Commit 319851a adds `SPIDER_GYRO_SCALE=MEAN,SD` (letter `eM_S`): each arena's gyro
+reads every turn times 1 + a normal fraction. How many deaths does the real robot's gyro cost f4?
+
+Arms, the mats' world (dark mats), c38e20, k0, ten flats, `OUT=exp227`, pc2: `mdg0.02e-0.008_0.004f4h0.01w0.00001b0.02`
+(the measured scale, sd a guess) and `mdg0.02e0_0.02f4h0.01w0.00001b0.02` (a stress: a scale of sd 2 %, no mean),
+each against exp221's mdg0.02f4h0.01w0.00001b0.02 (37) and md (31, the true pose).
+
+**Expected.**
+
+1. The measured scale dies within 2 err of exp221's 37, paired: 75 %.
+2. The measured scale dies within 2 err of the true pose (31): 60 %.
+3. The 2 % stress dies more than 37 by 2 err: 50 %.
+
+**Decision.** If item 1 holds, the real robot's gyro is f4's to carry, and the pose work goes on to the moved mats
+(owners move them weekly or monthly): a knob that moves a mat now and then, with the anchor checked by the walls. If
+it fails, the scale is mended first (f4 learns it from the walls, as it does the bias).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
