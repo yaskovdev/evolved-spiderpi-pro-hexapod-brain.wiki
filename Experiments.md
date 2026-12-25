@@ -2082,6 +2082,25 @@ settings (hH wW bB) were picked on, so it may be lucky. The control is now a sca
 reshuffling alone costs. 4. Both die within 2 err of each other: 75 %. 5. They die more than 37 by 2 err or more (the
 three arms' cost is the reshuffling's): 55 %. The arms are judged against the two controls' mean.
 
+**Actual** (2 of 5, 22:20). Reshuffling alone costs a little: the controls die 42 (sd 0.001 %) and 44 (0.002 %),
++5 ± 5.6 and +7 ± 5.4 paired with f4's 37 (item 5 fails), +2 ± 6.0 with each other (item 4). sd 0.2 % dies 49, +12 ±
+6.0 with f4, at the edge of 2 err (item 1), and +7 ± 6.4 / +5 ± 6.6 with the controls. sd 0.1 % dies 56, +19 ± 6.6
+(item 3 fails), +14 ± 6.6 / +12 ± 7.1 with the controls; sd 0.4 % 59, +22 ± 6.6 (item 2 fails), +17 ± 7.1 / +15 ± 6.9.
+0.1 % costing more than 0.2 % says that one arm's paired difference wanders by about ±7: with the controls' 43 as the
+base the three arms cost +13, +6 and +16, which cannot be ordered below 0.4 %. By the arena's draw (right) only 0.4 %
+dies more at both ends (z beyond ±1, a scale beyond 0.4 %): 4-5 % of such arenas against 0-2 % for f4 and the
+controls. 0.1 % dies 4.5 % at z below −1 but 0.5 % above 1 (both ends a scale beyond 0.1 %): the lottery.
+
+![exp229: deaths by arm and kind; share dead by the arena's turn scale draw](images/exp229-deaths.png)
+
+**Lessons.** A rerun of the same settings is no control: the sim is deterministic. A knob of no physical meaning
+(a scale of 0.001 %) reshuffles the paths and shows the noise floor: about ±6 deaths in 1280 arenas paired. A change
+smaller than that cannot be judged on ten flats alone.
+
+**Decision.** A residual scale up to about 0.2 % costs no more than the reshuffling; 0.4 % does, and in the arenas
+where it is large. The Scale session measured the robot's scale to ±0.09 % (−0.91 %, `walk_brain.GYRO_SCALE`, commit
+f127e47), well inside that: the scale is taken off on the robot, and f4 stays the fix with no scale in the world.
+
 ## Experiment 230: a mat moved by its owner (2026-12-25)
 
 **Plan** (20:37 on 2026-12-25). Chargers should be placed anywhere and movable; owners move a mat weekly to monthly
