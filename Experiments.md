@@ -2220,6 +2220,25 @@ pupils are judged by their last round (or a bigger test) from now on, and the be
 if it passes item 3. Else the pupil cannot yet copy the teacher in this world, and films of its stuck and asleep
 deaths where the teacher lives come next.
 
+**Actual** (1 of 4, 01:10 on 2026-12-26). Round 7 dies 57, 60 and 47 times (exp231's champions 63, 194, 73; the
+teacher 30), paired with the teacher +27 ± 7.1, +30 ± 6.5, +17 ± 6.2. Seed 3's round 7 is the first pupil whose
+energy is within error of the teacher's (-0.09 ± 0.12). Seed 3's deaths first failed at once (its round7.npz was sent
+to pc2 without args.json) and were queued again, unchanged, once it was sent.
+
+![exp232 deaths: c the exp231 champions, r their round 7](images/exp232-deaths.png)
+
+1. Each round 7 dies fewer than its champion: yes, though s1's 57 against 63 is within noise; s2's and s3's are not.
+2. The mean under 43: no (55).
+3. The best 45 or fewer: no, just (47).
+4. Stuck at most 3 in the nominal world: no (5, 6, 5; the teacher 0).
+
+What is left against the teacher: stuck where it lives (nominal 5-6 each, robust 6-14), and seed 2's astray in slow
+arenas (25). Seed 2's asleep deaths fall from 166 to 16 (the teacher 7).
+
+**Decision.** By the plan's rule, pupils are judged by their last round from now on: distil's champion by a
+16-episode test is a lottery in this world. No film yet (item 3 missed by two); films of round 7's stuck deaths
+where the teacher lives come next, to tell what it has not learnt.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
