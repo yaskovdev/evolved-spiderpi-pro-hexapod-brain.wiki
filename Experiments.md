@@ -1852,6 +1852,39 @@ where the bias is one). Against exp223's mdg0.02v0.2f4h0.01w0.0005b0.2 and exp22
 position is the next mend (the plates as landmarks the fix walks toward in small steps, or old map evidence fading),
 and the next robot session measures walking's own bias, so v draws what is there; f8 joins only if item 3 holds.
 
+**Actual** (16:15 on 2026-12-25; pc2, commit 4a740f8). Deaths of 1280 arenas (both worlds), paired by arena:
+
+| arm | deaths | asleep / out of reach / stuck / astray | paired | energy (both) |
+|---|---|---|---|---|
+| mdg0.02f4h0.01w0.00001b0.02 (exp221) | 37 | 11 / 1 / 4 / 21 | | 11.262 |
+| mdg0.02f4h0.01w0.00001b0.02q3 | 70 | 15 / 2 / 19 / 34 | +33 ± 7.3 vs exp221's | 10.475 (−0.787 ± 0.114) |
+| mdg0.02v0.2f4h0.01w0.0005b0.2 (exp223) | 436 | 49 / 18 / 233 / 136 | | 5.668 |
+| mdg0.02v0.2f4h0.01w0.0005b0.2q3 | 441 | 45 / 16 / 251 / 129 | +5 ± 19.4 vs exp223's | 4.630 (−1.038 ± 0.190) |
+| mdg0.02v0.2f8h0.01w0.0005b0.2q3 | 412 | 49 / 24 / 212 / 127 | −24 ± 19.0 vs exp223's | 4.803 (−0.866 ± 0.194) |
+
+![exp224 deaths](images/exp224-deaths.png)
+
+Left: deaths by kind. Right: the share of arenas dead by the arena's largest gait bias (the arms without v binned by
+the same draws, which they do not use).
+
+1. Does not hold: +5 ± 19.4.
+2. Does not hold: 441.
+3. Does not hold: −29 ± 18.0.
+4. Does not hold: +33 ± 7.3.
+
+The gate keeps more headings (the smokes: lost 3 % vs 19 %) but saves no lives, and where the bias is one it costs 33
+deaths: a widened gate lets the cloud's wrong turns in too. The deaths are where the films of exp223 put them: the
+position.
+
+**Lessons.**
+
+- Keeping the heading is not keeping the pose: with the heading within a few degrees, the position still drifts 1.5
+  to 2 m and the robot dies stuck on walls its map holds elsewhere.
+
+**Decision.** q3 and f8 stay off. The next mend is the position: f7's shift (the cloud matched to the fix's own map
+of walls), whose smoke with q3 keeps every heading and the position 1.1 m off at 1800 s against 1.4; its reach and
+shares are tried in pose smokes first (exp225).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
