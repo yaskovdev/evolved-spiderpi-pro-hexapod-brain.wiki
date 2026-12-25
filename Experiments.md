@@ -1593,6 +1593,12 @@ without d (107 with 63 asleep, 104) and the mats (31).
 4. mdf4h0.01w0.00001b0.02 fewer than mf4h0.01w0.00001b0.02 (104) by 2 err: 70 %.
 5. md within 2 err of m (31), paired: 80 %.
 
+Added at 07:10, before its runs: pc1 (idle) `mdg0.02f6h0.01w0.00001b0.02`, d with f6 (the Kalman heading and
+the position set to the plate's mark as a charge starts, commit a7d08bb): the mark and the told position then agree
+where it eats, and d keeps the mark where the plate is seen.
+
+6. mdg0.02f6h0.01w0.00001b0.02 fewer than mdg0.02f4h0.01w0.00001b0.02 by 2 err: 35 %.
+
 **Decision.** If item 1 holds, d stays in the mats' world (it is how a camera sees foil), and what is left is the
 position the fix does not mend: films of the deaths left where the mats live, then a position fix. If it does not
 hold, films of its asleep deaths where the mats live.
