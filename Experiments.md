@@ -1660,6 +1660,38 @@ opens new frontier and lets paths cut through walls (the extra blows).
 So the next mend is the position: f2 (exp217) matched the rays' ends to its own map but with the heading wandering
 its map smeared too; with the heading now steady, f2's position on f4's heading (f7) may hold.
 
+## Experiment 222: walls the rays do not wear away (2026-12-25)
+
+**Plan** (08:24 on 2026-12-25). With the told position drifting, the camera's and sonar's rays write free floor over
+walls the robot drew before from another told place, and the walls between rooms fade (exp221's Addition): the
+frontier opens again, the robot explores all life and cuts through walls. Two mends were smoked on the Mac (flat 5,
+arena 2000117, 64 robots, 7200 s, spider.pose_error, the realistic arm). f7, f4's heading with f2's position
+(commit dbc2bcd), is worse: 103 blows vs 58, score 2.67 vs 4.50, position off up to 3.8 m at 3600 s (the matching
+jumps wrong); not run further. With `SPIDER_STICKY_WALLS` (letter y, commit 09e5749) a ray's free floor never takes a
+cell held as an obstacle below OBSTACLE; only the body standing on it clears it. Smoke film (runs/film222y, flat 4
+arena 2000163, the arena where mdg0.02f4h0.01w0.00001b0.02 walked the most more than m): the room walls hold to
+7100 s as m's do; score 3.94 vs 4.98 for m and −5.06 without y, 27 blows vs 39 and 190.
+
+![The map in time: m, mdg0.02f4hb, mdyg0.02f4hb](images/exp222-maps.png)
+
+Arms, the mats' world, c38e20, k0, ten flats, `OUT=exp222`: pc2 `mdyg0.02f4h0.01w0.00001b0.02` and `mdy` (the
+mend with the true pose: what holding walls costs where the map is right, e.g. a camera's false wall kept); pc1
+`mdyf4h0.01w0.00001b0.02`. Against exp221's arms without y (mdg0.02f4hb 37 deaths, energy −0.696 vs m; md 32;
+mdf4hb 48).
+
+**Expected.**
+
+1. mdyg0.02f4h0.01w0.00001b0.02's energy above mdg0.02f4h0.01w0.00001b0.02's by 2 err: 60 %.
+2. Its deaths not above 37 by 2 err, paired: 75 %.
+3. It dies fewer than 37: 45 %.
+4. Where both live, it walks less in a life than mdg0.02f4h0.01w0.00001b0.02 by 2 err: 75 %.
+5. mdy within 2 err of md (32) in deaths and energy: 60 %.
+6. mdyf4h0.01w0.00001b0.02 dies fewer than mdf4h0.01w0.00001b0.02 (48) by 2 err: 35 %.
+
+**Decision.** If items 1 and 2 hold, y stays in the brain (the realistic arm becomes mdyg0.02f4h0.01w0.00001b0.02)
+and the gap left to m is next. If item 2 fails, films of the deaths y adds (walls doubled, a doorway sealed?). If
+item 1 fails with item 4 holding, films of where the energy goes still.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
