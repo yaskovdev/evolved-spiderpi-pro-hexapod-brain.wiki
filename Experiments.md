@@ -1911,6 +1911,30 @@ shift cannot be kept only where the gait bias is large (the brain does not know 
 tightened first. If item 1 fails, the position is mended at the plates instead (the plate's mark taken
 in small steps, not f6's snap).
 
+**Actual** (17:59 on 2026-12-25; 0 of 3). Both arms ran as planned (pc2 the v arm, pc1 the other; runs/exp225).
+
+![exp225: deaths by arm and kind, and by the arena's gait bias](images/exp225-deaths.png)
+
+1. Does not hold: 942 against 436, +506 ± 24.7 paired.
+2. Does not hold: 942.
+3. Does not hold: 625 against 37, +588 ± 24.3 paired.
+
+The shift kills in both worlds, and mostly asleep (250 against 11 where the bias is one): the robot lies down
+0.28 m from the plate (median; 10 % of them 0.63 m or more) against f4's 0.08. The shift moves the position, but the
+plates' marks stay where they were taken, so the robot lies down where its map puts the plate, off the plate itself.
+The smokes did not show it, as they measure the position against the truth, not against the marks; and the shift did
+not even mend that (no bias: 0.53 m at 3600 s against f4's 0.63, the p90 1.82 against 1.19, worse early: 0.32 at
+300 s against 0.19), while the blows nearly doubled (103 against 58).
+
+**Lessons.**
+
+- A position mend must keep the position and the plates' marks together: moving one against the other costs more
+  than any drift it mends. The pose smokes judge the position against the truth and miss it; a mend's smoke must count
+  the robots lying off their plates too.
+
+**Decision.** f7 stays off. The plan's rule: the position is mended at the plates, which by its nature keeps the
+marks and the position together (the plate as the anchor, in small steps, not f6's snap).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
