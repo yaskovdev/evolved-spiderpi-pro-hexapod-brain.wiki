@@ -731,6 +731,33 @@ at about 0.2 °/s, on top of the one bias; the pose fixes (exp217-222) are judge
 gait would have to be made again for each new gait (and maybe each temperature); the brain mending the heading from the
 walls does not need one.
 
+## Overhead session: each gait's gyro bias against a camera above (2026-12-25)
+
+Why: the gyro session found each kind of walking adding a bias of its own (0.15-0.3 °/s, either sign), and the worlds
+now draw one per arena (letter v, sd 0.2 °/s, exp223). Whether a gait's bias repeats decides whether the brain could
+learn it once (a table) or must mend it from the walls all its life; what forward, sideways and treading add is not
+measured yet.
+
+How: an iPhone on a tripod about 1.3 m above the floor, its widest lens (`robot/overhead_rec.swift`, CAMERA iPhone,
+1920x1440, about 3.5 x 2.7 m of floor), records the whole run; an AprilTag (tag36h11, id 1, 64 mm) on the claw, tilted
+but above everything, gives the body's true heading in each frame (a fixed tilt only adds a constant to it). On the
+robot: `python3 gyro_session.py gaits/omni5.npz part=C still=60 laps=2 plan=F90,S90,Z90,L1,R1,F90,S90,Z90,L1,R1`:
+stands 60 s (the bias), then each part (90 s forward and back, aside and back, treading on the spot; two laps left,
+two right), summing the yaw with the bias standing; after each part it stands until `go`, which I touch once the
+camera's frame is in. A gait's added bias is (summed - true turn) / the part's seconds. Battery 11.05 V at the start.
+
+Expected (16:51 on 2026-12-25):
+
+- The tag is read in 90 % or more of the frames while walking: 60 %.
+- Forward and back adds a bias of 0.05 °/s or more (either sign) to the standing one: 60 %; aside: 60 %; treading:
+  40 %.
+- Each of the five parts' added bias repeats within 0.05 °/s in the second round: 50 %.
+- The turns' added biases have the gyro session's signs (left negative, right positive): 60 %.
+
+Decision: if the biases repeat, v draws each arena's biases around the measured ones (their spread from the
+repeats), and a brain could learn its gait's table standing on a mat; if they do not repeat, v stays a draw, its sd
+set to the measured spread, and the walls stay the only mend.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
