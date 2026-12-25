@@ -2182,6 +2182,44 @@ world dies 30 (exp221; in the old world 51), exp207's pupil s1 in the old world 
 replaces the README's film, its numbers beside it. If item 1 fails, films of the pupils' deaths where the teacher
 lives (as exp211's) tell what it has not learnt.
 
+**Actual** (1 of 4; item 4 not run; 00:32 on 2026-12-26). The pupils die 63, 194 and 73 times against the teacher's 30 (mean
+110; paired +33 ± 7.0, +164 ± 13.3, +43 ± 7.8), energy 0.42-1.74 below it. Seed 3's deaths in flats 3 4 5 2 6 7 9 ran
+on pc2 (4431-4437), moved from pc1 before they started (564 killed waiting at the gate, 565-570 removed), the same
+commands; flat 1 ran on pc1.
+
+![exp231 deaths](images/exp231-deaths.png)
+
+1. Mean within 2 err of 30: no (110).
+2. Each seed under 54: no (63, 194, 73).
+3. More asleep than the teacher (7): yes (20, 166, 22).
+4. Not filmed: the pupils are not the showcase.
+
+Where they differ from exp207's: s2 dies asleep (166), and s1 and s3 get stuck in the nominal world (8 and 11, the
+teacher 0). The champions are early rounds: s2's is round 0 (one round of training), s1's and s3's round 2. Distil
+keeps the round with the best test (16 episodes), and in this world the test does not rise with the rounds: from round
+0 on it wanders 8.4-10.6 (s1 9.92 8.90 10.62 10.01 9.29 9.41 10.29 9.74), while in exp207's world round 0 scored
+3.5-5 and the champions were rounds 7, 6 and 7. So the test picks by chance among rounds, and picked the least trained.
+
+**Decision.** Before films, exp232 checks the selection: each seed's last round (round7.npz) in the same deaths.
+
+## Experiment 232: the pupils' last round in the mats' world (2026-12-26)
+
+**Plan** (00:32 on 2026-12-26). Each exp231 seed's round 7 (rules' share 0.008, the most trained), grafted with
+exp93-memory's forgetting as pupil.sh does, its deaths in the same eight flats and world on pc2 (s3's round 7 sent from
+pc1), to `runs/exp232d/PWF8DKCRSMIFOD5KG35B50L05Z60U4Pnc38e20UtT-sN-r7-{f}-k0-mdg0.02f4h0.01w0.00001b0.02`.
+
+**Expected.**
+
+1. Each seed's round 7 dies fewer than its exp231 champion: 70 %.
+2. The mean under 43 (within 2 err of the teacher's 30): 30 %.
+3. The best seed dies 45 or fewer: 45 %.
+4. No seed stuck more than 3 times in the nominal world: 40 %.
+
+**Decision.** If item 1 holds for two seeds or more, distil's choice by its test misleads in this world: the
+pupils are judged by their last round (or a bigger test) from now on, and the best round 7 is filmed for the README
+if it passes item 3. Else the pupil cannot yet copy the teacher in this world, and films of its stuck and asleep
+deaths where the teacher lives come next.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
