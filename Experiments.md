@@ -1769,7 +1769,7 @@ is there.
 
 ## Experiment 224: a filter that knows it may be lost (2026-12-25)
 
-**Plan** (15:27 on 2026-12-25). exp223's first arms (pc2, eight flats of ten in) show the bias by kind of walking
+**Plan** (15:25 on 2026-12-25). exp223's first arms (pc2, eight flats of ten in) show the bias by kind of walking
 kills: mdg0.02v0.2f4hb dies 469 times where exp221's mdg0.02f4hb dies 24, the looser filter 311. Pose smokes (Mac,
 flat 5 arena 2000117, 64 robots, 7200 s, runs/pose219) of two mends, commit 4a740f8. f8 is f4 with a bias for each
 kind of walking, by the brain's own last command (it knows what its legs did). `SPIDER_POSE_GATE=K` (letter q) widens
