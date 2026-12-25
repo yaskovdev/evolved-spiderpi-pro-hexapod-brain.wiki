@@ -1692,7 +1692,7 @@ mdf4hb 48).
 and the gap left to m is next. If item 2 fails, films of the deaths y adds (walls doubled, a doorway sealed?). If
 item 1 fails with item 4 holding, films of where the energy goes still.
 
-**Actual** (09:11 on 2026-12-25; pc2, commit 09e5749; the pc1 arm still running). A pose smoke that ended after the
+**Actual** (09:11 on 2026-12-25; pc2, commit 09e5749; pc1's arm added at 14:45). A pose smoke that ended after the
 plan was written already warned: with y, flat 5 arena 2000117 scored −1.77 vs 4.50 without it (25 dockings vs 37),
 though its position was nearer (median 0.46 m vs 0.63 at 3600 s). Deaths of 1280 arenas, paired by arena:
 
@@ -1702,6 +1702,8 @@ though its position was nearer (median 0.46 m vs 0.63 at 3600 s). Deaths of 1280
 | mdy | 53 | 6 | +21 ± 5.7 vs md | 15 | −0.138 ± 0.085 vs md |
 | mdg0.02f4h0.01w0.00001b0.02 (exp221) | 37 | 4 | | 6 | |
 | mdyg0.02f4h0.01w0.00001b0.02 | 179 | 77 | +142 ± 12.5 vs mdg0.02f4hb | 127 | −2.503 ± 0.169 vs mdg0.02f4hb |
+| mdf4h0.01w0.00001b0.02 (exp221) | 48 | 10 | | 11 | |
+| mdyf4h0.01w0.00001b0.02 | 168 | 80 | +120 ± 11.9 vs mdf4hb | 121 | −2.411 ± 0.170 vs mdf4hb |
 
 ![Deaths by arm and kind](images/exp222-deaths.png)
 
@@ -1711,7 +1713,8 @@ though its position was nearer (median 0.46 m vs 0.63 at 3600 s). Deaths of 1280
 4. Does not hold: where both live (1094 arenas) it walks more, +24 ± 1.9 m a life, with +0.94 ± 0.34 blows; it
 lies 263 s less.
 5. Does not hold: +21 ± 5.7 deaths (energy −0.138 ± 0.085, within 2 err).
-6. To come (pc1).
+6. Does not hold: mdyf4hb (pc1 476-485) dies 168 vs mdf4hb's 48 (+120 ± 11.9; stuck 80 vs 10, cut off 34 vs
+7); energy −2.411 ± 0.170.
 
 **Lessons.** A wall kept where a drifting pose drew it is worse than one worn away: the map fills with walls the
 robot cannot pass (stuck 77 vs 4; 37 of its deaths cut off vs 7), and even with the true pose the camera's false
