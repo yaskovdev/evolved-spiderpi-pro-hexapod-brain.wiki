@@ -1360,6 +1360,31 @@ long walls only), judged on mf first. If mf is free but mg0.08f is not near it, 
 while lying, where the real gyro can take it, or a faster bias estimate). If mg0.08f is within 2 err of mf, the fix
 joins the base world with odometry as measured.
 
+## Experiment 218: a quieter heading fix, and a control (2026-12-25)
+
+**Plan** (04:10 on 2026-12-25). exp217's rerun (pc2 in, pc1 two runs left) has the fix with no odometry error (`mf`)
+dying 684 times of 1280 against the mats' 31 (+653 ± 25.6 paired), most stuck. Replayed on flat 5's recorded walls
+(64 robots, 7200 s, the true heading told), a cloud's turn is off by 8.3° (sd; mean -0.5°), the next cloud's error
+correlated 0.5 and none beyond; the plain fix (GAIN 0.1) leaves the heading 3.1° off (median, 8.3° in one of ten).
+Averaging the last clouds with a dead band does not help (2-3°: it walks by steps). A Kalman filter over the
+heading's error and the gyro's bias (SPIDER_POSE_FIX=4, R 12°, the error wandering 0.05° a moved decision, the bias
+0.1°/s before any reading) leaves 1.9° (5.3° in one of ten); with a gyro bias of 0.08°/s it does worse than the plain
+fix (median 19.6° vs 11.1°): its shares shrink. Is 2-3° what kills, or is it the wrapper? A control
+(SPIDER_POSE_FIX=5) reads the walls as the fix does and mends nothing. Arms, the mats' world, c38e20, k0, ten flats,
+`OUT=exp218`, commit 3ac1506, pc2: `mf5`, `mf4`, `mg0.08f4`. Against the mats (31), exp217's `mf` and `mg0.08f`.
+
+**Expected.**
+
+1. mf5 within 2 err of the mats (31): 85 %.
+2. mf4 fewer than mf by 2 err: 55 %.
+3. mf4 within 2 err of the mats: 10 %.
+4. mg0.08f4 fewer than mg0.08f by 2 err: 25 %.
+
+**Decision.** If mf5 is not near the mats, the wrapper kills: find that first. If mf5 is near and mf4 near mf, the
+brain cannot bear 2-3° of heading noise and a camera fix of this kind will not do: next is the gyro's bias taken
+while lying still (as a real IMU is calibrated), the fix left out. If mf4 is clearly better than mf, the Kalman fix
+stays and the bias while lying is next, with it.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
