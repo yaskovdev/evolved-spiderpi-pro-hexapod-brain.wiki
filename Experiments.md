@@ -1935,6 +1935,31 @@ not even mend that (no bias: 0.53 m at 3600 s against f4's 0.63, the p90 1.82 ag
 **Decision.** f7 stays off. The plan's rule: the position is mended at the plates, which by its nature keeps the
 marks and the position together (the plate as the anchor, in small steps, not f6's snap).
 
+## Experiment 226: the position anchored at the plates where the gait bias is large (2026-12-25)
+
+**Plan** (18:04 on 2026-12-25). exp225's rule: the position is mended at the plates. f6 (f4 with the anchor: as it
+starts to charge, the position goes to the nearest known plate's mark within 1.5 m) cost 16 deaths where the bias is
+one (exp221: 53 against 37), but it was never tried where each gait has its own bias (v), where the position drifts
+1.5 to 2 m and f4 dies 436 times (exp223). The anchor keeps the position and the marks together by its nature (the
+lesson of exp225). Commit fc0c4b4 adds `SPIDER_POSE_ANCHOR=REACH,GAIN` (letter `aR_G`): a share of the way only, so
+the walls in the map jump less.
+
+Arms, the mats' world (with dark mats), c38e20, k0, ten flats, `OUT=exp226`: `mdg0.02v0.2f6h0.01w0.0005b0.2` (pc2;
+the full way) and `mdg0.02v0.2f6h0.01w0.0005b0.2a1.5_0.3` (pc1; 0.3 of the way), each against exp223's
+mdg0.02v0.2f4h0.01w0.0005b0.2 (436).
+
+**Expected.**
+
+1. The full anchor dies fewer than 436 by 2 err, paired: 55 %.
+2. The 0.3 anchor dies fewer than 436 by 2 err, paired: 50 %.
+3. The 0.3 anchor dies fewer than the full one: 50 %.
+4. Of the better arm's asleep deaths, the median lies within 0.15 m of its plate: 70 %.
+
+**Decision.** If either arm holds item 1 or 2, the better one is run where the bias is one too (against exp221's 37):
+within 2 err there, it joins the fix. If neither holds, the position is not the anchor's to mend: next a world with
+the measured gait biases (walking about 0, turns about 0.2 °/s, Overhead session) to learn how many deaths the real
+robot's bias costs before any more mends.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
