@@ -791,6 +791,29 @@ aside -0.065, treading +0.03), turning about 0.2 °/s of the turn's sign, repeat
 (sd 0.2 °/s for every kind) is about right for the turns and too large for walking. Next: check that the worlds' walking
 turns the body like this (0.6-0.8 °/s forward); the gyro follows it, so it costs the dead reckoning nothing.
 
+## Scale session: the gyro's turn scale against a camera above (2026-12-25)
+
+Why: exp229 found that the gyro's turn scale must be known within about 0.2 % (sd) before f4 carries the heading;
+the overhead session's turns (two laps in 27 s, one turn rate) could not tell a scale from a bias the turning adds,
+and its per-part estimates spread about 0.35 %.
+
+How: the overhead session's stand (iPhone on the tripod, tag id 1 on the claw, robot turned 180° so the tag faces the
+camera). Turning in place only, `bash robot/overhead_parts.sh DIR L1,R1,L0.5,R0.5,L1,R1,L0.5,R0.5 laps=5`: five
+laps each way at the full turn command and at half, twice; the robot stops when its summed yaw (standing bias taken
+off) reads five laps. Each part's camera turn is the tag's heading after less before, plus the whole laps. For each
+part, (summed - camera) / seconds = bias + scale x rate; the two rates part the two, by least squares over all eight.
+
+Expected (20:43 on 2026-12-25):
+
+- The tag is read in every pause (the turn's start and end): 70 %.
+- The scale comes out within ±0.15 % (two standard errors under 0.3 %): 55 %.
+- The scale is about the exp227 figure, -0.8 % ± 0.4 %: 50 %.
+- The turning adds a bias of under 0.1 °/s once the scale is taken off (the turns' biases were a scale): 45 %.
+
+Decision: if the scale is pinned within ±0.15 %, it is the robot's calibration (taken off the gyro before f4), and the
+worlds draw the residual with letter e at that error; if not, the session is repeated with more laps or the robot
+calibrates itself by spinning and reading the walls.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
