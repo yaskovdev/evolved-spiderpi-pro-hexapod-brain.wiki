@@ -2265,6 +2265,55 @@ pc2 to runs/film233 (`pc/pupil_films.sh` with WORLD_TAGS, new, and `pc/teacher.s
 1. The films die as the rows (within 5 s): 85 %.
 2. In at least 3 of 4, the pupil's last 300 s stay within 1 m of one spot (it pushes on where it is): 55 %.
 
+**Actual** (2 of 5, 01:30 on 2026-12-26). Round 7 dies stuck 45 times where f4 lives (19, 12 and 14 by seed). They
+last woke on a plate (44 of 45 within 0.1 m), 34 with the battery at 0.9 or more, walked 6-49 m from there (median 33)
+and died 106-452 s later (median 331), touching 26-100 % of their last 300 s.
+The films (pc2 4465-4472) die at the rows' seconds; the teacher lives all 7500 s in the four.
+
+![exp233: round 7 (red), the teacher (green); flat 5 2000134, 2000116; flat 2 2000125, 2000158](images/exp233-films.png)
+
+1. Stuck within 1 m of their last wake: no, none (the least 6.2 m).
+2. Their way to the goal cut off in their map: no (9 of 45).
+3. A third in arenas where two or more seeds die stuck: no (8 of 45).
+4. Films die as the rows: yes (2677, 2573, 7146, 2199 s).
+5. The last 300 s within 1 m of one spot in 3 of 4: yes (within 0.05-0.10 m in three).
+
+The three that stay put touch in every decision of their last 300 s and push on: forward 0.19-0.33 on average
+(backing off at most -0.13 to -0.42 now and then), sideways -0.12 to +0.68, hardly turning. Two make for a lit plate
+(seed 2 in flat 2 with it 0.45 m off; seed 2 in flat 5 in bathroom 2), seed 3 in flat 2 for a dark one.
+The fourth, seed 1 in flat 5, leaves the flat by the living room's corner and dies 0.6 m outside, 326 decisions past
+the outline; the teacher never passes it in the same arena.
+
+**Lessons.** The pupil does not die stuck where it got up, nor where its map cuts the way off: it walks far, and then
+cannot leave a wall or a corner it is pressed against, where the teacher backs off an echo within 0.3 m. Such
+decisions are few in what it is taught: awake is 13 % of them, and its awake motion agrees with the teacher's within
+0.1 in 86 % (exp231 seed 3's fit, `--robust 0`), against 99.6-100 % asleep.
+
+**Decision.** exp234: the awake decisions at a wall weigh more in the fit (`--wall-weight`, new).
+
+## Experiment 234: the decisions at a wall weigh more (2026-12-26)
+
+**Plan** (01:37 on 2026-12-26). distil's new `--wall-weight W`: an awake decision with an echo within 0.6 m (twice
+where the teacher backs off) or the map's danger at a side at least 0.5 (an obstacle about 0.1 m off the body) weighs W
+times as much in the fit; distil prints the share of such decisions. pupil.sh's new WALL=W passes it (the name gets
+w and W). Two arms, seeds 1-3 each, otherwise as exp231 with `--champion last`: W = 4 on pc1 and W = 16 on pc2, deaths
+in the same eight flats, to
+`runs/exp234d/PWF8DKCRSMIFOD5KG35B50L05Z60U4Pnc38e20UtwWT-sN-{f}-k0-mdg0.02f4h0.01w0.00001b0.02`.
+Against exp232's round 7 (57, 60, 47; mean 55; stuck where f4 lives 45) and the teacher (30).
+
+**Expected.**
+
+1. W = 4 dies fewer on average than exp232's round 7 (mean under 55): 50 %.
+2. W = 16 dies fewer on average than exp232's round 7: 45 %.
+3. An arm's stuck deaths where f4 lives under 30 (from 45): 40 %.
+4. The best seed of either arm dies 45 or fewer: 35 %.
+5. Decisions at a wall are under 5 % of those taught: 60 %.
+
+**Decision.** If an arm meets items 1 and 3, the wall's weight stays (the better W) and its best seed is filmed for
+the README if it meets item 4. If neither helps, the pupil's stuck decisions are fewer than it can learn from: the
+next step is to teach it where it gets stuck (the teacher labelling more of the pupil's own wall decisions, or
+starting episodes at a wall).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
