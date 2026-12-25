@@ -1692,6 +1692,37 @@ mdf4hb 48).
 and the gap left to m is next. If item 2 fails, films of the deaths y adds (walls doubled, a doorway sealed?). If
 item 1 fails with item 4 holding, films of where the energy goes still.
 
+**Actual** (09:11 on 2026-12-25; pc2, commit 09e5749; the pc1 arm still running). A pose smoke that ended after the
+plan was written already warned: with y, flat 5 arena 2000117 scored −1.77 vs 4.50 without it (25 dockings vs 37),
+though its position was nearer (median 0.46 m vs 0.63 at 3600 s). Deaths of 1280 arenas, paired by arena:
+
+| arm | deaths | stuck | paired | not slow | energy |
+|---|---|---|---|---|---|
+| md (exp221) | 32 | 2 | | 3 | |
+| mdy | 53 | 6 | +21 ± 5.7 vs md | 15 | −0.138 ± 0.085 vs md |
+| mdg0.02f4h0.01w0.00001b0.02 (exp221) | 37 | 4 | | 6 | |
+| mdyg0.02f4h0.01w0.00001b0.02 | 179 | 77 | +142 ± 12.5 vs mdg0.02f4hb | 127 | −2.503 ± 0.169 vs mdg0.02f4hb |
+
+![Deaths by arm and kind](images/exp222-deaths.png)
+
+1. Does not hold: energy −2.503 ± 0.169.
+2. Does not hold: +142 ± 12.5.
+3. Does not hold: 179.
+4. Does not hold: where both live (1094 arenas) it walks more, +24 ± 1.9 m a life, with +0.94 ± 0.34 blows; it
+lies 263 s less.
+5. Does not hold: +21 ± 5.7 deaths (energy −0.138 ± 0.085, within 2 err).
+6. To come (pc1).
+
+**Lessons.** A wall kept where a drifting pose drew it is worse than one worn away: the map fills with walls the
+robot cannot pass (stuck 77 vs 4; 37 of its deaths cut off vs 7), and even with the true pose the camera's false
+walls, kept, kill 21 more. One arena's film (the one picked for the most extra walking) was the wrong test: it
+showed what y mends, not what it costs elsewhere.
+
+**Decision.** y stays off. The map cannot be mended by how it is written while the position it is written from
+drifts; the position must be mended (a fix that does not jump as f2 and f7 do, e.g. small steps toward the match,
+or the plates seen as landmarks), or old evidence must fade with time. No films of y's deaths: the kind (stuck,
+cut off) says what kills.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
