@@ -2022,6 +2022,10 @@ scale, 37), `mdg0.02e0_0.02f9h0.01w0.00001b0.02` (the 2 % stress; against exp227
 3. f9 dies fewer than 425 by 2 err in the stress: 85 %.
 4. With no scale, f9 dies within 2 err of 37: 80 %.
 
+Added at 19:12, pc1 (idle): `mdg0.02e-0.008_0.004f9q3h0.01w0.00001b0.02`, f9 with the gate widened to 3 times its
+spread (exp224's q3), so a heading lost far is still read: 5. it dies fewer than f9 alone where the scale is
+measured: 40 %.
+
 **Decision.** If items 1 and 4 hold, f9 replaces f4 as the fix. If item 2 fails, what is left is looked for in the
 dead arenas' heading error (spider.pose_error) before the moved mats.
 
