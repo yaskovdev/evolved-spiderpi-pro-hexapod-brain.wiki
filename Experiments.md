@@ -1767,6 +1767,45 @@ filter learns a bias for each kind of walking (the brain knows its own commands)
 robot session measures walking's bias (forward, sideways, treading) and whether each gait's repeats, so v draws what
 is there.
 
+## Experiment 224: a filter that knows it may be lost (2026-12-25)
+
+**Plan** (15:27 on 2026-12-25). exp223's first arms (pc2, eight flats of ten in) show the bias by kind of walking
+kills: mdg0.02v0.2f4hb dies 469 times where exp221's mdg0.02f4hb dies 24, the looser filter 311. Pose smokes (Mac,
+flat 5 arena 2000117, 64 robots, 7200 s, runs/pose219) of two mends, commit 4a740f8. f8 is f4 with a bias for each
+kind of walking, by the brain's own last command (it knows what its legs did). `SPIDER_POSE_GATE=K` (letter q) widens
+the Kalman filter's gate (20°) to K times the spread it expects of a reading (its heading's variance and R_OFF's 12°),
+up to 44°: robots got lost early, the heading beyond 20° before the bias was learnt, and never read the walls again.
+Heading off (median / 90th percentile, degrees), share more than 45° off, position (median, m):
+
+| arm (all mdg0.02v0.2 but the first two) | 300 s | 1800 s | 7100 s | lost at 7100 s | position at 7100 s |
+|---|---|---|---|---|---|
+| mdg0.02f4hb (no v) | 3 / 7 | 3 / 6 | 2 / 5 | 0 % | 0.62 |
+| mdg0.02f8hbq3 (no v) | 2 / 7 | 3 / 5 | 2 / 5 | 0 % | 0.68 |
+| f4h0.01w0.0005b0.2 | 8 / 39 | 4 / 95 | 5 / 107 | 19 % | 1.58 |
+| f4h0.01w0.0005b0.2q3 | 4 / 16 | 4 / 8 | 3 / 10 | 3 % | 1.82 |
+| f8h0.01w0.00001b0.2 | 5 / 40 | 4 / 82 | 3 / 97 | 17 % | 1.48 |
+| f8h0.01w0.00001b0.2q3 | 5 / 17 | 4 / 12 | 2 / 12 | 5 % | 1.81 |
+| f8h0.01w0.0005b0.2 | 5 / 42 | 3 / 74 | 2 / 65 | 14 % | 1.69 |
+| f8h0.01w0.0005b0.2q3 | 5 / 18 | 3 / 10 | 3 / 13 | 8 % | 1.82 |
+
+The gate does most; a bias for each kind adds little in the heading. The position still drifts three times
+exp221's (1.6-1.8 m vs 0.6): a few degrees off over long walks.
+
+Arms, the mats' world (with dark mats), c38e20, k0, ten flats, `OUT=exp224`, pc2: `mdg0.02v0.2f4h0.01w0.0005b0.2q3`,
+`mdg0.02v0.2f8h0.01w0.0005b0.2q3`, and `mdg0.02f4h0.01w0.00001b0.02q3` (the gate in exp221's world: what it costs
+where the bias is one). Against exp223's mdg0.02v0.2f4h0.01w0.0005b0.2 and exp221's mdg0.02f4h0.01w0.00001b0.02 (37).
+
+**Expected.**
+
+1. mdg0.02v0.2f4h0.01w0.0005b0.2q3 dies fewer than mdg0.02v0.2f4h0.01w0.0005b0.2 by 2 err, paired: 85 %.
+2. It dies 100 or fewer: 30 %.
+3. mdg0.02v0.2f8h0.01w0.0005b0.2q3 dies fewer than mdg0.02v0.2f4h0.01w0.0005b0.2q3 by 2 err: 30 %.
+4. mdg0.02f4h0.01w0.00001b0.02q3 within 2 err of 37, paired with exp221's arm: 75 %.
+
+**Decision.** If item 1 holds and item 4 holds, q3 joins the fix. If the best arm still dies more than 100, the
+position is the next mend (the plates as landmarks the fix walks toward in small steps, or old map evidence fading),
+and the next robot session measures walking's own bias, so v draws what is there; f8 joins only if item 3 holds.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
