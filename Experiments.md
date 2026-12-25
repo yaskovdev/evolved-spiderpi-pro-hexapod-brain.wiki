@@ -1646,6 +1646,20 @@ touches 45 ± 5.5 s more and takes 2.0 ± 0.27 blows more: it bumps and wanders 
 mdg0.02f4h0.01w0.00001b0.02: gyro calibrated while lying, the walls mending the heading, dark mats seen. f6 stays off.
 Next: why it walks and bumps more (films of arenas where both live, m against mdg0.02f4hb).
 
+**Addition** (08:04 on 2026-12-25): films of where the energy goes (runs/film222, pc2, nominal, 7200 s; the two arenas
+where both live in which mdg0.02f4h0.01w0.00001b0.02 walked the most more than m: flat 4 arena 2000163, flat 5 arena
+2000119). In 7200 s m walks 255 and 89 m, mdg0.02f4hb 481 and 353 m; most of the difference is exploring: m aims at
+the frontier for 1259 and 480 s, almost all in the first 30 minutes, then lies on dark plates waiting; mdg0.02f4hb
+aims at the frontier for 3659 and 1904 s, on and off all life, though it knows every plate of flat 4 by 3600 s. Its
+map (runs/film222m, the same flat 4 arena, saved at 1800, 3600, 5400 and 7100 s) shows why: the told position
+drifts, so floor seen free is written over walls drawn before; walls between rooms fade and doorways widen, which
+opens new frontier and lets paths cut through walls (the extra blows).
+
+![The robot's map in time, m above, mdg0.02f4hb below](images/exp221-maps.png)
+
+So the next mend is the position: f2 (exp217) matched the rays' ends to its own map but with the heading wandering
+its map smeared too; with the heading now steady, f2's position on f4's heading (f7) may hold.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
