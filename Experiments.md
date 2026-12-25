@@ -2060,6 +2060,30 @@ against exp221's f4 with no scale (37).
 
 Added at 20:06, pc1 (idle): `mdg0.02e0_0.001f4h0.01w0.00001b0.02` (sd 0.1 %): 3. it dies within 2 err of 37: 85 %.
 
+## Experiment 230: a mat moved by its owner (2026-12-25)
+
+**Plan** (20:37 on 2026-12-25). Chargers should be placed anywhere and movable; owners move a mat weekly to monthly
+(the user's guess). Until now no mat ever moved in the sim. Commit 242041c adds `SPIDER_MATS_MOVE=NEAR,FAR[,EARLY,LATE]`
+(letter `jN_F`): in each arena one mat, once, at a time drawn between 1 and 5 hours, goes NEAR to FAR m from where it
+lay, onto floor a mat may lie on, 1.5 m from the others (spider.flat.mat_moves). One move in six hours is far more than
+an owner makes: a stress. A smoke (flat 5, arena 2000133, the true pose, a move at 171 s of 0.6 m) charged on the moved
+mat at 723 s. A near move (0.3 to 1.5 m) leaves the mark close to the mat, which the camera sees anew; a far one leaves
+a mark with nothing at it.
+
+Arms, the mats' world (dark mats), c38e20, k0, ten flats, `OUT=exp230`, pc2: `mdj0.3_1.5` (the true pose, a near move;
+against exp221's md, 31), `mdj1.5_6` (a far move; against 31), `mdg0.02f4h0.01w0.00001b0.02j0.3_1.5` (f4, the gyro's
+bias, a near move; against exp221's 37).
+
+**Expected.**
+
+1. A near move, the true pose: within 2 err of 31: 65 %.
+2. A far move, the true pose: within 2 err of 31: 50 %.
+3. A near move with f4: within 2 err of 37: 55 %.
+
+**Decision.** If all hold, a moved mat costs nothing the brain cannot carry, and the pose's next step is the real
+robot's (the gyro's scale calibrated, exp229). A cost goes to where it comes from, the deaths' classes and where the
+dead lay (the old mark or the new mat), before any mend.
+
 **Decision.** The largest residual within 2 err of 37 is what a calibration on the real robot must reach (the Overhead
 rig measures it, or the robot spins in place and reads the walls); f4 stays the fix, with the gyro's scale taken off
 before it. If even 0.2 % costs more, the scale must be learned better than f9 does (its readings are correlated and
