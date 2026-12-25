@@ -814,6 +814,28 @@ Decision: if the scale is pinned within ±0.15 %, it is the robot's calibration 
 worlds draw the residual with letter e at that error; if not, the session is repeated with more laps or the robot
 calibrates itself by spinning and reading the walls.
 
+Actual (21:02; 4 of 4): run 20:44-21:01, battery 11.6 V, data in `runs/scale1` (films, tracks, `overhead.npz`, log);
+`python robot/scale_fit.py runs/scale1 OUT.png`. The tag was read in every pause and in 64-90 % of the turning
+frames; each part's gyro sum stopped at 1799.0-1799.7° against a camera's 1785-1839°.
+
+![The gyro's error against the true turn rate and against time](images/scale-session.png)
+
+- The tag read in every pause: yes (8 of 8).
+- The scale within ±0.15 %: yes, -0.91 % ± 0.09 % (one standard error; ± 0.08 with a bias of its own for each pair of
+  parts).
+- About exp227's -0.8 % ± 0.4: yes.
+- No bias added by turning once the scale is off: yes; a bias in the turn's sign comes out -0.04 ± 0.07 °/s, and the
+  left and right parts at both rates lie on one line.
+
+The finding the plan did not ask about: the bias left after the robot's standing one is about 0 at the start and then
+drifts by -0.019 ± 0.005 °/s a minute (-0.25 °/s after 13 minutes), perhaps as the robot warms while turning; at
+one turn rate it looked like the turns' biases differing between repeats (the overhead session's 0.1 °/s spread). The
+worlds' gyro bias (letter g) is a constant per arena.
+
+Decision: the robot's gyro calibration is a scale of -0.91 %: its yaw rate is divided by 0.9909 before any summing (a
+residual of about 0.1 %, exp229's 0.1 % arm judges it). Next: put it into the robot's yaw sum, and check whether the
+bias drift is a warm-up that settles or a wander for f4's bias state (hH) to follow (the gyro session's part A).
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start

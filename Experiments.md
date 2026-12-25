@@ -2060,6 +2060,12 @@ against exp221's f4 with no scale (37).
 
 Added at 20:06, pc1 (idle): `mdg0.02e0_0.001f4h0.01w0.00001b0.02` (sd 0.1 %): 3. it dies within 2 err of 37: 85 %.
 
+Added at 21:05, pc1: all three arms cost the nominal worlds about the same (9-11 deaths against exp221's 1), whatever
+the residual's size, and 0.1 % costs more than 0.2 %: the cost may come from the code since exp221 (commits fc0c4b4
+to 242041c), not the scale. A control, `mdg0.02f4h0.01w0.00001b0.02` (exp221's f4) again at 242041c. 4. It dies within
+2 err of exp221's 37 (the code changed nothing for it): 70 %. If it does, the arms are judged against exp221 as planned;
+if not, against it.
+
 ## Experiment 230: a mat moved by its owner (2026-12-25)
 
 **Plan** (20:37 on 2026-12-25). Chargers should be placed anywhere and movable; owners move a mat weekly to monthly
