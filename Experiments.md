@@ -2182,10 +2182,10 @@ world dies 30 (exp221; in the old world 51), exp207's pupil s1 in the old world 
 replaces the README's film, its numbers beside it. If item 1 fails, films of the pupils' deaths where the teacher
 lives (as exp211's) tell what it has not learnt.
 
-**Actual** (1 of 4; item 4 not run; 00:32 on 2026-12-26). The pupils die 63, 194 and 73 times against the teacher's 30 (mean
-110; paired +33 ± 7.0, +164 ± 13.3, +43 ± 7.8), energy 0.42-1.74 below it. Seed 3's deaths in flats 3 4 5 2 6 7 9 ran
-on pc2 (4431-4437), moved from pc1 before they started (564 killed waiting at the gate, 565-570 removed), the same
-commands; flat 1 ran on pc1.
+**Actual** (1 of 4; item 4 not run; 00:32 on 2026-12-26). The pupils die 63, 194 and 73 times against the
+teacher's 30 (mean 110; paired +33 ± 7.0, +164 ± 13.3, +43 ± 7.8), energy 0.42-1.74 below it. Seed 3's deaths in
+flats 3 4 5 2 6 7 9 ran on pc2 (4431-4437), moved from pc1 before they started (564 killed waiting at the gate, 565-570
+removed), the same commands; flat 1 ran on pc1.
 
 ![exp231 deaths](images/exp231-deaths.png)
 
