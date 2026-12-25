@@ -2071,13 +2071,13 @@ mat at 723 s. A near move (0.3 to 1.5 m) leaves the mark close to the mat, which
 a mark with nothing at it.
 
 Arms, the mats' world (dark mats), c38e20, k0, ten flats, `OUT=exp230`, pc2: `mdj0.3_1.5` (the true pose, a near move;
-against exp221's md, 31), `mdj1.5_6` (a far move; against 31), `mdg0.02f4h0.01w0.00001b0.02j0.3_1.5` (f4, the gyro's
+against exp221's md, 32), `mdj1.5_6` (a far move; against 32), `mdg0.02f4h0.01w0.00001b0.02j0.3_1.5` (f4, the gyro's
 bias, a near move; against exp221's 37).
 
 **Expected.**
 
-1. A near move, the true pose: within 2 err of 31: 65 %.
-2. A far move, the true pose: within 2 err of 31: 50 %.
+1. A near move, the true pose: within 2 err of 32: 65 %.
+2. A far move, the true pose: within 2 err of 32: 50 %.
 3. A near move with f4: within 2 err of 37: 55 %.
 
 **Decision.** If all hold, a moved mat costs nothing the brain cannot carry, and the pose's next step is the real
