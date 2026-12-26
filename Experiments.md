@@ -2410,6 +2410,24 @@ instead of from 100, on pc1, to `runs/exp236d`.
 from more seeds by their deaths, and the chosen one is checked on other arenas like this. If seed 1 falls back to
 the others' level, the spread is mostly luck of the arenas, and the pupils need more lives in the judging.
 
+**Actual** (08:56). Seed 1's lead is real: on the new arenas it dies 36 (29 robust, 7 nominal) and f4 37 (30 + 7),
+the same as on the old ones (36 and 30); seed 3 dies 62 again (58 + 4). Paired with f4, seed 1 is -1 ± 7.3 and seed
+3 +25 ± 7.8. Seed 1 still dies more stuck than f4 (8 robust against 2) but less astray (14 against 20).
+
+![Deaths of the pupils' seeds 1 and 3 and of f4 on arenas 2000300-2000363](images/exp236-deaths.png)
+
+1. Seed 1 dies fewer than seed 3 again (36 against 62): yes.
+2. Seed 1 is within 10 deaths of f4 (-1 ± 7.3): yes.
+3. Seed 1 dies 40 or more: no (36).
+
+2 of 3 items, as expected for the first two, against for the third.
+
+**Lessons.** The seeds' spread is in the pupils, not in the arenas: the same distillation with another seed gives a
+pupil as good as its teacher or one that dies 1.7 times as often, and nothing in the training tells which.
+
+**Decision.** Picking by deaths works, so a seed is a pupil's real choice: the README's pupil (W = 16 seed 1) stays.
+Whether an ensemble of seeds spares the picking is exp237.
+
 ## Experiment 237: the seeds together (2026-12-26)
 
 **Plan** (08:52 on 2026-12-26, before exp236's Actual). The seeds' pupils differ more than the noise and nothing
