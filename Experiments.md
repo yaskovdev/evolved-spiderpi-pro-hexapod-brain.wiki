@@ -2362,6 +2362,26 @@ otherwise, to `runs/exp235d`.
 **Decision.** The weight with the fewest deaths over its seeds stays in pc/pupil.sh's defaults; its best seed is the
 README's film if it beats W = 16 seed 1.
 
+## Experiment 236: is the best seed's lead real? (2026-12-26)
+
+**Plan** (08:12 on 2026-12-26, while exp235's W = 16 seed 6 trains). The pupils' seeds spread far more than the
+paired noise (about ±6): W = 16's five so far die 36, 46, 62, 56 and 39 in the eight flats' 1024 lives. Neither
+distil's test score (seed 1, the best, has the worst of them: 8.68 against 9.93-10.59) nor distil_fit's deaths or
+its share of awake decisions within 0.1 of the teacher's ranks them. So the only way to pick a pupil is by its deaths;
+but picking the best of many is biased by luck. Here W = 16 seed 1 (the README's, 36), W = 16 seed 3 (the worst, 62)
+and the teacher f4 die again on 1024 other lives: the same eight flats, score's arenas from 300 on (2000300-2000363)
+instead of from 100, on pc1, to `runs/exp236d`.
+
+**Expected.**
+
+1. Seed 1 dies fewer than seed 3 again: 85 %.
+2. Seed 1 is within 10 deaths of f4 there (paired): 55 %.
+3. Seed 1 dies 40 or more there (its 36 partly luck): 45 %.
+
+**Decision.** If items 1 and 2 hold, the seeds truly differ and picking by deaths works: the next pupils are chosen
+from more seeds by their deaths, and the chosen one is checked on other arenas like this. If seed 1 falls back to
+the others' level, the spread is mostly luck of the arenas, and the pupils need more lives in the judging.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
