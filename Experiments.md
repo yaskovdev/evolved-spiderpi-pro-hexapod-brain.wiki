@@ -2362,6 +2362,34 @@ otherwise, to `runs/exp235d`.
 **Decision.** The weight with the fewest deaths over its seeds stays in pc/pupil.sh's defaults; its best seed is the
 README's film if it beats W = 16 seed 1.
 
+**Actual** (08:46 on 2026-12-26). Deaths in the eight flats' 1024 lives (robust + nominal), paired with f4 (30):
+
+| Seed | W = 16 | paired | W = 64 | paired |
+|---|---|---|---|---|
+| 1 | 36 (33 + 3) | +6 ± 4.9 | 49 (45 + 4) | +19 ± 5.7 |
+| 2 | 46 (36 + 10) | +16 ± 6.0 | 43 (40 + 3) | +13 ± 5.7 |
+| 3 | 62 (50 + 12) | +32 ± 6.9 | 48 (40 + 8) | +18 ± 5.8 |
+| 4 | 56 (40 + 16) | +26 ± 6.8 | | |
+| 5 | 39 (33 + 6) | +9 ± 5.0 | | |
+| 6 | 72 (57 + 15) | +42 ± 7.5 | | |
+| mean | 51.8 | | 46.7 | |
+
+![exp235: deaths by cause of W = 16's six seeds and W = 64's three, robust and nominal, and the energy paired with f4](images/exp235-deaths.png)
+
+1. W = 16 seeds 4-6 average under 55: no (55.7).
+2. W = 16 over six seeds under 50: no (51.8).
+3. W = 64 averages fewer than W = 16's six: yes (46.7).
+4. A new seed dies 36 or fewer: no (the fewest: W = 16 seed 5, 39).
+
+1 of 4. W = 64's seeds lie close together (43-49), W = 16's far apart (36-72); W = 64's nominal deaths are few
+(3-8), and most of what is left is astray in the robust world.
+
+**Lessons.** W = 16 seed 1 was the luckiest of six, not the rule: W = 16 averages about as exp232's round 7 (55)
+did. The heavier wall weight gives steadier pupils, so far none as good as the best W = 16 ones.
+
+**Decision.** The next pupils take W = 64 (`WALL=64`; not pupil.sh's default, which would rename the older arms).
+W = 16 seed 1 stays in the README until a pupil beats it; exp236 tells whether its 36 holds on other arenas.
+
 ## Experiment 236: is the best seed's lead real? (2026-12-26)
 
 **Plan** (08:00 on 2026-12-26, while exp235's W = 16 seed 6 trains). The pupils' seeds spread far more than the
