@@ -53,6 +53,7 @@ to `gaits/`, with its numbers in the commit message.
 | `memory3` (+ `self-model1`) | `runs/planner2d-reflex-with-memory-frontier-and-path-changing-world-from-5b`, generation 930 | Mac | 2026-12-10 05:40 | [9eb4a49](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/tree/9eb4a49) | [8da17d5](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/8da17d5) | `python -m spider.planner2d evolve --agent reflex --changing --frontier --path --init runs/planner2d-reflex-with-memory-and-frontier-changing-world-from-memory1/champion.npz --model gaits/self-model1.npz --meal 0.5 --near 1.0 --population 64 --episodes 8 --sigma 0.1 --generations 1500 --threads 4 --device cpu --run runs/planner2d-reflex-with-memory-frontier-and-path-changing-world-from-5b` (experiment 7b; the start: experiment 5b's champion, generation 0 of its run from `gaits/memory1.npz` on 5937c19, resumed on 225a84e and 4c031fb, not in the repository) |
 | `exp93-memory` (the teacher's memory, with its world) | `runs/exp90-mean-gen443` (exp90's s6, the population's mean at generation 443) with the forgetting params `[log(expm1(889/60)), 0.3]`: regrow 889 s, growth 0.3 (exp93) | Mac | 2026-12-15 | — | [1b2da8e](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/1b2da8e) | none: see the notes |
 | `pupil-start` (the pupils' start brain) | `runs/exp93-evolve-from-pupil-s1` (exp93's CMA-ES from the pupil, generation 340), recovered to within 0.003 a weight | Mac | 2026-12-21 14:07 (the smoke it was recovered from) | — | [4d6e452](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/4d6e452) | none: see the notes |
+| `pupil-mats1` (the README's mats-world pupil) | `runs/exp234-PWF8DKCRSMIFOD5KG35B50L05Z60U4Pnc38e20Utw16T-s1-mdg0.02f4h0.01w0.00001b0.02` (exp234's W = 16 seed 1, `--champion last`, grafted with `exp93-memory`) | pc2 | 2026-12-26 02:57 | [bf4157c](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/tree/bf4157c) | [fa4e39d](https://github.com/yaskovdev/evolved-spiderpi-pro-hexapod-brain/commit/fa4e39d) | `EXP=exp234 S=1 WALL=16 FUSED=1 P=4 WORLD_TAGS=mdg0.02f4h0.01w0.00001b0.02 bash pc/pupil.sh pc2 "" MIFOD5KG35B50L05Z60U4Pnc38e20` (distil, then `spider.graft_memory`; see the notes) |
 
 Notes:
 
@@ -67,6 +68,12 @@ Notes:
   so a single Adam step at lr 0.003): its `round0.npz`, the brain grown with the plates-known and charged inputs,
   less those two columns of w_in (31 and 32) gives the 822 params, each within 0.003 of the lost one's (an Adam
   step moves a weight by less than lr); the forgetting params are not trained, so exact. Its world is exp93-memory's.
+- `pupil-mats1` keeps its run's `args.json` as `world`, like `exp93-memory`: write `champion.npz` from `params` and
+  `args.json` from `world` to film or score it. pupil.sh's distil, on pc2: `SPIDER_FLAT=worlds/train SPIDER_MATS=1
+  SPIDER_MATS_DARK=1 SPIDER_ODOMETRY=0,0.02,0 SPIDER_POSE_FIX=4 SPIDER_POSE_Q=0.01,0.00001,0.02 python -m
+  spider.distil --teacher digest --like runs/exp93-memory --init gaits/pupil-start.npz ... --wall-weight 16 --champion
+  last --seed 1` (the whole line is in exp234's run's `launches.txt`), then `python -m spider.graft_memory
+  DISTIL/champion.npz runs/exp93-memory/champion.npz OUT`.
 - `turn1` starts from `runs/mod-gpu-small/champion.npz`, which is `mod2`: use `--start gaits/mod2.npz`.
 - `omni2` and `omni3` come from the same run, `sense-omni1`: it was first run to generation 1500 (`omni2`), then
   resumed to 2500 (`omni3`).
