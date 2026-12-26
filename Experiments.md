@@ -2410,7 +2410,7 @@ instead of from 100, on pc1, to `runs/exp236d`.
 from more seeds by their deaths, and the chosen one is checked on other arenas like this. If seed 1 falls back to
 the others' level, the spread is mostly luck of the arenas, and the pupils need more lives in the judging.
 
-**Actual** (08:56). Seed 1's lead is real: on the new arenas it dies 36 (29 robust, 7 nominal) and f4 37 (30 + 7),
+**Actual** (08:53). Seed 1's lead is real: on the new arenas it dies 36 (29 robust, 7 nominal) and f4 37 (30 + 7),
 the same as on the old ones (36 and 30); seed 3 dies 62 again (58 + 4). Paired with f4, seed 1 is -1 ± 7.3 and seed
 3 +25 ± 7.8. Seed 1 still dies more stuck than f4 (8 robust against 2) but less astray (14 against 20).
 
