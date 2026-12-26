@@ -842,6 +842,36 @@ the robot was switched on at 20:44, cold, and in the gyro session the bias went 
 warmed from 25 to 38 °C, levelling off after about 15 minutes; on a robot that lives switched on, it is the bias
 following the CPU's temperature (whether f4's bias state keeps up is untested: the worlds' bias is constant).
 
+## Battery session: how long the battery lasts, and what each move costs (prepared 2026-12-26)
+
+Planned at 16:00. **Question**: how long does the robot live on a full battery, and what do lying, standing,
+treading, turning, walking forward and aside each cost against one another? **Why**: the flat world's battery is
+invented (Flat world: 600 s treading, the drain 1 + 0.30 turn² + 0.87 forward² + 0.55 sideways², lying 0.3); every
+brain since the mats learnt its habits (when to set out, when to lie down) on these numbers. The robot has no current
+sensor, so the voltage tells it: under a load it sags by the current times the pack's resistance (the sag of a move
+against lying is its current in one unit), and across a cycle it falls by what the cycle took (walking cycles against
+lying ones, in turn at the same charge, give their drains' ratio).
+
+**Setup** (`robot/battery_session.py gaits/omni5.npz`, checked in the model with `robot/sim_robot.py`: the headings
+held within 2°, the robot ended 0.1 m from its start): from a full battery, cycles walk, walk, rest until the voltage
+at rest falls to 11.1 V. A walk cycle lies released 40 s, reads all 23 servos' temperatures (and their voltages, if
+the SDK reads them), stands 20 s (the gyro's bias at its end), then turns left 10 s and right 10 s, treads 15 s,
+walks forward 8 s and back as long, aside left 8 s and right 8 s, all at full command, the gyro holding the heading
+in all but the turns. A rest cycle lies released 120 s. Logged every second: the battery, the CPU's temperature, the
+gyro lying, the sonar walking; per move each leg servo's tracking error. The robot faces a wall 1.5-2 m away
+(forward stops at 0.4 m): the sonar's ranges give the speed forward against the voltage. A servo at 70 °C lies it
+down until all are 10 °C cooler. No overhead camera.
+
+**Expected**:
+
+- It reaches 11.1 V at rest after 60-150 min: 50 %.
+- The sag walking forward is 1.2-2.5 times the sag treading (the model's 1.87): 50 %.
+- The voltage falls 2-6 times faster a minute across walk cycles than across rest cycles: 55 %.
+- Lying costs 0.15-0.45 of treading (the model's 0.3): 40 %.
+- The speed forward near 11.1 V is within 10 % of the full battery's: 60 %.
+- No servo reaches 70 °C: 70 %.
+- The gyro's bias lying wanders less than 0.1 deg/s over the session: 60 %.
+
 ## Servo temperatures (both sessions)
 
 `servo_temps.py LABEL` reads the 18 bus servos' own temperature sensors into `servo_temps.json`: at the start
