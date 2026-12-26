@@ -2470,6 +2470,21 @@ ones.
 **Decision.** The ensemble is how a recipe is judged from now on: one brain without picking, near the best seed. The
 README's pupil stays W = 16 seed 1 (36), not worse than the ensembles here and checked on other arenas (exp236).
 
+## Experiment 238: more of the steady seeds (2026-12-26)
+
+**Plan** (09:23 on 2026-12-26). In exp237 the three W = 64 seeds together (E3, 38) did as well as the six W = 16 ones
+(E6, 41). Do more W = 64 seeds help the ensemble further? W = 64's seeds 4-6, as exp235's 1-3 (pc/pupil.sh `WALL=64`,
+the eight flats, arenas from 100), on pc2, to `runs/exp238` and `runs/exp238d`; then F6, the six W = 64 seeds
+together (`spider.ensemble`), in the same lives.
+
+**Expected.**
+
+1. Seeds 4-6's mean deaths are within 8 of seeds 1-3's (46.7): 70 %.
+2. F6 dies fewer than E3 (38): 40 %.
+3. F6 is within the noise of f4 (paired under +10): 50 %.
+
+**Decision.** If F6 beats E3, pupils are judged and shipped as ensembles of six seeds; if not, three are enough.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
