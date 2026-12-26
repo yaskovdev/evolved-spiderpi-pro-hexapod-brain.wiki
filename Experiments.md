@@ -2314,6 +2314,37 @@ the README if it meets item 4. If neither helps, the pupil's stuck decisions are
 next step is to teach it where it gets stuck (the teacher labelling more of the pupil's own wall decisions, or
 starting episodes at a wall).
 
+**Actual** (05:20 on 2026-12-26). Deaths in the eight flats' 1024 lives (robust + nominal), and paired with f4
+(29 + 1 = 30):
+
+| Pupil | W = 4 | paired | W = 16 | paired |
+|---|---|---|---|---|
+| seed 1 | 43 (34 + 9) | +13 ± 6.2 | 36 (33 + 3) | +6 ± 4.9 |
+| seed 2 | 49 (38 + 11) | +19 ± 5.9 | 46 (36 + 10) | +16 ± 6.0 |
+| seed 3 | 50 (37 + 13) | +20 ± 6.0 | 62 (50 + 12) | +32 ± 6.9 |
+| mean | 47.3 | | 48 | |
+
+Stuck deaths where f4 lives: W = 4 7, 8, 10 (25); W = 16 2, 5, 13 (20); exp232's round 7 45.
+
+![exp234: deaths by cause, robust and nominal, and the energy paired with f4](images/exp234-deaths.png)
+
+1. W = 4 mean under 55: yes (47.3).
+2. W = 16 mean under 55: yes (48).
+3. Stuck where f4 lives under 30: yes, both (25 and 20).
+4. The best seed 45 or fewer: yes (W = 16 seed 1, 36; W = 4 seed 1, 43).
+5. Decisions at a wall under 5 % of those taught: yes (about 3 %).
+
+5 of 5. W = 16 seed 1 is the first pupil within the noise of the teacher (+6 ± 4.9 paired); its energy is even
++0.09 ± 0.10 above f4's. In the 3D film (home flat, arena 2000143, six hours) it docks 70 times and sleeps 92 % of
+the time.
+
+**Lessons.** The pupils got stuck because wall decisions are rare (3 %) in what they learn from, not because they
+cannot learn them: weighting them fixes most of the stuck deaths. What is left is mostly astray, as in the teacher.
+The seeds still spread far (36-62 for W = 16), so one seed tells little.
+
+**Decision.** The wall's weight stays; W = 16 seed 1 replaces the README's tags-world film. exp235 (planned before
+this Actual) checks more seeds and W = 64.
+
 ## Experiment 235: more seeds of the wall's weight, and a heavier one (2026-12-26)
 
 **Plan** (04:51 on 2026-12-26, before exp234's Actual; its W = 4 seed 3 is still training). exp234 so far, deaths
