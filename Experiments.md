@@ -2485,6 +2485,26 @@ together (`spider.ensemble`), in the same lives.
 
 **Decision.** If F6 beats E3, pupils are judged and shipped as ensembles of six seeds; if not, three are enough.
 
+## Experiment 239: does the pupil carry over to six legs? (2026-12-26)
+
+**Plan** (15:03 on 2026-12-26). The pupils are trained and judged in the flat world, where the robot is a
+disc that moves as the gait's measured speeds say. The README film already drives omni5's legs in MuJoCo, but only in
+one life. Here W = 16 seed 1 (the README's pupil) lives the same 1024 lives as in exp234 (the eight flats, arenas
+from 100, both worlds, `--know-chargers 0` as spider.deaths) both ways: on six legs in MuJoCo and flat, side by side
+(`spider.body3d --arenas`, which now counts the deaths, 598d987), on pc2, to `runs/exp239`. Six legs differ from the
+disc in how the body meets walls and corners, and in its walk's wobble; the senses still read the pose by the flat
+world's rules.
+
+**Expected.**
+
+1. The flat side repeats spider.deaths' 36 for this pupil (33 robust, 3 nominal) within 3: 70 %.
+2. On six legs it dies within 10 of flat: 60 %.
+3. On six legs, nominal, it dies 10 or fewer of 512: 60 %.
+
+**Decision.** If six legs die about as flat, the flat world is good enough for the body, and MuJoCo stays a check run
+now and then. If they die much more, the deaths' kinds show what the disc gets wrong (stuck: walls and corners;
+astray: the walk's drift), and that goes into the flat world.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
