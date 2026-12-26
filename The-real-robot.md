@@ -141,3 +141,17 @@ Unlike gait4, all three are closed loops through their own joints: without them 
 little: omni3 leans on the gyro, omni5 a little, mod5 not at all, and none on gravity (mod5 walks slightly better with
 it level). So the noisy accelerometer that made mod4 twitch is now mostly ignored.
 
+
+## The charging mat's signal
+
+The first mats do not charge: they tell the robot it is on one, as a real charger's current would. Each mat has two
+rings (or strips) with a small voltage between them (5 V from USB through a resistor), and the robot has two contacts
+on its belly. A mat that only shorts the contacts would fool the robot when both contacts touch the same ring; with
+the voltage, the same ring gives nothing, as a real charger would. On the robot the contacts go through a diode bridge
+(the robot may stand on the mat either way round) and a resistor to an optocoupler's LED; the optocoupler's transistor
+pulls a free GPIO pin of the Raspberry Pi low, so the mat's circuit and the robot's stay apart.
+
+`robot/charge_sense.py` reads the pin 100 times a second and debounces it (charging after 0.3 s of contact, not
+charging after 0.3 s without it); `python3 charge_sense.py PIN` prints it each second, for checking the wiring.
+`robot/body_server.py ... charge=PIN` adds `charging`, `contact` (the share of the time in contact) and `flickers` to
+each answer, so a session's log shows how cleanly the robot's contacts meet the mat.
