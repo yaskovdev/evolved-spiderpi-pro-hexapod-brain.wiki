@@ -2314,6 +2314,23 @@ the README if it meets item 4. If neither helps, the pupil's stuck decisions are
 next step is to teach it where it gets stuck (the teacher labelling more of the pupil's own wall decisions, or
 starting episodes at a wall).
 
+## Experiment 235: more seeds of the wall's weight, and a heavier one (2026-12-26)
+
+**Plan** (04:51 on 2026-12-26, before exp234's Actual; its W = 4 seed 3 is still training). exp234 so far, deaths
+over the eight flats' 1024 lives: W = 16 seeds 1-3 36, 46, 62; W = 4 seeds 1-2 43, 49 (exp232's round 7: 57, 60, 47;
+f4 30). The seeds spread far, so three more of W = 16 (seeds 4-6) on pc1, and W = 64 (seeds 1-3) on pc2, as exp234
+otherwise, to `runs/exp235d`.
+
+**Expected.**
+
+1. W = 16 seeds 4-6 average under 55 (exp232's round 7): 65 %.
+2. W = 16 over its six seeds averages under 50: 50 %.
+3. W = 64 averages fewer deaths than W = 16's six seeds: 30 %.
+4. A seed of either dies 36 or fewer (W = 16 seed 1's): 35 %.
+
+**Decision.** The weight with the fewest deaths over its seeds stays in pc/pupil.sh's defaults; its best seed is the
+README's film if it beats W = 16 seed 1.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
