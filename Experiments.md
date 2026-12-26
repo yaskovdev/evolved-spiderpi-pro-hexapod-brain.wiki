@@ -2450,6 +2450,26 @@ pupil with itself dies exactly as the pupil does (same rows). Two arms, deaths i
 seeds (no seed to pick). If it beats only the mean, it is a steadier pupil without picking, kept as the way to
 judge a recipe by one brain. If neither, the seeds' errors are shared, and they are better fixed in the teaching.
 
+**Actual** (09:22). Both ensembles die about as the better seeds do: E6 41 (34 robust, 7 nominal), E3 38
+(32 + 6), against seed 1's 36 and f4's 30 on these arenas. Paired with f4, E6 is +11 ± 5.6 and E3 +8 ± 5.1 (seed 1
++6 ± 4.9). Their extra deaths are mostly in the nominal world (7 and 6 against f4's 1), stuck or astray.
+
+![Deaths of the ensembles E6 and E3 beside seed 1 and f4](images/exp237-deaths.png)
+
+1. E6 dies fewer than its seeds' mean (41 against 51.8): yes.
+2. E3 dies fewer than its seeds' mean (38 against 46.7): yes.
+3. E6 dies fewer than its best seed (41 against 36): no.
+4. Either is within the noise of f4 (E3 +8 ± 5.1): yes.
+
+3 of 4 items.
+
+**Lessons.** Averaging the seeds removes most of the bad seeds' extra deaths (E6 is near its best seed though half
+its seeds die 56-72) but adds none of the best seed's strength. Three steady seeds (W = 64) do as well as six spread
+ones.
+
+**Decision.** The ensemble is how a recipe is judged from now on: one brain without picking, near the best seed. The
+README's pupil stays W = 16 seed 1 (36), not worse than the ensembles here and checked on other arenas (exp236).
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
