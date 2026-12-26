@@ -2505,6 +2505,29 @@ world's rules.
 now and then. If they die much more, the deaths' kinds show what the disc gets wrong (stuck: walls and corners;
 astray: the walk's drift), and that goes into the flat world.
 
+## Experiment 240: a week-long life (2026-12-26)
+
+**Plan** (15:44 on 2026-12-26). Every life so far has lasted 6 hours. The robot is to live for weeks, and a week
+may hold troubles that 6 hours do not: the pose drifting on and on, the memory forgetting, the plates emptied in an
+unlucky order, a rare trap met once a day. Here W = 16 seed 1 (the README's pupil) and its teacher f4 each live
+16 lives of 7 days (`--seconds 604800`, arenas from 100) in each of the eight flats, in both worlds: 256 week-lives
+each, on pc2, to `runs/exp240`. A timing test (Mac, flat 1, 2 lives a world) took 1389 s on 2 threads and all 4
+lived: about 12 CPU minutes a week-life.
+
+In 6 hours this pupil dies in 36 of 1024 lives (3.5 %), f4 in 37. If the danger stayed the same all life, a week
+(28 times as long) would kill 1 - 0.965^28 = 63 % of them; if it lies in the first hours (finding the plates), far
+fewer.
+
+**Expected.**
+
+1. The pupil dies in fewer than 30 % of its 256 week-lives: 55 %.
+2. More than half of the pupil's deaths come in the first 6 hours: 50 %.
+3. The pupil within 10 points of f4 (the share of week-lives that die): 60 %.
+
+**Decision.** If few die and mostly early, the week is not a new problem and 6-hour lives keep judging the brains.
+If the deaths go on through the week, their times and kinds (asleep, astray, stuck) say which slow trouble kills,
+and the next mend aims at it; the brains are then judged by longer lives too.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
