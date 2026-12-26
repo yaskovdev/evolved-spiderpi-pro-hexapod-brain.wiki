@@ -2364,7 +2364,7 @@ README's film if it beats W = 16 seed 1.
 
 ## Experiment 236: is the best seed's lead real? (2026-12-26)
 
-**Plan** (08:12 on 2026-12-26, while exp235's W = 16 seed 6 trains). The pupils' seeds spread far more than the
+**Plan** (08:00 on 2026-12-26, while exp235's W = 16 seed 6 trains). The pupils' seeds spread far more than the
 paired noise (about ±6): W = 16's five so far die 36, 46, 62, 56 and 39 in the eight flats' 1024 lives. Neither
 distil's test score (seed 1, the best, has the worst of them: 8.68 against 9.93-10.59) nor distil_fit's deaths or
 its share of awake decisions within 0.1 of the teacher's ranks them. So the only way to pick a pupil is by its deaths;
