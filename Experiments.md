@@ -2410,6 +2410,28 @@ instead of from 100, on pc1, to `runs/exp236d`.
 from more seeds by their deaths, and the chosen one is checked on other arenas like this. If seed 1 falls back to
 the others' level, the spread is mostly luck of the arenas, and the pupils need more lives in the judging.
 
+## Experiment 237: the seeds together (2026-12-26)
+
+**Plan** (08:52 on 2026-12-26, before exp236's Actual). The seeds' pupils differ more than the noise and nothing
+cheap tells which is good (exp236's plan). A common cure for such spread is an ensemble: let several of them decide
+together. The new `spider.ensemble` (bf23ba8) puts several pupils into one reflex: each one's hidden units see the
+senses and only their own hidden units, and the outputs before their tanh are the mean of the pupils'. So it is still
+one recurrent network (16 hidden units a pupil), and it runs as fast as one pupil in the simulator; an ensemble of a
+pupil with itself dies exactly as the pupil does (same rows). Two arms, deaths in the same eight flats' 1024 lives
+(arenas from 100) as exp234-235, to `runs/exp237d`: E6, W = 16's six seeds together (96 hidden units; alone they die
+36, 46, 62, 56, 39, 72: mean 51.8), on pc1; E3, W = 64's three (48; alone 49, 43, 48: mean 46.7), on pc2.
+
+**Expected.**
+
+1. E6 dies fewer than its seeds' mean (51.8): 75 %.
+2. E3 dies fewer than its seeds' mean (46.7): 70 %.
+3. E6 dies fewer than its best seed (36): 30 %.
+4. Either is within the noise of f4 (paired with f4 under +10): 35 %.
+
+**Decision.** If an ensemble beats its best seed, it becomes the README's pupil and the next pupils are ensembles of
+seeds (no seed to pick). If it beats only the mean, it is a steadier pupil without picking, kept as the way to
+judge a recipe by one brain. If neither, the seeds' errors are shared, and they are better fixed in the teaching.
+
 ## What the literature says
 
 Moved to [Goals and plan](Goals-and-plan), "Methods to try", with the later surveys.
